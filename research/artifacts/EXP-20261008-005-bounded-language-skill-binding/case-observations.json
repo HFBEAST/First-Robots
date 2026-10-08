@@ -1,0 +1,360 @@
+[
+  {
+    "binding_identical": true,
+    "case_id": "P01",
+    "completed": true,
+    "controller_invoked": true,
+    "expected_resolution_matches": true,
+    "intent": {
+      "action": "pick_place",
+      "destination_id": "region_b",
+      "object_id": "task_cylinder",
+      "scene_version": "contact-scene-depth-contract-v1",
+      "schema_version": "first-robots/pick-place-intent/v1"
+    },
+    "intent_matches_expected": true,
+    "passed": true,
+    "perception_identical": true,
+    "reason": "resolved",
+    "status": "ready",
+    "trace_comparison": {
+      "arrays": {
+        "ctrl": true,
+        "cylinder_center_m": true,
+        "fixed_jaw_force_n": true,
+        "floor_support_force_n": true,
+        "moving_jaw_force_n": true,
+        "phase": true,
+        "qpos": true,
+        "qvel": true,
+        "site_world_m": true,
+        "time_s": true
+      },
+      "identical": true
+    }
+  },
+  {
+    "binding_identical": true,
+    "case_id": "P02",
+    "completed": true,
+    "controller_invoked": true,
+    "expected_resolution_matches": true,
+    "intent": {
+      "action": "pick_place",
+      "destination_id": "region_b",
+      "object_id": "task_cylinder",
+      "scene_version": "contact-scene-depth-contract-v1",
+      "schema_version": "first-robots/pick-place-intent/v1"
+    },
+    "intent_matches_expected": true,
+    "passed": true,
+    "perception_identical": true,
+    "reason": "resolved",
+    "status": "ready",
+    "trace_comparison": {
+      "arrays": {
+        "ctrl": true,
+        "cylinder_center_m": true,
+        "fixed_jaw_force_n": true,
+        "floor_support_force_n": true,
+        "moving_jaw_force_n": true,
+        "phase": true,
+        "qpos": true,
+        "qvel": true,
+        "site_world_m": true,
+        "time_s": true
+      },
+      "identical": true
+    }
+  },
+  {
+    "binding_identical": true,
+    "case_id": "P03",
+    "completed": true,
+    "controller_invoked": true,
+    "expected_resolution_matches": true,
+    "intent": {
+      "action": "pick_place",
+      "destination_id": "region_b",
+      "object_id": "task_cylinder",
+      "scene_version": "contact-scene-depth-contract-v1",
+      "schema_version": "first-robots/pick-place-intent/v1"
+    },
+    "intent_matches_expected": true,
+    "passed": true,
+    "perception_identical": true,
+    "reason": "resolved",
+    "status": "ready",
+    "trace_comparison": {
+      "arrays": {
+        "ctrl": true,
+        "cylinder_center_m": true,
+        "fixed_jaw_force_n": true,
+        "floor_support_force_n": true,
+        "moving_jaw_force_n": true,
+        "phase": true,
+        "qpos": true,
+        "qvel": true,
+        "site_world_m": true,
+        "time_s": true
+      },
+      "identical": true
+    }
+  },
+  {
+    "binding_identical": true,
+    "case_id": "P04",
+    "completed": true,
+    "controller_invoked": true,
+    "expected_resolution_matches": true,
+    "intent": {
+      "action": "pick_place",
+      "destination_id": "region_b",
+      "object_id": "task_cylinder",
+      "scene_version": "contact-scene-depth-contract-v1",
+      "schema_version": "first-robots/pick-place-intent/v1"
+    },
+    "intent_matches_expected": true,
+    "passed": true,
+    "perception_identical": true,
+    "reason": "resolved",
+    "status": "ready",
+    "trace_comparison": {
+      "arrays": {
+        "ctrl": true,
+        "cylinder_center_m": true,
+        "fixed_jaw_force_n": true,
+        "floor_support_force_n": true,
+        "moving_jaw_force_n": true,
+        "phase": true,
+        "qpos": true,
+        "qvel": true,
+        "site_world_m": true,
+        "time_s": true
+      },
+      "identical": true
+    }
+  },
+  {
+    "binding_identical": true,
+    "case_id": "P05",
+    "completed": true,
+    "controller_invoked": true,
+    "expected_resolution_matches": true,
+    "intent": {
+      "action": "pick_place",
+      "destination_id": "region_b",
+      "object_id": "task_cylinder",
+      "scene_version": "contact-scene-depth-contract-v1",
+      "schema_version": "first-robots/pick-place-intent/v1"
+    },
+    "intent_matches_expected": true,
+    "passed": true,
+    "perception_identical": true,
+    "reason": "resolved",
+    "status": "ready",
+    "trace_comparison": {
+      "arrays": {
+        "ctrl": true,
+        "cylinder_center_m": true,
+        "fixed_jaw_force_n": true,
+        "floor_support_force_n": true,
+        "moving_jaw_force_n": true,
+        "phase": true,
+        "qpos": true,
+        "qvel": true,
+        "site_world_m": true,
+        "time_s": true
+      },
+      "identical": true
+    }
+  },
+  {
+    "binding_identical": true,
+    "case_id": "P06",
+    "completed": true,
+    "controller_invoked": true,
+    "expected_resolution_matches": true,
+    "intent": {
+      "action": "pick_place",
+      "destination_id": "region_b",
+      "object_id": "task_cylinder",
+      "scene_version": "contact-scene-depth-contract-v1",
+      "schema_version": "first-robots/pick-place-intent/v1"
+    },
+    "intent_matches_expected": true,
+    "passed": true,
+    "perception_identical": true,
+    "reason": "resolved",
+    "status": "ready",
+    "trace_comparison": {
+      "arrays": {
+        "ctrl": true,
+        "cylinder_center_m": true,
+        "fixed_jaw_force_n": true,
+        "floor_support_force_n": true,
+        "moving_jaw_force_n": true,
+        "phase": true,
+        "qpos": true,
+        "qvel": true,
+        "site_world_m": true,
+        "time_s": true
+      },
+      "identical": true
+    }
+  },
+  {
+    "case_id": "N01",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "empty_instruction",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N02",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "missing_destination",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N03",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "missing_object",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N04",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "unknown_object",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N05",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "unknown_destination",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N06",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "unknown_destination",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N07",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "outside_bounded_grammar",
+    "status": "rejected",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N08",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "outside_bounded_grammar",
+    "status": "rejected",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N09",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "outside_bounded_grammar",
+    "status": "rejected",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N10",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "unknown_object",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N11",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "unknown_destination",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N12",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "unknown_destination",
+    "status": "needs_clarification",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N13",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "outside_bounded_grammar",
+    "status": "rejected",
+    "trace_empty": true
+  },
+  {
+    "case_id": "N14",
+    "completed": false,
+    "controller_invoked": false,
+    "expected_resolution_matches": true,
+    "intent": null,
+    "passed": true,
+    "reason": "outside_bounded_grammar",
+    "status": "rejected",
+    "trace_empty": true
+  }
+]

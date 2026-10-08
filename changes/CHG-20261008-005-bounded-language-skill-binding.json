@@ -1,0 +1,20 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261008-005-bounded-language-skill-binding",
+  "title": "Add offline bounded instruction grounding and strict symbolic skill binding",
+  "started_at": "2026-10-08T11:59:06.209891Z",
+  "ended_at": "2026-10-08T11:59:13.999503Z",
+  "timestamp_scope": "Formal corpus verification interval",
+  "code": {"commit": "f2c4b0a54d121bfcf878409af3b4e6fd61554498", "traceable": true, "dirty_at_start": false, "capture_context": "Clean managed checkout before EXP-20261008-005"},
+  "scope": {"summary": "Add finite Chinese imperative grounding, strict five-field symbolic intent validation, registered fixed-skill dispatch and stdlib-only ground preview. Preserve original depth/control gates and physical task. Protect the new frozen corpus bytes from EOL conversion.", "paths": [".gitattributes", "config/sim_instruction_grounding.json", "src/first_robots/language.py", "src/first_robots/visual_grasping.py", "src/first_robots/cli.py", "tests/test_language.py", "tests/test_visual_grasping.py", "tests/test_status.py", "docs/overview.md", "docs/architecture.md", "docs/status.md", "research/README.md", "research/data/EXP-20261008-005-bounded-language-cases.json", "research/experiments/run_bounded_language_skill_binding.py"]},
+  "verification": [
+    {"kind": "behavior", "command": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"], "status": "passed", "detail": "30 tests, zero skips. Alias ambiguity, independent registered-slot extraction, extra/control-field rejection, stale IDs/action/version, no substring/compound/negated recognition, actual no-dispatch spies, and valid language with missing depth are checked."},
+    {"kind": "stdlib-only-preview", "command": ["python", "-S", "-m", "first_robots.cli", "ground", "--instruction", "把圆柱放到B区"], "status": "passed", "detail": "Subprocess tests run with optional site packages disabled; supported input returns ready/0, negated input visibly rejects/2. The preview never invokes motion."},
+    {"kind": "formal-corpus", "command": ["python", "research/experiments/run_bounded_language_skill_binding.py", "--config", "research/configs/EXP-20261008-005-bounded-language-skill-binding.json"], "status": "passed", "detail": "All 20 planned cases evaluated, none skipped: six supported cases complete with all 10 trace arrays, perception and target binding identical to 004; nine require clarification and five reject, all without controller invocation or trace. Finite grammar only, no LLM performance inference."},
+    {"kind": "formal-manifest", "command": ["python", "-m", "experiment_management", "validate", "research/runs/EXP-20261008-005-bounded-language-skill-binding.json"], "status": "passed", "detail": "Null seed warning retained with deterministic exception; runtime versions captured at execution start."},
+    {"kind": "record-pair", "command": ["python", "-m", "experiment_management", "validate-pair", ".", "research/experiments/EXP-20261008-005-bounded-language-skill-binding.execution.record.json"], "status": "passed"}
+  ],
+  "risk": {"level": "low", "rollback": "Revert the new language/configuration/preview and instruction wrapper while retaining corpus evidence; the existing depth-to-contact and known-coordinate APIs remain available. No external services, credentials, hardware I/O or capability adoption."},
+  "links": {"run_ids": ["EXP-20261008-005-bounded-language-skill-binding"]},
+  "review": {"status": "pending_human_review", "scope": ["finite grammar and symbolic dispatch/refusal for the fixed virtual task", "no generic language, LLM/agent collaboration, live vision or hardware capability adoption"]}
+}

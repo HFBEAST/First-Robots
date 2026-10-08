@@ -1,0 +1,13 @@
+{
+  "kind": "formal_bounded_language_skill_binding",
+  "result": {
+    "path": "research/reports/EXP-20261008-005-bounded-language-skill-binding.result.json",
+    "sha256": "sha256:e59bdddcf90f94dd74e92d1de5b26d64181c299428f3dcd666103de908912b84"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261008-005-bounded-language-skill-binding",
+  "schema_version": "first-robots/experiment-record/v1"
+}
