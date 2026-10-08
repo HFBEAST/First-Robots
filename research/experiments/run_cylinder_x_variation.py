@@ -152,8 +152,8 @@ def main() -> None:
                     frames = [Image.fromarray(frame) for frame in render_pick_place_replay(model_path, effective, trace, frame_stride=100)]
                     frames[0].save(case_root / "motion.gif", save_all=True, append_images=frames[1:], duration=100, loop=0)
                     indices = list(range(0, len(trace["qpos"]), 100))
-                    lift_frame = next((index for index, step in enumerate(indices) if trace["phase"][step] == "transfer"), len(frames) - 1)
-                    frames[lift_frame].save(case_root / "lift.png")
+                    lift_frame = next((index for index, step in enumerate(indices) if trace["phase"][step] == "transfer"), None)
+                    frames[lift_frame if lift_frame is not None else -1].save(case_root / ("lift.png" if lift_frame is not None else "stopped.png"))
                 if not all(checks.values()):
                     raise RuntimeError("Execution invariant failed: " + report["reason"])
             except (ValueError, RuntimeError) as error:
