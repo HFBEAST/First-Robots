@@ -1,0 +1,20 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261008-003-contact-scene-cylinder-center",
+  "title": "Add research-independent known-cylinder depth estimation without control",
+  "started_at": "2026-10-08T03:18:18.265249Z",
+  "ended_at": "2026-10-08T03:18:19.136033Z",
+  "timestamp_scope": "Formal verification interval",
+  "code": {"commit": "9ecef760fb344bc7485835432c04f73f1bed3327", "traceable": true, "dirty_at_start": false, "capture_context": "Clean managed checkout before EXP-20261008-002"},
+  "scope": {"summary": "Expose paired-depth foreground and upright-cylinder XY fitting, with prior-derived Z and explicit ambiguity/degeneracy rejection. Observe frozen fixture only; no control, physics or hardware changes.", "paths": ["src/first_robots/perception.py", "tests/test_perception.py", "docs/architecture.md", "docs/status.md", "research/README.md", "research/experiments/run_contact_scene_cylinder_center.py"]},
+  "verification": [
+    {"kind": "behavior", "command": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"], "status": "passed", "detail": "20 tests, zero skips. Analytic off-center circle, translated measured points, every foreground component, empty-scene rejection, malformed contracts and degenerate fits are checked alongside the motion/depth regressions."},
+    {"kind": "formal-observation", "command": ["python", "research/experiments/run_contact_scene_cylinder_center.py", "--config", "research/configs/EXP-20261008-002-contact-scene-cylinder-center.json"], "status": "passed", "detail": "Exact frozen depth replay, 49 retained geometry matches, camera calibration matches, one foreground component per source, full-rank fit, identical repeated computation and negative control. Evaluation-only XYZ difference about 0.1422 mm; no accuracy tolerance adoption."},
+    {"kind": "formal-manifest", "command": ["python", "-m", "experiment_management", "validate", "research/runs/EXP-20261008-002-contact-scene-cylinder-center.json"], "status": "passed", "detail": "Null seed warning retained with deterministic exception in the frozen plan; actual package versions captured at start."},
+    {"kind": "record-pair", "command": ["python", "-m", "experiment_management", "validate-pair", ".", "research/experiments/EXP-20261008-002-contact-scene-cylinder-center.execution.record.json"], "status": "passed"},
+    {"kind": "mask-inspection", "command": ["inspect", "research/artifacts/EXP-20261008-002-contact-scene-cylinder-center/fixed_depth_01-foreground-mask.png", "research/artifacts/EXP-20261008-002-contact-scene-cylinder-center/fixed_depth_02-foreground-mask.png"], "status": "passed", "detail": "Both masks show the cylinder silhouette at the context image location, not robot or reflected RGB floor content. Inspection does not establish generic recognition or sensing precision."}
+  ],
+  "risk": {"level": "low", "rollback": "Revert the new perception module and its tests; retain formal evidence. Existing pick-place configuration and control are unchanged."},
+  "links": {"run_ids": ["EXP-20261008-002-contact-scene-cylinder-center"]},
+  "review": {"status": "pending_human_review", "scope": ["fixed nominal virtual cylinder estimate", "support/height prior and symmetric-camera limitation", "no physical accuracy or camera-driven capability adoption"]}
+}

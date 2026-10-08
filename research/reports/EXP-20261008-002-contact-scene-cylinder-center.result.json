@@ -1,0 +1,182 @@
+{
+  "limits": [
+    "grasp-ready accuracy",
+    "depth-derived height",
+    "generic object recognition",
+    "wrist RGB contribution",
+    "vision-driven execution",
+    "real hardware capability"
+  ],
+  "observations": {
+    "cameras": {
+      "fixed_depth_01": {
+        "calibration_path": "research/artifacts/EXP-20261008-001-dual-depth-coordinate-contract/fixed_depth_01-calibration.json",
+        "calibrations_match": true,
+        "components": [
+          {
+            "bbox_xywh": [
+              294,
+              195,
+              52,
+              90
+            ],
+            "pixel_count": 4076
+          }
+        ],
+        "current_depth_path": "research/artifacts/EXP-20261008-001-dual-depth-coordinate-contract/fixed_depth_01-depth.npy",
+        "empty_control_component_count": 0,
+        "empty_control_pixel_count": 0,
+        "frozen_depth_replay_identical": true
+      },
+      "fixed_depth_02": {
+        "calibration_path": "research/artifacts/EXP-20261008-001-dual-depth-coordinate-contract/fixed_depth_02-calibration.json",
+        "calibrations_match": true,
+        "components": [
+          {
+            "bbox_xywh": [
+              294,
+              195,
+              52,
+              90
+            ],
+            "pixel_count": 4076
+          }
+        ],
+        "current_depth_path": "research/artifacts/EXP-20261008-001-dual-depth-coordinate-contract/fixed_depth_02-depth.npy",
+        "empty_control_component_count": 0,
+        "empty_control_pixel_count": 0,
+        "frozen_depth_replay_identical": true
+      }
+    },
+    "empty_control_reject_reason": "fixed_depth_01: expected one foreground component, got 0",
+    "empty_control_rejected": true,
+    "estimate": {
+      "detections": {
+        "fixed_depth_01": [
+          {
+            "bbox_xywh": [
+              294,
+              195,
+              52,
+              90
+            ],
+            "pixel_count": 4076
+          }
+        ],
+        "fixed_depth_02": [
+          {
+            "bbox_xywh": [
+              294,
+              195,
+              52,
+              90
+            ],
+            "pixel_count": 4076
+          }
+        ]
+      },
+      "fit": {
+        "center_world_m": [
+          0.29999933781992266,
+          2.538399069491065e-09,
+          0.055
+        ],
+        "circle_radial_rms_m": 6.597161725558994e-05,
+        "combined_median_z_m": 0.08005239531312597,
+        "fitted_radius_m": 0.03485129865966648,
+        "foreground_point_count": 8152,
+        "matrix_rank": 3,
+        "matrix_singular_values": [
+          63.84355879804945,
+          3.599697370315095,
+          2.3570760213049833
+        ],
+        "side_point_count": 4076,
+        "side_selection": "world_z_below_combined_median",
+        "z_source": "support_plane_plus_known_half_height_prior"
+      }
+    },
+    "evaluation_only": {
+      "accuracy_acceptance": "not_adopted",
+      "delta_world_m": [
+        2.114501326255791e-07,
+        2.538399686582154e-09,
+        0.00014215299777011609
+      ],
+      "fitted_radius_minus_nominal_m": -0.00014870134033352633,
+      "known_radius_m_evaluation_only": 0.035,
+      "truth_from_predecessor_m": [
+        0.29999912636979004,
+        -6.170910889044008e-16,
+        0.054857847002229884
+      ],
+      "xy_error_m": 2.1146536846572262e-07,
+      "xyz_error_m": 0.00014215315505690577,
+      "z_prior_minus_settled_truth_m": 0.00014215299777011609
+    },
+    "failure": null,
+    "reference_geometry_matches": {
+      "0:floor": true,
+      "10:None": true,
+      "11:None": true,
+      "12:None": true,
+      "13:None": true,
+      "14:None": true,
+      "15:None": true,
+      "16:None": true,
+      "17:None": true,
+      "18:None": true,
+      "19:None": true,
+      "1:None": true,
+      "20:None": true,
+      "21:None": true,
+      "22:None": true,
+      "23:None": true,
+      "24:None": true,
+      "25:None": true,
+      "26:fixed_jaw_box1": true,
+      "27:fixed_jaw_box2": true,
+      "28:fixed_jaw_sph_tip1": true,
+      "29:fixed_jaw_sph_tip2": true,
+      "2:None": true,
+      "30:fixed_jaw_sph_tip3": true,
+      "31:None": true,
+      "32:fixed_jaw_box3": true,
+      "33:fixed_jaw_box4": true,
+      "34:fixed_jaw_box5": true,
+      "35:fixed_jaw_box6": true,
+      "36:fixed_jaw_box7": true,
+      "37:None": true,
+      "38:camera_box1": true,
+      "39:camera_box2": true,
+      "3:None": true,
+      "40:None": true,
+      "41:None": true,
+      "42:None": true,
+      "43:moving_jaw_box1": true,
+      "44:moving_jaw_sph_tip1": true,
+      "45:moving_jaw_sph_tip2": true,
+      "46:moving_jaw_sph_tip3": true,
+      "47:moving_jaw_box2": true,
+      "48:moving_jaw_box3": true,
+      "4:None": true,
+      "5:None": true,
+      "6:None": true,
+      "7:None": true,
+      "8:None": true,
+      "9:None": true
+    },
+    "reference_prerequisite_valid": true,
+    "repeat_computation_identical": true,
+    "scene_version": "contact-scene-depth-contract-v1",
+    "vision_driven_execution": "not_evaluated",
+    "wrist_rgb": "not_evaluated"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261008-002-contact-scene-cylinder-center",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
