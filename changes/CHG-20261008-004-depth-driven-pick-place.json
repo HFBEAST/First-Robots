@@ -3,18 +3,21 @@
   "change_id": "CHG-20261008-004-depth-driven-pick-place",
   "title": "Bind validated frozen depth to the existing gated contact task",
   "started_at": "2026-10-08T03:28:33.158803Z",
-  "ended_at": "2026-10-08T03:28:35.159896Z",
-  "timestamp_scope": "First formal verification interval",
+  "ended_at": "2026-10-08T03:30:05.593108Z",
+  "timestamp_scope": "First formal verification through fresh-process repeat, including the intervening evidence checkpoint",
   "code": {"commit": "85a9cb55b803d50c903b97bbd4fd2f0c747d65fa", "traceable": true, "dirty_at_start": false, "capture_context": "Clean managed checkout before EXP-20261008-003"},
-  "scope": {"summary": "Add a research-independent frozen-depth-to-task adapter and relative source-site offsets. Reject missing/stale/invalid perception before motion. No modifications to physical task configuration, control, collision or terminal gates.", "paths": ["src/first_robots/visual_grasping.py", "config/sim_depth_grasp.json", "tests/test_visual_grasping.py", "docs/architecture.md", "docs/status.md", "research/README.md", "research/experiments/run_depth_driven_pick_place.py"]},
+  "scope": {"summary": "Add a research-independent frozen-depth-to-task adapter and relative source-site offsets. Reject missing/stale/invalid perception before motion. No modifications to physical task configuration, control, collision or terminal gates.", "paths": ["src/first_robots/visual_grasping.py", "config/sim_depth_grasp.json", "tests/test_visual_grasping.py", "docs/overview.md", "docs/architecture.md", "docs/status.md", "research/README.md", "research/experiments/run_depth_driven_pick_place.py"]},
   "verification": [
     {"kind": "behavior", "command": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"], "status": "passed", "detail": "23 tests, zero skips. Center perturbation changes only source targets without truth correction; missing/invalid/empty observations never call the controller; independent rendered depth drives actual lift/transfer/release."},
     {"kind": "formal-motion", "command": ["python", "research/experiments/run_depth_driven_pick_place.py", "--config", "research/configs/EXP-20261008-003-depth-driven-pick-place.json"], "status": "passed", "detail": "Estimate exactly reproduces 002; observation state exactly matches baseline and execution at step 400; only three source targets change. Original contact/placement gates pass. B center difference 13.622 mm is evaluation, not point accuracy."},
     {"kind": "formal-manifest", "command": ["python", "-m", "experiment_management", "validate", "research/runs/EXP-20261008-003-depth-driven-pick-place.json"], "status": "passed", "detail": "Null seed warning retained with deterministic exception; actual package versions captured at start."},
     {"kind": "record-pair", "command": ["python", "-m", "experiment_management", "validate-pair", ".", "research/experiments/EXP-20261008-003-depth-driven-pick-place.execution.record.json"], "status": "passed"},
+    {"kind": "fresh-process-repeat", "command": ["python", "research/experiments/run_depth_driven_pick_place.py", "--config", "research/configs/EXP-20261008-004-depth-driven-pick-place-repeat.json"], "status": "passed", "detail": "Fresh clean commit 3592b99d8899d31d7799b9a6d9cbd1cdb060629f retains unchanged implementation/configuration. All 10 trajectory arrays, perception and binding exactly match 003."},
+    {"kind": "repeat-manifest", "command": ["python", "-m", "experiment_management", "validate", "research/runs/EXP-20261008-004-depth-driven-pick-place-repeat.json"], "status": "passed", "detail": "Null seed warning retained with deterministic exception."},
+    {"kind": "repeat-record-pair", "command": ["python", "-m", "experiment_management", "validate-pair", ".", "research/experiments/EXP-20261008-004-depth-driven-pick-place-repeat.execution.record.json"], "status": "passed"},
     {"kind": "replay-inspection", "command": ["inspect", "research/artifacts/EXP-20261008-003-depth-driven-pick-place/phase-close.png", "research/artifacts/EXP-20261008-003-depth-driven-pick-place/phase-lift.png", "research/artifacts/EXP-20261008-003-depth-driven-pick-place/phase-transfer.png", "research/artifacts/EXP-20261008-003-depth-driven-pick-place/phase-final_settle.png"], "status": "passed", "detail": "Recorded-state replay shows side grasp, clearance, transport and released supported placement inside the marked B region. Motion evidence remains the actual trajectory/contact trace, not replay state assignment."}
   ],
   "risk": {"level": "low", "rollback": "Revert the visual adapter/configuration/tests, preserving evidence. Existing known-coordinate pick-place and physical gates remain unchanged."},
-  "links": {"run_ids": ["EXP-20261008-003-depth-driven-pick-place"]},
-  "review": {"status": "pending_human_review", "scope": ["fixed frozen-depth feed-forward chain", "fresh-process repeat pending", "no real force/precision, live vision, RGB or language capability adoption"]}
+  "links": {"run_ids": ["EXP-20261008-003-depth-driven-pick-place", "EXP-20261008-004-depth-driven-pick-place-repeat"]},
+  "review": {"status": "pending_human_review", "scope": ["fixed frozen-depth feed-forward chain and verified fresh-process repeat", "no real force/precision, live vision, RGB or language capability adoption"]}
 }

@@ -8,7 +8,7 @@ Agent 只能查询证据、提出候选动作和解释结果。研究代码通�
 ## 当前单臂执行路径
 
 ```text
-explicit known target (later: language + camera estimate)
+explicit known target / frozen dual-depth estimate (later: language + live observation)
   -> bounded deterministic IK
   -> joint/actuator limits + sampled collision gate
   -> MuJoCo position actuators + per-step state/contact checks
@@ -17,7 +17,7 @@ explicit known target (later: language + camera estimate)
 
 `src/first_robots/simulation.py` 提供独立的运动与回放接口；默认模型位于 `assets/so101`，运行配置位于
 `config/sim_reach.json`。运行时不依赖 `research/`。研究运行器调用产品公开接口并保存配置、代码与模型
-哈希、轨迹、结果和审图。已知坐标输入明确属于控制基线，未来用视觉估计替换。
+哈希、轨迹、结果和审图。已知坐标输入属于控制基线；冻结视觉估计通过独立适配器替换源端目标。
 
 `src/first_robots/grasping.py` 提供自由圆柱场景、五轴侧夹位姿求解和确定性阶段执行：接近、下降、闭爪、
 抬升、搬运、下降、释放、撤离。`config/sim_pick_place.json` 固定当前任务输入。对象是有质量的自由体，

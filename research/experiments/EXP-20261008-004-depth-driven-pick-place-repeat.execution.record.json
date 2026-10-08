@@ -1,0 +1,13 @@
+{
+  "kind": "formal_frozen_depth_pick_place_repeat",
+  "result": {
+    "path": "research/reports/EXP-20261008-004-depth-driven-pick-place-repeat.result.json",
+    "sha256": "sha256:f2389557c1ac157e2b6f028f69c864730ff648bcd6011f7a291c3e7db71c866a"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261008-004-depth-driven-pick-place-repeat",
+  "schema_version": "first-robots/experiment-record/v1"
+}
