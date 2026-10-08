@@ -1,0 +1,22 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261008-007-pick-place-endpoint-preflight",
+  "title": "Require fixed-horizontal endpoint preflight before pick-place motion",
+  "started_at": "2026-10-08T13:28:44.189847Z",
+  "ended_at": "2026-10-08T13:28:45.491103Z",
+  "timestamp_scope": "Formal frozen-input early-gate verification interval",
+  "code": {"commit": "530acfae5bf461df09c920e87b2dc02889dc2dda", "traceable": true, "dirty_at_start": false, "capture_context": "Clean managed checkout before EXP-20261008-008"},
+  "scope": {
+    "summary": "Share the existing eight-phase definition and query six positional endpoints before any physics. Block or return unresolved conservatively, report unchecked phases/motion_started, and retain original iterative IK, sampled path, physical contact and postcondition gates. No analytic candidate execution, changed geometry/configuration or automatic alternate grasp.",
+    "paths": ["src/first_robots/grasping.py", "src/first_robots/reachability.py", "tests/test_preflight.py", "tests/test_simulation.py", "docs/architecture.md", "docs/overview.md", "docs/status.md", "research/README.md", "research/experiments/run_pick_place_endpoint_preflight.py", "research/experiments/EXP-20261008-008-pick-place-endpoint-preflight.md", "research/configs/EXP-20261008-008-pick-place-endpoint-preflight.json"]
+  },
+  "verification": [
+    {"kind": "behavior", "command": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"], "status": "passed", "detail": "40 tests, zero skips in main and clean managed checkout. New tests exercise six phase/jaw queries, unchanged task state/config, X290 and later unreachable transfer rejection with zero mj_step/iterative IK calls, unsupported model unresolved and fresh imports in both orders. Existing collision, absent opposed grip and small-B failures remain distinct after ready preflight. One verbose clean-checkout display was truncated; full main display and compact rerun confirm the count."},
+    {"kind": "formal-preflight", "command": ["python", "research/experiments/run_pick_place_endpoint_preflight.py", "--config", "research/configs/EXP-20261008-008-pick-place-endpoint-preflight.json"], "status": "passed", "detail": "Both frozen cases verified, no case skipped. X300 completed original physical task with six ready endpoints, 5800 mj_step calls/six iterative IK calls; all ten trace arrays equal 006/X300. X290 blocked at descend before fixture/pregrasp, zero step/IK calls and no execution records; four later endpoints explicitly unchecked. Perception, binding, intent and descend-query evidence exactly equal predecessors. Expected rejection is not manipulation success."},
+    {"kind": "formal-manifest", "command": ["python", "-m", "experiment_management", "validate", "research/runs/EXP-20261008-008-pick-place-endpoint-preflight.json"], "status": "passed", "detail": "Null seed warning retained under predeclared deterministic exception; package versions captured at start."},
+    {"kind": "record-pair", "command": ["python", "-m", "experiment_management", "validate-pair", ".", "research/experiments/EXP-20261008-008-pick-place-endpoint-preflight.execution.record.json"], "status": "passed"}
+  ],
+  "risk": {"level": "low", "rollback": "Revert the scoped product integration and phase-sharing changes to the prior separate-query behavior while preserving all formal evidence. New gate is conservative: exact-horizontal endpoint unavailability or uncertainty prevents execution even if another orientation or residual-tolerance pose might exist. Early-rejection reports have no fabricated terminal state; callers must check completed/motion_started/preflight. No real hardware, safety threshold, new service or capability-version adoption."},
+  "links": {"run_ids": ["EXP-20261008-008-pick-place-endpoint-preflight"]},
+  "review": {"status": "pending_human_review", "scope": ["virtual fixed-horizontal skill default rejection and report semantics", "two frozen inputs only, not a whole-task feasibility certificate", "no alternate grasp, real-world capability or safety adoption"]}
+}

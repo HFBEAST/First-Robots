@@ -1,0 +1,3733 @@
+{
+  "observations": {
+    "conditions": [
+      {
+        "call_counts": {
+          "iterative_ik": 6,
+          "mj_step": 5800
+        },
+        "checks": {
+          "all_six_endpoints_ready": true,
+          "all_ten_trace_arrays_exact": true,
+          "binding_exact": true,
+          "controller_function_invoked": true,
+          "descend_query_exact": true,
+          "instruction_intent_exact": true,
+          "perception_exact": true,
+          "physical_task_completed": true
+        },
+        "condition_id": "X300",
+        "passed": true,
+        "task": {
+          "completed": true,
+          "controller_invoked": true,
+          "evaluation_only_radial_error_to_b_m": 0.013621943474883148,
+          "final_cylinder_center_world_m": [
+            0.31178780888923274,
+            0.10682677856853706,
+            0.054857847002229884
+          ],
+          "final_cylinder_free_joint_velocity": [
+            -7.25497788937904e-11,
+            2.2587253083662008e-10,
+            7.844087294629177e-17,
+            -4.2964993548698286e-09,
+            -1.1504678842558548e-11,
+            2.342715143696829e-23
+          ],
+          "instruction": {
+            "intent": {
+              "action": "pick_place",
+              "destination_id": "region_b",
+              "object_id": "task_cylinder",
+              "scene_version": "contact-scene-depth-contract-v1",
+              "schema_version": "first-robots/pick-place-intent/v1"
+            },
+            "normalized_text": "把圆柱放到B区",
+            "parser_kind": "offline_bounded_grammar_v1",
+            "reason": "resolved",
+            "source_text": "把圆柱放到B区",
+            "status": "ready"
+          },
+          "motion_started": true,
+          "perception": {
+            "detections": {
+              "fixed_depth_01": [
+                {
+                  "bbox_xywh": [
+                    294,
+                    195,
+                    52,
+                    90
+                  ],
+                  "pixel_count": 4076
+                }
+              ],
+              "fixed_depth_02": [
+                {
+                  "bbox_xywh": [
+                    294,
+                    195,
+                    52,
+                    90
+                  ],
+                  "pixel_count": 4076
+                }
+              ]
+            },
+            "fit": {
+              "center_world_m": [
+                0.29999933781992266,
+                2.538399069491065e-09,
+                0.055
+              ],
+              "circle_radial_rms_m": 6.597161725558994e-05,
+              "combined_median_z_m": 0.08005239531312597,
+              "fitted_radius_m": 0.03485129865966648,
+              "foreground_point_count": 8152,
+              "matrix_rank": 3,
+              "matrix_singular_values": [
+                63.84355879804945,
+                3.599697370315095,
+                2.3570760213049833
+              ],
+              "side_point_count": 4076,
+              "side_selection": "world_z_below_combined_median",
+              "z_source": "support_plane_plus_known_half_height_prior"
+            }
+          },
+          "phase_checkpoints": [
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 0.0,
+                "floor_support_force_n": 0.49050000000000005,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 0.0
+              },
+              "cylinder_bottom_z_m": -0.00014215299777011609,
+              "cylinder_center_world_m": [
+                0.29999912639220094,
+                -5.805919259140197e-16,
+                0.054857847002229884
+              ],
+              "phase": "fixture_settle"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 0.0,
+                "floor_support_force_n": 0.49050000000000005,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 0.0
+              },
+              "cylinder_bottom_z_m": -0.00014215299777011609,
+              "cylinder_center_world_m": [
+                0.29999912664934736,
+                -3.5343874654403375e-17,
+                0.054857847002229884
+              ],
+              "phase": "pregrasp"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 0.1802640176706029,
+                "floor_support_force_n": 0.48836384594260485,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 0.0
+              },
+              "cylinder_bottom_z_m": -0.00033866140226858615,
+              "cylinder_center_world_m": [
+                0.2994190354049351,
+                -0.0007923085765057518,
+                0.05487607095443946
+              ],
+              "phase": "descend"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 41.53626372458665,
+                "floor_support_force_n": 1.0437766756063223,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 43.29003413357648
+              },
+              "cylinder_bottom_z_m": -0.0005748147251373018,
+              "cylinder_center_world_m": [
+                0.3006864012700608,
+                0.0005359272954200725,
+                0.054886063406149065
+              ],
+              "phase": "close"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 32.65728431739647,
+                "floor_support_force_n": 0.0,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 32.30842194418959
+              },
+              "cylinder_bottom_z_m": 0.08841089291665441,
+              "cylinder_center_world_m": [
+                0.3047393010682692,
+                0.0012170580123695616,
+                0.14486243373813382
+              ],
+              "phase": "lift"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 5.906032007794991,
+                "floor_support_force_n": 0.0,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 5.943858868253234
+              },
+              "cylinder_bottom_z_m": 0.08807706135176185,
+              "cylinder_center_world_m": [
+                0.3110881425140748,
+                0.1044456295516801,
+                0.14453641013880428
+              ],
+              "phase": "transfer"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 2.326937848956106,
+                "floor_support_force_n": 2.6612894179443884,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 2.032372953419026
+              },
+              "cylinder_bottom_z_m": -0.0011051001410787736,
+              "cylinder_center_world_m": [
+                0.31119842556761573,
+                0.10444881097233034,
+                0.055779581528809886
+              ],
+              "phase": "lower"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 0.12127077872754416,
+                "floor_support_force_n": 0.38591320664047607,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 0.0
+              },
+              "cylinder_bottom_z_m": -0.00030761187819528966,
+              "cylinder_center_world_m": [
+                0.3108992714618301,
+                0.10372183781758207,
+                0.05617294901873393
+              ],
+              "phase": "release"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 0.0,
+                "floor_support_force_n": 0.49050000000000493,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 0.0
+              },
+              "cylinder_bottom_z_m": -0.00014215351931075093,
+              "cylinder_center_world_m": [
+                0.311787808926662,
+                0.106826778453778,
+                0.054857847002229884
+              ],
+              "phase": "retreat"
+            },
+            {
+              "contacts": {
+                "fixed_jaw_force_n": 0.0,
+                "floor_support_force_n": 0.49050000000000005,
+                "forbidden_penetrations": [],
+                "moving_jaw_force_n": 0.0
+              },
+              "cylinder_bottom_z_m": -0.00014215299777011609,
+              "cylinder_center_world_m": [
+                0.31178780888923274,
+                0.10682677856853706,
+                0.054857847002229884
+              ],
+              "phase": "final_settle"
+            }
+          ],
+          "preflight": {
+            "blocking_phase": null,
+            "not_checked_phases": [],
+            "queries": [
+              {
+                "gripping": false,
+                "phase": "pregrasp",
+                "query": {
+                  "algorithm": "so101_horizontal_geometry_v1",
+                  "branches": [
+                    {
+                      "elbow_cosine": 3.9062079977733775,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114362,
+                        0.010897882854207081,
+                        3.5822039778921066e-16
+                      ],
+                      "elbow_cosine": -0.3931786440838469,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 1.3298214264044277,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 3.0198214264044276
+                        },
+                        {
+                          "deficit_rad": 4.1015060799187975,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -5.759566079918797
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 2.141241923243813e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -0.40184800007542343,
+                        3.0198214264044276,
+                        -5.759566079918797,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.29999933781992255,
+                        0.015000002538399232,
+                        0.15999999999999992
+                      ],
+                      "weighted_pose_residual_m": 2.1709994995967005e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114362,
+                        0.010897882854207081,
+                        3.5822039778921066e-16
+                      ],
+                      "elbow_cosine": -0.3931786440838469,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 0.8597992711950917,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.605128571195092
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 2.031330821370476e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -2.605128571195092,
+                        0.6864010072298354,
+                        -1.2228650896245368,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.015000002538399256,
+                        0.15999999999999995
+                      ],
+                      "weighted_pose_residual_m": 2.0626746615115806e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124532,
+                        0.10365964573615871,
+                        6.938893903907228e-17
+                      ],
+                      "elbow_cosine": -0.7850694751691919,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.48073251738583855,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 2.2260618173858386
+                        },
+                        {
+                          "deficit_rad": 0.8310992606713632,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.521099260671363
+                        },
+                        {
+                          "deficit_rad": 3.089101078057202,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -4.747161078057202
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.7677164180852906e-16,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        2.2260618173858386,
+                        2.521099260671363,
+                        -4.747161078057202,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199225,
+                        0.015000002538399048,
+                        0.15999999999999995
+                      ],
+                      "weighted_pose_residual_m": 1.7690777709386488e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124537,
+                        0.10365964573615882,
+                        -3.469446951953614e-16
+                      ],
+                      "elbow_cosine": -0.7850694751691919,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.268247779464704e-16,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        -0.6771191461765218,
+                        1.1851231729629,
+                        -0.5080040267863781,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.015000002538399095,
+                        0.1599999999999999
+                      ],
+                      "weighted_pose_residual_m": 1.3148471590422038e-16
+                    },
+                    {
+                      "elbow_cosine": 5.5433499438238085,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 0.0,
+                      "radial_sign": -1
+                    },
+                    {
+                      "elbow_cosine": 3.9062079977733775,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114369,
+                        0.010897882854206866,
+                        -3.5041414214731503e-16
+                      ],
+                      "elbow_cosine": -0.3931786440838468,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 1.3298214264044277,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 3.0198214264044276
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.689731085869606e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -0.40184800007542254,
+                        3.0198214264044276,
+                        0.523619227260788,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199227,
+                        0.015000002538399228,
+                        0.16
+                      ],
+                      "weighted_pose_residual_m": 1.7256828253102933e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114365,
+                        0.010897882854206852,
+                        1.1882855810441129e-16
+                      ],
+                      "elbow_cosine": -0.3931786440838468,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 0.8597992711950908,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.605128571195091
+                        },
+                        {
+                          "deficit_rad": 3.4022602175550487,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 5.060320217555049
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.7392279088443822e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -2.605128571195091,
+                        0.6864010072298354,
+                        5.060320217555049,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.01500000253839921,
+                        0.1600000000000001
+                      ],
+                      "weighted_pose_residual_m": 1.7432825201683106e-16
+                    }
+                  ],
+                  "candidates": [
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124537,
+                        0.10365964573615882,
+                        -3.469446951953614e-16
+                      ],
+                      "elbow_cosine": -0.7850694751691919,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.268247779464704e-16,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        -0.6771191461765218,
+                        1.1851231729629,
+                        -0.5080040267863781,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.015000002538399095,
+                        0.1599999999999999
+                      ],
+                      "weighted_pose_residual_m": 1.3148471590422038e-16
+                    }
+                  ],
+                  "geometry": {
+                    "first_link_m": [
+                      0.027999999999999997,
+                      0.0,
+                      0.11256999999999999
+                    ],
+                    "fixed_roll_rad": -1.5707963267948966,
+                    "jaw_command_rad": 1.0,
+                    "joint_actuator_limits_rad": [
+                      [
+                        -1.91986,
+                        1.91986
+                      ],
+                      [
+                        -1.7453293,
+                        1.7453293
+                      ],
+                      [
+                        -1.69,
+                        1.69
+                      ],
+                      [
+                        -1.65806,
+                        1.65806
+                      ],
+                      [
+                        -2.7438473,
+                        2.7438473
+                      ],
+                      [
+                        -0.17453,
+                        1.7453292
+                      ]
+                    ],
+                    "link_lengths_m": [
+                      0.11600002112068772,
+                      0.13500018518505813
+                    ],
+                    "pan_pivot_world_m": [
+                      0.0388353,
+                      0.0,
+                      0.0624
+                    ],
+                    "second_link_m": [
+                      0.13489999999999996,
+                      0.0,
+                      0.00520000000000001
+                    ],
+                    "shoulder_offset_m": [
+                      0.0303992,
+                      -0.0182778,
+                      0.0542
+                    ],
+                    "wrist_to_site_m": [
+                      0.159227,
+                      0.0061248233069731445,
+                      -0.0008016652485836051
+                    ]
+                  },
+                  "geometry_supported": true,
+                  "reason": "verified_endpoint_witness",
+                  "scope": "Exact horizontal endpoint for the supported model/roll/limits only; no collision, path, contact, payload or hardware certificate",
+                  "status": "endpoint_reachable",
+                  "target_world_m": [
+                    0.29999933781992266,
+                    0.015000002538399069,
+                    0.16
+                  ]
+                },
+                "target_key": "pregrasp_site_world_m"
+              },
+              {
+                "gripping": false,
+                "phase": "descend",
+                "query": {
+                  "algorithm": "so101_horizontal_geometry_v1",
+                  "branches": [
+                    {
+                      "elbow_cosine": 3.9200106501690253,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114365,
+                        0.010897882854207156,
+                        5.9761223747401e-16
+                      ],
+                      "elbow_cosine": -0.3793759916881988,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 1.3447857671687262,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 3.034785767168726
+                        },
+                        {
+                          "deficit_rad": 3.4524723481583424,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -5.110532348158342
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 3.2636783387271265e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -1.065846072600177,
+                        3.034785767168726,
+                        -5.110532348158342,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199227,
+                        0.015000002538399287,
+                        0.07000000000000024
+                      ],
+                      "weighted_pose_residual_m": 3.3179416337626177e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114368,
+                        0.010897882854206929,
+                        3.5648567431323386e-16
+                      ],
+                      "elbow_cosine": -0.3793759916881988,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 1.2873381894909863,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 3.0326674894909864
+                        },
+                        {
+                          "deficit_rad": 5.187636809546317,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -6.845696809546316
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 2.2185478841180394e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        3.0326674894909864,
+                        0.6714366664655369,
+                        -6.845696809546316,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199228,
+                        0.015000002538399252,
+                        0.07000000000000006
+                      ],
+                      "weighted_pose_residual_m": 2.247006174917014e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124537,
+                        0.10365964573615859,
+                        -2.42861286636753e-16
+                      ],
+                      "elbow_cosine": -0.7804813515430267,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.1968811543599454,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.9422104543599454
+                        },
+                        {
+                          "deficit_rad": 0.8384721541018645,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.5284721541018644
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 9.022229924233907e-17,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        -2.9422104543599454,
+                        2.5284721541018644,
+                        0.413738300258081,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.015000002538399053,
+                        0.06999999999999994
+                      ],
+                      "weighted_pose_residual_m": 9.343382324427684e-17
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124534,
+                        0.10365964573615857,
+                        5.551115123125783e-17
+                      ],
+                      "elbow_cosine": -0.7804813515430267,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.7271609444181924e-16,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        0.4500747916347243,
+                        1.1777502795323986,
+                        -1.627825071167123,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199225,
+                        0.015000002538399032,
+                        0.06999999999999998
+                      ],
+                      "weighted_pose_residual_m": 1.7280527815534344e-16
+                    },
+                    {
+                      "elbow_cosine": 5.547938067449974,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 0.0,
+                      "radial_sign": -1
+                    },
+                    {
+                      "elbow_cosine": 3.9200106501690253,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114365,
+                        0.010897882854207014,
+                        -3.382710778154774e-17
+                      ],
+                      "elbow_cosine": -0.3793759916881989,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 1.3447857671687262,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 3.034785767168726
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 2.5928168489360553e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -1.065846072600177,
+                        3.034785767168726,
+                        1.172652959021244,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199227,
+                        0.01500000253839926,
+                        0.07000000000000017
+                      ],
+                      "weighted_pose_residual_m": 2.5930375017240995e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114362,
+                        0.010897882854206783,
+                        -2.7668839441830073e-16
+                      ],
+                      "elbow_cosine": -0.3793759916881989,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 1.2873381894909863,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 3.0326674894909864
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.7554167342883506e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        3.0326674894909864,
+                        0.6714366664655373,
+                        -0.5625115023667306,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.015000002538399235,
+                        0.07
+                      ],
+                      "weighted_pose_residual_m": 1.7770887368461247e-16
+                    }
+                  ],
+                  "candidates": [
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124534,
+                        0.10365964573615857,
+                        5.551115123125783e-17
+                      ],
+                      "elbow_cosine": -0.7804813515430267,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.7271609444181924e-16,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        0.4500747916347243,
+                        1.1777502795323986,
+                        -1.627825071167123,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199225,
+                        0.015000002538399032,
+                        0.06999999999999998
+                      ],
+                      "weighted_pose_residual_m": 1.7280527815534344e-16
+                    }
+                  ],
+                  "geometry": {
+                    "first_link_m": [
+                      0.027999999999999997,
+                      0.0,
+                      0.11256999999999999
+                    ],
+                    "fixed_roll_rad": -1.5707963267948966,
+                    "jaw_command_rad": 1.0,
+                    "joint_actuator_limits_rad": [
+                      [
+                        -1.91986,
+                        1.91986
+                      ],
+                      [
+                        -1.7453293,
+                        1.7453293
+                      ],
+                      [
+                        -1.69,
+                        1.69
+                      ],
+                      [
+                        -1.65806,
+                        1.65806
+                      ],
+                      [
+                        -2.7438473,
+                        2.7438473
+                      ],
+                      [
+                        -0.17453,
+                        1.7453292
+                      ]
+                    ],
+                    "link_lengths_m": [
+                      0.11600002112068772,
+                      0.13500018518505813
+                    ],
+                    "pan_pivot_world_m": [
+                      0.0388353,
+                      0.0,
+                      0.0624
+                    ],
+                    "second_link_m": [
+                      0.13489999999999996,
+                      0.0,
+                      0.00520000000000001
+                    ],
+                    "shoulder_offset_m": [
+                      0.0303992,
+                      -0.0182778,
+                      0.0542
+                    ],
+                    "wrist_to_site_m": [
+                      0.159227,
+                      0.0061248233069731445,
+                      -0.0008016652485836051
+                    ]
+                  },
+                  "geometry_supported": true,
+                  "reason": "verified_endpoint_witness",
+                  "scope": "Exact horizontal endpoint for the supported model/roll/limits only; no collision, path, contact, payload or hardware certificate",
+                  "status": "endpoint_reachable",
+                  "target_world_m": [
+                    0.29999933781992266,
+                    0.015000002538399069,
+                    0.07
+                  ]
+                },
+                "target_key": "grasp_site_world_m"
+              },
+              {
+                "gripping": true,
+                "phase": "lift",
+                "query": {
+                  "algorithm": "so101_horizontal_geometry_v1",
+                  "branches": [
+                    {
+                      "elbow_cosine": 3.9062079977733775,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114362,
+                        0.010897882854207081,
+                        3.5822039778921066e-16
+                      ],
+                      "elbow_cosine": -0.3931786440838469,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 1.3298214264044277,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 3.0198214264044276
+                        },
+                        {
+                          "deficit_rad": 4.1015060799187975,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -5.759566079918797
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 2.141241923243813e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -0.40184800007542343,
+                        3.0198214264044276,
+                        -5.759566079918797,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.29999933781992255,
+                        0.015000002538399232,
+                        0.15999999999999992
+                      ],
+                      "weighted_pose_residual_m": 2.1709994995967005e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114362,
+                        0.010897882854207081,
+                        3.5822039778921066e-16
+                      ],
+                      "elbow_cosine": -0.3931786440838469,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 0.8597992711950917,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.605128571195092
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 2.031330821370476e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -2.605128571195092,
+                        0.6864010072298354,
+                        -1.2228650896245368,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.015000002538399256,
+                        0.15999999999999995
+                      ],
+                      "weighted_pose_residual_m": 2.0626746615115806e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124532,
+                        0.10365964573615871,
+                        6.938893903907228e-17
+                      ],
+                      "elbow_cosine": -0.7850694751691919,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.48073251738583855,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 2.2260618173858386
+                        },
+                        {
+                          "deficit_rad": 0.8310992606713632,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.521099260671363
+                        },
+                        {
+                          "deficit_rad": 3.089101078057202,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -4.747161078057202
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.7677164180852906e-16,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        2.2260618173858386,
+                        2.521099260671363,
+                        -4.747161078057202,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199225,
+                        0.015000002538399048,
+                        0.15999999999999995
+                      ],
+                      "weighted_pose_residual_m": 1.7690777709386488e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124537,
+                        0.10365964573615882,
+                        -3.469446951953614e-16
+                      ],
+                      "elbow_cosine": -0.7850694751691919,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.268247779464704e-16,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        -0.6771191461765218,
+                        1.1851231729629,
+                        -0.5080040267863781,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.015000002538399095,
+                        0.1599999999999999
+                      ],
+                      "weighted_pose_residual_m": 1.3148471590422038e-16
+                    },
+                    {
+                      "elbow_cosine": 5.5433499438238085,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 0.0,
+                      "radial_sign": -1
+                    },
+                    {
+                      "elbow_cosine": 3.9062079977733775,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114369,
+                        0.010897882854206866,
+                        -3.5041414214731503e-16
+                      ],
+                      "elbow_cosine": -0.3931786440838468,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 1.3298214264044277,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 3.0198214264044276
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.689731085869606e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -0.40184800007542254,
+                        3.0198214264044276,
+                        0.523619227260788,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199227,
+                        0.015000002538399228,
+                        0.16
+                      ],
+                      "weighted_pose_residual_m": 1.7256828253102933e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999406163114365,
+                        0.010897882854206852,
+                        1.1882855810441129e-16
+                      ],
+                      "elbow_cosine": -0.3931786440838468,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210834555011635,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130694555011635
+                        },
+                        {
+                          "deficit_rad": 0.8597992711950908,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.605128571195091
+                        },
+                        {
+                          "deficit_rad": 3.4022602175550487,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 5.060320217555049
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.7392279088443822e-16,
+                      "qpos_rad": [
+                        3.130694555011635,
+                        -2.605128571195091,
+                        0.6864010072298354,
+                        5.060320217555049,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.01500000253839921,
+                        0.1600000000000001
+                      ],
+                      "weighted_pose_residual_m": 1.7432825201683106e-16
+                    }
+                  ],
+                  "candidates": [
+                    {
+                      "approach_world_axis": [
+                        0.9946128281124537,
+                        0.10365964573615882,
+                        -3.469446951953614e-16
+                      ],
+                      "elbow_cosine": -0.7850694751691919,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.268247779464704e-16,
+                      "qpos_rad": [
+                        -0.10384619189039412,
+                        -0.6771191461765218,
+                        1.1851231729629,
+                        -0.5080040267863781,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999993378199226,
+                        0.015000002538399095,
+                        0.1599999999999999
+                      ],
+                      "weighted_pose_residual_m": 1.3148471590422038e-16
+                    }
+                  ],
+                  "geometry": {
+                    "first_link_m": [
+                      0.027999999999999997,
+                      0.0,
+                      0.11256999999999999
+                    ],
+                    "fixed_roll_rad": -1.5707963267948966,
+                    "jaw_command_rad": 0.7,
+                    "joint_actuator_limits_rad": [
+                      [
+                        -1.91986,
+                        1.91986
+                      ],
+                      [
+                        -1.7453293,
+                        1.7453293
+                      ],
+                      [
+                        -1.69,
+                        1.69
+                      ],
+                      [
+                        -1.65806,
+                        1.65806
+                      ],
+                      [
+                        -2.7438473,
+                        2.7438473
+                      ],
+                      [
+                        -0.17453,
+                        1.7453292
+                      ]
+                    ],
+                    "link_lengths_m": [
+                      0.11600002112068772,
+                      0.13500018518505813
+                    ],
+                    "pan_pivot_world_m": [
+                      0.0388353,
+                      0.0,
+                      0.0624
+                    ],
+                    "second_link_m": [
+                      0.13489999999999996,
+                      0.0,
+                      0.00520000000000001
+                    ],
+                    "shoulder_offset_m": [
+                      0.0303992,
+                      -0.0182778,
+                      0.0542
+                    ],
+                    "wrist_to_site_m": [
+                      0.159227,
+                      0.0061248233069731445,
+                      -0.0008016652485836051
+                    ]
+                  },
+                  "geometry_supported": true,
+                  "reason": "verified_endpoint_witness",
+                  "scope": "Exact horizontal endpoint for the supported model/roll/limits only; no collision, path, contact, payload or hardware certificate",
+                  "status": "endpoint_reachable",
+                  "target_world_m": [
+                    0.29999933781992266,
+                    0.015000002538399069,
+                    0.16
+                  ]
+                },
+                "target_key": "lift_site_world_m"
+              },
+              {
+                "gripping": true,
+                "phase": "transfer",
+                "query": {
+                  "algorithm": "so101_horizontal_geometry_v1",
+                  "branches": [
+                    {
+                      "elbow_cosine": 4.5170146883022815,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869211,
+                        0.36365353049232596,
+                        2.7755575615628914e-17
+                      ],
+                      "elbow_cosine": -0.1738240575109622,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 1.3439892846541706,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": -3.0339892846541705
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 9.309503074677274e-17,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -0.5857251713764295,
+                        -3.0339892846541705,
+                        0.47812180244080693,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.29999999999999993,
+                        0.11500000000000007,
+                        0.16000000000000003
+                      ],
+                      "weighted_pose_residual_m": 9.313639712550679e-17
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869207,
+                        0.36365353049232607,
+                        1.3877787807814457e-16
+                      ],
+                      "elbow_cosine": -0.1738240575109622,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 0.7658753507522806,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.5112046507522807
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 1.1527756336890508e-16,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -2.5112046507522807,
+                        0.45702641110884734,
+                        -1.0874144139463597,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.29999999999999993,
+                        0.1150000000000001,
+                        0.16000000000000003
+                      ],
+                      "weighted_pose_residual_m": 1.1610990315520314e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831246,
+                        0.4416063866578686,
+                        -2.7755575615628914e-17
+                      ],
+                      "elbow_cosine": -0.658084942253824,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.4578200649067836,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 2.2031493649067837
+                        },
+                        {
+                          "deficit_rad": 1.0156350463749875,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.7056350463749874
+                        },
+                        {
+                          "deficit_rad": 3.2507244112817713,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -4.908784411281771
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.8670653977139892e-16,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        2.2031493649067837,
+                        2.7056350463749874,
+                        -4.908784411281771,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999999999999998,
+                        0.11500000000000002,
+                        0.15999999999999992
+                      ],
+                      "weighted_pose_residual_m": 1.8672716918859589e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831247,
+                        0.44160638665786844,
+                        -1.6653345369377348e-16
+                      ],
+                      "elbow_cosine": -0.658084942253824,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.2719202621569003e-16,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        -0.4162756633726721,
+                        1.0005873872592757,
+                        -0.5843117238866036,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999999999999999,
+                        0.11499999999999998,
+                        0.15999999999999995
+                      ],
+                      "weighted_pose_residual_m": 1.2827761084789716e-16
+                    },
+                    {
+                      "elbow_cosine": 6.2465266880102295,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 0.0,
+                      "radial_sign": -1
+                    },
+                    {
+                      "elbow_cosine": 4.5170146883022815,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869205,
+                        0.3636535304923259,
+                        -1.6653345369377348e-16
+                      ],
+                      "elbow_cosine": -0.17382405751096208,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 1.3439892846541706,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": -3.0339892846541705
+                        },
+                        {
+                          "deficit_rad": 5.103247109620393,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 6.761307109620393
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 9.309503074677274e-17,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -0.5857251713764295,
+                        -3.0339892846541705,
+                        6.761307109620393,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.29999999999999993,
+                        0.11500000000000007,
+                        0.15999999999999998
+                      ],
+                      "weighted_pose_residual_m": 9.457282200365135e-17
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869208,
+                        0.36365353049232596,
+                        8.326672684688674e-17
+                      ],
+                      "elbow_cosine": -0.17382405751096208,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 0.7658753507522806,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.5112046507522807
+                        },
+                        {
+                          "deficit_rad": 3.5377108932332266,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 5.1957708932332265
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 9.71445146547012e-17,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -2.5112046507522807,
+                        0.45702641110884734,
+                        5.1957708932332265,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.3,
+                        0.1150000000000001,
+                        0.16
+                      ],
+                      "weighted_pose_residual_m": 9.750071899988942e-17
+                    }
+                  ],
+                  "candidates": [
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831247,
+                        0.44160638665786844,
+                        -1.6653345369377348e-16
+                      ],
+                      "elbow_cosine": -0.658084942253824,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.2719202621569003e-16,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        -0.4162756633726721,
+                        1.0005873872592757,
+                        -0.5843117238866036,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999999999999999,
+                        0.11499999999999998,
+                        0.15999999999999995
+                      ],
+                      "weighted_pose_residual_m": 1.2827761084789716e-16
+                    }
+                  ],
+                  "geometry": {
+                    "first_link_m": [
+                      0.027999999999999997,
+                      0.0,
+                      0.11256999999999999
+                    ],
+                    "fixed_roll_rad": -1.5707963267948966,
+                    "jaw_command_rad": 0.7,
+                    "joint_actuator_limits_rad": [
+                      [
+                        -1.91986,
+                        1.91986
+                      ],
+                      [
+                        -1.7453293,
+                        1.7453293
+                      ],
+                      [
+                        -1.69,
+                        1.69
+                      ],
+                      [
+                        -1.65806,
+                        1.65806
+                      ],
+                      [
+                        -2.7438473,
+                        2.7438473
+                      ],
+                      [
+                        -0.17453,
+                        1.7453292
+                      ]
+                    ],
+                    "link_lengths_m": [
+                      0.11600002112068772,
+                      0.13500018518505813
+                    ],
+                    "pan_pivot_world_m": [
+                      0.0388353,
+                      0.0,
+                      0.0624
+                    ],
+                    "second_link_m": [
+                      0.13489999999999996,
+                      0.0,
+                      0.00520000000000001
+                    ],
+                    "shoulder_offset_m": [
+                      0.0303992,
+                      -0.0182778,
+                      0.0542
+                    ],
+                    "wrist_to_site_m": [
+                      0.159227,
+                      0.0061248233069731445,
+                      -0.0008016652485836051
+                    ]
+                  },
+                  "geometry_supported": true,
+                  "reason": "verified_endpoint_witness",
+                  "scope": "Exact horizontal endpoint for the supported model/roll/limits only; no collision, path, contact, payload or hardware certificate",
+                  "status": "endpoint_reachable",
+                  "target_world_m": [
+                    0.3,
+                    0.115,
+                    0.16
+                  ]
+                },
+                "target_key": "transfer_site_world_m"
+              },
+              {
+                "gripping": true,
+                "phase": "lower",
+                "query": {
+                  "algorithm": "so101_horizontal_geometry_v1",
+                  "branches": [
+                    {
+                      "elbow_cosine": 4.530817340697929,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869213,
+                        0.36365353049232585,
+                        1.942890293094024e-16
+                      ],
+                      "elbow_cosine": -0.1600214051153141,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 1.329990101033688,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": -3.019990101033688
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 9.309503074677274e-17,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -1.1546046590657664,
+                        -3.019990101033688,
+                        1.0330021065096613,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.3,
+                        0.11500000000000005,
+                        0.06999999999999992
+                      ],
+                      "weighted_pose_residual_m": 9.510082554238138e-17
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.931534277286921,
+                        0.3636535304923254,
+                        1.1102230246251565e-16
+                      ],
+                      "elbow_cosine": -0.1600214051153141,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 1.3182317682397018,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -3.063561068239702
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 1.8253379971363983e-16,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -3.063561068239702,
+                        0.44302722748836487,
+                        -0.5210588128384561,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2999999999999998,
+                        0.11499999999999994,
+                        0.07000000000000003
+                      ],
+                      "weighted_pose_residual_m": 1.8287112280056675e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831247,
+                        0.44160638665786844,
+                        -1.6653345369377348e-16
+                      ],
+                      "elbow_cosine": -0.6534968186276586,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.3343090619761602,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 3.0796383619761603
+                        },
+                        {
+                          "deficit_rad": 1.021712523927126,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.711712523927126
+                        },
+                        {
+                          "deficit_rad": 4.133290885903286,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -5.791350885903286
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 6.798699777552591e-17,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        3.0796383619761603,
+                        2.711712523927126,
+                        -5.791350885903286,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.29999999999999993,
+                        0.11499999999999998,
+                        0.06999999999999998
+                      ],
+                      "weighted_pose_residual_m": 6.999689834929208e-17
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831253,
+                        0.4416063866578687,
+                        1.942890293094024e-16
+                      ],
+                      "elbow_cosine": -0.6534968186276586,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 5.721958498152797e-17,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        0.4688922503540751,
+                        0.994509909707137,
+                        -1.4634021600612122,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.30000000000000004,
+                        0.11500000000000002,
+                        0.07
+                      ],
+                      "weighted_pose_residual_m": 6.042816540784768e-17
+                    },
+                    {
+                      "elbow_cosine": 6.251114811636395,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 0.0,
+                      "radial_sign": -1
+                    },
+                    {
+                      "elbow_cosine": 4.530817340697929,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869211,
+                        0.363653530492326,
+                        -2.7755575615628914e-17
+                      ],
+                      "elbow_cosine": -0.1600214051153142,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 1.329990101033688,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": -3.019990101033688
+                        },
+                        {
+                          "deficit_rad": 5.658127413689246,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 7.316187413689246
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 2.1364582767275725e-16,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -1.1546046590657646,
+                        -3.019990101033688,
+                        7.316187413689246,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.30000000000000004,
+                        0.11500000000000007,
+                        0.0700000000000002
+                      ],
+                      "weighted_pose_residual_m": 2.1366385609586624e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.931534277286921,
+                        0.36365353049232574,
+                        -2.7755575615628914e-17
+                      ],
+                      "elbow_cosine": -0.1600214051153142,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 1.318231768239701,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -3.063561068239701
+                        },
+                        {
+                          "deficit_rad": 4.104066494341129,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 5.762126494341129
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.6711069443220838e-16,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -3.063561068239701,
+                        0.44302722748836487,
+                        5.762126494341129,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.3,
+                        0.11500000000000002,
+                        0.07000000000000017
+                      ],
+                      "weighted_pose_residual_m": 1.6713374259374577e-16
+                    }
+                  ],
+                  "candidates": [
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831253,
+                        0.4416063866578687,
+                        1.942890293094024e-16
+                      ],
+                      "elbow_cosine": -0.6534968186276586,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 5.721958498152797e-17,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        0.4688922503540751,
+                        0.994509909707137,
+                        -1.4634021600612122,
+                        -1.5707963267948966,
+                        0.7
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.30000000000000004,
+                        0.11500000000000002,
+                        0.07
+                      ],
+                      "weighted_pose_residual_m": 6.042816540784768e-17
+                    }
+                  ],
+                  "geometry": {
+                    "first_link_m": [
+                      0.027999999999999997,
+                      0.0,
+                      0.11256999999999999
+                    ],
+                    "fixed_roll_rad": -1.5707963267948966,
+                    "jaw_command_rad": 0.7,
+                    "joint_actuator_limits_rad": [
+                      [
+                        -1.91986,
+                        1.91986
+                      ],
+                      [
+                        -1.7453293,
+                        1.7453293
+                      ],
+                      [
+                        -1.69,
+                        1.69
+                      ],
+                      [
+                        -1.65806,
+                        1.65806
+                      ],
+                      [
+                        -2.7438473,
+                        2.7438473
+                      ],
+                      [
+                        -0.17453,
+                        1.7453292
+                      ]
+                    ],
+                    "link_lengths_m": [
+                      0.11600002112068772,
+                      0.13500018518505813
+                    ],
+                    "pan_pivot_world_m": [
+                      0.0388353,
+                      0.0,
+                      0.0624
+                    ],
+                    "second_link_m": [
+                      0.13489999999999996,
+                      0.0,
+                      0.00520000000000001
+                    ],
+                    "shoulder_offset_m": [
+                      0.0303992,
+                      -0.0182778,
+                      0.0542
+                    ],
+                    "wrist_to_site_m": [
+                      0.159227,
+                      0.0061248233069731445,
+                      -0.0008016652485836051
+                    ]
+                  },
+                  "geometry_supported": true,
+                  "reason": "verified_endpoint_witness",
+                  "scope": "Exact horizontal endpoint for the supported model/roll/limits only; no collision, path, contact, payload or hardware certificate",
+                  "status": "endpoint_reachable",
+                  "target_world_m": [
+                    0.3,
+                    0.115,
+                    0.07
+                  ]
+                },
+                "target_key": "place_site_world_m"
+              },
+              {
+                "gripping": false,
+                "phase": "retreat",
+                "query": {
+                  "algorithm": "so101_horizontal_geometry_v1",
+                  "branches": [
+                    {
+                      "elbow_cosine": 4.5170146883022815,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869211,
+                        0.36365353049232596,
+                        2.7755575615628914e-17
+                      ],
+                      "elbow_cosine": -0.1738240575109622,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 1.3439892846541706,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": -3.0339892846541705
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 9.309503074677274e-17,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -0.5857251713764295,
+                        -3.0339892846541705,
+                        0.47812180244080693,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.29999999999999993,
+                        0.11500000000000007,
+                        0.16000000000000003
+                      ],
+                      "weighted_pose_residual_m": 9.313639712550679e-17
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869207,
+                        0.36365353049232607,
+                        1.3877787807814457e-16
+                      ],
+                      "elbow_cosine": -0.1738240575109622,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 0.7658753507522806,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.5112046507522807
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 1.1527756336890508e-16,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -2.5112046507522807,
+                        0.45702641110884734,
+                        -1.0874144139463597,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.29999999999999993,
+                        0.1150000000000001,
+                        0.16000000000000003
+                      ],
+                      "weighted_pose_residual_m": 1.1610990315520314e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831246,
+                        0.4416063866578686,
+                        -2.7755575615628914e-17
+                      ],
+                      "elbow_cosine": -0.658084942253824,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.4578200649067836,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 2.2031493649067837
+                        },
+                        {
+                          "deficit_rad": 1.0156350463749875,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.7056350463749874
+                        },
+                        {
+                          "deficit_rad": 3.2507244112817713,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -4.908784411281771
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.8670653977139892e-16,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        2.2031493649067837,
+                        2.7056350463749874,
+                        -4.908784411281771,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999999999999998,
+                        0.11500000000000002,
+                        0.15999999999999992
+                      ],
+                      "weighted_pose_residual_m": 1.8672716918859589e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831247,
+                        0.44160638665786844,
+                        -1.6653345369377348e-16
+                      ],
+                      "elbow_cosine": -0.658084942253824,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.2719202621569003e-16,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        -0.4162756633726721,
+                        1.0005873872592757,
+                        -0.5843117238866036,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999999999999999,
+                        0.11499999999999998,
+                        0.15999999999999995
+                      ],
+                      "weighted_pose_residual_m": 1.2827761084789716e-16
+                    },
+                    {
+                      "elbow_cosine": 6.2465266880102295,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 0.0,
+                      "radial_sign": -1
+                    },
+                    {
+                      "elbow_cosine": 4.5170146883022815,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869205,
+                        0.3636535304923259,
+                        -1.6653345369377348e-16
+                      ],
+                      "elbow_cosine": -0.17382405751096208,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 1.3439892846541706,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": -3.0339892846541705
+                        },
+                        {
+                          "deficit_rad": 5.103247109620393,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 6.761307109620393
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 9.309503074677274e-17,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -0.5857251713764295,
+                        -3.0339892846541705,
+                        6.761307109620393,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.29999999999999993,
+                        0.11500000000000007,
+                        0.15999999999999998
+                      ],
+                      "weighted_pose_residual_m": 9.457282200365135e-17
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9315342772869208,
+                        0.36365353049232596,
+                        8.326672684688674e-17
+                      ],
+                      "elbow_cosine": -0.17382405751096208,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.8495456911135966,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 2.7694056911135965
+                        },
+                        {
+                          "deficit_rad": 0.7658753507522806,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.5112046507522807
+                        },
+                        {
+                          "deficit_rad": 3.5377108932332266,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 5.1957708932332265
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 9.71445146547012e-17,
+                      "qpos_rad": [
+                        2.7694056911135965,
+                        -2.5112046507522807,
+                        0.45702641110884734,
+                        5.1957708932332265,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.3,
+                        0.1150000000000001,
+                        0.16
+                      ],
+                      "weighted_pose_residual_m": 9.750071899988942e-17
+                    }
+                  ],
+                  "candidates": [
+                    {
+                      "approach_world_axis": [
+                        0.8972088938831247,
+                        0.44160638665786844,
+                        -1.6653345369377348e-16
+                      ],
+                      "elbow_cosine": -0.658084942253824,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.2719202621569003e-16,
+                      "qpos_rad": [
+                        -0.45738831272695135,
+                        -0.4162756633726721,
+                        1.0005873872592757,
+                        -0.5843117238866036,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2999999999999999,
+                        0.11499999999999998,
+                        0.15999999999999995
+                      ],
+                      "weighted_pose_residual_m": 1.2827761084789716e-16
+                    }
+                  ],
+                  "geometry": {
+                    "first_link_m": [
+                      0.027999999999999997,
+                      0.0,
+                      0.11256999999999999
+                    ],
+                    "fixed_roll_rad": -1.5707963267948966,
+                    "jaw_command_rad": 1.0,
+                    "joint_actuator_limits_rad": [
+                      [
+                        -1.91986,
+                        1.91986
+                      ],
+                      [
+                        -1.7453293,
+                        1.7453293
+                      ],
+                      [
+                        -1.69,
+                        1.69
+                      ],
+                      [
+                        -1.65806,
+                        1.65806
+                      ],
+                      [
+                        -2.7438473,
+                        2.7438473
+                      ],
+                      [
+                        -0.17453,
+                        1.7453292
+                      ]
+                    ],
+                    "link_lengths_m": [
+                      0.11600002112068772,
+                      0.13500018518505813
+                    ],
+                    "pan_pivot_world_m": [
+                      0.0388353,
+                      0.0,
+                      0.0624
+                    ],
+                    "second_link_m": [
+                      0.13489999999999996,
+                      0.0,
+                      0.00520000000000001
+                    ],
+                    "shoulder_offset_m": [
+                      0.0303992,
+                      -0.0182778,
+                      0.0542
+                    ],
+                    "wrist_to_site_m": [
+                      0.159227,
+                      0.0061248233069731445,
+                      -0.0008016652485836051
+                    ]
+                  },
+                  "geometry_supported": true,
+                  "reason": "verified_endpoint_witness",
+                  "scope": "Exact horizontal endpoint for the supported model/roll/limits only; no collision, path, contact, payload or hardware certificate",
+                  "status": "endpoint_reachable",
+                  "target_world_m": [
+                    0.3,
+                    0.115,
+                    0.16
+                  ]
+                },
+                "target_key": "transfer_site_world_m"
+              }
+            ],
+            "reason": "all_positional_endpoints_have_witnesses",
+            "scope": "Exact horizontal endpoints only; original iterative IK and all physical gates still required",
+            "status": "ready"
+          },
+          "reason": "pick_place_completed",
+          "region_b_contains_cylinder": true,
+          "released_on_support": true,
+          "scope": "Offline bounded Chinese instruction drives a fixed frozen-depth feed-forward task; no LLM, live vision or hardware claim",
+          "side_pose_solutions": {
+            "descend": {
+              "approach_world_axis": [
+                0.9946128266459145,
+                0.1036596597950509,
+                1.6117039344232253e-06
+              ],
+              "converged": true,
+              "iterations": 15,
+              "position_residual_m": 8.726826281456346e-08,
+              "qpos_rad": [
+                -0.1038462060255692,
+                0.45007867323482215,
+                1.1777495957218387,
+                -1.6278298806605955,
+                -1.5707963267948966,
+                1.0
+              ],
+              "reason": "side_pose_converged",
+              "site_world_m": [
+                0.2999992538806189,
+                0.014999997503848296,
+                0.06999997666341343
+              ],
+              "weighted_pose_residual_m": 1.8328023738806309e-07
+            },
+            "lift": {
+              "approach_world_axis": [
+                0.9946128222715659,
+                0.10365970173495591,
+                -3.0346936562564153e-06
+              ],
+              "converged": true,
+              "iterations": 15,
+              "position_residual_m": 2.8459982661626327e-07,
+              "qpos_rad": [
+                -0.10384624819298051,
+                -0.6771255678586705,
+                1.185123140057795,
+                -0.5079945375054685,
+                -1.5707963267948966,
+                0.7
+              ],
+              "reason": "side_pose_converged",
+              "site_world_m": [
+                0.2999990542324636,
+                0.014999987774814908,
+                0.1599999810989167
+              ],
+              "weighted_pose_residual_m": 4.160417252911496e-07
+            },
+            "lower": {
+              "approach_world_axis": [
+                0.8972088763584182,
+                0.44160642224028523,
+                4.449634290470961e-06
+              ],
+              "converged": true,
+              "iterations": 12,
+              "position_residual_m": 4.4795358113323437e-07,
+              "qpos_rad": [
+                -0.4573883523908346,
+                0.46889650581240805,
+                0.9945111049049016,
+                -1.4634120603516003,
+                -1.5707963267948966,
+                0.7
+              ],
+              "reason": "side_pose_converged",
+              "site_world_m": [
+                0.29999968054933374,
+                0.11499985537020814,
+                0.07000027873985361
+              ],
+              "weighted_pose_residual_m": 6.313912131471575e-07
+            },
+            "pregrasp": {
+              "approach_world_axis": [
+                0.9946128356624678,
+                0.10365957321650368,
+                4.0045580196115815e-06
+              ],
+              "converged": true,
+              "iterations": 14,
+              "position_residual_m": 1.682429507648642e-07,
+              "qpos_rad": [
+                -0.103846118978783,
+                -0.677113995818827,
+                1.185126788916306,
+                -0.5080167976554982,
+                -1.5707963267948966,
+                1.0
+              ],
+              "reason": "side_pose_converged",
+              "site_world_m": [
+                0.2999993488687712,
+                0.014999984534046879,
+                0.15999983308847635
+              ],
+              "weighted_pose_residual_m": 4.343622218913874e-07
+            },
+            "retreat": {
+              "approach_world_axis": [
+                0.8972088938166926,
+                0.4416063867928375,
+                -1.7527665707728346e-08
+              ],
+              "converged": true,
+              "iterations": 13,
+              "position_residual_m": 1.19238891947662e-09,
+              "qpos_rad": [
+                -0.45738831287738413,
+                -0.4162756933912084,
+                1.000587381564409,
+                -0.5843116706455352,
+                -1.5707963267948966,
+                1.0
+              ],
+              "reason": "side_pose_converged",
+              "site_world_m": [
+                0.2999999991376715,
+                0.11499999962336435,
+                0.16000000073234316
+              ],
+              "weighted_pose_residual_m": 2.1199014097144667e-09
+            },
+            "transfer": {
+              "approach_world_axis": [
+                0.8972088938867723,
+                0.4416063866504548,
+                4.895260891091269e-08
+              ],
+              "converged": true,
+              "iterations": 7,
+              "position_residual_m": 2.367901056911302e-09,
+              "qpos_rad": [
+                -0.45738831271868907,
+                -0.41627561858343126,
+                1.0005874348208696,
+                -0.5843118651900471,
+                -1.5707963267948966,
+                0.7
+              ],
+              "reason": "side_pose_converged",
+              "site_world_m": [
+                0.2999999988220433,
+                0.11499999941758396,
+                0.15999999803018655
+              ],
+              "weighted_pose_residual_m": 5.437879605799428e-09
+            }
+          },
+          "target_binding": {
+            "camera_ids": [
+              "fixed_depth_01",
+              "fixed_depth_02"
+            ],
+            "position_input": "frozen_dual_depth_estimate",
+            "scene_version": "contact-scene-depth-contract-v1",
+            "source_center_world_m": [
+              0.29999933781992266,
+              2.538399069491065e-09,
+              0.055
+            ],
+            "source_sites_world_m": {
+              "grasp_site_world_m": [
+                0.29999933781992266,
+                0.015000002538399069,
+                0.07
+              ],
+              "lift_site_world_m": [
+                0.29999933781992266,
+                0.015000002538399069,
+                0.16
+              ],
+              "pregrasp_site_world_m": [
+                0.29999933781992266,
+                0.015000002538399069,
+                0.16
+              ]
+            }
+          }
+        }
+      },
+      {
+        "call_counts": {
+          "iterative_ik": 0,
+          "mj_step": 0
+        },
+        "checks": {
+          "binding_exact": true,
+          "blocked_at_descend": true,
+          "controller_function_invoked": true,
+          "descend_query_exact": true,
+          "instruction_intent_exact": true,
+          "no_execution_records": true,
+          "no_physics_or_numerical_ik": true,
+          "not_manipulation_success": true,
+          "perception_exact": true,
+          "skips_explicit": true
+        },
+        "condition_id": "X290",
+        "passed": true,
+        "task": {
+          "completed": false,
+          "controller_invoked": true,
+          "instruction": {
+            "intent": {
+              "action": "pick_place",
+              "destination_id": "region_b",
+              "object_id": "task_cylinder",
+              "scene_version": "contact-scene-depth-contract-v1",
+              "schema_version": "first-robots/pick-place-intent/v1"
+            },
+            "normalized_text": "把圆柱放到B区",
+            "parser_kind": "offline_bounded_grammar_v1",
+            "reason": "resolved",
+            "source_text": "把圆柱放到B区",
+            "status": "ready"
+          },
+          "motion_started": false,
+          "perception": {
+            "detections": {
+              "fixed_depth_01": [
+                {
+                  "bbox_xywh": [
+                    287,
+                    193,
+                    52,
+                    90
+                  ],
+                  "pixel_count": 4045
+                }
+              ],
+              "fixed_depth_02": [
+                {
+                  "bbox_xywh": [
+                    301,
+                    193,
+                    52,
+                    90
+                  ],
+                  "pixel_count": 4045
+                }
+              ]
+            },
+            "fit": {
+              "center_world_m": [
+                0.2899978722368974,
+                -1.0474462195222513e-08,
+                0.055
+              ],
+              "circle_radial_rms_m": 6.514545838871512e-05,
+              "combined_median_z_m": 0.07990319757206599,
+              "fitted_radius_m": 0.03485078447804836,
+              "foreground_point_count": 8090,
+              "matrix_rank": 3,
+              "matrix_singular_values": [
+                63.60031446463139,
+                3.5711591775565337,
+                2.336364425004039
+              ],
+              "side_point_count": 4045,
+              "side_selection": "world_z_below_combined_median",
+              "z_source": "support_plane_plus_known_half_height_prior"
+            }
+          },
+          "phase_checkpoints": [],
+          "preflight": {
+            "blocking_phase": "descend",
+            "not_checked_phases": [
+              "lift",
+              "transfer",
+              "lower",
+              "retreat"
+            ],
+            "queries": [
+              {
+                "gripping": false,
+                "phase": "pregrasp",
+                "query": {
+                  "algorithm": "so101_horizontal_geometry_v1",
+                  "branches": [
+                    {
+                      "elbow_cosine": 3.6603771534133154,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999357964435357,
+                        0.01133150434990784,
+                        5.100087019371813e-16
+                      ],
+                      "elbow_cosine": -0.47455146424279243,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210400906726031,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130260906726031
+                        },
+                        {
+                          "deficit_rad": 1.2394531497699055,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.9294531497699055
+                        },
+                        {
+                          "deficit_rad": 4.0918533630741365,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -5.749913363074136
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 1.3527506694589673e-16,
+                      "qpos_rad": [
+                        3.130260906726031,
+                        -0.3211324402855622,
+                        2.9294531497699055,
+                        -5.749913363074136,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.28999787223689744,
+                        0.01499998952553775,
+                        0.16000000000000011
+                      ],
+                      "weighted_pose_residual_m": 1.4456981876495984e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999357964435349,
+                        0.011331504349907689,
+                        3.5561831257524545e-17
+                      ],
+                      "elbow_cosine": -0.47455146424279243,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210400906726031,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130260906726031
+                        },
+                        {
+                          "deficit_rad": 0.893324282016186,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.638653582016186
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 1.0665375630533184e-16,
+                      "qpos_rad": [
+                        3.130260906726031,
+                        -2.638653582016186,
+                        0.7767692838643581,
+                        -1.2797083554379651,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2899978722368973,
+                        0.014999989525537718,
+                        0.15999999999999998
+                      ],
+                      "weighted_pose_residual_m": 1.0671302719190847e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.994176790716948,
+                        0.10776135114106661,
+                        -1.1102230246251565e-16
+                      ],
+                      "elbow_cosine": -0.8276355131794508,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.4744733385975921,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 2.219802638597592
+                        },
+                        {
+                          "deficit_rad": 0.7590258133508452,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.449025813350845
+                        },
+                        {
+                          "deficit_rad": 3.0107684519484375,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -4.668828451948437
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.8735013540549517e-16,
+                      "qpos_rad": [
+                        -0.10797101188190039,
+                        2.219802638597592,
+                        2.449025813350845,
+                        -4.668828451948437,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2899978722368972,
+                        0.014999989525537783,
+                        0.15999999999999992
+                      ],
+                      "weighted_pose_residual_m": 1.8767880208723136e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9941767907169483,
+                        0.10776135114106662,
+                        -2.636779683484747e-16
+                      ],
+                      "elbow_cosine": -0.8276355131794508,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.8214596497756474e-16,
+                      "qpos_rad": [
+                        -0.10797101188190039,
+                        -0.809225456669556,
+                        1.257196620283418,
+                        -0.4479711636138619,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.28999787223689727,
+                        0.014999989525537764,
+                        0.15999999999999986
+                      ],
+                      "weighted_pose_residual_m": 1.8404459586614338e-16
+                    },
+                    {
+                      "elbow_cosine": 5.2587123173150605,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 0.0,
+                      "radial_sign": -1
+                    },
+                    {
+                      "elbow_cosine": 3.6603771534133154,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999357964435361,
+                        0.011331504349907772,
+                        1.1622647289044608e-16
+                      ],
+                      "elbow_cosine": -0.4745514642427923,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210400906726031,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130260906726031
+                        },
+                        {
+                          "deficit_rad": 1.2394531497699055,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.9294531497699055
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.3669136668456531e-16,
+                      "qpos_rad": [
+                        3.130260906726031,
+                        -0.3211324402855622,
+                        2.9294531497699055,
+                        0.5332719441054499,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2899978722368975,
+                        0.014999989525537747,
+                        0.16000000000000006
+                      ],
+                      "weighted_pose_residual_m": 1.371846042969102e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.999935796443536,
+                        0.0113315043499077,
+                        -1.1882855810441129e-16
+                      ],
+                      "elbow_cosine": -0.4745514642427923,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210400906726031,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130260906726031
+                        },
+                        {
+                          "deficit_rad": 0.8933242820161851,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.638653582016185
+                        },
+                        {
+                          "deficit_rad": 3.345416951741621,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": 5.003476951741621
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.4190843872370323e-16,
+                      "qpos_rad": [
+                        3.130260906726031,
+                        -2.638653582016185,
+                        0.7767692838643576,
+                        5.003476951741621,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.28999787223689744,
+                        0.014999989525537704,
+                        0.1600000000000001
+                      ],
+                      "weighted_pose_residual_m": 1.424050815217307e-16
+                    }
+                  ],
+                  "candidates": [
+                    {
+                      "approach_world_axis": [
+                        0.9941767907169483,
+                        0.10776135114106662,
+                        -2.636779683484747e-16
+                      ],
+                      "elbow_cosine": -0.8276355131794508,
+                      "elbow_sign": -1,
+                      "excluded_joints": [],
+                      "fk_verified": true,
+                      "outcome": "valid_endpoint_witness",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.8214596497756474e-16,
+                      "qpos_rad": [
+                        -0.10797101188190039,
+                        -0.809225456669556,
+                        1.257196620283418,
+                        -0.4479711636138619,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.28999787223689727,
+                        0.014999989525537764,
+                        0.15999999999999986
+                      ],
+                      "weighted_pose_residual_m": 1.8404459586614338e-16
+                    }
+                  ],
+                  "geometry": {
+                    "first_link_m": [
+                      0.027999999999999997,
+                      0.0,
+                      0.11256999999999999
+                    ],
+                    "fixed_roll_rad": -1.5707963267948966,
+                    "jaw_command_rad": 1.0,
+                    "joint_actuator_limits_rad": [
+                      [
+                        -1.91986,
+                        1.91986
+                      ],
+                      [
+                        -1.7453293,
+                        1.7453293
+                      ],
+                      [
+                        -1.69,
+                        1.69
+                      ],
+                      [
+                        -1.65806,
+                        1.65806
+                      ],
+                      [
+                        -2.7438473,
+                        2.7438473
+                      ],
+                      [
+                        -0.17453,
+                        1.7453292
+                      ]
+                    ],
+                    "link_lengths_m": [
+                      0.11600002112068772,
+                      0.13500018518505813
+                    ],
+                    "pan_pivot_world_m": [
+                      0.0388353,
+                      0.0,
+                      0.0624
+                    ],
+                    "second_link_m": [
+                      0.13489999999999996,
+                      0.0,
+                      0.00520000000000001
+                    ],
+                    "shoulder_offset_m": [
+                      0.0303992,
+                      -0.0182778,
+                      0.0542
+                    ],
+                    "wrist_to_site_m": [
+                      0.159227,
+                      0.0061248233069731445,
+                      -0.0008016652485836051
+                    ]
+                  },
+                  "geometry_supported": true,
+                  "reason": "verified_endpoint_witness",
+                  "scope": "Exact horizontal endpoint for the supported model/roll/limits only; no collision, path, contact, payload or hardware certificate",
+                  "status": "endpoint_reachable",
+                  "target_world_m": [
+                    0.2899978722368974,
+                    0.014999989525537804,
+                    0.16
+                  ]
+                },
+                "target_key": "pregrasp_site_world_m"
+              },
+              {
+                "gripping": false,
+                "phase": "descend",
+                "query": {
+                  "algorithm": "so101_horizontal_geometry_v1",
+                  "branches": [
+                    {
+                      "elbow_cosine": 3.674179805808963,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999357964435355,
+                        0.011331504349907838,
+                        5.108760636751697e-16
+                      ],
+                      "elbow_cosine": -0.46074881184714434,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210400906726031,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130260906726031
+                        },
+                        {
+                          "deficit_rad": 1.2550688270946195,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.9450688270946195
+                        },
+                        {
+                          "deficit_rad": 3.393545554134607,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -5.051605554134607
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 8.099505462106327e-17,
+                      "qpos_rad": [
+                        3.130260906726031,
+                        -1.0350559265498056,
+                        2.9450688270946195,
+                        -5.051605554134607,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2899978722368973,
+                        0.014999989525537752,
+                        0.06999999999999998
+                      ],
+                      "weighted_pose_residual_m": 9.576086046726702e-17
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999357964435355,
+                        0.011331504349907599,
+                        7.398595625041082e-16
+                      ],
+                      "elbow_cosine": -0.46074881184714434,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210400906726031,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130260906726031
+                        },
+                        {
+                          "deficit_rad": 1.2052668226032217,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 2.950596122603222
+                        },
+                        {
+                          "deficit_rad": 5.195282382732658,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -6.853342382732658
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": -3.141592653589793,
+                      "position_residual_m": 1.510803730023422e-16,
+                      "qpos_rad": [
+                        3.130260906726031,
+                        2.950596122603222,
+                        0.7611536065396431,
+                        -6.853342382732658,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2899978722368974,
+                        0.01499998952553772,
+                        0.07000000000000013
+                      ],
+                      "weighted_pose_residual_m": 1.6822366310604033e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9941767907169483,
+                        0.10776135114106677,
+                        4.85722573273506e-17
+                      ],
+                      "elbow_cosine": -0.8230473895532856,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.0651043512912037,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": -2.810433651291204
+                        },
+                        {
+                          "deficit_rad": 0.7671518164579996,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.4571518164579995
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.0031442548020353e-16,
+                      "qpos_rad": [
+                        -0.10797101188190039,
+                        -2.810433651291204,
+                        2.4571518164579995,
+                        0.3532818348332043,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.2899978722368973,
+                        0.014999989525537797,
+                        0.06999999999999992
+                      ],
+                      "weighted_pose_residual_m": 1.0043195010175822e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.994176790716948,
+                        0.10776135114106661,
+                        -1.1102230246251565e-16
+                      ],
+                      "elbow_cosine": -0.8230473895532856,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 0.04950639117448108,
+                          "joint": "wrist_flex",
+                          "lower_rad": -1.65806,
+                          "upper_rad": 1.65806,
+                          "value_rad": -1.7075663911744812
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 0.0,
+                      "position_residual_m": 1.2648025775023737e-16,
+                      "qpos_rad": [
+                        -0.10797101188190039,
+                        0.4584957739982176,
+                        1.2490706171762636,
+                        -1.7075663911744812,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": 1,
+                      "site_world_m": [
+                        0.28999787223689727,
+                        0.014999989525537745,
+                        0.07000000000000002
+                      ],
+                      "weighted_pose_residual_m": 1.269665905543945e-16
+                    },
+                    {
+                      "elbow_cosine": 5.263300440941226,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 0.0,
+                      "radial_sign": -1
+                    },
+                    {
+                      "elbow_cosine": 3.674179805808963,
+                      "outcome": "outside_two_link_annulus",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "radial_sign": 1
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999357964435354,
+                        0.011331504349907692,
+                        3.469446951953614e-17
+                      ],
+                      "elbow_cosine": -0.46074881184714445,
+                      "elbow_sign": 1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210400906726031,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130260906726031
+                        },
+                        {
+                          "deficit_rad": 1.2550688270946195,
+                          "joint": "elbow_flex",
+                          "lower_rad": -1.69,
+                          "upper_rad": 1.69,
+                          "value_rad": 2.9450688270946195
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.645794613810715e-16,
+                      "qpos_rad": [
+                        3.130260906726031,
+                        -1.0350559265498056,
+                        2.9450688270946195,
+                        1.2315797530449792,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.28999787223689727,
+                        0.014999989525537716,
+                        0.06999999999999992
+                      ],
+                      "weighted_pose_residual_m": 1.646160264695878e-16
+                    },
+                    {
+                      "approach_world_axis": [
+                        0.9999357964435353,
+                        0.011331504349907531,
+                        1.8908485888147197e-16
+                      ],
+                      "elbow_cosine": -0.46074881184714445,
+                      "elbow_sign": -1,
+                      "excluded_joints": [
+                        {
+                          "deficit_rad": 1.210400906726031,
+                          "joint": "shoulder_pan",
+                          "lower_rad": -1.91986,
+                          "upper_rad": 1.91986,
+                          "value_rad": 3.130260906726031
+                        },
+                        {
+                          "deficit_rad": 1.2052668226032217,
+                          "joint": "shoulder_lift",
+                          "lower_rad": -1.7453293,
+                          "upper_rad": 1.7453293,
+                          "value_rad": 2.950596122603222
+                        }
+                      ],
+                      "fk_verified": true,
+                      "outcome": "joint_limit_excluded",
+                      "pitch_sum_rad": 3.141592653589793,
+                      "position_residual_m": 1.1275702593849246e-16,
+                      "qpos_rad": [
+                        3.130260906726031,
+                        2.950596122603222,
+                        0.7611536065396431,
+                        -0.5701570755530718,
+                        -1.5707963267948966,
+                        1.0
+                      ],
+                      "radial_sign": -1,
+                      "site_world_m": [
+                        0.2899978722368974,
+                        0.014999989525537695,
+                        0.07000000000000003
+                      ],
+                      "weighted_pose_residual_m": 1.1433143809589785e-16
+                    }
+                  ],
+                  "candidates": [],
+                  "geometry": {
+                    "first_link_m": [
+                      0.027999999999999997,
+                      0.0,
+                      0.11256999999999999
+                    ],
+                    "fixed_roll_rad": -1.5707963267948966,
+                    "jaw_command_rad": 1.0,
+                    "joint_actuator_limits_rad": [
+                      [
+                        -1.91986,
+                        1.91986
+                      ],
+                      [
+                        -1.7453293,
+                        1.7453293
+                      ],
+                      [
+                        -1.69,
+                        1.69
+                      ],
+                      [
+                        -1.65806,
+                        1.65806
+                      ],
+                      [
+                        -2.7438473,
+                        2.7438473
+                      ],
+                      [
+                        -0.17453,
+                        1.7453292
+                      ]
+                    ],
+                    "link_lengths_m": [
+                      0.11600002112068772,
+                      0.13500018518505813
+                    ],
+                    "pan_pivot_world_m": [
+                      0.0388353,
+                      0.0,
+                      0.0624
+                    ],
+                    "second_link_m": [
+                      0.13489999999999996,
+                      0.0,
+                      0.00520000000000001
+                    ],
+                    "shoulder_offset_m": [
+                      0.0303992,
+                      -0.0182778,
+                      0.0542
+                    ],
+                    "wrist_to_site_m": [
+                      0.159227,
+                      0.0061248233069731445,
+                      -0.0008016652485836051
+                    ]
+                  },
+                  "geometry_supported": true,
+                  "reason": "all_exact_horizontal_branches_excluded",
+                  "scope": "Exact horizontal endpoint for the supported model/roll/limits only; no collision, path, contact, payload or hardware certificate",
+                  "status": "endpoint_unreachable",
+                  "target_world_m": [
+                    0.2899978722368974,
+                    0.014999989525537804,
+                    0.07
+                  ]
+                },
+                "target_key": "grasp_site_world_m"
+              }
+            ],
+            "reason": "all_exact_horizontal_branches_excluded",
+            "scope": "Exact horizontal endpoints only; no collision/path/contact prediction or automatic alternate pose",
+            "status": "blocked"
+          },
+          "reason": "endpoint_preflight_blocked:descend",
+          "scope": "Offline bounded Chinese instruction drives a fixed frozen-depth feed-forward task; no LLM, live vision or hardware claim",
+          "side_pose_solutions": {},
+          "target_binding": {
+            "camera_ids": [
+              "fixed_depth_01",
+              "fixed_depth_02"
+            ],
+            "position_input": "frozen_dual_depth_estimate",
+            "scene_version": "contact-scene-depth-contract-v1",
+            "source_center_world_m": [
+              0.2899978722368974,
+              -1.0474462195222513e-08,
+              0.055
+            ],
+            "source_sites_world_m": {
+              "grasp_site_world_m": [
+                0.2899978722368974,
+                0.014999989525537804,
+                0.07
+              ],
+              "lift_site_world_m": [
+                0.2899978722368974,
+                0.014999989525537804,
+                0.16
+              ],
+              "pregrasp_site_world_m": [
+                0.2899978722368974,
+                0.014999989525537804,
+                0.16
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "first_failed_condition": null,
+    "scope": "Two frozen virtual inputs; expected X290 rejection verifies a gate, not successful manipulation. No path certificate, alternate grasp, real hardware or capability adoption.",
+    "skipped_condition_ids": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261008-008-pick-place-endpoint-preflight",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

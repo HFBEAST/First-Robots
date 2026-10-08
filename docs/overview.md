@@ -43,8 +43,9 @@ ready 返回 0，需要澄清/拒绝返回 2；它不触发机械运动。上述
 
 另有独立公开函数 `first_robots.reachability.analyze_horizontal_side_pose(model, target_world_m,
 side_pose_ik, gripper_command_rad)`，供运动前的几何复核：返回支持模型下的精确水平终点可达、
-不可达或未确定，以及分支/关节排除理由。模型参数参与计算，不硬编码实验位置；尚未接入默认
-搬运控制，也不是路径或夹持成功保证。技术验证与限界见 [当前状态](status.md)。
+不可达或未确定，以及分支/关节排除理由。模型参数参与计算，不硬编码实验位置；默认搬运现已
+通过 `preflight_pick_place_endpoints` 在运动前检查六个位置姿态，阻塞/未确定则不推进物理。
+通过预检不保证路径或夹持成功，原执行门禁仍保留。技术验证与限界见 [当前状态](status.md)。
 
 最后两条依赖已安装的 `experiment-management` v0.5 CLI 包。验证通过只证明项目索引和研究
 可拆卸性，不代表任何机器人研究结论已经成立。
