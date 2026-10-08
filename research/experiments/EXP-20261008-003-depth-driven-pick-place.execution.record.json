@@ -1,0 +1,13 @@
+{
+  "kind": "formal_frozen_depth_pick_place",
+  "result": {
+    "path": "research/reports/EXP-20261008-003-depth-driven-pick-place.result.json",
+    "sha256": "sha256:f1a6c1de7f67979f03ea6c4b18edf76fb4fab9d72b5bf376a8a119cad97732f2"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261008-003-depth-driven-pick-place",
+  "schema_version": "first-robots/experiment-record/v1"
+}
