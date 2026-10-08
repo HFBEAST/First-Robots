@@ -1,0 +1,19 @@
+{
+  "experiment_id": "EXP-20261008-006-cylinder-x-variation",
+  "runtime_configuration": "config/sim_pick_place.json",
+  "observation_configuration": "config/sim_depth_observation.json",
+  "binding_configuration": "config/sim_depth_grasp.json",
+  "grounding_configuration": "config/sim_instruction_grounding.json",
+  "plan": "research/experiments/EXP-20261008-006-cylinder-x-variation.md",
+  "predecessor": "research/reports/EXP-20261008-005-bounded-language-skill-binding.result.json",
+  "baseline_trajectory": "research/artifacts/EXP-20261008-005-bounded-language-skill-binding/canonical-trajectory.npz",
+  "current_artifacts": "research/artifacts/EXP-20261008-001-dual-depth-coordinate-contract",
+  "reference_artifacts": "research/artifacts/EXP-20261008-002-contact-scene-cylinder-center",
+  "instruction": "把圆柱放到B区",
+  "conditions": [
+    {"id": "X300", "x_m": 0.300},
+    {"id": "X290", "x_m": 0.290},
+    {"id": "X310", "x_m": 0.310}
+  ],
+  "review": {"status": "pending_human_review", "adopted": false}
+}
