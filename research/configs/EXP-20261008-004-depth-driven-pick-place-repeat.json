@@ -1,0 +1,15 @@
+{
+  "experiment_id": "EXP-20261008-004-depth-driven-pick-place-repeat",
+  "runtime_configuration": "config/sim_pick_place.json",
+  "binding_configuration": "config/sim_depth_grasp.json",
+  "plan": "research/experiments/EXP-20261008-003-depth-driven-pick-place.md",
+  "predecessor": "research/reports/EXP-20261008-002-contact-scene-cylinder-center.result.json",
+  "current_artifacts": "research/artifacts/EXP-20261008-001-dual-depth-coordinate-contract",
+  "reference_artifacts": "research/artifacts/EXP-20261008-002-contact-scene-cylinder-center",
+  "contact_baseline_result": "research/reports/EXP-20261007-006-single-arm-pick-place-repeat.result.json",
+  "contact_baseline_trajectory": "research/artifacts/EXP-20261007-006-single-arm-pick-place-repeat/attempt-01/trajectory.npz",
+  "repeat_reference": "research/reports/EXP-20261008-003-depth-driven-pick-place.result.json",
+  "repeat_trajectory": "research/artifacts/EXP-20261008-003-depth-driven-pick-place/trajectory.npz",
+  "render_replay": false,
+  "review": {"status": "pending_human_review", "adopted": false}
+}

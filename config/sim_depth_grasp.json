@@ -1,0 +1,11 @@
+{
+  "scene_version": "contact-scene-depth-contract-v1",
+  "required_depth_cameras": ["fixed_depth_01", "fixed_depth_02"],
+  "support_plane_z_m": 0.0,
+  "source_site_offsets_m": {
+    "pregrasp_site_world_m": [0.0, 0.015, 0.105],
+    "grasp_site_world_m": [0.0, 0.015, 0.015],
+    "lift_site_world_m": [0.0, 0.015, 0.105]
+  },
+  "scope": "Fixed known upright-cylinder snapshot baseline; offsets preserve the prior known-coordinate side grasp. No live visual feedback or hardware calibration."
+}

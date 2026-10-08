@@ -31,7 +31,9 @@ explicit known target (later: language + camera estimate)
 
 `src/first_robots/perception.py` 提供同姿态空场景/当前深度差分和单个直立圆柱的确定性中心拟合。
 XY 来自深度表面，Z 来自支撑平面与已知半高先验；缺失双源、多个分量或退化拟合显式拒绝。
-当前只做观察评估，没有把估计接入运动控制，也不提供真实传感器噪声阈值。
+不提供真实传感器噪声阈值。`visual_grasping.py` 将验证后的双深度快照估计绑定到三个源端抓取目标，
+再调用原有接触控制；无效感知先于运动拒绝。`config/sim_depth_grasp.json` 固定相对偏移与 frame/version，
+不从物体初始化真值计算目标。目的地及运动门禁不变；当前是前馈快照接口，不是实时视觉闭环。
 
 ## 后续多机器人组件草案
 
