@@ -1,0 +1,13 @@
+{
+  "kind": "formal_horizontal_side_reachability",
+  "result": {
+    "path": "research/reports/EXP-20261008-007-horizontal-side-reachability.result.json",
+    "sha256": "sha256:816727ba5630c6294bfa6f8eb7fc6a4d7e62bdf26fadbb2b755b17eec0abfb01"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261008-007-horizontal-side-reachability",
+  "schema_version": "first-robots/experiment-record/v1"
+}

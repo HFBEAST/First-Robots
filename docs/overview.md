@@ -41,5 +41,10 @@ python -m first_robots.cli ground --instruction "把圆柱放到B区"
 合成区域，不是精确点放置或真机精度承诺。`ground` 无需仿真依赖，只预览离线有限句式到意图的绑定，
 ready 返回 0，需要澄清/拒绝返回 2；它不触发机械运动。上述命令均不读取 `research/`。
 
+另有独立公开函数 `first_robots.reachability.analyze_horizontal_side_pose(model, target_world_m,
+side_pose_ik, gripper_command_rad)`，供运动前的几何复核：返回支持模型下的精确水平终点可达、
+不可达或未确定，以及分支/关节排除理由。模型参数参与计算，不硬编码实验位置；尚未接入默认
+搬运控制，也不是路径或夹持成功保证。技术验证与限界见 [当前状态](status.md)。
+
 最后两条依赖已安装的 `experiment-management` v0.5 CLI 包。验证通过只证明项目索引和研究
 可拆卸性，不代表任何机器人研究结论已经成立。

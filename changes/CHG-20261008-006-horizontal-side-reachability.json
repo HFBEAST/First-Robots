@@ -1,0 +1,20 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261008-006-horizontal-side-reachability",
+  "title": "Add independent model-derived horizontal endpoint reachability query",
+  "started_at": "2026-10-08T13:04:36.699713Z",
+  "ended_at": "2026-10-08T13:04:37.912274Z",
+  "timestamp_scope": "Formal endpoint verification and local timing interval",
+  "code": {"commit": "f09b3b1acb96607f13034c036fcee535442ba852", "traceable": true, "dirty_at_start": false, "capture_context": "Clean managed checkout before EXP-20261008-007"},
+  "scope": {"summary": "Add a separate public horizontal endpoint query, model-contract checks, finite geometric branches and independent FK witnesses. Existing iterative/contact/vision/language code, runtime configuration, model assets, controller dispatch and CLI remain unchanged.", "paths": ["src/first_robots/reachability.py", "tests/test_reachability.py", "docs/architecture.md", "docs/overview.md", "docs/status.md", "research/README.md", "research/experiments/run_horizontal_side_reachability.py", "research/experiments/EXP-20261008-007-horizontal-side-reachability.md", "research/configs/EXP-20261008-007-horizontal-side-reachability.json"]},
+  "verification": [
+    {"kind": "behavior", "command": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"], "status": "passed", "detail": "36 tests, zero skips. Six new tests include 15 independently FK-derived pan/pitch/forward/reverse targets, model length/translation changes, limit exclusion, invalid input, unsupported model and numerical boundary handling; spies prohibit mj_step and iterative IK in the query."},
+    {"kind": "formal-endpoint", "command": ["python", "research/experiments/run_horizontal_side_reachability.py", "--config", "research/configs/EXP-20261008-007-horizontal-side-reachability.json"], "status": "passed", "detail": "Both frozen endpoints resolved with branch/FK/limit evidence, five exact repeats and 100 timed outputs per method per target; old numerical descend dictionaries exactly reproduced, no skipped target or motion. X300 has a valid witness; X290 has no exact horizontal endpoint under the supported model/roll/limits. Not a collision/path or tolerance-neighbourhood certificate."},
+    {"kind": "performance-observation", "command": ["python", "research/experiments/run_horizontal_side_reachability.py", "--config", "research/configs/EXP-20261008-007-horizontal-side-reachability.json"], "status": "passed", "detail": "Geometric median 2.4080/2.0869 ms for X300/X290; iterative median 2.6008/2.07595 ms. Includes model extraction and FK, excludes model compilation. No general speedup, deadline guarantee or performance threshold adopted."},
+    {"kind": "formal-manifest", "command": ["python", "-m", "experiment_management", "validate", "research/runs/EXP-20261008-007-horizontal-side-reachability.json"], "status": "passed", "detail": "Null seed warning retained under deterministic predeclared exception; versions captured at start."},
+    {"kind": "record-pair", "command": ["python", "-m", "experiment_management", "validate-pair", ".", "research/experiments/EXP-20261008-007-horizontal-side-reachability.execution.record.json"], "status": "passed"}
+  ],
+  "risk": {"level": "low", "rollback": "Remove the separate query and its documentation/tests while preserving formal evidence. Original contact controller and numerical IK remain unchanged and never dispatch an analytic candidate. No hardware, new service, capability adoption or safety threshold change."},
+  "links": {"run_ids": ["EXP-20261008-007-horizontal-side-reachability"]},
+  "review": {"status": "pending_human_review", "scope": ["supported-model exact horizontal endpoint query only", "future task preflight/path integration requires separate verification", "no real-world capability, accuracy, force or deadline adoption"]}
+}
