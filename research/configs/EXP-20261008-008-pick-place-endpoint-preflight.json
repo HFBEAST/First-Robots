@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP-20261008-008-pick-place-endpoint-preflight",
+  "runtime_configuration": "config/sim_pick_place.json",
+  "binding_configuration": "config/sim_depth_grasp.json",
+  "grounding_configuration": "config/sim_instruction_grounding.json",
+  "plan": "research/experiments/EXP-20261008-008-pick-place-endpoint-preflight.md",
+  "predecessor": "research/reports/EXP-20261008-006-cylinder-x-variation.result.json",
+  "query_predecessor": "research/reports/EXP-20261008-007-horizontal-side-reachability.result.json",
+  "snapshot_root": "research/artifacts/EXP-20261008-006-cylinder-x-variation",
+  "calibration_root": "research/artifacts/EXP-20261008-001-dual-depth-coordinate-contract",
+  "instruction": "把圆柱放到B区",
+  "condition_ids": ["X300", "X290"],
+  "review": {"status": "pending_human_review", "adopted": false}
+}

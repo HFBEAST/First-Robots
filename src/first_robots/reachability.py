@@ -6,7 +6,7 @@ import math
 import mujoco
 import numpy as np
 
-from .grasping import robot_limits
+from .grasping import PICK_PLACE_PHASES, robot_limits
 from .simulation import ALL_JOINTS
 
 # Floating-point identity/boundary screening only; never a physical tolerance or widened joint limit.
@@ -125,3 +125,16 @@ def analyze_horizontal_side_pose(model: mujoco.MjModel, target_world_m: list[flo
     else:
         report.update(status="endpoint_unreachable", reason="all_exact_horizontal_branches_excluded")
     return report
+
+
+def preflight_pick_place_endpoints(model: mujoco.MjModel, configuration: dict) -> dict:
+    """Conservative exact-horizontal prerequisites only; never a whole-task safety approval."""
+    phases = [(phase, target, gripping) for phase, target, gripping in PICK_PLACE_PHASES if target is not None]
+    queries = []
+    for index, (phase, target, gripping) in enumerate(phases):
+        jaw = configuration["closed_gripper_command_rad"] if gripping else configuration["initial_qpos_rad"][5]
+        query = analyze_horizontal_side_pose(model, configuration[target], configuration["side_pose_ik"], jaw)
+        queries.append({"phase": phase, "target_key": target, "gripping": gripping, "query": query})
+        if query["status"] != "endpoint_reachable":
+            return {"status": "blocked" if query["status"] == "endpoint_unreachable" else "unresolved", "blocking_phase": phase, "reason": query["reason"], "queries": queries, "not_checked_phases": [item[0] for item in phases[index + 1:]], "scope": "Exact horizontal endpoints only; no collision/path/contact prediction or automatic alternate pose"}
+    return {"status": "ready", "blocking_phase": None, "reason": "all_positional_endpoints_have_witnesses", "queries": queries, "not_checked_phases": [], "scope": "Exact horizontal endpoints only; original iterative IK and all physical gates still required"}

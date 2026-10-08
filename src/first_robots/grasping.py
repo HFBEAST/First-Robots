@@ -8,6 +8,8 @@ import numpy as np
 
 from .simulation import ALL_JOINTS
 
+PICK_PLACE_PHASES = (("pregrasp", "pregrasp_site_world_m", False), ("descend", "grasp_site_world_m", False), ("close", None, True), ("lift", "lift_site_world_m", True), ("transfer", "transfer_site_world_m", True), ("lower", "place_site_world_m", True), ("release", None, False), ("retreat", "transfer_site_world_m", False))
+
 
 def build_cylinder_scene(model_path: Path, configuration: dict, *, scene_spec: mujoco.MjSpec | None = None) -> tuple[mujoco.MjModel, mujoco.MjData]:
     cylinder = configuration["cylinder"]
@@ -150,6 +152,12 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
     closed = configuration["closed_gripper_command_rad"]
     if not limits[5, 0] <= closed <= limits[5, 1]:
         raise ValueError("Closed gripper command violates model/actuator limits")
+    # Local import keeps the shared limits/phase definitions authoritative without a module cycle.
+    from .reachability import preflight_pick_place_endpoints
+
+    preflight = preflight_pick_place_endpoints(model, configuration)
+    if preflight["status"] != "ready":
+        return {"reason": "endpoint_preflight_" + preflight["status"] + ":" + preflight["blocking_phase"], "completed": False, "motion_started": False, "preflight": preflight, "phase_checkpoints": [], "side_pose_solutions": {}, "scope": "Fixed exact-horizontal endpoint prerequisite not met; no physics or task motion started"}, {}
     body_id = model.body("task_cylinder").id
     site_id = model.site("gripperframe").id
     trace = {name: [] for name in ("time_s", "qpos", "qvel", "ctrl", "cylinder_center_m", "site_world_m", "phase", "fixed_jaw_force_n", "moving_jaw_force_n", "floor_support_force_n")}
@@ -210,9 +218,8 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
     error = execute_phase("fixture_settle", data.qpos[:6].copy(), configuration["fixture_settle_s"], motion["hold_s"])
     if error:
         reason = error
-    phases = (("pregrasp", "pregrasp_site_world_m", False), ("descend", "grasp_site_world_m", False), ("close", None, True), ("lift", "lift_site_world_m", True), ("transfer", "transfer_site_world_m", True), ("lower", "place_site_world_m", True), ("release", None, False), ("retreat", "transfer_site_world_m", False))
     if not error:
-        for phase, target_name, gripping in phases:
+        for phase, target_name, gripping in PICK_PLACE_PHASES:
             goal = data.qpos[:6].copy()
             goal[5] = closed if gripping else configuration["initial_qpos_rad"][5]
             duration = motion["jaw_duration_s"] if target_name is None else motion["move_duration_s"]
@@ -246,7 +253,7 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
     released_on_support = bool(contacts["floor_support_force_n"] > 0 and contacts["fixed_jaw_force_n"] == 0 and contacts["moving_jaw_force_n"] == 0)
     if reason == "pick_place_completed" and not (region_contains_cylinder and released_on_support):
         reason = "placement_postcondition_failed"
-    report = {"reason": reason, "completed": reason == "pick_place_completed", "phase_checkpoints": checkpoints, "side_pose_solutions": solutions, "final_cylinder_center_world_m": final_center.tolist(), "evaluation_only_radial_error_to_b_m": radial_error, "region_b_contains_cylinder": region_contains_cylinder, "released_on_support": released_on_support, "final_cylinder_free_joint_velocity": data.qvel[6:].tolist(), "scope": "known-coordinate synthetic cylinder contact task; no camera or natural-language input"}
+    report = {"reason": reason, "completed": reason == "pick_place_completed", "motion_started": bool(data.time > 0), "preflight": preflight, "phase_checkpoints": checkpoints, "side_pose_solutions": solutions, "final_cylinder_center_world_m": final_center.tolist(), "evaluation_only_radial_error_to_b_m": radial_error, "region_b_contains_cylinder": region_contains_cylinder, "released_on_support": released_on_support, "final_cylinder_free_joint_velocity": data.qvel[6:].tolist(), "scope": "known-coordinate synthetic cylinder contact task; no camera or natural-language input"}
     return report, {name: np.asarray(values) for name, values in trace.items()}
 
 

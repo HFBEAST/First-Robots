@@ -84,6 +84,8 @@ class SimulationTests(unittest.TestCase):
         configuration = json.loads((ROOT / "config/sim_pick_place.json").read_text(encoding="utf-8"))
         report, trace = simulate_pick_place(self.model_path, configuration)
         self.assertTrue(report["completed"], report["reason"])
+        self.assertEqual(report["preflight"]["status"], "ready")
+        self.assertTrue(report["motion_started"])
         self.assertEqual(trace["qpos"].shape[1], 13)  # Six robot joints plus a free object pose.
         self.assertGreater(np.max(trace["cylinder_center_m"][:, 2]), 0.14)
         self.assertGreater(trace["cylinder_center_m"][-1, 1] - trace["cylinder_center_m"][0, 1], 0.09)
@@ -107,6 +109,8 @@ class SimulationTests(unittest.TestCase):
         report, trace = simulate_pick_place(self.model_path, configuration)
         self.assertFalse(report["completed"])
         self.assertEqual(report["reason"], "no_opposed_jaw_contact:close")
+        self.assertEqual(report["preflight"]["status"], "ready")
+        self.assertTrue(report["motion_started"])
         self.assertNotIn("lift", trace["phase"])
         self.assertFalse(report["region_b_contains_cylinder"])
 
@@ -116,6 +120,7 @@ class SimulationTests(unittest.TestCase):
         report, _ = simulate_pick_place(self.model_path, configuration)
         self.assertFalse(report["completed"])
         self.assertEqual(report["reason"], "placement_postcondition_failed")
+        self.assertEqual(report["preflight"]["status"], "ready")
         self.assertTrue(report["released_on_support"])
 
     def test_initial_forbidden_contact_stops_before_physics_motion(self) -> None:
@@ -124,6 +129,8 @@ class SimulationTests(unittest.TestCase):
         report, trace = simulate_pick_place(self.model_path, configuration)
         self.assertFalse(report["completed"])
         self.assertEqual(report["reason"], "forbidden_actual_penetration")
+        self.assertEqual(report["preflight"]["status"], "ready")
+        self.assertFalse(report["motion_started"])
         self.assertEqual(len(trace["time_s"]), 1)
         self.assertEqual(trace["time_s"][0], 0)
 
