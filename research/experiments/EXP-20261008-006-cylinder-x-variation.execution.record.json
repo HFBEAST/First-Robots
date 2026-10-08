@@ -1,0 +1,13 @@
+{
+  "kind": "formal_cylinder_x_variation",
+  "result": {
+    "path": "research/reports/EXP-20261008-006-cylinder-x-variation.result.json",
+    "sha256": "sha256:854d46dff23f9a3ef4b2a347a8e57807e9bab7e8bbf4d9a4ab4c4295cbd45bdb"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261008-006-cylinder-x-variation",
+  "schema_version": "first-robots/experiment-record/v1"
+}
