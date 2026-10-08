@@ -1,0 +1,10 @@
+{
+  "experiment_id": "EXP-20261008-002-contact-scene-cylinder-center",
+  "observation_configuration": "config/sim_depth_observation.json",
+  "plan": "research/experiments/EXP-20261008-002-contact-scene-cylinder-center.md",
+  "predecessor": "research/reports/EXP-20261008-001-dual-depth-coordinate-contract.result.json",
+  "frozen_artifacts": "research/artifacts/EXP-20261008-001-dual-depth-coordinate-contract",
+  "support_plane_z_m": 0.0,
+  "non_claims": ["grasp-ready accuracy", "depth-derived height", "generic object recognition", "wrist RGB contribution", "vision-driven execution", "real hardware capability"],
+  "review": {"status": "pending_human_review", "adopted": false}
+}

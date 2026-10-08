@@ -1,0 +1,8 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261008-002-contact-scene-cylinder-center",
+  "kind": "formal_contact_scene_cylinder_center",
+  "plan": "research/experiments/EXP-20261008-002-contact-scene-cylinder-center.md",
+  "state": "planned_not_executed",
+  "review": {"status": "pending_human_review", "adopted": false}
+}

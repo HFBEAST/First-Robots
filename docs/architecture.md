@@ -29,6 +29,10 @@ explicit known target (later: language + camera estimate)
 硬件适配器将来提供同类帧及独立标定，不调用 MuJoCo。旧 `research/protocols/` 合同只供历史复现，
 不作为产品运行时的第二事实源。离屏深度关闭多重采样，单位、frame/version 和无效样本显式拒绝。
 
+`src/first_robots/perception.py` 提供同姿态空场景/当前深度差分和单个直立圆柱的确定性中心拟合。
+XY 来自深度表面，Z 来自支撑平面与已知半高先验；缺失双源、多个分量或退化拟合显式拒绝。
+当前只做观察评估，没有把估计接入运动控制，也不提供真实传感器噪声阈值。
+
 ## 后续多机器人组件草案
 
 | 组件 | 职责 |
