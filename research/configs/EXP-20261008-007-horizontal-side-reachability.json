@@ -1,0 +1,12 @@
+{
+  "experiment_id": "EXP-20261008-007-horizontal-side-reachability",
+  "runtime_configuration": "config/sim_pick_place.json",
+  "plan": "research/experiments/EXP-20261008-007-horizontal-side-reachability.md",
+  "predecessor": "research/reports/EXP-20261008-006-cylinder-x-variation.result.json",
+  "condition_ids": ["X300", "X290"],
+  "trajectory_root": "research/artifacts/EXP-20261008-006-cylinder-x-variation",
+  "repeat_queries": 5,
+  "timing_warmup_calls": 5,
+  "timing_repetitions": 100,
+  "review": {"status": "pending_human_review", "adopted": false}
+}
