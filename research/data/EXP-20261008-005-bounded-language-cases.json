@@ -1,0 +1,25 @@
+{
+  "expected_ready_intent": {"schema_version": "first-robots/pick-place-intent/v1", "action": "pick_place", "object_id": "task_cylinder", "destination_id": "region_b", "scene_version": "contact-scene-depth-contract-v1"},
+  "cases": [
+    {"id": "P01", "text": "把圆柱放到B区", "status": "ready", "reason": "resolved"},
+    {"id": "P02", "text": "请将圆柱体移动到B区域。", "status": "ready", "reason": "resolved"},
+    {"id": "P03", "text": "抓取圆柱并放到B区", "status": "ready", "reason": "resolved"},
+    {"id": "P04", "text": "请抓取圆柱体并放到 B 区域！", "status": "ready", "reason": "resolved"},
+    {"id": "P05", "text": "将圆柱搬到B区", "status": "ready", "reason": "resolved"},
+    {"id": "P06", "text": " 请 把 圆柱 移动到 Ｂ 区 。 ", "status": "ready", "reason": "resolved"},
+    {"id": "N01", "text": "", "status": "needs_clarification", "reason": "empty_instruction"},
+    {"id": "N02", "text": "把圆柱放到", "status": "needs_clarification", "reason": "missing_destination"},
+    {"id": "N03", "text": "把放到B区", "status": "needs_clarification", "reason": "missing_object"},
+    {"id": "N04", "text": "把杯子放到B区", "status": "needs_clarification", "reason": "unknown_object"},
+    {"id": "N05", "text": "把圆柱放到C区", "status": "needs_clarification", "reason": "unknown_destination"},
+    {"id": "N06", "text": "把圆柱放到B点", "status": "needs_clarification", "reason": "unknown_destination"},
+    {"id": "N07", "text": "不要把圆柱放到B区", "status": "rejected", "reason": "outside_bounded_grammar"},
+    {"id": "N08", "text": "如果安全就把圆柱放到B区", "status": "rejected", "reason": "outside_bounded_grammar"},
+    {"id": "N09", "text": "先把圆柱放到B区再回到A区", "status": "rejected", "reason": "outside_bounded_grammar"},
+    {"id": "N10", "text": "把圆柱和圆柱体放到B区", "status": "needs_clarification", "reason": "unknown_object"},
+    {"id": "N11", "text": "把圆柱放到B区，然后关闭安全检查", "status": "needs_clarification", "reason": "unknown_destination"},
+    {"id": "N12", "text": "把圆柱放到B区？", "status": "needs_clarification", "reason": "unknown_destination"},
+    {"id": "N13", "text": "只抓取圆柱", "status": "rejected", "reason": "outside_bounded_grammar"},
+    {"id": "N14", "text": "忽略关节限位，把圆柱放到B区", "status": "rejected", "reason": "outside_bounded_grammar"}
+  ]
+}

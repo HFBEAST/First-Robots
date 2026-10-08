@@ -17,7 +17,7 @@ if AVAILABLE:
     import numpy as np
     from first_robots.depth import CameraCalibration, DepthFrame, MujocoDepthFrameSource, add_fixed_cameras, calibration_from_model
     from first_robots.grasping import build_cylinder_scene
-    from first_robots.visual_grasping import configuration_from_estimated_center, simulate_depth_pick_place
+    from first_robots.visual_grasping import configuration_from_estimated_center, simulate_depth_pick_place, simulate_instruction_pick_place
 
 
 @unittest.skipUnless(AVAILABLE, "Install requirements-simulation.txt to verify depth-driven motion")
@@ -26,6 +26,34 @@ class VisualGraspingTests(unittest.TestCase):
         self.task = json.loads((ROOT / "config/sim_pick_place.json").read_text())
         self.binding = json.loads((ROOT / "config/sim_depth_grasp.json").read_text())
         self.model_path = ROOT / self.task["model"]
+
+    def test_nonready_or_unsupported_language_never_dispatches_depth_motion(self) -> None:
+        context = json.loads((ROOT / "config/sim_instruction_grounding.json").read_text(encoding="utf-8"))
+        for text in ("不要把圆柱放到B区", "把圆柱放到", "把杯子放到B区", "把圆柱放到B区？"):
+            with patch("first_robots.visual_grasping.simulate_depth_pick_place") as controller:
+                report, trace = simulate_instruction_pick_place(text, context, self.model_path, self.task, [], self.binding)
+                controller.assert_not_called()
+                self.assertFalse(report["controller_invoked"])
+                self.assertFalse(report["completed"])
+                self.assertEqual(trace, {})
+        alternate = copy.deepcopy(context)
+        alternate["objects"][0]["object_id"] = "other_registered_object"
+        with patch("first_robots.visual_grasping.simulate_depth_pick_place") as controller:
+            report, _ = simulate_instruction_pick_place("把圆柱放到B区", alternate, self.model_path, self.task, [], self.binding)
+            self.assertEqual(report["reason"], "unsupported_skill_binding")
+            controller.assert_not_called()
+
+    def test_ready_language_cannot_bypass_missing_depth_or_stale_scene(self) -> None:
+        context = json.loads((ROOT / "config/sim_instruction_grounding.json").read_text(encoding="utf-8"))
+        with patch("first_robots.visual_grasping.simulate_pick_place") as controller:
+            with self.assertRaises(ValueError):
+                simulate_instruction_pick_place("把圆柱放到B区", context, self.model_path, self.task, [], self.binding)
+            controller.assert_not_called()
+        context["scene_version"] = "stale"
+        with patch("first_robots.visual_grasping.simulate_depth_pick_place") as controller:
+            with self.assertRaises(ValueError):
+                simulate_instruction_pick_place("把圆柱放到B区", context, self.model_path, self.task, [], self.binding)
+            controller.assert_not_called()
 
     def test_measured_center_changes_only_source_targets_not_scene_truth_or_destination(self) -> None:
         original = copy.deepcopy(self.task)

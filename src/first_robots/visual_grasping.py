@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import copy
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
 
 from .depth import CameraCalibration, DepthFrame
 from .grasping import simulate_pick_place
+from .language import resolve_instruction
 from .perception import estimate_upright_cylinder
 
 
@@ -42,4 +44,20 @@ def simulate_depth_pick_place(model_path: Path, configuration: dict, observation
     report["perception"] = estimate
     report["target_binding"] = {"position_input": "frozen_dual_depth_estimate", "scene_version": binding["scene_version"], "camera_ids": required.copy(), "source_center_world_m": estimate["fit"]["center_world_m"], "source_sites_world_m": {name: candidate[name] for name in binding["source_site_offsets_m"]}}
     report["scope"] = "Fixed frozen-depth feed-forward synthetic cylinder task; prior-derived Z, no live visual feedback or natural language"
+    return report, trace
+
+
+def simulate_instruction_pick_place(text: str, context: dict, model_path: Path, configuration: dict, observations: list[tuple[DepthFrame, DepthFrame, CameraCalibration]], binding: dict) -> tuple[dict, dict[str, np.ndarray]]:
+    """Symbolic language binding only; positions still come exclusively from depth/prior."""
+    if context["scene_version"] != binding["scene_version"]:
+        raise ValueError("Instruction catalog differs from the depth/grasp scene version")
+    resolution = resolve_instruction(text, context)
+    if resolution.status != "ready":
+        return {"instruction": asdict(resolution), "controller_invoked": False, "completed": False, "reason": resolution.reason}, {}
+    if resolution.intent.object_id != "task_cylinder" or resolution.intent.destination_id != "region_b":
+        return {"instruction": asdict(resolution), "controller_invoked": False, "completed": False, "reason": "unsupported_skill_binding"}, {}
+    report, trace = simulate_depth_pick_place(model_path, configuration, observations, binding)
+    report["instruction"] = asdict(resolution)
+    report["controller_invoked"] = True
+    report["scope"] = "Offline bounded Chinese instruction drives a fixed frozen-depth feed-forward task; no LLM, live vision or hardware claim"
     return report, trace

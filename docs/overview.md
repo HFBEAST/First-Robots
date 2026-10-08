@@ -33,11 +33,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/governance.ps1 verif
 $env:PYTHONPATH = 'src'
 python -m first_robots.cli reach --config config/sim_reach.json
 python -m first_robots.cli pick-place --config config/sim_pick_place.json
+python -m first_robots.cli ground --instruction "把圆柱放到B区"
 ```
 
 `reach` 输出实际运动和 IK 结果；数值设置属于虚拟开发基线，真实相机、关节零位与动力学需另行验证。
 `pick-place` 执行受阶段门禁约束的圆柱接触搬运，输出接触力、物体位置和终态判定；B 是配置中的
-合成区域，不是精确点放置或真机精度承诺。两个命令均不读取 `research/`。
+合成区域，不是精确点放置或真机精度承诺。`ground` 无需仿真依赖，只预览离线有限句式到意图的绑定，
+ready 返回 0，需要澄清/拒绝返回 2；它不触发机械运动。上述命令均不读取 `research/`。
 
 最后两条依赖已安装的 `experiment-management` v0.5 CLI 包。验证通过只证明项目索引和研究
 可拆卸性，不代表任何机器人研究结论已经成立。

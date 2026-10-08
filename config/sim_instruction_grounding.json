@@ -1,0 +1,6 @@
+{
+  "scene_version": "contact-scene-depth-contract-v1",
+  "objects": [{"object_id": "task_cylinder", "aliases": ["圆柱", "圆柱体"]}],
+  "destinations": [{"destination_id": "region_b", "aliases": ["B区", "B区域"]}],
+  "scope": "Offline bounded Chinese imperative grammar; one known cylinder and a registered B region, not generic language understanding or point-accurate placement."
+}

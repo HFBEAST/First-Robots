@@ -1,5 +1,6 @@
 # Preserve the bytes used by immutable research hashes across Windows checkouts.
 research/artifacts/** -text
+research/data/** -text
 research/reports/** -text
 research/runs/** -text
 research/experiments/*.execution.record.json -text

@@ -8,7 +8,8 @@ Agent 只能查询证据、提出候选动作和解释结果。研究代码通�
 ## 当前单臂执行路径
 
 ```text
-explicit known target / frozen dual-depth estimate (later: language + live observation)
+known-coordinate baseline / bounded instruction -> registered symbolic intent
+  -> frozen dual-depth estimate -> source-site binding (later: live observation)
   -> bounded deterministic IK
   -> joint/actuator limits + sampled collision gate
   -> MuJoCo position actuators + per-step state/contact checks
@@ -34,6 +35,11 @@ XY 来自深度表面，Z 来自支撑平面与已知半高先验；缺失双源
 不提供真实传感器噪声阈值。`visual_grasping.py` 将验证后的双深度快照估计绑定到三个源端抓取目标，
 再调用原有接触控制；无效感知先于运动拒绝。`config/sim_depth_grasp.json` 固定相对偏移与 frame/version，
 不从物体初始化真值计算目标。目的地及运动门禁不变；当前是前馈快照接口，不是实时视觉闭环。
+
+`language.py` 是离线有限中文祈使句基线：完整句式匹配后解析注册对象/区域，输出严格五字段意图。
+未知、缺失或歧义目标不生成意图；独立校验器拒绝版本错误、未注册 ID 及坐标/安全覆盖等额外字段。
+`visual_grasping.simulate_instruction_pick_place` 只允许当前圆柱→B 技能，再走原感知/控制门禁。
+这不是 LLM 或通用语言理解；`ground` CLI 只预览，不执行。实时模型/多 Agent 尚未接入。
 
 ## 后续多机器人组件草案
 
@@ -67,7 +73,7 @@ instruction
 
 ## 对外入口
 
-- `scripts/run.ps1`：薄运行入口；暴露状态、虚拟 reach 和 pick-place，调用 `src/first_robots/` 的公开应用接口。
+- `scripts/run.ps1`：薄运行入口；暴露状态、虚拟 reach/pick-place 和 ground 预览，调用源码公开接口。
 - `scripts/governance.ps1`：薄治理入口，转发到安装的 Experiment-Management CLI。
 - `src/first_robots/cli.py`：当前最小产品入口；后续不得承担可复用业务逻辑。
 

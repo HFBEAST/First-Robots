@@ -22,22 +22,33 @@ def current_status() -> ProjectStatus:
         name="First-Robots",
         stage="single_arm_simulation",
         research="optional_active",
-        runtime_capabilities=("project_status", "virtual_reach", "virtual_pick_place"),
+        runtime_capabilities=("project_status", "virtual_reach", "virtual_pick_place", "bounded_instruction_preview"),
     )
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="First-Robots project entrypoint")
-    parser.add_argument("command", nargs="?", choices=("status", "reach", "pick-place"), default="status")
+    parser.add_argument("command", nargs="?", choices=("status", "reach", "pick-place", "ground"), default="status")
     parser.add_argument("--config", type=Path)
+    parser.add_argument("--instruction")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
     if args.command == "status":
         print(json.dumps(asdict(current_status()), ensure_ascii=False, indent=2))
         return 0
+    if args.command == "ground":
+        if args.instruction is None:
+            parser.error("ground requires --instruction")
+        from .language import resolve_instruction
+
+        context = json.loads((args.config or Path("config/sim_instruction_grounding.json")).read_text(encoding="utf-8"))
+        resolution = resolve_instruction(args.instruction, context)
+        print(json.dumps(asdict(resolution), ensure_ascii=False, indent=2))
+        return 0 if resolution.status == "ready" else 2
     config_path = args.config or Path("config/sim_pick_place.json" if args.command == "pick-place" else "config/sim_reach.json")
     configuration = json.loads(config_path.read_text(encoding="utf-8"))
     if args.command == "pick-place":
