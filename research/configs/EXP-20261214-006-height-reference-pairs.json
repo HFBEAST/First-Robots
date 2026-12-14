@@ -1,0 +1,35 @@
+{
+  "experiment_id": "EXP-20261214-006-height-reference-pairs",
+  "plan": "research/experiments/EXP-20261214-006-height-reference-pairs.md",
+  "predecessor": "EXP-20261214-005-bounded-grasp-selection",
+  "selector": "EXP-20261214-005-bounded-grasp-selection",
+  "instruction": "把圆柱放到B区",
+  "stage": "reference",
+  "cases": [
+    {
+      "x_mm": 300,
+      "strategies": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 290,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 300,
+      "strategies": [
+        "B"
+      ]
+    }
+  ],
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
