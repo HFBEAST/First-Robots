@@ -1,0 +1,13 @@
+{
+  "kind": "formal_bounded_grasp_selection",
+  "result": {
+    "path": "research/reports/EXP-20261214-005-bounded-grasp-selection.result.json",
+    "sha256": "sha256:84dedf180a182c35a643172d061aad6503ccb535b2d82bb23ae0ccb692fae1b2"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261214-005-bounded-grasp-selection",
+  "schema_version": "first-robots/experiment-record/v1"
+}

@@ -1,0 +1,127 @@
+{
+  "observations": {
+    "conditions": [
+      {
+        "attempts": [
+          {
+            "blocking_phase": null,
+            "offset_z_m": 0.015,
+            "reason": "all_positional_endpoints_have_witnesses",
+            "status": "ready"
+          }
+        ],
+        "capture_steps": [
+          400
+        ],
+        "checks": {
+          "binding_selected": true,
+          "execution_exact": true,
+          "no_task_during_selection": true,
+          "queries_exact": true,
+          "single_dispatch": true,
+          "ten_arrays_exact": true
+        },
+        "condition_id": "X300",
+        "controller_calls": 1,
+        "feedback": {
+          "completed": true,
+          "controller_invoked": true,
+          "message": "仿真搬运完成。圆柱已完整放入 B 区，夹爪已松开，圆柱由台面支撑。",
+          "mode": "simulation",
+          "motion_started": true,
+          "reason": "pick_place_completed",
+          "status": "completed"
+        },
+        "passed": true,
+        "task_steps": 5800,
+        "text": "把圆柱放到B区"
+      },
+      {
+        "attempts": [
+          {
+            "blocking_phase": "descend",
+            "offset_z_m": 0.015,
+            "reason": "all_exact_horizontal_branches_excluded",
+            "status": "blocked"
+          },
+          {
+            "blocking_phase": null,
+            "offset_z_m": 0.02,
+            "reason": "all_positional_endpoints_have_witnesses",
+            "status": "ready"
+          }
+        ],
+        "capture_steps": [
+          400
+        ],
+        "checks": {
+          "binding_selected": true,
+          "execution_exact": true,
+          "no_task_during_selection": true,
+          "queries_exact": true,
+          "single_dispatch": true,
+          "ten_arrays_exact": true
+        },
+        "condition_id": "X290",
+        "controller_calls": 1,
+        "feedback": {
+          "completed": true,
+          "controller_invoked": true,
+          "message": "仿真搬运完成。圆柱已完整放入 B 区，夹爪已松开，圆柱由台面支撑。",
+          "mode": "simulation",
+          "motion_started": true,
+          "reason": "pick_place_completed",
+          "status": "completed"
+        },
+        "passed": true,
+        "task_steps": 5800,
+        "text": "把圆柱放到B区"
+      },
+      {
+        "attempts": [],
+        "capture_steps": [],
+        "checks": {
+          "no_dispatch": true,
+          "no_task_during_selection": true
+        },
+        "condition_id": "N02",
+        "controller_calls": 0,
+        "passed": true,
+        "reason": "missing_destination",
+        "task_steps": 0,
+        "text": "把圆柱放到"
+      },
+      {
+        "attempts": [],
+        "capture_steps": [],
+        "checks": {
+          "no_dispatch": true,
+          "no_task_during_selection": true
+        },
+        "condition_id": "N07",
+        "controller_calls": 0,
+        "passed": true,
+        "reason": "outside_bounded_grammar",
+        "task_steps": 0,
+        "text": "不要把圆柱放到B区"
+      },
+      {
+        "checks": {
+          "exhausted": true,
+          "other_phase": true,
+          "unresolved": true
+        },
+        "condition_id": "isolated_guards",
+        "passed": true
+      }
+    ],
+    "skipped_condition_ids": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261214-005-bounded-grasp-selection",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
