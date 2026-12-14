@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261214-007-height-pilot-and-stop",
+  "kind": "formal_height_comparison",
+  "plan": "research/experiments/EXP-20261214-007-height-pilot-and-stop.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

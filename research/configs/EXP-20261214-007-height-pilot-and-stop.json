@@ -1,0 +1,40 @@
+{
+  "experiment_id": "EXP-20261214-007-height-pilot-and-stop",
+  "plan": "research/experiments/EXP-20261214-007-height-pilot-and-stop.md",
+  "predecessor": "EXP-20261214-006-height-reference-pairs",
+  "selector": "EXP-20261214-005-bounded-grasp-selection",
+  "instruction": "把圆柱放到B区",
+  "stage": "pilot",
+  "repeat": [
+    "X300-B"
+  ],
+  "pressure_mm": 285,
+  "cases": [
+    {
+      "x_mm": 300,
+      "strategies": [
+        "B"
+      ]
+    },
+    {
+      "x_mm": 295,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 285,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
