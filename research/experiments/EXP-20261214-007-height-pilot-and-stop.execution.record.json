@@ -1,0 +1,13 @@
+{
+  "kind": "formal_height_comparison",
+  "result": {
+    "path": "research/reports/EXP-20261214-007-height-pilot-and-stop.result.json",
+    "sha256": "sha256:2ccea33ba2d6b07c32a01a8cc3977a44202a575c5f5725113bcc1f3bc139bf21"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261214-007-height-pilot-and-stop",
+  "schema_version": "first-robots/experiment-record/v1"
+}
