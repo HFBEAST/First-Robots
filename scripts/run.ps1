@@ -8,7 +8,11 @@ try {
     } else {
         $sourceRoot
     }
-    & py -3 -m first_robots.cli @args
+    if ($env:VIRTUAL_ENV) {
+        & (Join-Path $env:VIRTUAL_ENV 'Scripts/python.exe') -m first_robots.cli @args
+    } else {
+        & py -3 -m first_robots.cli @args
+    }
     exit $LASTEXITCODE
 }
 finally {

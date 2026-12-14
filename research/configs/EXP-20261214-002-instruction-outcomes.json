@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-20261214-002-instruction-outcomes",
+  "plan": "research/experiments/EXP-20261214-002-instruction-outcomes.md",
+  "baseline": "EXP-20261008-008-pick-place-endpoint-preflight",
+  "runtime_configuration": "config/sim_pick_place.json",
+  "observation_configuration": "config/sim_depth_observation.json",
+  "binding_configuration": "config/sim_depth_grasp.json",
+  "grounding_configuration": "config/sim_instruction_grounding.json",
+  "instruction": "把圆柱放到B区",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "predecessor": "EXP-20261008-008-pick-place-endpoint-preflight",
+  "corpus": "research/data/EXP-20261008-005-bounded-language-cases.json"
+}
