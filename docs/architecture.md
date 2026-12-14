@@ -9,11 +9,11 @@ Agent 只能查询证据、提出候选动作和解释结果。研究代码通�
 
 ```text
 known-coordinate baseline / bounded instruction -> registered symbolic intent
-  -> frozen dual-depth estimate -> source-site binding (later: live observation)
-  -> bounded deterministic IK
+  -> one dual-depth snapshot -> source-site binding (later: live observation)
+  -> six-endpoint preflight -> bounded deterministic IK
   -> joint/actuator limits + sampled collision gate
   -> MuJoCo position actuators + per-step state/contact checks
-  -> trajectory + observed terminal state
+  -> trajectory + observed terminal state -> Chinese outcome feedback
 ```
 
 `src/first_robots/simulation.py` 提供独立的运动与回放接口；默认模型位于 `assets/so101`，运行配置位于
@@ -40,6 +40,15 @@ XY 来自深度表面，Z 来自支撑平面与已知半高先验；缺失双源
 未知、缺失或歧义目标不生成意图；独立校验器拒绝版本错误、未注册 ID 及坐标/安全覆盖等额外字段。
 `visual_grasping.simulate_instruction_pick_place` 只允许当前圆柱→B 技能，再走原感知/控制门禁。
 这不是 LLM 或通用语言理解；`ground` CLI 只预览，不执行。实时模型/多 Agent 尚未接入。
+
+`visual_grasping.simulate_scene_instruction` 使用同一派发函数，传入延迟采集函数。
+只有意图和技能匹配后，`capture_scene_depth` 才创建独立虚拟场景，静置并复核支撑和禁用接触，
+在相同关节姿态下渲染空场和当前场景。原接口仍可直接传入冻结快照。版本或观测失败在控制前
+返回错误详情。搬运报告的 `motion_started` 只反映任务控制器中的物理推进，不含观测准备。
+
+`feedback.instruction_feedback` 根据原因码、阶段和终态检查生成中文反馈，不发起动作。
+观测失败、预检受阻、模型无法判断、执行失败及需要澄清分别呈现。报告成功须有控制调用、
+运动、完成、B 区容纳和释放支撑证据。默认入口只运行原抓法，研究中的第二候选未接入产品。
 
 `reachability.analyze_horizontal_side_pose` 是独立的水平侧抓终点查询：从支持的 SO-101 模型提取
 连杆/轴/工具偏移，枚举水平姿态几何分支，再用 FK 和原数值判据复核。返回可达、精确水平终点
@@ -84,7 +93,7 @@ instruction
 
 ## 对外入口
 
-- `scripts/run.ps1`：薄运行入口；暴露状态、虚拟 reach/pick-place 和 ground 预览，调用源码公开接口。
+- `scripts/run.ps1`：薄运行入口，提供状态、虚拟 reach/pick-place、ground 预览和 instruct 指令仿真。
 - `scripts/governance.ps1`：薄治理入口，转发到安装的 Experiment-Management CLI。
 - `src/first_robots/cli.py`：当前最小产品入口；后续不得承担可复用业务逻辑。
 

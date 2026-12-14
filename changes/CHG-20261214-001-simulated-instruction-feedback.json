@@ -1,0 +1,145 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261214-001-simulated-instruction-feedback",
+  "title": "Run a simulated Chinese instruction and explain the observed outcome",
+  "started_at": "2026-12-14T11:55:53.480121Z",
+  "ended_at": "2026-12-14T11:55:55.573648Z",
+  "timestamp_scope": "Formal verification of current default interface in EXP-20261214-002",
+  "code": {
+    "commit": "25e3e0247b533de622fb06cd3c1b2cec165df2cb",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached verification checkout before EXP-20261214-002"
+  },
+  "scope": {
+    "summary": "Add instruct CLI, lazy synthetic paired-depth observation, reason codes and Chinese feedback for a bounded skill. Preserve ground preview, direct frozen observation calls and all controller gates. PowerShell uses the activated venv when available. The candidate chooser stays in research.",
+    "paths": [
+      "scripts/run.ps1",
+      "src/first_robots/cli.py",
+      "src/first_robots/feedback.py",
+      "src/first_robots/visual_grasping.py",
+      "tests/test_status.py",
+      "tests/test_instruction_feedback.py",
+      "research/experiments/run_instruction_outcomes.py",
+      "research/configs/EXP-20261214-002-instruction-outcomes.json",
+      "research/experiments/EXP-20261214-002-instruction-outcomes.md",
+      "research/experiments/EXP-20261214-002-instruction-outcomes.record.json",
+      "README.md",
+      "docs/architecture.md",
+      "docs/overview.md",
+      "docs/status.md",
+      "research/README.md",
+      "research/reports/20261214-instruction-and-grasp-selection.md"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "default-environment-baseline",
+      "command": [
+        "py",
+        "-3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "status": "skipped",
+      "detail": "Before changes the default Python 3.14 environment ran six cases and skipped 34 for absent simulation dependencies. Excluded from behavioral acceptance."
+    },
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "Original simulation interpreter Python 3.12.11, MuJoCo 3.12.0, NumPy 2.5.2. Original 40 cases passed. All 47 passed after integration in the project and clean verification checkout. No failures or skips."
+    },
+    {
+      "kind": "product-only",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "47 passed without skips in a temporary copy containing only src, config, scripts, assets and tests. No research state transition or removal."
+    },
+    {
+      "kind": "powershell-entrypoint",
+      "command": [
+        "./scripts/run.ps1",
+        "instruct",
+        "--instruction",
+        "把圆柱放到B区"
+      ],
+      "status": "passed",
+      "detail": "A separate PowerShell check without PYTHONIOENCODING exposed garbled Chinese in captured output. Entrypoint-only fix 556d13079b42a0cda4b14ecfbaf4f7e514b16dca enables UTF-8. Retested without the override. Default ground preview and activated simulation completion both produced readable Chinese with exit 0. Missing destination and negation yielded distinct Chinese feedback and exit 2. No change to the Python task or formal run inputs."
+    },
+    {
+      "kind": "formal-instruction",
+      "command": [
+        "python",
+        "research/experiments/run_instruction_outcomes.py",
+        "--config",
+        "research/configs/EXP-20261214-002-instruction-outcomes.json"
+      ],
+      "status": "passed",
+      "detail": "Two fresh snapshot controls matched prior inputs, reports and nominal trace. X290 blocked with zero task steps. Nine clarifications and five rejections never captured observations or called control."
+    },
+    {
+      "kind": "run-manifests",
+      "command": [
+        "python",
+        "-m",
+        "experiment_management",
+        "validate",
+        "research/runs/EXP-20261214-002-instruction-outcomes.json"
+      ],
+      "status": "passed",
+      "detail": "All five linked manifests validated. Each deterministic null seed warning is explicit in its plan. Only 002 establishes the default interface. 001 and 003-005 are research evidence, no new default control policy."
+    },
+    {
+      "kind": "execution-pairs",
+      "command": [
+        "python",
+        "-m",
+        "experiment_management",
+        "validate-pair",
+        ".",
+        "research/experiments/EXP-20261214-002-instruction-outcomes.execution.record.json"
+      ],
+      "status": "passed",
+      "detail": "Validated all five linked execution records against the corresponding results. No skipped formal cases."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Revert the CLI, capture and feedback integration, tests and entrypoint docs together. Preserve original controller and evidence. The command controls only virtual tasks. Repeated commands create new independent scenes."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261214-001-x290-grasp-height-geometry",
+      "EXP-20261214-002-instruction-outcomes",
+      "EXP-20261214-003-x290-height-contact",
+      "EXP-20261214-004-x290-height-repeat",
+      "EXP-20261214-005-bounded-grasp-selection"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Single virtual cylinder, fixed region and grammar. No hardware or threshold adoption.",
+      "The two-height choice is a comparison in research only. New positions and multi-turn dialogue remain unverified."
+    ]
+  }
+}

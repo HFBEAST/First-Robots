@@ -1,6 +1,7 @@
 # First-Robots
 
-面向多机器人共享记忆、能力约束、主动探索与多 Agent 协同的开发优先项目。
+当前研究单台 SO-101 如何根据中文指令、双路深度和运动约束选择搬运动作，或解释为何不能执行。
+先在单臂仿真中验证，再考虑真实设备与多机器人协作。
 
 首次进入项目时依次阅读：
 
@@ -15,10 +16,20 @@
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run.ps1 status
 ```
 
+激活装有 `requirements-simulation.txt` 依赖的 Python 虚拟环境后，可试用中文仿真入口。
+
+```powershell
+./scripts/run.ps1 instruct --instruction "把圆柱放到B区"
+./scripts/run.ps1 instruct --instruction "把圆柱放到"
+```
+
+第一条尝试搬运并复核结果，第二条询问目的地。默认入口只用固定抓法。
+[抓法选择与回放](research/reports/20261214-instruction-and-grasp-selection.md)记录研究中的两候选对照。
+
 执行产品验证：
 
 ```powershell
-py -3 -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 ```
 
 研究是 `research/` 中可整体拆卸的证据旁车。产品源码、运行配置、脚本和测试不得读取它。
