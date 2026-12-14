@@ -1,0 +1,47 @@
+{
+  "observations": {
+    "checks": {
+      "all_ten_arrays": true,
+      "feedback": true,
+      "task_report": true
+    },
+    "distance_to_b_mm": 14.949573248940938,
+    "feedback": {
+      "completed": true,
+      "controller_invoked": true,
+      "message": "仿真搬运完成。圆柱已完整放入 B 区，夹爪已松开，圆柱由台面支撑。",
+      "mode": "simulation",
+      "motion_started": true,
+      "reason": "pick_place_completed",
+      "status": "completed"
+    },
+    "lift_bottom_mm": 83.41330475648726,
+    "minimum_wrist_rad": -1.6552122799548006,
+    "peak_jaw_forces_n": [
+      50.663962034119635,
+      54.736413687793544
+    ],
+    "rendered_frames": 118,
+    "simulated_s": 28.999999999998515,
+    "states": 5810,
+    "trace_arrays_equal": {
+      "ctrl": true,
+      "cylinder_center_m": true,
+      "fixed_jaw_force_n": true,
+      "floor_support_force_n": true,
+      "moving_jaw_force_n": true,
+      "phase": true,
+      "qpos": true,
+      "qvel": true,
+      "site_world_m": true,
+      "time_s": true
+    }
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261214-004-x290-height-repeat",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
