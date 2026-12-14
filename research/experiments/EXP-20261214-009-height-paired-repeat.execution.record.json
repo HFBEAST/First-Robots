@@ -1,0 +1,13 @@
+{
+  "kind": "formal_height_comparison",
+  "result": {
+    "path": "research/reports/EXP-20261214-009-height-paired-repeat.result.json",
+    "sha256": "sha256:e5cf33590c826c69ab483bcfa73e37c3b26325a00023d126cbb45d2bfac60f05"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261214-009-height-paired-repeat",
+  "schema_version": "first-robots/experiment-record/v1"
+}
