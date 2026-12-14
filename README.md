@@ -29,6 +29,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run.ps1 status
 
 第一条尝试搬运并复核结果，第二条询问目的地。默认入口只用固定抓法。
 [抓法选择与回放](research/reports/20261214-instruction-and-grasp-selection.md)记录研究中的两候选对照。
+[固定高度与自主选择的配对实验](research/reports/20261214-height-comparison.md)给出 12 个新位置的实测、停止案例与计算代价。
 
 执行产品验证：
 

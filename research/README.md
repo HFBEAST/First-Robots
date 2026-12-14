@@ -8,8 +8,9 @@
 
 ## 近期研究安排
 
-[转职研究计划](../docs/roadmap.md)安排接下来三个月的优先级。首项是[固定高度与抓法选择对照草案](experiments/grasp-selection-comparison.plan.md)，
-尚未进入正式运行。延后的课题和资料保留在原处，另见[恢复条件](../docs/backlog.md)。
+[转职研究计划](../docs/roadmap.md)安排接下来三个月的优先级。[固定高度与抓法选择原方案](experiments/grasp-selection-comparison.plan.md)
+已完成 006–009 的[仿真对照、数据表与新进程复现](reports/20261214-height-comparison.md)。
+延后的课题和资料保留在原处，另见[恢复条件](../docs/backlog.md)。
 每次复盘将可复用的选择依据、计算、反例和资料链接整理到[技术知识库](../docs/技术知识库/README.md)。
 
 ## 已有研究顺序与证据
