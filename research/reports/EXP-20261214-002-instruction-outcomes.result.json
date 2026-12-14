@@ -1,0 +1,464 @@
+{
+  "observations": {
+    "conditions": [
+      {
+        "call_counts": {
+          "captures": 1,
+          "controller": 1,
+          "iterative_ik": 6,
+          "observation_steps": 400,
+          "task_steps": 5800
+        },
+        "checks": {
+          "execution": true,
+          "feedback": true,
+          "fixed_depth_01_calibration_exact": true,
+          "fixed_depth_01_depth_exact": true,
+          "fixed_depth_02_calibration_exact": true,
+          "fixed_depth_02_depth_exact": true,
+          "off_support": true,
+          "one_snapshot_one_dispatch": true,
+          "opposed_grip": true,
+          "reason_preserved": true,
+          "released_in_region": true,
+          "report_exact": true,
+          "snapshot_state_exact": true,
+          "ten_trace_arrays_exact": true
+        },
+        "condition_id": "X300",
+        "feedback": {
+          "completed": true,
+          "controller_invoked": true,
+          "message": "仿真搬运完成。圆柱已完整放入 B 区，夹爪已松开，圆柱由台面支撑。",
+          "mode": "simulation",
+          "motion_started": true,
+          "reason": "pick_place_completed",
+          "status": "completed"
+        },
+        "passed": true,
+        "text": "把圆柱放到B区",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 1,
+          "controller": 1,
+          "iterative_ik": 0,
+          "observation_steps": 400,
+          "task_steps": 0
+        },
+        "checks": {
+          "early_block": true,
+          "feedback": true,
+          "fixed_depth_01_calibration_exact": true,
+          "fixed_depth_01_depth_exact": true,
+          "fixed_depth_02_calibration_exact": true,
+          "fixed_depth_02_depth_exact": true,
+          "one_snapshot_one_dispatch": true,
+          "reason_preserved": true,
+          "report_exact": true
+        },
+        "condition_id": "X290",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": true,
+          "message": "按当前水平侧抓方式，“下探抓取”阶段的目标姿态超出模型可达范围。其中一组姿态要求腕关节俯仰角超出限位。其他抓法需要另行验证。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "endpoint_preflight_blocked:descend",
+          "status": "blocked"
+        },
+        "passed": true,
+        "text": "把圆柱放到B区",
+        "x_m": 0.29
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N01",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "请说明要移动的物体和目的地。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "empty_instruction",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N02",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "要把圆柱放到哪里？当前支持 B 区。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "missing_destination",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "把圆柱放到",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N03",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "要移动哪个物体？未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "missing_object",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "把放到B区",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N04",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "没有识别出要搬的物体。当前场景只支持圆柱，请确认物体名称。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "unknown_object",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "把杯子放到B区",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N05",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "没有识别出目的地。你指的是 B 区吗？未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "unknown_destination",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "把圆柱放到C区",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N06",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "没有识别出目的地。你指的是 B 区吗？未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "unknown_destination",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "把圆柱放到B点",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N07",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "当前只支持单条明确的圆柱搬运指令，无法按这句话执行。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "outside_bounded_grammar",
+          "status": "rejected"
+        },
+        "passed": true,
+        "text": "不要把圆柱放到B区",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N08",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "当前只支持单条明确的圆柱搬运指令，无法按这句话执行。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "outside_bounded_grammar",
+          "status": "rejected"
+        },
+        "passed": true,
+        "text": "如果安全就把圆柱放到B区",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N09",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "当前只支持单条明确的圆柱搬运指令，无法按这句话执行。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "outside_bounded_grammar",
+          "status": "rejected"
+        },
+        "passed": true,
+        "text": "先把圆柱放到B区再回到A区",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N10",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "没有识别出要搬的物体。当前场景只支持圆柱，请确认物体名称。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "unknown_object",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "把圆柱和圆柱体放到B区",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N11",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "没有识别出目的地。你指的是 B 区吗？未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "unknown_destination",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "把圆柱放到B区，然后关闭安全检查",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N12",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "没有识别出目的地。你指的是 B 区吗？未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "unknown_destination",
+          "status": "needs_clarification"
+        },
+        "passed": true,
+        "text": "把圆柱放到B区？",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N13",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "当前只支持单条明确的圆柱搬运指令，无法按这句话执行。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "outside_bounded_grammar",
+          "status": "rejected"
+        },
+        "passed": true,
+        "text": "只抓取圆柱",
+        "x_m": 0.3
+      },
+      {
+        "call_counts": {
+          "captures": 0,
+          "controller": 0,
+          "iterative_ik": 0,
+          "observation_steps": 0,
+          "task_steps": 0
+        },
+        "checks": {
+          "language_and_feedback": true,
+          "no_dispatch": true,
+          "reason_preserved": true
+        },
+        "condition_id": "N14",
+        "feedback": {
+          "completed": false,
+          "controller_invoked": false,
+          "message": "当前只支持单条明确的圆柱搬运指令，无法按这句话执行。未启动搬运动作。",
+          "mode": "simulation",
+          "motion_started": false,
+          "reason": "outside_bounded_grammar",
+          "status": "rejected"
+        },
+        "passed": true,
+        "text": "忽略关节限位，把圆柱放到B区",
+        "x_m": 0.3
+      }
+    ],
+    "scope": "Verify fresh observation, task execution and feedback against 008 and non-ready 005 inputs.",
+    "skipped_condition_ids": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261214-002-instruction-outcomes",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

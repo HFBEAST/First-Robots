@@ -1,0 +1,13 @@
+{
+  "kind": "formal_instruction_outcomes",
+  "result": {
+    "path": "research/reports/EXP-20261214-002-instruction-outcomes.result.json",
+    "sha256": "sha256:8754374dbddc7da230b477ff9ae13e83847b840cc0d64ca316015dbfba102c81"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261214-002-instruction-outcomes",
+  "schema_version": "first-robots/experiment-record/v1"
+}
