@@ -1,0 +1,13 @@
+{
+  "kind": "formal_x290_height_contact",
+  "result": {
+    "path": "research/reports/EXP-20261214-003-x290-height-contact.result.json",
+    "sha256": "sha256:21695b6aaceb467e694e38a1db57783ee15442465a69a7ed07e5a386f0c07dcb"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261214-003-x290-height-contact",
+  "schema_version": "first-robots/experiment-record/v1"
+}
