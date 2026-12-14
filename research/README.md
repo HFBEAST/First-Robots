@@ -6,7 +6,13 @@
 首先看 [当前状态](../docs/status.md)。旧实验按问题查 [方法处置与旧证据导航](reports/method-disposition.md)，
 不要求逐条复盘或重跑。已删除内容的哈希和 Git 恢复点位于 `retirements/`；旧 manifest 不被改写。
 
-## 当前任务主线
+## 近期研究安排
+
+[转职研究计划](../docs/roadmap.md)安排接下来三个月的优先级。首项是[固定高度与抓法选择对照草案](experiments/grasp-selection-comparison.plan.md)，
+尚未进入正式运行。延后的课题和资料保留在原处，另见[恢复条件](../docs/backlog.md)。
+每次复盘将可复用的选择依据、计算、反例和资料链接整理到[技术知识库](../docs/技术知识库/README.md)。
+
+## 已有研究顺序与证据
 
 1. 固定目标的 SO-101 执行器运动；
 2. 已知位置圆柱的接触抓取、A→B 搬运、释放和终态复核；
