@@ -1,0 +1,110 @@
+{
+  "experiment_id": "EXP-20261214-008-height-paired-evaluation",
+  "plan": "research/experiments/EXP-20261214-008-height-paired-evaluation.md",
+  "predecessor": "EXP-20261214-007-height-pilot-and-stop",
+  "selector": "EXP-20261214-005-bounded-grasp-selection",
+  "instruction": "把圆柱放到B区",
+  "stage": "evaluation",
+  "cases": [
+    {
+      "x_mm": 289,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 291,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 292,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 293,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 294,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 296,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 298,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 302,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 305,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 315,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 325,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "x_mm": 335,
+      "strategies": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
