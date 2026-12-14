@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP-20261214-005-bounded-grasp-selection",
+  "plan": "research/experiments/EXP-20261214-005-bounded-grasp-selection.md",
+  "predecessor": "EXP-20261214-004-x290-height-repeat",
+  "contact": "EXP-20261214-003-x290-height-contact",
+  "control": "EXP-20261214-002-instruction-outcomes",
+  "baseline": "EXP-20261008-008-pick-place-endpoint-preflight",
+  "control_trace": "research/artifacts/EXP-20261008-008-pick-place-endpoint-preflight/X300-trajectory.npz",
+  "contact_trace": "research/artifacts/EXP-20261214-003-x290-height-contact/X290-Z75-trajectory.npz",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
