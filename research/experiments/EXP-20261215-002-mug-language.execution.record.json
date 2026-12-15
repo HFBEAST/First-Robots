@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_language",
+  "result": {
+    "path": "research/reports/EXP-20261215-002-mug-language.result.json",
+    "sha256": "sha256:b818544ff4b2855a3cb79b64b680b94f28b2b0641c23ae23118329031dcb1a14"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-002-mug-language",
+  "schema_version": "first-robots/experiment-record/v1"
+}
