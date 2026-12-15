@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_tray_astra",
+  "result": {
+    "path": "research/reports/EXP-20261215-023-mug-tray-astra.result.json",
+    "sha256": "sha256:868e5dde8d4fa303e62f8998696e98228ecceb6690f077428b4844aa2a7903e6"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-023-mug-tray-astra",
+  "schema_version": "first-robots/experiment-record/v1"
+}
