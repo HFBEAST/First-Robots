@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T03:20+09:00",
+  "updated_at": "2026-12-16T03:24+09:00",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
@@ -40,7 +40,7 @@
     "EXP-20261215-032-mug-heading-grasp-map"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "第三轮队列：R2（032）报告已复核提交 → R9 3.3° 诊断报告已写（research/reports/20261216-mug-turn-diagnosis.md），待复核后提交 → R7 讲稿同步 → R8 Astra（剩余 23 次）→ R6。08:00 后写夜间总结。",
+  "next": "第三轮队列：R2、R9 已完成并提交 → R7 讲稿同步（029、030、032、R9 已验证结论进日语讲稿与演示索引，子代理复核）→ R8 Astra（剩余 23 次）→ R6。08:00 后写夜间总结。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -265,6 +265,13 @@
       "source": "research/reports/EXP-20261215-032-mug-heading-grasp-map.result.json",
       "confidence": "deterministic_noise_free_sim_24_headings_research_side",
       "fact": "032 研究侧朝向—抓法图（空托盘、杯心 0.355,0）：24 个朝向中 11 个有可行抓法（夹杯身 0–60°、300–345°；夹杯把 180°、195°），预演通过的 11 个组合按真实姿态执行全部成功；75–165°、210–285° 两种抓法预演均未通过（本次托盘选侧规则下：30–150° 托盘在 −Y，其余 +Y；未做同朝向换侧对照）。默认路径 0/90/180 对照一致。产品会话未改。"
+    },
+    {
+      "time": "2026-12-16",
+      "version": 1,
+      "source": "research/reports/20261216-mug-turn-diagnosis.json",
+      "confidence": "read_only_replay_single_scenario",
+      "fact": "030 shift 组多出的约 3.3° 不是夹爪多转（夹爪 13.85° 对 IK 13.82°），而是杯子在夹爪中转动 3.25°（018 旧臂同为 3.24°），主要在提起阶段；抓取时夹爪与杯把轴错开约 6°。只读回放，非正式运行。"
     }
   ],
   "report": "research/reports/20261215-mug-heading-grasp-map.md",
@@ -553,6 +560,20 @@
         ],
         "open": "R9 报告复核中；R7、R8、R6 未开始。",
         "review": "独立只读子代理核对：全部总数、逐角原因、误差、余量、默认路径对照、提交与时间与 JSON 一致；图只读 JSON。必须修改：表中“碰撞/穿透”与 sampled/actual 标签不一致（135/150 实为实际穿透，270/285 实为采样碰撞）；解读把托盘选侧与朝向混为一谈。建议：杯心误差写 0.254 mm、90° 演示为未经产品会话验证的推断且需托盘在 −Y、“系统”改为研究侧协议、注明 180° 已见、每种抓法只试一个落点候选、030 对比限定夹杯把、H1 注明不采纳阈值。均已修正。图脚本把托盘侧文字写死（与 JSON 一致），未改动。"
+      },
+      {
+        "local_time": "2026-12-16T03:24+09:00",
+        "item": "R9 030 shift 组 3.3° 诊断",
+        "status": "done",
+        "done": "只读回放 030 新臂 5 条与 018 旧臂 4 条已保存轨迹（只 mj_forward，不步进、不新跑、不冻结 ID）。所有组夹爪转角与 IK 预期差 ≤0.03°；shift 组杯子相对夹爪转 3.25°（旧臂 3.24°），提起 2.97°、搬运 0.72°、下放回 0.44°；其余组 ≤0.19°。030 报告补注链接。",
+        "evidence": [
+          "research/reports/20261216-mug-turn-diagnosis.md",
+          "research/reports/20261216-mug-turn-diagnosis.json",
+          "research/protocols/mug_turn_diagnosis.py"
+        ],
+        "open": "错位角与转动量关系、改进补偿（用实测杯子朝向修正）均未验证，需新 ID；不改默认。",
+        "adjustment": "R9 按所有者原文“只读已有轨迹做诊断，不新跑”执行，不作为正式运行登记；先于 R7 完成，使讲稿能引用其结论。",
+        "review": "独立只读子代理复算脚本，cases/inputs 与提交文件完全相同，并逐帧核对回放 gripperframe 位置与保存的 site_world_m 一致。必须修改：gold 相对角范围写错（应为 179.0–179.5°）。建议：注明 360° 取模比较、刚性残差贡献给出约 3.8 mm 并标为推断、倾斜注明新臂/全组范围、补合爪前已有相对转动、“与补偿无关”标为推断。均已修正。"
       }
     ],
     "pending_decisions": [

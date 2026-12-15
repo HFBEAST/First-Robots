@@ -1,0 +1,790 @@
+{
+ "purpose": "R9 read-only replay of saved 030/018 traces with mj_forward; no mj_step, no new run.",
+ "method": "gripper heading = atan2 of gripperframe x axis (same axis as side-pose IK); mug yaw from free-joint quaternion; turn = last 'lower' sample minus last 'close' sample; slip = change of (mug yaw - gripper heading).",
+ "model": "assets/so101/scene.xml",
+ "inputs": {
+  "research/reports/EXP-20261215-030-mug-zone-compensation.result.json": "9adeda6b581dadf59acfbb63af463199a0c1ee0362387457ce5514ed8e1fb1a3",
+  "research/artifacts/EXP-20261215-030-mug-zone-compensation/gold.npz": "8e73d3846358890539fe8c4b8632583e5584e92bf2b6c3e27274b0b08d796963",
+  "research/artifacts/EXP-20261215-030-mug-zone-compensation/handle.npz": "daa1dc4d212cc1686e00994790746ed44923b1c35ee595628e490b540b47627e",
+  "research/artifacts/EXP-20261215-030-mug-zone-compensation/shift.npz": "68e99f7dc65e91525a2c4b0701701ad19191efbd45f13099c54a0d29aca6f0ec",
+  "research/artifacts/EXP-20261215-030-mug-zone-compensation/reverse.npz": "d04c3d033c75cbb69d91d06730eaf4c6b2a41ed4eda0d5445f9028851a8c7c4f",
+  "research/artifacts/EXP-20261215-030-mug-zone-compensation/yi_body.npz": "b9fb451fe1811f802d0e83ee677ab62a4d1921d99ca867e4f3e3a8b28e5ae8ee",
+  "research/artifacts/EXP-20261215-018-mug-joint/gold.npz": "1d3bc9e4410e3e9f2ff1b781572eb04854139eb4a697612e39ea03a0e56b2ae6",
+  "research/artifacts/EXP-20261215-018-mug-joint/handle.npz": "d052db261c350377de0704d0b944a447640500ddf27a7aad472ef9d5a5b2852e",
+  "research/artifacts/EXP-20261215-018-mug-joint/shift.npz": "77b185d693f09be874af41903dedcbc87c1418e907e751a6057a2e6c794a38b5",
+  "research/artifacts/EXP-20261215-018-mug-joint/reverse.npz": "e3db3949bcf53210fd36d3410cc7087aadd6096f54127c3536ade1dbfbacfc2c"
+ },
+ "cases": {
+  "030_new/gold": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 1.409888493100326,
+   "gripper_heading_lower_deg": 18.920616432907348,
+   "gripper_turn_deg": 17.510727939807026,
+   "mug_turn_deg": 17.320174330889444,
+   "slip_in_grip_deg": -0.19055360891758255,
+   "max_abs_tilt_close_to_lower_deg": 1.039382055746518,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": 179.99999999997087,
+     "end_relative_deg": 179.9999999999751,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 1.4165072209569047,
+     "end_mug_yaw_deg": 179.99999997173182,
+     "end_relative_deg": 178.5834927507749,
+     "max_abs_tilt_deg": 0.16250677587839427
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 1.4166610125448156,
+     "end_mug_yaw_deg": -178.9302825739742,
+     "end_relative_deg": 179.65305641348095,
+     "max_abs_tilt_deg": 0.10556480807674558
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 1.409888493100326,
+     "end_mug_yaw_deg": -179.3884722424514,
+     "end_relative_deg": 179.20163926444826,
+     "max_abs_tilt_deg": 0.07476676234822721
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 1.4165073943020912,
+     "end_mug_yaw_deg": -179.29224584160707,
+     "end_relative_deg": 179.29124676409083,
+     "max_abs_tilt_deg": 0.1237865212366366
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": 18.901146406193764,
+     "end_mug_yaw_deg": -161.57247954121024,
+     "end_relative_deg": 179.526374052596,
+     "max_abs_tilt_deg": 0.16752336806079224
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": 18.920616432907348,
+     "end_mug_yaw_deg": -162.06829791156196,
+     "end_relative_deg": 179.01108565553068,
+     "max_abs_tilt_deg": 1.039382055746518
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": 18.920616432871086,
+     "end_mug_yaw_deg": -158.06838043429792,
+     "end_relative_deg": -176.98899686716902,
+     "max_abs_tilt_deg": 0.12188725953076168
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": 18.90115111319295,
+     "end_mug_yaw_deg": -158.06838039701339,
+     "end_relative_deg": -176.96953151020634,
+     "max_abs_tilt_deg": 0.050404914410476905
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": 18.90115111318989,
+     "end_mug_yaw_deg": -158.06838037025474,
+     "end_relative_deg": -176.96953148344463,
+     "max_abs_tilt_deg": 0.1125733804906995
+    }
+   ],
+   "reported_mug_turn_deg": 17.320174330889433,
+   "reported_rigid_mm": 1.0192584846736452,
+   "ik_expected_turn_deg": 17.48610376734943,
+   "ik_grasp_heading_deg": 1.416507269051314,
+   "ik_place_heading_deg": 18.902611036400746
+  },
+  "030_new/handle": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 1.409888493100326,
+   "gripper_heading_lower_deg": -16.182150076618985,
+   "gripper_turn_deg": -17.592038569719307,
+   "mug_turn_deg": -17.77840397870159,
+   "slip_in_grip_deg": -0.1863654089822262,
+   "max_abs_tilt_close_to_lower_deg": 1.039714299148972,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": 179.99999999997087,
+     "end_relative_deg": 179.9999999999751,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 1.4165072209569047,
+     "end_mug_yaw_deg": 179.99999997173182,
+     "end_relative_deg": 178.5834927507749,
+     "max_abs_tilt_deg": 0.16250677587839427
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 1.4166610125448156,
+     "end_mug_yaw_deg": -178.9302825739742,
+     "end_relative_deg": 179.65305641348095,
+     "max_abs_tilt_deg": 0.10556480807674558
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 1.409888493100326,
+     "end_mug_yaw_deg": -179.3884722424514,
+     "end_relative_deg": 179.20163926444826,
+     "max_abs_tilt_deg": 0.07476676234822721
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 1.4165073943020912,
+     "end_mug_yaw_deg": -179.29224584160707,
+     "end_relative_deg": 179.29124676409083,
+     "max_abs_tilt_deg": 0.1237865212366366
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": -16.201639527574557,
+     "end_mug_yaw_deg": 163.33820369114187,
+     "end_relative_deg": 179.53984321871644,
+     "max_abs_tilt_deg": 0.16752331968530093
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": -16.182150076618985,
+     "end_mug_yaw_deg": 162.83312377884704,
+     "end_relative_deg": 179.01527385546603,
+     "max_abs_tilt_deg": 1.039714299148972
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": -16.182150076655226,
+     "end_mug_yaw_deg": 166.8327982674251,
+     "end_relative_deg": -176.98505165591968,
+     "max_abs_tilt_deg": 0.12196497350124026
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": -16.2016334131711,
+     "end_mug_yaw_deg": 166.83279830506885,
+     "end_relative_deg": -176.96556828176006,
+     "max_abs_tilt_deg": 0.05040483202500942
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": -16.20163341317412,
+     "end_mug_yaw_deg": 166.8327983318177,
+     "end_relative_deg": -176.96556825500818,
+     "max_abs_tilt_deg": 0.1125732573095604
+    }
+   ],
+   "reported_mug_turn_deg": 342.2215960212984,
+   "reported_rigid_mm": 1.0276636545586333,
+   "ik_expected_turn_deg": -17.619583310623096,
+   "ik_grasp_heading_deg": 1.416507269051314,
+   "ik_place_heading_deg": -16.20307604157178
+  },
+  "030_new/shift": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 6.001365308106672,
+   "gripper_heading_lower_deg": 19.85294597987914,
+   "gripper_turn_deg": 13.851580671772467,
+   "mug_turn_deg": 17.09814224878221,
+   "slip_in_grip_deg": 3.246561577009743,
+   "max_abs_tilt_close_to_lower_deg": 1.0943498801892113,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": -179.99999999998434,
+     "end_relative_deg": -179.99999999998013,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 6.011942378972335,
+     "end_mug_yaw_deg": -179.99999997417356,
+     "end_relative_deg": 173.98805764685414,
+     "max_abs_tilt_deg": 0.1625099663379483
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 6.0122645807360575,
+     "end_mug_yaw_deg": -178.81524531106402,
+     "end_relative_deg": 175.1724901081999,
+     "max_abs_tilt_deg": 0.10567804737421009
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 6.001365308106672,
+     "end_mug_yaw_deg": -178.2583104537808,
+     "end_relative_deg": 175.74032423811252,
+     "max_abs_tilt_deg": 0.07459996586701499
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 6.01194268866899,
+     "end_mug_yaw_deg": -175.273479843398,
+     "end_relative_deg": 178.714577467933,
+     "max_abs_tilt_deg": 0.12206827341323052
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": 19.83335463313954,
+     "end_mug_yaw_deg": -160.7359538708748,
+     "end_relative_deg": 179.43069149598568,
+     "max_abs_tilt_deg": 0.1677129123084142
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": 19.85294597987914,
+     "end_mug_yaw_deg": -161.1601682049986,
+     "end_relative_deg": 178.98688581512226,
+     "max_abs_tilt_deg": 1.0943498801892113
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": 19.85294597984308,
+     "end_mug_yaw_deg": -157.6754224471231,
+     "end_relative_deg": -177.52836842696618,
+     "max_abs_tilt_deg": 0.12325294756385298
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": 19.83338602349719,
+     "end_mug_yaw_deg": -157.6754224083555,
+     "end_relative_deg": -177.50880843185269,
+     "max_abs_tilt_deg": 0.05038707778742799
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": 19.833386023494064,
+     "end_mug_yaw_deg": -157.67542238175818,
+     "end_relative_deg": -177.50880840525224,
+     "max_abs_tilt_deg": 0.11245185040699052
+    }
+   ],
+   "reported_mug_turn_deg": 17.09814224878221,
+   "reported_rigid_mm": 6.3691289310534085,
+   "ik_expected_turn_deg": 13.822577259866677,
+   "ik_grasp_heading_deg": 6.011942421676184,
+   "ik_place_heading_deg": 19.83451968154286
+  },
+  "030_new/reverse": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 4.906655296128989,
+   "gripper_heading_lower_deg": 22.239569462707482,
+   "gripper_turn_deg": 17.33291416657849,
+   "mug_turn_deg": 17.368478434519375,
+   "slip_in_grip_deg": 0.03556426794088452,
+   "max_abs_tilt_close_to_lower_deg": 0.20588350254388946,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": 3.775452432354539e-11,
+     "end_relative_deg": 4.1950443119276315e-11,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 4.911014888639058,
+     "end_mug_yaw_deg": 2.8670811668063186e-08,
+     "end_relative_deg": -4.9110148599682475,
+     "max_abs_tilt_deg": 0.16361832376614885
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 4.9142231125311815,
+     "end_mug_yaw_deg": 0.36537160308021027,
+     "end_relative_deg": -4.548851509450969,
+     "max_abs_tilt_deg": 0.19929364997507845
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 4.906655296128989,
+     "end_mug_yaw_deg": 1.6398689782120506,
+     "end_relative_deg": -3.2667863179169387,
+     "max_abs_tilt_deg": 0.11328392935360168
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 4.911013171046664,
+     "end_mug_yaw_deg": 3.7259488977865662,
+     "end_relative_deg": -1.1850642732601102,
+     "max_abs_tilt_deg": 0.1816738719237651
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": 22.239014481707294,
+     "end_mug_yaw_deg": 19.304550821750983,
+     "end_relative_deg": -2.9344636599563216,
+     "max_abs_tilt_deg": 0.19595618721701105
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": 22.239569462707482,
+     "end_mug_yaw_deg": 19.008347412731414,
+     "end_relative_deg": -3.2312220499760542,
+     "max_abs_tilt_deg": 0.20588350254388946
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": 22.24157320314261,
+     "end_mug_yaw_deg": 20.02351122350005,
+     "end_relative_deg": -2.218061979642556,
+     "max_abs_tilt_deg": 0.08610248372328046
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": 22.23901600596976,
+     "end_mug_yaw_deg": 20.79554386732275,
+     "end_relative_deg": -1.443472138646996,
+     "max_abs_tilt_deg": 0.0811390469656193
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": 22.23901600596903,
+     "end_mug_yaw_deg": 20.795543838945285,
+     "end_relative_deg": -1.4434721670237423,
+     "max_abs_tilt_deg": 0.14796149382594526
+    }
+   ],
+   "reported_mug_turn_deg": 17.368478434519368,
+   "reported_rigid_mm": 0.576380281462239,
+   "ik_expected_turn_deg": 17.327998937104265,
+   "ik_grasp_heading_deg": 4.91101288005985,
+   "ik_place_heading_deg": 22.239011817164116
+  },
+  "030_new/yi_body": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 4.906655296128989,
+   "gripper_heading_lower_deg": -12.863789346024676,
+   "gripper_turn_deg": -17.770444642153677,
+   "mug_turn_deg": -17.734868034377513,
+   "slip_in_grip_deg": 0.035576607776135916,
+   "max_abs_tilt_close_to_lower_deg": 0.20586172016168777,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": 3.775452432354539e-11,
+     "end_relative_deg": 4.1950443119276315e-11,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 4.911014888639058,
+     "end_mug_yaw_deg": 2.8670811668063186e-08,
+     "end_relative_deg": -4.9110148599682475,
+     "max_abs_tilt_deg": 0.16361832376614885
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 4.9142231125311815,
+     "end_mug_yaw_deg": 0.36537160308021027,
+     "end_relative_deg": -4.548851509450969,
+     "max_abs_tilt_deg": 0.19929364997507845
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 4.906655296128989,
+     "end_mug_yaw_deg": 1.6398689782120506,
+     "end_relative_deg": -3.2667863179169387,
+     "max_abs_tilt_deg": 0.11328392935360168
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 4.911013171046664,
+     "end_mug_yaw_deg": 3.7259488977865662,
+     "end_relative_deg": -1.1850642732601102,
+     "max_abs_tilt_deg": 0.1816738719237651
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": -12.864357583840544,
+     "end_mug_yaw_deg": -15.796307880199297,
+     "end_relative_deg": -2.931950296358764,
+     "max_abs_tilt_deg": 0.1959557069319972
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": -12.863789346024676,
+     "end_mug_yaw_deg": -16.094999056165467,
+     "end_relative_deg": -3.231209710140803,
+     "max_abs_tilt_deg": 0.20586172016168777
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": -12.861784786875665,
+     "end_mug_yaw_deg": -15.086957717651996,
+     "end_relative_deg": -2.225172930776324,
+     "max_abs_tilt_deg": 0.08669697627919165
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": -12.864356252776945,
+     "end_mug_yaw_deg": -14.300638914365095,
+     "end_relative_deg": -1.4362826615881374,
+     "max_abs_tilt_deg": 0.08097345901340094
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": -12.864356252777682,
+     "end_mug_yaw_deg": -14.300638942699065,
+     "end_relative_deg": -1.43628268992137,
+     "max_abs_tilt_deg": 0.14796149220468865
+    }
+   ],
+   "reported_mug_turn_deg": -17.734868034377516,
+   "reported_rigid_mm": 0.5765429365487874,
+   "ik_expected_turn_deg": -17.775371115113302,
+   "ik_grasp_heading_deg": 4.91101288005985,
+   "ik_place_heading_deg": -12.86435823505345
+  },
+  "018_old/gold": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 1.409888493100326,
+   "gripper_heading_lower_deg": 23.305127143132356,
+   "gripper_turn_deg": 21.89523865003204,
+   "mug_turn_deg": 21.702269264279863,
+   "slip_in_grip_deg": -0.19296938575217837,
+   "max_abs_tilt_close_to_lower_deg": 1.0682522280871638,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": 179.99999999997087,
+     "end_relative_deg": 179.9999999999751,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 1.4165072209569047,
+     "end_mug_yaw_deg": 179.99999997173182,
+     "end_relative_deg": 178.5834927507749,
+     "max_abs_tilt_deg": 0.16250677587839427
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 1.4166610125448156,
+     "end_mug_yaw_deg": -178.9302825739742,
+     "end_relative_deg": 179.65305641348095,
+     "max_abs_tilt_deg": 0.10556480807674558
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 1.409888493100326,
+     "end_mug_yaw_deg": -179.3884722424514,
+     "end_relative_deg": 179.20163926444826,
+     "max_abs_tilt_deg": 0.07476676234822721
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 1.4165073943020912,
+     "end_mug_yaw_deg": -179.29224584160707,
+     "end_relative_deg": 179.29124676409083,
+     "max_abs_tilt_deg": 0.1237865212366366
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": 23.28513076163081,
+     "end_mug_yaw_deg": -157.19012627998347,
+     "end_relative_deg": 179.52474295838573,
+     "max_abs_tilt_deg": 0.1675386452568058
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": 23.305127143132356,
+     "end_mug_yaw_deg": -157.68620297817154,
+     "end_relative_deg": 179.00866987869608,
+     "max_abs_tilt_deg": 1.0682522280871638
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": 23.305127143095202,
+     "end_mug_yaw_deg": -153.68272967053423,
+     "end_relative_deg": -176.98785681362943,
+     "max_abs_tilt_deg": 0.12741319824224503
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": 23.285133160136116,
+     "end_mug_yaw_deg": -153.6827296323241,
+     "end_relative_deg": -176.96786279246024,
+     "max_abs_tilt_deg": 0.05053386308021146
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": 23.2851331601333,
+     "end_mug_yaw_deg": -153.6827296056956,
+     "end_relative_deg": -176.9678627658289,
+     "max_abs_tilt_deg": 0.1132782817058853
+    }
+   ],
+   "reported_mug_turn_deg": 21.70226926427986,
+   "reported_rigid_mm": 26.510471277304106
+  },
+  "018_old/handle": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 1.409888493100326,
+   "gripper_heading_lower_deg": -20.452060513390215,
+   "gripper_turn_deg": -21.861949006490534,
+   "mug_turn_deg": -22.0540432661287,
+   "slip_in_grip_deg": -0.19209425963816784,
+   "max_abs_tilt_close_to_lower_deg": 1.1440290540976905,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": 179.99999999997087,
+     "end_relative_deg": 179.9999999999751,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 1.4165072209569047,
+     "end_mug_yaw_deg": 179.99999997173182,
+     "end_relative_deg": 178.5834927507749,
+     "max_abs_tilt_deg": 0.16250677587839427
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 1.4166610125448156,
+     "end_mug_yaw_deg": -178.9302825739742,
+     "end_relative_deg": 179.65305641348095,
+     "max_abs_tilt_deg": 0.10556480807674558
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 1.409888493100326,
+     "end_mug_yaw_deg": -179.3884722424514,
+     "end_relative_deg": 179.20163926444826,
+     "max_abs_tilt_deg": 0.07476676234822721
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 1.4165073943020912,
+     "end_mug_yaw_deg": -179.29224584160707,
+     "end_relative_deg": 179.29124676409083,
+     "max_abs_tilt_deg": 0.1237865212366366
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": -20.4735152933558,
+     "end_mug_yaw_deg": 159.0678166720671,
+     "end_relative_deg": 179.5413319654229,
+     "max_abs_tilt_deg": 0.16757623808970815
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": -20.452060513390215,
+     "end_mug_yaw_deg": 158.55748449141984,
+     "end_relative_deg": 179.0095450048101,
+     "max_abs_tilt_deg": 1.1440290540976905
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": -20.45206051342982,
+     "end_mug_yaw_deg": 162.49003051103804,
+     "end_relative_deg": -177.05790897553214,
+     "max_abs_tilt_deg": 0.14346709825365547
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": -20.47351484423973,
+     "end_mug_yaw_deg": 162.49003054883264,
+     "end_relative_deg": -177.03645460692763,
+     "max_abs_tilt_deg": 0.05119335334427677
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": -20.47351484424233,
+     "end_mug_yaw_deg": 162.49003057644865,
+     "end_relative_deg": -177.036454579309,
+     "max_abs_tilt_deg": 0.11535150576033912
+    }
+   ],
+   "reported_mug_turn_deg": 337.94595673387124,
+   "reported_rigid_mm": 24.52269390241991
+  },
+  "018_old/shift": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 6.001365308106672,
+   "gripper_heading_lower_deg": 23.305333042992856,
+   "gripper_turn_deg": 17.303967734886186,
+   "mug_turn_deg": 20.547522293239837,
+   "slip_in_grip_deg": 3.243554558353651,
+   "max_abs_tilt_close_to_lower_deg": 1.1287256319476742,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": -179.99999999998434,
+     "end_relative_deg": -179.99999999998013,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 6.011942378972335,
+     "end_mug_yaw_deg": -179.99999997417356,
+     "end_relative_deg": 173.98805764685414,
+     "max_abs_tilt_deg": 0.1625099663379483
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 6.0122645807360575,
+     "end_mug_yaw_deg": -178.81524531106402,
+     "end_relative_deg": 175.1724901081999,
+     "max_abs_tilt_deg": 0.10567804737421009
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 6.001365308106672,
+     "end_mug_yaw_deg": -178.2583104537808,
+     "end_relative_deg": 175.74032423811252,
+     "max_abs_tilt_deg": 0.07459996586701499
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 6.01194268866899,
+     "end_mug_yaw_deg": -175.273479843398,
+     "end_relative_deg": 178.714577467933,
+     "max_abs_tilt_deg": 0.12206827341323052
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": 23.28513112088402,
+     "end_mug_yaw_deg": -157.28545553788578,
+     "end_relative_deg": 179.4294133412302,
+     "max_abs_tilt_deg": 0.16773114103045633
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": 23.305333042992856,
+     "end_mug_yaw_deg": -157.71078816054097,
+     "end_relative_deg": 178.98387879646617,
+     "max_abs_tilt_deg": 1.1287256319476742
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": 23.30533304295566,
+     "end_mug_yaw_deg": -153.76124969375994,
+     "end_relative_deg": -177.0665827367156,
+     "max_abs_tilt_deg": 0.13004650696146325
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": 23.28513315980699,
+     "end_mug_yaw_deg": -153.76124965669968,
+     "end_relative_deg": -177.04638281650665,
+     "max_abs_tilt_deg": 0.05053160582967168
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": 23.285133159804154,
+     "end_mug_yaw_deg": -153.76124962960685,
+     "end_relative_deg": -177.046382789411,
+     "max_abs_tilt_deg": 0.11327825622254917
+    }
+   ],
+   "reported_mug_turn_deg": 20.547522293239858,
+   "reported_rigid_mm": 26.466950868481945
+  },
+  "018_old/reverse": {
+   "grasp_index": 2203,
+   "lower_index": 4306,
+   "gripper_heading_grasp_deg": 4.906655296128989,
+   "gripper_heading_lower_deg": 22.058748306919725,
+   "gripper_turn_deg": 17.152093010790736,
+   "mug_turn_deg": 17.18753882829725,
+   "slip_in_grip_deg": 0.03544581750651332,
+   "max_abs_tilt_close_to_lower_deg": 0.20870461943641092,
+   "phases": [
+    {
+     "phase": "fixture_settle",
+     "end_heading_deg": -4.195002716575316e-12,
+     "end_mug_yaw_deg": 3.775452432354539e-11,
+     "end_relative_deg": 4.1950443119276315e-11,
+     "max_abs_tilt_deg": 0.09576029713023836
+    },
+    {
+     "phase": "pregrasp",
+     "end_heading_deg": 4.911014888639058,
+     "end_mug_yaw_deg": 2.8670811668063186e-08,
+     "end_relative_deg": -4.9110148599682475,
+     "max_abs_tilt_deg": 0.16361832376614885
+    },
+    {
+     "phase": "descend",
+     "end_heading_deg": 4.9142231125311815,
+     "end_mug_yaw_deg": 0.36537160308021027,
+     "end_relative_deg": -4.548851509450969,
+     "max_abs_tilt_deg": 0.19929364997507845
+    },
+    {
+     "phase": "close",
+     "end_heading_deg": 4.906655296128989,
+     "end_mug_yaw_deg": 1.6398689782120506,
+     "end_relative_deg": -3.2667863179169387,
+     "max_abs_tilt_deg": 0.11328392935360168
+    },
+    {
+     "phase": "lift",
+     "end_heading_deg": 4.911013171046664,
+     "end_mug_yaw_deg": 3.7259488977865662,
+     "end_relative_deg": -1.1850642732601102,
+     "max_abs_tilt_deg": 0.1816738719237651
+    },
+    {
+     "phase": "transfer",
+     "end_heading_deg": 22.058236846090995,
+     "end_mug_yaw_deg": 19.123354531583274,
+     "end_relative_deg": -2.9348823145077176,
+     "max_abs_tilt_deg": 0.19595798364634562
+    },
+    {
+     "phase": "lower",
+     "end_heading_deg": 22.058748306919725,
+     "end_mug_yaw_deg": 18.8274078065093,
+     "end_relative_deg": -3.2313405004104254,
+     "max_abs_tilt_deg": 0.20870461943641092
+    },
+    {
+     "phase": "release",
+     "end_heading_deg": 22.060786670278862,
+     "end_mug_yaw_deg": 19.84061847712313,
+     "end_relative_deg": -2.220168193155729,
+     "max_abs_tilt_deg": 0.08526284674212123
+    },
+    {
+     "phase": "retreat",
+     "end_heading_deg": 22.058237624516554,
+     "end_mug_yaw_deg": 20.678855281438455,
+     "end_relative_deg": -1.379382343078106,
+     "max_abs_tilt_deg": 0.08367563296914265
+    },
+    {
+     "phase": "final_settle",
+     "end_heading_deg": 22.058237624515883,
+     "end_mug_yaw_deg": 20.67885525320687,
+     "end_relative_deg": -1.3793823713090205,
+     "max_abs_tilt_deg": 0.15046178370660457
+    }
+   ],
+   "reported_mug_turn_deg": 17.18753882829725,
+   "reported_rigid_mm": 4.732779484225753
+  }
+ }
+}
