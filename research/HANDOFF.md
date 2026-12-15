@@ -130,6 +130,10 @@ if ($stage -eq 'contact') {
 
 [024–025](reports/20261215-mug-tray-placement.md) 已完成，禁止重跑旧 ID。025 在干净检出运行，文本输入哈希按该检出的 CRLF 登记，主检出 LF 内容一致。对照[技术笔记 25](../docs/技术知识库/25-托盘空位与全程避碰.md)的偏差小节。夹杯把实际落点偏 24–37 mm 自 021 起就有，左侧方块间隙仅 2.69 mm。[只读诊断](reports/20261215-mug-handle-landing-offset.md)已定位主因：放置点只平移抓取偏移，没随底座转角旋转。可用 `& $sim -X utf8 -m research.protocols.landing_offset_diagnosis` 复算。补偿方式和最小间隙需人工确认后才冻结新 ID。
 
+### 026 朝向补偿
+
+[026](reports/20261215-mug-landing-compensation.md) 已完成，禁止重跑。离线、无模型，在干净工作树运行，输入按 CRLF 登记。`heading_compensation` 与 `tile_clearance_m` 默认关闭，改为默认需人工采纳。托盘线到此冻结，下一步回到 W02 主线，见[路线图](../docs/roadmap.md)。
+
 ### Azure 授权与预算
 
 2026-12-15 更新。当前项目 Astra 仿真研究按自然月约 20,000 日元估算。常规合成任务不设统一六次上限，按预登记的场景和轮次派发，禁止重试或重复同一 ID。保留每次用量，记录费用估算范围。临近预算时先复核。只发送合成文字与结构化仿真状态，无原图、私人信息和真机。历史单轮限制仅供追溯。

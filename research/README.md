@@ -8,6 +8,8 @@
 
 ## 近期研究安排
 
+[026 放置点朝向补偿对照](reports/20261215-mug-landing-compensation.md) · [逐组结果](reports/EXP-20261215-026-mug-landing-compensation.result.json)。离线，无模型调用。
+
 [024–025 盘中有方块时的落点选择](reports/20261215-mug-tray-placement.md) · [逐组结果与回放](reports/EXP-20261215-025-mug-tray-placement.result.json)。含夹杯把落点偏差和用量估算。[偏差拆分诊断](reports/20261215-mug-handle-landing-offset.md)只读已有轨迹。
 
 [022–023 Astra 托盘选择、改口与取消](reports/20261215-mug-tray-astra.md) · [夹杯把与杯身的对照视频](reports/20261215-mug-tray-astra.mp4)。现场用量及估算见报告。
