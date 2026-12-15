@@ -86,5 +86,6 @@ def estimate_mug(pairs, *, with_tray=False):
     result = dict(source=version, center_xy_m=center.tolist(), yaw=votes[0], cameras=counts,
                   rim_span_m=(high - low).tolist(), rim_points=len(rim))
     if with_tray:
-        result["tray"] = tray.locate(full, center, np.hypot(mug.HANDLE_OFFSET + half_depth, half_width))
+        result["tray"] = tray.locate(full, center, np.hypot(mug.HANDLE_OFFSET + half_depth, half_width),
+                                     mug.WALL_RADIUS + mug.WALL_HALF_WIDTH)
     return result

@@ -1,0 +1,75 @@
+{
+  "experiment_id": "EXP-20261215-024-mug-tray-space",
+  "stage": "tray_space",
+  "predecessor": "EXP-20261215-023-mug-tray-astra",
+  "plan": "research/experiments/EXP-20261215-024-mug-tray-space.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tests": [
+    [
+      "empty",
+      180,
+      null,
+      "center"
+    ],
+    [
+      "left",
+      180,
+      [
+        0.305,
+        0.004
+      ],
+      "right"
+    ],
+    [
+      "middle",
+      180,
+      [
+        0.355,
+        0.004
+      ],
+      "none"
+    ],
+    [
+      "right",
+      180,
+      [
+        0.405,
+        0.004
+      ],
+      "left"
+    ],
+    [
+      "thick",
+      180,
+      [
+        0.305,
+        0.008
+      ],
+      "right"
+    ],
+    [
+      "rotated",
+      0,
+      [
+        0.405,
+        0.004
+      ],
+      "left"
+    ],
+    [
+      "conflict",
+      180,
+      null,
+      "不一致"
+    ],
+    [
+      "single",
+      180,
+      null,
+      "未同时"
+    ]
+  ]
+}

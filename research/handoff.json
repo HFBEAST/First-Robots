@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T11:13:37.9960719Z",
+  "updated_at": "2026-12-15T11:22:50.2256472Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_astra_completed",
+  "phase": "mug_tray_space_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -32,14 +32,14 @@
     "EXP-20261215-023-mug-tray-astra"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先验证托盘内已有物体时的判断。固定单杯和盘型，仅改变盘内占用，先确认能否从深度区分空位与被占用位置，未确认可放时不派发。保留新指令、改口和抓法限制。",
+  "next": "按 EXP-20261215-024-mug-tray-space 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-024-mug-tray-space",
   "verified": [
     {
       "time": "2026-12-15",

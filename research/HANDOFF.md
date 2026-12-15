@@ -60,7 +60,7 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
 $stage = (Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage
-if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session','tray_vision','tray','tray_dialogue','tray_astra') {
+if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session','tray_vision','tray','tray_dialogue','tray_astra','tray_space','tray_placement') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
   $weightRoot = if ($stage -in 'session','unseen') { '.venv/models' } else { 'research/sources' }
   $weights = (Resolve-Path "$weightRoot/Qwen3-4B-Instruct-2507" -ErrorAction Stop).Path
@@ -93,7 +93,7 @@ if ($stage -eq 'contact') {
   & $sim -X utf8 -B research/experiments/run_mug_vision.py --config $cfg
 } elseif ($stage -eq 'joint') {
   & $sim -X utf8 -B research/experiments/run_mug_joint.py --config $cfg
-} elseif ($stage -in 'tray_vision','tray','tray_dialogue') {
+} elseif ($stage -in 'tray_vision','tray','tray_dialogue','tray_space','tray_placement') {
   & $sim -X utf8 -B "research/experiments/run_mug_$stage.py" --config $cfg
 } elseif ($stage -in 'azure','scenarios','astra_session','tray_astra') {
   throw "See Azure authorization and budget below before a new paid run"

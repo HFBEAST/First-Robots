@@ -20,7 +20,7 @@ def scene(path, task, yaw, *, scene_spec=None):
     """A free rigid mug. All dimensions in m. The controller tracks the outer body envelope."""
     spec = scene_spec if scene_spec is not None else mujoco.MjSpec.from_file(str(path))
     if task.get("tray_xy_m") is not None:
-        tray.add_tray(spec, task["tray_xy_m"])
+        tray.add_tray(spec, task["tray_xy_m"], task.get("tile"))
     obj = spec.worldbody.add_body()
     obj.name = "task_cylinder"
     obj.pos = task["cylinder"]["initial_center_world_m"]
