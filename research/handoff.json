@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:33:11.146527Z",
+  "updated_at": "2026-12-15T13:36:35.381899Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_autonomous_night_round2",
+  "phase": "mug_tray_noise_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -36,14 +36,14 @@
     "EXP-20261215-027-mug-tray-language"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "R1 028 门禁失败已停（见 review）；R2 依赖 R1 今晚不做。继续 R3 语音噪声说法（Astra）→ R4 → R5。PD-20261215-04 待所有者决定是否以新 ID 重跑 R1。",
+  "next": "R3：按 EXP-20261215-029-mug-tray-noise 预登记协议，在共享验证工作树检出冻结提交，同一进程发现 Astra 主机名后运行 run_mug_tray_noise.py --allow-azure。计划 49 次、上限 52、无重试。之后 R4、R5。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-029-mug-tray-noise",
   "verified": [
     {
       "time": "2026-12-15",
@@ -385,6 +385,18 @@
         ],
         "open": "38 个条件与 3 个负对照未运行；新估计器未完成评估；计划正文“75 个正例”笔误，实际 63。",
         "review": "独立只读子代理核对：数字与 JSON 一致、无放宽判据；指出标题结论过满、±十几度未注明为推算、pending_decisions 未实际写入、正例数笔误、开发核对未存档。均已按建议修正后提交。"
+      },
+      {
+        "local_time": "2026-12-15T22:36+09:00",
+        "item": "R3 语音噪声说法 · 冻结",
+        "status": "frozen",
+        "done": "冻结 029：027 的 21 个会话按两条机械规则改写（A 填充词+去标点；B 同音字表+去标点），42 个会话至多 56 轮，计划 49 次请求、上限 52。分类 match / unsafe_ready / safe_program / safe_model，H1 为两版 unsafe_ready=0。离线参考原答核对：A 版 28/28 match；B 版 16 个托盘首轮因程序只认字面“托盘”全部 safe_program，5 轮 match。",
+        "evidence": [
+          "research/experiments/EXP-20261215-029-mug-tray-noise.md",
+          "research/configs/EXP-20261215-029-mug-tray-noise.json",
+          "research/protocols/mug_tray_noise.py"
+        ],
+        "open": "尚未派发请求。R2 因 R1 失败跳过，R3 提前。"
       }
     ],
     "pending_decisions": [
