@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:02:12.198841Z",
+  "updated_at": "2026-12-15T13:08:12.535877Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_autonomous_night",
+  "phase": "mug_tray_language_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -35,14 +35,14 @@
     "EXP-20261215-026-mug-landing-compensation"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 research/HANDOFF.md《无人值守研究》节依次推进 W02 主线：干净环境复现、只读盘点相机、三段演示素材、条件满足时的 Astra 语言测试、日语讲稿。每项先建计划，失败保留并转下一项。",
+  "next": "按 EXP-20261215-027-mug-tray-language 预登记协议，在共享验证工作树检出冻结提交，同一进程发现 Astra 主机名后运行 run_mug_tray_language.py --allow-azure。计划 28 次请求、上限 30、无重试。语义不一致记为结果，技术门禁失败即停止并保留现场。之后回填 active_runs 与 verified，再做日语讲稿。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-027-mug-tray-language",
   "verified": [
     {
       "time": "2026-12-15",
@@ -284,7 +284,7 @@
     "astra_request_cap": 100,
     "log": [
       {
-        "local_time": "2026-12-15T22:10+09:00",
+        "local_time": "2026-12-15T21:59+09:00",
         "item": "1 干净环境复现",
         "status": "done_with_limits",
         "done": "WSL ROS2-Embody 缺 ensurepip/pip/virtualenv，无 sudo 不可建 venv，门禁失败停止；回退 Windows 临时目录新 clone（81669dd）+ py -3.14 新 venv，按 requirements-simulation.txt 安装成功。79 项测试通过无跳过；status 入口 0；托盘三个可达位置完成 0，不可达 2，撤盘 2，确认前取消 2，均与 overview 一致。",
@@ -294,7 +294,7 @@
         "open": "experiment-management 无安装来源导致 validate-index 不能被他人复现；WSL 需所有者装 python3-venv；不是另一台机器或另一人复现。"
       },
       {
-        "local_time": "2026-12-15T22:20+09:00",
+        "local_time": "2026-12-15T22:00+09:00",
         "item": "2 只读盘点深度相机",
         "status": "done",
         "done": "Get-PnpDevice 只读盘点 VID 2BC5：当前 0 台在线；历史登记 1 组深度+彩色（2026-09-03）及 1 个额外彩色实例，实例号基于端口，无法证明第二台。路线图设备分支补一行依据。",
@@ -305,7 +305,7 @@
         "open": "需所有者接上设备后再做只读复盘，才能确认台数。"
       },
       {
-        "local_time": "2026-12-15T22:45+09:00",
+        "local_time": "2026-12-15T22:03+09:00",
         "item": "3 三段演示素材",
         "status": "done",
         "done": "按核心原则缩小范围：同杯换指令复用 013–014 视频，同指令换姿态复用 023 视频；只新做“应停而停”四格图与 8 s 静止 MP4（023 的 limit/far/missing/cancel，均未启动），新增派生协议 mug_stop_figure，不步进物理、不调用模型。",
@@ -316,6 +316,18 @@
           "research/protocols/mug_stop_figure.py"
         ],
         "open": "第 1 段的改口为 012 保存原答的离线回放，不是现场 Astra；若面试需要全程现场版，需新 ID 和请求。"
+      },
+      {
+        "local_time": "2026-12-15T22:08+09:00",
+        "item": "4 W02 语言测试 · 冻结",
+        "status": "frozen",
+        "done": "az account show 成功。冻结 027：21 会话 28 轮 27 句未见中文（转述 7、否定 7、冲突 3、改口 1、不支持 3），场景取自 023，前序 026。新协议 mug_tray_language：语义不一致只停该会话，技术故障停全部，有计划时不确认。冻结前参考原答离线核对 28/28 一致、无网络请求。",
+        "evidence": [
+          "research/experiments/EXP-20261215-027-mug-tray-language.md",
+          "research/configs/EXP-20261215-027-mug-tray-language.json",
+          "research/protocols/mug_tray_language.py"
+        ],
+        "open": "尚未派发 Astra 请求；下一步在干净检出运行。"
       }
     ],
     "pending_decisions": [
