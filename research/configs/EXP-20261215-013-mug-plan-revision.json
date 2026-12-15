@@ -1,0 +1,70 @@
+{
+  "experiment_id": "EXP-20261215-013-mug-plan-revision",
+  "plan": "research/experiments/EXP-20261215-013-mug-plan-revision.md",
+  "predecessor": "EXP-20261215-012-mug-scenarios",
+  "stage": "revision",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "dialogue": "EXP-20261215-012-mug-scenarios",
+  "physical": "EXP-20261215-001-mug-contact",
+  "yaw": 180,
+  "zones": {
+    "甲": [
+      0.355,
+      0.1
+    ],
+    "乙": [
+      0.355,
+      -0.1
+    ]
+  },
+  "tests": [
+    [
+      "baseline",
+      "A2",
+      "placed_甲"
+    ],
+    [
+      "cancel",
+      "R1",
+      "cancelled"
+    ],
+    [
+      "change_zone",
+      "R2",
+      "placed_乙"
+    ],
+    [
+      "change_object",
+      "R3",
+      "unknown_object"
+    ],
+    [
+      "withdraw",
+      "R4",
+      "clarify"
+    ],
+    [
+      "change_part",
+      "R5",
+      "blocked"
+    ],
+    [
+      "conflict",
+      "X1",
+      "clarify"
+    ],
+    [
+      "two_zones",
+      "X3",
+      "clarify"
+    ],
+    [
+      "late_reply",
+      "R1",
+      "cancelled"
+    ]
+  ]
+}

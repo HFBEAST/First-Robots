@@ -59,7 +59,7 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 ```powershell
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
-if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -notin 'contact','azure','scenarios') {
+if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -notin 'contact','azure','scenarios','revision','motion_revision') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
   $weights = (Resolve-Path research/sources/Qwen3-4B-Instruct-2507 -ErrorAction Stop).Path
 }
@@ -79,6 +79,8 @@ if ($stage -eq 'contact') {
   & $sim research/experiments/run_mug_clarify.py --config $cfg --llm-python $llm --weights $weights
 } elseif ($stage -eq 'zone') {
   & $sim research/experiments/run_mug_zone.py --config $cfg --llm-python $llm --weights $weights
+} elseif ($stage -in 'revision','motion_revision') {
+  & $sim research/experiments/run_mug_revision.py --config $cfg
 } elseif ($stage -in 'azure','scenarios') {
   throw "See Azure authorization and budget below before a new paid run"
 } else { throw "Read the new protocol first" }
