@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T05:46:05.0743291Z",
+  "updated_at": "2026-12-15T09:04:18.0212160Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_motion_revision_completed",
+  "phase": "mug_session_integration",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -23,7 +23,7 @@
     "EXP-20261215-014-mug-motion-revision"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先在离线仿真复现 014 持杯取消的状态，验证时间继续推进时能否持稳。再单独测试从已经偏向甲区的状态重新规划到乙区。保留抓法偏好和同姿态双可行性方向。",
+  "next": "先集成独立单杯仿真入口和本地模型，冻结完整会话验收。持杯中断、任意重规划与偏好优化见 docs/backlog.md。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
