@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:13:54.628980Z",
+  "updated_at": "2026-12-15T13:22:13.417207Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_language_done",
+  "phase": "w02_autonomous_night_round2",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -36,7 +36,7 @@
     "EXP-20261215-027-mug-tray-language"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "无人值守五项均已完成一轮。早上请所有者：试讲并修改 docs/日语讲稿-单杯托盘.md；决定 PD-20261215-03（W05 设备分支）；复核 027（模型未出错，句子由设计者撰写）。若继续语言测试，应由他人撰写或真实采样句子并冻结新 ID。",
+  "next": "按 research/HANDOFF.md《无人值守研究》节的第二轮队列推进：R1 连续朝向感知 → R2 任意朝向抓取可行性图 → R3 语音噪声说法（Astra）→ R4 甲乙区朝向补偿 → R5 作品页；每份报告提交前由独立子代理只读复核。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -390,6 +390,16 @@
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
     "astra_authorized": "2026-12-15 所有者授权本夜按预登记场景使用 Astra，主机名运行时发现，不落盘。",
-    "shared_environment": "research/HANDOFF.md《Claude 与 Codex 互相接替》节"
+    "shared_environment": "research/HANDOFF.md《Claude 与 Codex 互相接替》节",
+    "round2": {
+      "requested": "2026-12-15 22:25 所有者：只用 Claude，成果优先于消耗，继续到 9:00",
+      "queue": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    }
   }
 }
