@@ -17,8 +17,8 @@ W11 最终评价应使用另一组未参与调参和论证的场景。本轮 12 
 原高度对照保留为回归，定位误差细扫与毫米优化等出现具体阻塞后再开。研究接手见[共享说明](../research/HANDOFF.md)。
 
 W01 [仿真、指令与新表达配对](../research/reports/20261215-mug-decisions.md)和[缺信息与多轮追问](../research/reports/20261215-mug-clarification.md)已取得首轮结果。
-先检查补充颜色后擅自选区的错误和撤销冲突，再回到偏好保留与同姿态双可行的物理前提。所有澄清对照禁止派发动作。
-[Qwen 与 Azure 配对复查](../research/reports/20261215-mug-zone-comparison.md)和 [Astra 四类场景](../research/reports/20261215-mug-scenarios.md)已完成。下一项先用旧版与新版请求做无运动回放，检查等待、已撤销和冲突请求是否被拦截，再回到抓法偏好与同姿态双可行性。
+[Qwen 与 Azure 配对复查](../research/reports/20261215-mug-zone-comparison.md)和 [Astra 四类场景](../research/reports/20261215-mug-scenarios.md)已完成。所有澄清对照禁止派发动作。
+[013–014 单杯离线回放](../research/reports/20261215-mug-revision.md)已检查派发前撤销、冲突、迟到答复和运动中换区。下一项先验证持杯取消时让仿真继续推进能否持稳，再单独验证分歧后的重新规划。保留抓法偏好与同姿态双可行性研究。
 
 ## 面试时展示什么
 
