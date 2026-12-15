@@ -1,25 +1,26 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:12:29.480Z",
+  "updated_at": "2026-12-15T00:13:59.134Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "intent_isolation",
+  "phase": "heldout_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
   "active_runs": [
     "EXP-20261215-001-mug-contact",
     "EXP-20261215-002-mug-language",
-    "EXP-20261215-003-mug-replay"
+    "EXP-20261215-003-mug-replay",
+    "EXP-20261215-004-mug-intent"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先判断 004 是否已启动。用 run_mug_intent.py 及相同解释器、权重对已有开发题做意图分离，不在本阶段看留出结果。",
+  "next": "用 run_mug_intent.py 执行冻结的 005，已存在时先核对现有记录。原始意图错误禁止执行，保留未查。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-004-mug-intent",
+  "pending_id": "EXP-20261215-005-mug-new-requests",
   "verified": [
     {
       "time": "2026-12-15",
@@ -41,6 +42,13 @@
       "source": "research/reports/EXP-20261215-003-mug-replay.result.json",
       "confidence": "repeat_only",
       "fact": "直接判断错误在新进程重现。仅 P1、P2、P4、P7 经预登记保护执行并匹配轨迹。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-004-mug-intent.result.json",
+      "confidence": "development_cases_only",
+      "fact": "分离判断在开发集 P 中意图 10/12，决定 11/12。P4 碰巧正确，P5 误判。"
     }
   ]
 }
