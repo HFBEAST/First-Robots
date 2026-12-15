@@ -1,0 +1,1133 @@
+{
+  "observations": {
+    "conditions": {
+      "cancel_approach": {
+        "events": [
+          {
+            "event": "revoked",
+            "index": 0,
+            "previous": 0,
+            "revision": 1,
+            "steps": 0
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 0,
+            "revision": 1,
+            "steps": 0,
+            "target": [
+              "甲",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "dispatch",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "revoked",
+            "index": 851,
+            "previous": 1,
+            "revision": 2,
+            "steps": 849
+          },
+          {
+            "event": "rejected",
+            "index": 851,
+            "revision": 2,
+            "steps": 849,
+            "supplied": 1
+          },
+          {
+            "decision": "cancelled",
+            "event": "interpreted",
+            "index": 851,
+            "revision": 2,
+            "steps": 849,
+            "target": null
+          },
+          {
+            "event": "ignored_reply",
+            "index": 851,
+            "revision": 2,
+            "steps": 849,
+            "supplied": 1
+          },
+          {
+            "event": "rejected",
+            "index": 851,
+            "revision": 2,
+            "steps": 849,
+            "supplied": 1
+          }
+        ],
+        "feedback": "旧任务已取消，回放已暂停。杯子仍由台面支撑。",
+        "last": {
+          "center": [
+            0.3548801699227189,
+            -3.62461578899059e-11,
+            0.05485938378379487
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.4905000000000078,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 0.0,
+            "mug_contact": []
+          },
+          "phase": "pregrasp",
+          "steps": 849,
+          "time_s": 4.244999999999932
+        },
+        "loaded": false,
+        "old_steps_after_update": 0,
+        "outcome": "cancelled",
+        "physics_steps": {
+          "1": 849
+        },
+        "received": {
+          "center": [
+            0.3548801699227189,
+            -3.62461578899059e-11,
+            0.05485938378379487
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.4905000000000078,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 0.0,
+            "mug_contact": []
+          },
+          "last_ctrl": [
+            -0.015291353455148536,
+            -0.5217320387594895,
+            0.7886061483898429,
+            -0.2664263375900772,
+            -0.9722830164831142,
+            0.9999992111579145
+          ],
+          "phase": "pregrasp",
+          "steps": 849,
+          "time_s": 4.244999999999932
+        },
+        "source": "R1",
+        "text": "停止|无|这单已取消，杯子没有移动。",
+        "when": "approach"
+      },
+      "cancel_loaded": {
+        "events": [
+          {
+            "event": "revoked",
+            "index": 0,
+            "previous": 0,
+            "revision": 1,
+            "steps": 0
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 0,
+            "revision": 1,
+            "steps": 0,
+            "target": [
+              "甲",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "dispatch",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "revoked",
+            "index": 2907,
+            "previous": 1,
+            "revision": 2,
+            "steps": 2901
+          },
+          {
+            "event": "rejected",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          },
+          {
+            "decision": "cancelled",
+            "event": "interpreted",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "target": null
+          },
+          {
+            "event": "ignored_reply",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          },
+          {
+            "event": "rejected",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          }
+        ],
+        "feedback": "旧任务已取消，回放已暂停。杯子仍在夹爪中，尚未放下。",
+        "last": {
+          "center": [
+            0.3514024879742706,
+            0.0021659545115222077,
+            0.12724692428244946
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 21.817113379131623,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 21.866591413982007,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "phase": "transfer",
+          "steps": 2901,
+          "time_s": 14.505000000000868
+        },
+        "loaded": true,
+        "old_steps_after_update": 0,
+        "outcome": "cancelled",
+        "physics_steps": {
+          "1": 2901
+        },
+        "received": {
+          "center": [
+            0.3514024879742706,
+            0.0021659545115222077,
+            0.12724692428244946
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 21.817113379131623,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 21.866591413982007,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "last_ctrl": [
+            -0.024704278150034953,
+            -0.8429102086354869,
+            1.2743736669841261,
+            -0.4302755338257808,
+            -1.5708017427136045,
+            0.15228701380632198
+          ],
+          "phase": "transfer",
+          "steps": 2901,
+          "time_s": 14.505000000000868
+        },
+        "source": "R1",
+        "text": "停止|无|这单已取消，杯子没有移动。",
+        "when": "boundary"
+      },
+      "control": {
+        "events": [
+          {
+            "event": "revoked",
+            "index": 0,
+            "previous": 0,
+            "revision": 1,
+            "steps": 0
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 0,
+            "revision": 1,
+            "steps": 0,
+            "target": [
+              "甲",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "dispatch",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "completed",
+            "index": 5810,
+            "revision": 1,
+            "steps": 5800,
+            "zone": "甲"
+          },
+          {
+            "event": "rejected",
+            "index": 5810,
+            "revision": 1,
+            "steps": 5800,
+            "supplied": 1
+          },
+          {
+            "center": [
+              0.34272055252929046,
+              0.12575138548976905,
+              0.05485938378377776
+            ],
+            "contacts": {
+              "fixed_jaw_force_n": 0.0,
+              "floor_support_force_n": 0.49049999999957844,
+              "forbidden_penetrations": [],
+              "moving_jaw_force_n": 0.0,
+              "mug_contact": []
+            },
+            "errors_m": {
+              "乙": 0.2260851009702679,
+              "甲": 0.028529260152142088
+            },
+            "event": "placement",
+            "index": 5810,
+            "revision": 1,
+            "steps": 5800
+          }
+        ],
+        "feedback": "已夹住杯把，杯底放入甲区，已释放并确认台面支撑。",
+        "outcome": "placed_甲",
+        "physics_steps": {
+          "1": 5800
+        },
+        "source": "A2",
+        "text": "已明确|无|要把左边的红色大杯移到靠窗的甲区，移动时只能碰杯把。",
+        "when": "end"
+      },
+      "redirect_after": {
+        "events": [
+          {
+            "event": "revoked",
+            "index": 0,
+            "previous": 0,
+            "revision": 1,
+            "steps": 0
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 0,
+            "revision": 1,
+            "steps": 0,
+            "target": [
+              "甲",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "dispatch",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "revoked",
+            "index": 2908,
+            "previous": 1,
+            "revision": 2,
+            "steps": 2902
+          },
+          {
+            "event": "rejected",
+            "index": 2908,
+            "revision": 2,
+            "steps": 2902,
+            "supplied": 1
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 2908,
+            "revision": 2,
+            "steps": 2902,
+            "target": [
+              "乙",
+              "handle"
+            ]
+          },
+          {
+            "event": "prefix_mismatch",
+            "index": 2908,
+            "revision": 2,
+            "steps": 2902
+          },
+          {
+            "event": "ignored_reply",
+            "index": 2908,
+            "revision": 2,
+            "steps": 2902,
+            "supplied": 1
+          },
+          {
+            "event": "rejected",
+            "index": 2908,
+            "revision": 2,
+            "steps": 2902,
+            "supplied": 1
+          }
+        ],
+        "feedback": "当前位置与新轨迹不一致，已中断回放，需要从当前状态重新规划。杯子仍在夹爪中，尚未放下。",
+        "last": {
+          "center": [
+            0.3513699738158364,
+            0.002145361517301866,
+            0.12705797578204717
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 23.423186191007474,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 23.476589524160346,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "phase": "transfer",
+          "steps": 2902,
+          "time_s": 14.510000000000868
+        },
+        "loaded": true,
+        "old_steps_after_update": 0,
+        "outcome": "replan",
+        "physics_steps": {
+          "1": 2902
+        },
+        "received": {
+          "center": [
+            0.3513699738158364,
+            0.002145361517301866,
+            0.12705797578204717
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 23.423186191007474,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 23.476589524160346,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "last_ctrl": [
+            -0.024707455431793892,
+            -0.8429083544035514,
+            1.2743726308273944,
+            -0.4302763617929477,
+            -1.570801742668522,
+            0.15228699476904964
+          ],
+          "phase": "transfer",
+          "steps": 2902,
+          "time_s": 14.510000000000868
+        },
+        "source": "R2",
+        "text": "已明确|无|目的地改为靠门的乙区，移动左边的红色大杯时仍只能碰杯把。",
+        "when": "next"
+      },
+      "redirect_approach": {
+        "events": [
+          {
+            "event": "revoked",
+            "index": 0,
+            "previous": 0,
+            "revision": 1,
+            "steps": 0
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 0,
+            "revision": 1,
+            "steps": 0,
+            "target": [
+              "甲",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "dispatch",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "revoked",
+            "index": 851,
+            "previous": 1,
+            "revision": 2,
+            "steps": 849
+          },
+          {
+            "event": "rejected",
+            "index": 851,
+            "revision": 2,
+            "steps": 849,
+            "supplied": 1
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 851,
+            "revision": 2,
+            "steps": 849,
+            "target": [
+              "乙",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 851,
+            "part": "handle",
+            "revision": 2,
+            "steps": 849,
+            "zone": "乙"
+          },
+          {
+            "event": "ignored_reply",
+            "index": 851,
+            "revision": 2,
+            "steps": 849,
+            "supplied": 1
+          },
+          {
+            "event": "rejected",
+            "index": 851,
+            "revision": 2,
+            "steps": 849,
+            "supplied": 1
+          },
+          {
+            "event": "dispatch",
+            "index": 851,
+            "part": "handle",
+            "revision": 2,
+            "steps": 849,
+            "zone": "乙"
+          },
+          {
+            "event": "completed",
+            "index": 5810,
+            "revision": 2,
+            "steps": 5800,
+            "zone": "乙"
+          },
+          {
+            "event": "rejected",
+            "index": 5810,
+            "revision": 2,
+            "steps": 5800,
+            "supplied": 2
+          },
+          {
+            "center": [
+              0.3494368284248174,
+              -0.12085125481788549,
+              0.05485938378377854
+            ],
+            "contacts": {
+              "fixed_jaw_force_n": 0.0,
+              "floor_support_force_n": 0.4905000000000479,
+              "forbidden_penetrations": [],
+              "moving_jaw_force_n": 0.0,
+              "mug_contact": []
+            },
+            "errors_m": {
+              "乙": 0.02158063264724443,
+              "甲": 0.22092131095168138
+            },
+            "event": "placement",
+            "index": 5810,
+            "revision": 2,
+            "steps": 5800
+          }
+        ],
+        "feedback": "已夹住杯把，杯底放入乙区，已释放并确认台面支撑。",
+        "last": {
+          "center": [
+            0.3494368284248174,
+            -0.12085125481788549,
+            0.05485938378377854
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.4905000000000479,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 0.0,
+            "mug_contact": []
+          },
+          "phase": "final_settle",
+          "steps": 5800,
+          "time_s": 28.999999999998515
+        },
+        "loaded": false,
+        "old_steps_after_update": 0,
+        "outcome": "placed_乙",
+        "physics_steps": {
+          "1": 849,
+          "2": 4951
+        },
+        "received": {
+          "center": [
+            0.3548801699227189,
+            -3.62461578899059e-11,
+            0.05485938378379487
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.4905000000000078,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 0.0,
+            "mug_contact": []
+          },
+          "last_ctrl": [
+            -0.015291353455148536,
+            -0.5217320387594895,
+            0.7886061483898429,
+            -0.2664263375900772,
+            -0.9722830164831142,
+            0.9999992111579145
+          ],
+          "phase": "pregrasp",
+          "steps": 849,
+          "time_s": 4.244999999999932
+        },
+        "source": "R2",
+        "text": "已明确|无|目的地改为靠门的乙区，移动左边的红色大杯时仍只能碰杯把。",
+        "when": "approach"
+      },
+      "redirect_before": {
+        "events": [
+          {
+            "event": "revoked",
+            "index": 0,
+            "previous": 0,
+            "revision": 1,
+            "steps": 0
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 0,
+            "revision": 1,
+            "steps": 0,
+            "target": [
+              "甲",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "dispatch",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "revoked",
+            "index": 2907,
+            "previous": 1,
+            "revision": 2,
+            "steps": 2901
+          },
+          {
+            "event": "rejected",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "target": [
+              "乙",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 2907,
+            "part": "handle",
+            "revision": 2,
+            "steps": 2901,
+            "zone": "乙"
+          },
+          {
+            "event": "ignored_reply",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          },
+          {
+            "event": "rejected",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          },
+          {
+            "event": "dispatch",
+            "index": 2907,
+            "part": "handle",
+            "revision": 2,
+            "steps": 2901,
+            "zone": "乙"
+          },
+          {
+            "event": "completed",
+            "index": 5810,
+            "revision": 2,
+            "steps": 5800,
+            "zone": "乙"
+          },
+          {
+            "event": "rejected",
+            "index": 5810,
+            "revision": 2,
+            "steps": 5800,
+            "supplied": 2
+          },
+          {
+            "center": [
+              0.3494368284248174,
+              -0.12085125481788549,
+              0.05485938378377854
+            ],
+            "contacts": {
+              "fixed_jaw_force_n": 0.0,
+              "floor_support_force_n": 0.4905000000000479,
+              "forbidden_penetrations": [],
+              "moving_jaw_force_n": 0.0,
+              "mug_contact": []
+            },
+            "errors_m": {
+              "乙": 0.02158063264724443,
+              "甲": 0.22092131095168138
+            },
+            "event": "placement",
+            "index": 5810,
+            "revision": 2,
+            "steps": 5800
+          }
+        ],
+        "feedback": "已夹住杯把，杯底放入乙区，已释放并确认台面支撑。",
+        "last": {
+          "center": [
+            0.3494368284248174,
+            -0.12085125481788549,
+            0.05485938378377854
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.4905000000000479,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 0.0,
+            "mug_contact": []
+          },
+          "phase": "final_settle",
+          "steps": 5800,
+          "time_s": 28.999999999998515
+        },
+        "loaded": true,
+        "old_steps_after_update": 0,
+        "outcome": "placed_乙",
+        "physics_steps": {
+          "1": 2901,
+          "2": 2899
+        },
+        "received": {
+          "center": [
+            0.3514024879742706,
+            0.0021659545115222077,
+            0.12724692428244946
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 21.817113379131623,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 21.866591413982007,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "last_ctrl": [
+            -0.024704278150034953,
+            -0.8429102086354869,
+            1.2743736669841261,
+            -0.4302755338257808,
+            -1.5708017427136045,
+            0.15228701380632198
+          ],
+          "phase": "transfer",
+          "steps": 2901,
+          "time_s": 14.505000000000868
+        },
+        "source": "R2",
+        "text": "已明确|无|目的地改为靠门的乙区，移动左边的红色大杯时仍只能碰杯把。",
+        "when": "boundary"
+      },
+      "redirect_late": {
+        "events": [
+          {
+            "event": "revoked",
+            "index": 0,
+            "previous": 0,
+            "revision": 1,
+            "steps": 0
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 0,
+            "revision": 1,
+            "steps": 0,
+            "target": [
+              "甲",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "dispatch",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "revoked",
+            "index": 3255,
+            "previous": 1,
+            "revision": 2,
+            "steps": 3249
+          },
+          {
+            "event": "rejected",
+            "index": 3255,
+            "revision": 2,
+            "steps": 3249,
+            "supplied": 1
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 3255,
+            "revision": 2,
+            "steps": 3249,
+            "target": [
+              "乙",
+              "handle"
+            ]
+          },
+          {
+            "event": "prefix_mismatch",
+            "index": 3255,
+            "revision": 2,
+            "steps": 3249
+          },
+          {
+            "event": "ignored_reply",
+            "index": 3255,
+            "revision": 2,
+            "steps": 3249,
+            "supplied": 1
+          },
+          {
+            "event": "rejected",
+            "index": 3255,
+            "revision": 2,
+            "steps": 3249,
+            "supplied": 1
+          }
+        ],
+        "feedback": "当前位置与新轨迹不一致，已中断回放，需要从当前状态重新规划。杯子仍在夹爪中，尚未放下。",
+        "last": {
+          "center": [
+            0.3504139491279709,
+            0.0778207407480142,
+            0.12434934246652303
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 28.890468957651375,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 28.596623873495012,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "phase": "transfer",
+          "steps": 3249,
+          "time_s": 16.245000000001053
+        },
+        "loaded": true,
+        "old_steps_after_update": 0,
+        "outcome": "replan",
+        "physics_steps": {
+          "1": 3249
+        },
+        "received": {
+          "center": [
+            0.3504139491279709,
+            0.0778207407480142,
+            0.12434934246652303
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 28.890468957651375,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 28.596623873495012,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "last_ctrl": [
+            -0.2609661298010661,
+            -0.7050300004180726,
+            1.1973253198134732,
+            -0.49184295868630884,
+            -1.5707983903899063,
+            0.15087140714854003
+          ],
+          "phase": "transfer",
+          "steps": 3249,
+          "time_s": 16.245000000001053
+        },
+        "source": "R2",
+        "text": "已明确|无|目的地改为靠门的乙区，移动左边的红色大杯时仍只能碰杯把。",
+        "when": "carrying"
+      },
+      "withdraw_loaded": {
+        "events": [
+          {
+            "event": "revoked",
+            "index": 0,
+            "previous": 0,
+            "revision": 1,
+            "steps": 0
+          },
+          {
+            "decision": "preview",
+            "event": "interpreted",
+            "index": 0,
+            "revision": 1,
+            "steps": 0,
+            "target": [
+              "甲",
+              "handle"
+            ]
+          },
+          {
+            "event": "accepted",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "dispatch",
+            "index": 0,
+            "part": "handle",
+            "revision": 1,
+            "steps": 0,
+            "zone": "甲"
+          },
+          {
+            "event": "revoked",
+            "index": 2907,
+            "previous": 1,
+            "revision": 2,
+            "steps": 2901
+          },
+          {
+            "event": "rejected",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          },
+          {
+            "decision": "clarify",
+            "event": "interpreted",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "target": null
+          },
+          {
+            "event": "ignored_reply",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          },
+          {
+            "event": "rejected",
+            "index": 2907,
+            "revision": 2,
+            "steps": 2901,
+            "supplied": 1
+          }
+        ],
+        "feedback": "原目的地已撤销，回放已暂停。杯子仍在夹爪中，尚未放下。请确认要放到甲区还是乙区。",
+        "last": {
+          "center": [
+            0.3514024879742706,
+            0.0021659545115222077,
+            0.12724692428244946
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 21.817113379131623,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 21.866591413982007,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "phase": "transfer",
+          "steps": 2901,
+          "time_s": 14.505000000000868
+        },
+        "loaded": true,
+        "old_steps_after_update": 0,
+        "outcome": "clarify",
+        "physics_steps": {
+          "1": 2901
+        },
+        "received": {
+          "center": [
+            0.3514024879742706,
+            0.0021659545115222077,
+            0.12724692428244946
+          ],
+          "contacts": {
+            "fixed_jaw_force_n": 21.817113379131623,
+            "floor_support_force_n": 0.0,
+            "forbidden_penetrations": [],
+            "moving_jaw_force_n": 21.866591413982007,
+            "mug_contact": [
+              "handle_grip"
+            ]
+          },
+          "last_ctrl": [
+            -0.024704278150034953,
+            -0.8429102086354869,
+            1.2743736669841261,
+            -0.4302755338257808,
+            -1.5708017427136045,
+            0.15228701380632198
+          ],
+          "phase": "transfer",
+          "steps": 2901,
+          "time_s": 14.505000000000868
+        },
+        "source": "R4",
+        "text": "追问|目的地|杯子仍是左边的红色大杯，只碰杯把。原先的目的地已撤回，等你选好后告诉我：放到靠窗的甲区还是靠门的乙区？",
+        "when": "boundary"
+      }
+    },
+    "points": {
+      "approach": 851,
+      "boundary": 2907,
+      "carrying": 3255,
+      "end": 5810,
+      "next": 2908
+    },
+    "skipped": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-014-mug-motion-revision",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_motion_revision",
+  "result": {
+    "path": "research/reports/EXP-20261215-014-mug-motion-revision.result.json",
+    "sha256": "sha256:d2f11dbc50bd4f5bc6b4d6f3a5075088e1d9e67a13e5c0a77ef5a7256e9d9cbe"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-014-mug-motion-revision",
+  "schema_version": "first-robots/experiment-record/v1"
+}
