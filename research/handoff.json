@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:01:54.437845Z",
+  "updated_at": "2026-12-15T13:02:12.198841Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night",
   "source": "docs/roadmap.md",
@@ -303,6 +303,19 @@
           "docs/roadmap.md"
         ],
         "open": "需所有者接上设备后再做只读复盘，才能确认台数。"
+      },
+      {
+        "local_time": "2026-12-15T22:45+09:00",
+        "item": "3 三段演示素材",
+        "status": "done",
+        "done": "按核心原则缩小范围：同杯换指令复用 013–014 视频，同指令换姿态复用 023 视频；只新做“应停而停”四格图与 8 s 静止 MP4（023 的 limit/far/missing/cancel，均未启动），新增派生协议 mug_stop_figure，不步进物理、不调用模型。",
+        "evidence": [
+          "research/reports/20261215-demo-three-clips.md",
+          "research/reports/20261215-demo-should-stop.png",
+          "research/reports/20261215-demo-should-stop.mp4",
+          "research/protocols/mug_stop_figure.py"
+        ],
+        "open": "第 1 段的改口为 012 保存原答的离线回放，不是现场 Astra；若面试需要全程现场版，需新 ID 和请求。"
       }
     ],
     "pending_decisions": [
