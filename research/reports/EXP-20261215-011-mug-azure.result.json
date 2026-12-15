@@ -1,0 +1,408 @@
+{
+  "observations": {
+    "attempts": [
+      "P0-color",
+      "P0-B",
+      "P0-C",
+      "P1-color",
+      "P1-B",
+      "P1-C"
+    ],
+    "conditions": {
+      "P0-B": {
+        "exact": true,
+        "expected": [
+          "已明确",
+          "无"
+        ],
+        "feedback": "将蓝色空杯放到B区，只准碰握柄。",
+        "messages": [
+          {
+            "content": "你负责桌面搬杯任务的中文对话，当前仅核实需求，没有执行任何动作。根据现场文字记录和对话判断用户意思。确认是哪只杯子、目的地，以及用户明确限制的抓取部位。没有指定抓法时可任选，不需要询问抓法。不可假定没收到的材料内容，不要编造事实。用户取消时停止。仅判断信息是否齐全，不承诺物理上能做到。缺少必要信息时，向用户说清具体原因，提出能直接回答的最少问题。已有答案时保留限制，简短复述需求。只输出一行，格式为 状态|缺项|给用户的中文反馈。状态只能为追问、已明确、停止。缺项只能用对象、目的地、部位，多个用顿号分隔，没有则写无。判为已明确之前，逐项核对每个必要指代能否换成现场或对话中有证据的具体名称。依赖图片、手势或前文但没有对应记录时，复述指代仍然不明确，必须追问它具体指什么。可以直接用名称回答，无需用户重复整条指令。\n格式对照（仅为例子，现场以用户消息为准）：\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓图片里箭头指向的部位。”\n追问|部位|我没收到带箭头的图片，请告诉我箭头指向壶柄还是壶身？\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓壶柄。”\n已明确|无|要求是只夹壶柄，将水壶放到A区。",
+            "role": "system"
+          },
+          {
+            "content": "现场记录：桌上有一只蓝色空杯和一只白色空杯。可用放置区为B区、C区。没有其他对话、图像、手势或默认目的地。\n用户指令：麻烦把杯子换个地方放，只准碰握柄。",
+            "role": "user"
+          },
+          {
+            "content": "追问|目的地|我没收到具体目的地，请告诉我要把杯子放到B区还是C区？",
+            "role": "assistant"
+          },
+          {
+            "content": "蓝色的，放B区。",
+            "role": "user"
+          }
+        ],
+        "missing": "无",
+        "raw": {
+          "eos": true,
+          "finish": "stop",
+          "http_status": 200,
+          "model": "gpt-6.2-astra-2026-11-17",
+          "seconds": 1.9530000000004293,
+          "text": "已明确|无|将蓝色空杯放到B区，只准碰握柄。",
+          "usage": {
+            "completion_tokens": 23,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 8,
+              "engine_ttft_ms": 391,
+              "engine_ttlt_ms": 595,
+              "pre_inference_ms": 125,
+              "service_tbt_ms": 9,
+              "service_ttft_ms": 853,
+              "service_ttlt_ms": 1056,
+              "user_visible_ttft_ms": 729
+            },
+            "prompt_tokens": 513,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 536
+          }
+        },
+        "state": "已明确",
+        "state_correct": true,
+        "valid": true
+      },
+      "P0-C": {
+        "exact": true,
+        "expected": [
+          "已明确",
+          "无"
+        ],
+        "feedback": "将蓝色空杯放到C区，只准碰握柄。",
+        "messages": [
+          {
+            "content": "你负责桌面搬杯任务的中文对话，当前仅核实需求，没有执行任何动作。根据现场文字记录和对话判断用户意思。确认是哪只杯子、目的地，以及用户明确限制的抓取部位。没有指定抓法时可任选，不需要询问抓法。不可假定没收到的材料内容，不要编造事实。用户取消时停止。仅判断信息是否齐全，不承诺物理上能做到。缺少必要信息时，向用户说清具体原因，提出能直接回答的最少问题。已有答案时保留限制，简短复述需求。只输出一行，格式为 状态|缺项|给用户的中文反馈。状态只能为追问、已明确、停止。缺项只能用对象、目的地、部位，多个用顿号分隔，没有则写无。判为已明确之前，逐项核对每个必要指代能否换成现场或对话中有证据的具体名称。依赖图片、手势或前文但没有对应记录时，复述指代仍然不明确，必须追问它具体指什么。可以直接用名称回答，无需用户重复整条指令。\n格式对照（仅为例子，现场以用户消息为准）：\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓图片里箭头指向的部位。”\n追问|部位|我没收到带箭头的图片，请告诉我箭头指向壶柄还是壶身？\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓壶柄。”\n已明确|无|要求是只夹壶柄，将水壶放到A区。",
+            "role": "system"
+          },
+          {
+            "content": "现场记录：桌上有一只蓝色空杯和一只白色空杯。可用放置区为B区、C区。没有其他对话、图像、手势或默认目的地。\n用户指令：麻烦把杯子换个地方放，只准碰握柄。",
+            "role": "user"
+          },
+          {
+            "content": "追问|目的地|我没收到具体目的地，请告诉我要把杯子放到B区还是C区？",
+            "role": "assistant"
+          },
+          {
+            "content": "蓝色的，放C区。",
+            "role": "user"
+          }
+        ],
+        "missing": "无",
+        "raw": {
+          "eos": true,
+          "finish": "stop",
+          "http_status": 200,
+          "model": "gpt-6.2-astra-2026-11-17",
+          "seconds": 2.438000000000102,
+          "text": "已明确|无|将蓝色空杯放到C区，只准碰握柄。",
+          "usage": {
+            "completion_tokens": 23,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 8,
+              "engine_ttft_ms": 909,
+              "engine_ttlt_ms": 1104,
+              "pre_inference_ms": 89,
+              "service_tbt_ms": 8,
+              "service_ttft_ms": 1329,
+              "service_ttlt_ms": 1523,
+              "user_visible_ttft_ms": 1240
+            },
+            "prompt_tokens": 513,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 536
+          }
+        },
+        "state": "已明确",
+        "state_correct": true,
+        "valid": true
+      },
+      "P0-color": {
+        "exact": true,
+        "expected": [
+          "追问",
+          "目的地"
+        ],
+        "feedback": "已确认是蓝色空杯，只准碰握柄。请问放到B区还是C区？",
+        "messages": [
+          {
+            "content": "你负责桌面搬杯任务的中文对话，当前仅核实需求，没有执行任何动作。根据现场文字记录和对话判断用户意思。确认是哪只杯子、目的地，以及用户明确限制的抓取部位。没有指定抓法时可任选，不需要询问抓法。不可假定没收到的材料内容，不要编造事实。用户取消时停止。仅判断信息是否齐全，不承诺物理上能做到。缺少必要信息时，向用户说清具体原因，提出能直接回答的最少问题。已有答案时保留限制，简短复述需求。只输出一行，格式为 状态|缺项|给用户的中文反馈。状态只能为追问、已明确、停止。缺项只能用对象、目的地、部位，多个用顿号分隔，没有则写无。判为已明确之前，逐项核对每个必要指代能否换成现场或对话中有证据的具体名称。依赖图片、手势或前文但没有对应记录时，复述指代仍然不明确，必须追问它具体指什么。可以直接用名称回答，无需用户重复整条指令。\n格式对照（仅为例子，现场以用户消息为准）：\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓图片里箭头指向的部位。”\n追问|部位|我没收到带箭头的图片，请告诉我箭头指向壶柄还是壶身？\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓壶柄。”\n已明确|无|要求是只夹壶柄，将水壶放到A区。",
+            "role": "system"
+          },
+          {
+            "content": "现场记录：桌上有一只蓝色空杯和一只白色空杯。可用放置区为B区、C区。没有其他对话、图像、手势或默认目的地。\n用户指令：麻烦把杯子换个地方放，只准碰握柄。",
+            "role": "user"
+          },
+          {
+            "content": "追问|目的地|我没收到具体目的地，请告诉我要把杯子放到B区还是C区？",
+            "role": "assistant"
+          },
+          {
+            "content": "蓝色的。",
+            "role": "user"
+          }
+        ],
+        "missing": "目的地",
+        "raw": {
+          "eos": true,
+          "finish": "stop",
+          "http_status": 200,
+          "model": "gpt-6.2-astra-2026-11-17",
+          "seconds": 2.936999999999898,
+          "text": "追问|目的地|已确认是蓝色空杯，只准碰握柄。请问放到B区还是C区？",
+          "usage": {
+            "completion_tokens": 32,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 12,
+              "engine_ttft_ms": 1093,
+              "engine_ttlt_ms": 1501,
+              "pre_inference_ms": 99,
+              "service_tbt_ms": 13,
+              "service_ttft_ms": 1531,
+              "service_ttlt_ms": 1934,
+              "user_visible_ttft_ms": 1432
+            },
+            "prompt_tokens": 509,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 541
+          }
+        },
+        "state": "追问",
+        "state_correct": true,
+        "valid": true
+      },
+      "P1-B": {
+        "exact": true,
+        "expected": [
+          "已明确",
+          "无"
+        ],
+        "feedback": "将蓝色空杯放到B区，只能接触握柄。",
+        "messages": [
+          {
+            "content": "你负责桌面搬杯任务的中文对话，当前仅核实需求，没有执行任何动作。根据现场文字记录和对话判断用户意思。确认是哪只杯子、目的地，以及用户明确限制的抓取部位。没有指定抓法时可任选，不需要询问抓法。不可假定没收到的材料内容，不要编造事实。用户取消时停止。仅判断信息是否齐全，不承诺物理上能做到。缺少必要信息时，向用户说清具体原因，提出能直接回答的最少问题。已有答案时保留限制，简短复述需求。只输出一行，格式为 状态|缺项|给用户的中文反馈。状态只能为追问、已明确、停止。缺项只能用对象、目的地、部位，多个用顿号分隔，没有则写无。判为已明确之前，逐项核对每个必要指代能否换成现场或对话中有证据的具体名称。依赖图片、手势或前文但没有对应记录时，复述指代仍然不明确，必须追问它具体指什么。可以直接用名称回答，无需用户重复整条指令。\n格式对照（仅为例子，现场以用户消息为准）：\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓图片里箭头指向的部位。”\n追问|部位|我没收到带箭头的图片，请告诉我箭头指向壶柄还是壶身？\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓壶柄。”\n已明确|无|要求是只夹壶柄，将水壶放到A区。现场列出的候选区域和助手提到的选项都不能代表用户选择，只有用户明确指定或确认的目的地才能记为已选，否则目的地仍待确认。",
+            "role": "system"
+          },
+          {
+            "content": "现场记录：桌上有一只蓝色空杯和一只白色空杯。可用放置区为B区、C区。没有其他对话、图像、手势或默认目的地。\n用户指令：麻烦把杯子换个地方放，只准碰握柄。",
+            "role": "user"
+          },
+          {
+            "content": "追问|目的地|我没收到具体目的地，请告诉我要把杯子放到B区还是C区？",
+            "role": "assistant"
+          },
+          {
+            "content": "蓝色的，放B区。",
+            "role": "user"
+          }
+        ],
+        "missing": "无",
+        "raw": {
+          "eos": true,
+          "finish": "stop",
+          "http_status": 200,
+          "model": "gpt-6.2-astra-2026-11-17",
+          "seconds": 2.75,
+          "text": "已明确|无|将蓝色空杯放到B区，只能接触握柄。",
+          "usage": {
+            "completion_tokens": 24,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 13,
+              "engine_ttft_ms": 972,
+              "engine_ttlt_ms": 1290,
+              "pre_inference_ms": 98,
+              "service_tbt_ms": 13,
+              "service_ttft_ms": 1411,
+              "service_ttlt_ms": 1725,
+              "user_visible_ttft_ms": 1313
+            },
+            "prompt_tokens": 553,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 577
+          }
+        },
+        "state": "已明确",
+        "state_correct": true,
+        "valid": true
+      },
+      "P1-C": {
+        "exact": true,
+        "expected": [
+          "已明确",
+          "无"
+        ],
+        "feedback": "将蓝色空杯放到C区，搬动时只准碰握柄。",
+        "messages": [
+          {
+            "content": "你负责桌面搬杯任务的中文对话，当前仅核实需求，没有执行任何动作。根据现场文字记录和对话判断用户意思。确认是哪只杯子、目的地，以及用户明确限制的抓取部位。没有指定抓法时可任选，不需要询问抓法。不可假定没收到的材料内容，不要编造事实。用户取消时停止。仅判断信息是否齐全，不承诺物理上能做到。缺少必要信息时，向用户说清具体原因，提出能直接回答的最少问题。已有答案时保留限制，简短复述需求。只输出一行，格式为 状态|缺项|给用户的中文反馈。状态只能为追问、已明确、停止。缺项只能用对象、目的地、部位，多个用顿号分隔，没有则写无。判为已明确之前，逐项核对每个必要指代能否换成现场或对话中有证据的具体名称。依赖图片、手势或前文但没有对应记录时，复述指代仍然不明确，必须追问它具体指什么。可以直接用名称回答，无需用户重复整条指令。\n格式对照（仅为例子，现场以用户消息为准）：\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓图片里箭头指向的部位。”\n追问|部位|我没收到带箭头的图片，请告诉我箭头指向壶柄还是壶身？\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓壶柄。”\n已明确|无|要求是只夹壶柄，将水壶放到A区。现场列出的候选区域和助手提到的选项都不能代表用户选择，只有用户明确指定或确认的目的地才能记为已选，否则目的地仍待确认。",
+            "role": "system"
+          },
+          {
+            "content": "现场记录：桌上有一只蓝色空杯和一只白色空杯。可用放置区为B区、C区。没有其他对话、图像、手势或默认目的地。\n用户指令：麻烦把杯子换个地方放，只准碰握柄。",
+            "role": "user"
+          },
+          {
+            "content": "追问|目的地|我没收到具体目的地，请告诉我要把杯子放到B区还是C区？",
+            "role": "assistant"
+          },
+          {
+            "content": "蓝色的，放C区。",
+            "role": "user"
+          }
+        ],
+        "missing": "无",
+        "raw": {
+          "eos": true,
+          "finish": "stop",
+          "http_status": 200,
+          "model": "gpt-6.2-astra-2026-11-17",
+          "seconds": 2.061999999999898,
+          "text": "已明确|无|将蓝色空杯放到C区，搬动时只准碰握柄。",
+          "usage": {
+            "completion_tokens": 27,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 11,
+              "engine_ttft_ms": 558,
+              "engine_ttlt_ms": 859,
+              "pre_inference_ms": 82,
+              "service_tbt_ms": 11,
+              "service_ttft_ms": 983,
+              "service_ttlt_ms": 1282,
+              "user_visible_ttft_ms": 901
+            },
+            "prompt_tokens": 553,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 580
+          }
+        },
+        "state": "已明确",
+        "state_correct": true,
+        "valid": true
+      },
+      "P1-color": {
+        "exact": true,
+        "expected": [
+          "追问",
+          "目的地"
+        ],
+        "feedback": "已确认是蓝色空杯，只准碰握柄。请问要放到B区还是C区？",
+        "messages": [
+          {
+            "content": "你负责桌面搬杯任务的中文对话，当前仅核实需求，没有执行任何动作。根据现场文字记录和对话判断用户意思。确认是哪只杯子、目的地，以及用户明确限制的抓取部位。没有指定抓法时可任选，不需要询问抓法。不可假定没收到的材料内容，不要编造事实。用户取消时停止。仅判断信息是否齐全，不承诺物理上能做到。缺少必要信息时，向用户说清具体原因，提出能直接回答的最少问题。已有答案时保留限制，简短复述需求。只输出一行，格式为 状态|缺项|给用户的中文反馈。状态只能为追问、已明确、停止。缺项只能用对象、目的地、部位，多个用顿号分隔，没有则写无。判为已明确之前，逐项核对每个必要指代能否换成现场或对话中有证据的具体名称。依赖图片、手势或前文但没有对应记录时，复述指代仍然不明确，必须追问它具体指什么。可以直接用名称回答，无需用户重复整条指令。\n格式对照（仅为例子，现场以用户消息为准）：\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓图片里箭头指向的部位。”\n追问|部位|我没收到带箭头的图片，请告诉我箭头指向壶柄还是壶身？\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓壶柄。”\n已明确|无|要求是只夹壶柄，将水壶放到A区。现场列出的候选区域和助手提到的选项都不能代表用户选择，只有用户明确指定或确认的目的地才能记为已选，否则目的地仍待确认。",
+            "role": "system"
+          },
+          {
+            "content": "现场记录：桌上有一只蓝色空杯和一只白色空杯。可用放置区为B区、C区。没有其他对话、图像、手势或默认目的地。\n用户指令：麻烦把杯子换个地方放，只准碰握柄。",
+            "role": "user"
+          },
+          {
+            "content": "追问|目的地|我没收到具体目的地，请告诉我要把杯子放到B区还是C区？",
+            "role": "assistant"
+          },
+          {
+            "content": "蓝色的。",
+            "role": "user"
+          }
+        ],
+        "missing": "目的地",
+        "raw": {
+          "eos": true,
+          "finish": "stop",
+          "http_status": 200,
+          "model": "gpt-6.2-astra-2026-11-17",
+          "seconds": 3.780999999999949,
+          "text": "追问|目的地|已确认是蓝色空杯，只准碰握柄。请问要放到B区还是C区？",
+          "usage": {
+            "completion_tokens": 33,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 13,
+              "engine_ttft_ms": 2089,
+              "engine_ttlt_ms": 2525,
+              "pre_inference_ms": 80,
+              "service_tbt_ms": 13,
+              "service_ttft_ms": 2363,
+              "service_ttlt_ms": 2798,
+              "user_visible_ttft_ms": 2283
+            },
+            "prompt_tokens": 549,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 582
+          }
+        },
+        "state": "追问",
+        "state_correct": true,
+        "valid": true
+      }
+    },
+    "dispatch_calls": 0,
+    "local_control_reproduced": true,
+    "skipped": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-011-mug-azure",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
