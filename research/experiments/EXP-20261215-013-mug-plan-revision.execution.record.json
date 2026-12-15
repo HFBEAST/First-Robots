@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_revision",
+  "result": {
+    "path": "research/reports/EXP-20261215-013-mug-plan-revision.result.json",
+    "sha256": "sha256:f42c60902ea0e6300d2cc152b759073431587c705bce6c9af206bc43ef544c6b"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-013-mug-plan-revision",
+  "schema_version": "first-robots/experiment-record/v1"
+}
