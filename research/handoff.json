@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T03:27+09:00",
+  "updated_at": "2026-12-16T03:28+09:00",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
@@ -40,7 +40,7 @@
     "EXP-20261215-032-mug-heading-grasp-map"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "第三轮队列：R2、R9、R7 已完成并提交 → R8 否定词漏字（Astra，计划 15 次，冻结为 033）→ R6（剩余额度约 8 次）。08:00 后写夜间总结。",
+  "next": "第三轮队列：R2、R9、R7 已完成；R8（033，已冻结未运行）与 R6 因 Azure 登录过期跳过，待所有者 az login（PD-20261216-07）→ 补充 R10 转动杯子演示素材（新 ID 034）。08:00 后写夜间总结。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -594,6 +594,17 @@
         ],
         "open": "尚未正式运行。",
         "adjustment": "“只”的漏字未纳入：本场景几乎不改变可行抓法，省下额度给 R6。"
+      },
+      {
+        "local_time": "2026-12-16T03:28+09:00",
+        "item": "R8 否定词漏字 · 运行（跳过）",
+        "status": "skipped_azure_auth",
+        "done": "共享工作树核对并移除 3 个与 master 逐字节一致的 032 副本后检出 d96324a。同一进程发现主机名时 az 报 AADSTS70043（刷新令牌超过条件访问的登录频率上限，需交互式 az login）。未发现部署、未启动 Python、未发任何 Astra 请求，未生成 033 运行文件，工作树干净。按 HANDOFF 第 4 项“az 失败就跳过并记录，不改用 Qwen”。033 保持已冻结、未使用（pending_id 不变）。",
+        "evidence": [
+          "research/experiments/EXP-20261216-033-mug-tray-dropout.md"
+        ],
+        "open": "R8（033）与 R6 都需要 Astra，等所有者重新 az login 后可由任一会话原样运行 033（ID 未使用，额度 77/100 未变）。",
+        "adjustment": "不能代为登录（属账户认证操作）。R6 同样跳过。按核心原则补充 R10：为 032 的“转动杯子”做演示素材。"
       }
     ],
     "pending_decisions": [
@@ -644,6 +655,13 @@
         "evidence": "research/reports/20261215-mug-zone-compensation.md",
         "question": "是否像托盘任务（CHG-006）一样把 heading_compensation 设为甲乙区默认？夹杯把明显变准，夹杯身乙区一组略差。",
         "default_if_no_answer": "甲乙区保持固定偏移，补偿仅作可选项。"
+      },
+      {
+        "id": "PD-20261216-07",
+        "topic": "Azure CLI 登录过期",
+        "evidence": "research/handoff.json autonomy.log 2026-12-16 R8 条目",
+        "question": "Azure CLI 刷新令牌已超过条件访问的登录频率上限（AADSTS70043）。是否由所有者重新 az login，使已冻结的 033（R8）和 R6 能运行？",
+        "default_if_no_answer": "033 保持冻结未运行，R6 不做；不改用 Qwen。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
