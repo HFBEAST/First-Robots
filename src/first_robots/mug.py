@@ -13,6 +13,7 @@ JAW = {"gripper": "fixed_jaw_force_n", "moving_jaw_so101_v1": "moving_jaw_force_
 HANDLE_OFFSET = .067
 HANDLE_HALF_SIZE = (.009, .014, .046)
 WALL_RADIUS = .033
+BASE_RADIUS = .035
 WALL_HALF_WIDTH = .002
 
 
@@ -40,7 +41,7 @@ def scene(path, task, yaw, *, scene_spec=None):
         g.condim = 6
         g.rgba = [.14, .60, .78, 1] if name.startswith("body") else [.98, .39, .12, 1]
 
-    add("body_base", [0, 0, -.052], [.035, .003], .012)
+    add("body_base", [0, 0, -.052], [BASE_RADIUS, .003], .012)
     for i in range(24):
         t = math.pi * i / 12
         add(f"body_wall_{i}", [WALL_RADIUS * math.cos(t), WALL_RADIUS * math.sin(t), .003],
@@ -93,7 +94,45 @@ def contacts(model, data, part):
     return {**forces, "forbidden_penetrations": blocked, "mug_contact": sorted(parts)}
 
 
-def configure(base, yaw, part, fixture):
+def _approach_heading(model, site, seed, settings):
+    pose = grasping.solve_side_pose(model, site, seed, settings)
+    if not pose["converged"]:
+        return None, seed
+    axis = pose["approach_world_axis"]
+    return math.atan2(axis[1], axis[0]), pose["qpos_rad"]
+
+
+def compensate_heading(model, task, offset, dest):
+    """Rotate the gripper-to-mug offset by the approach heading change between grasp and place.
+
+    A side grasp keeps the approach axis horizontal, so the held mug turns with the arm. Without this,
+    a fixed world offset moves the mug centre by about 2|offset|sin(dpsi/2). Leaves targets unchanged
+    if either side pose does not converge. Release settling and sag are not modelled.
+    """
+    settings = task["side_pose_ik"]
+    grasp, seed = _approach_heading(model, task["grasp_site_world_m"], task["initial_qpos_rad"], settings)
+    if grasp is None:
+        return dict(applied=False, reason="grasp_ik")
+    xy, place, steps, moved = dest + offset, None, 0, math.inf
+    for steps in range(1, 13):  # Fixed point contracts about fourfold per step in the tested workspace.
+        place, _ = _approach_heading(model, [*xy.tolist(), task["place_site_world_m"][2]], seed, settings)
+        if place is None:
+            return dict(applied=False, reason="place_ik")
+        turn = place - grasp
+        rotated = dest + np.array([[math.cos(turn), -math.sin(turn)], [math.sin(turn), math.cos(turn)]]) @ offset
+        moved = float(np.linalg.norm(rotated - xy))
+        xy = rotated
+        if moved < 1e-5:
+            break
+    else:
+        return dict(applied=False, reason="not_converged", residual_m=moved)
+    for phase in ("transfer", "place"):
+        task[phase + "_site_world_m"][:2] = xy.tolist()
+    return dict(applied=True, grasp_heading_deg=math.degrees(grasp), place_heading_deg=math.degrees(place),
+                iterations=steps, residual_m=moved, place_xy_m=xy.tolist(), shift_m=float(np.linalg.norm(xy - dest - offset)))
+
+
+def configure(base, yaw, part, fixture, *, model=None):
     task = copy.deepcopy(base)
     origin = np.array(fixture["source_xy_m"])
     dest = np.array(fixture["destination_xy_m"])
@@ -112,6 +151,10 @@ def configure(base, yaw, part, fixture):
     if "tray_xy_m" in task:
         task["place_site_world_m"][2] += tray.BED
         task["placement_region"]["center_world_m"][2] += tray.BED
+    if fixture.get("heading_compensation"):
+        if model is None:
+            raise ValueError("Heading compensation needs the robot model")
+        task["heading_compensation"] = compensate_heading(model, task, offset, dest)
     return task
 
 
@@ -120,7 +163,8 @@ def trial(path, base, yaw, part, fixture, *, physical_pose=None):
         raise ValueError("Unregistered candidate")
     if yaw not in (0, 90, 180):
         raise ValueError("Unknown mug pose")
-    task = configure(base, yaw, part, fixture)
+    robot = mujoco.MjModel.from_xml_path(str(path)) if fixture.get("heading_compensation") else None
+    task = configure(base, yaw, part, fixture, model=robot)
     # Control targets stay bound to the estimate. Only the physical scene uses the actual pose.
     scene_yaw = yaw
     if physical_pose is not None:

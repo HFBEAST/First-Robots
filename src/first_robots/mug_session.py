@@ -72,10 +72,17 @@ def placed(report, part):
     return True
 
 
+def tile_gap(report, tile):
+    """X gap between the settled mug bottom and the tile, from the preview's final state."""
+    x = report["final_cylinder_center_world_m"][0]
+    return abs(x - tile[0]) - mug.tray.TILE_HALF - mug.BASE_RADIUS
+
+
 class MugSession:
     """One object, one pending request and at most one synchronous execution."""
 
-    def __init__(self, infer, yaw=180, *, vision=False, contextual=False, tray=None):
+    def __init__(self, infer, yaw=180, *, vision=False, contextual=False, tray=None,
+                 heading_compensation=False, tile_clearance_m=None):
         if yaw not in (0, 90, 180):
             raise ValueError("仅支持 0、90、180 度仿真姿态。")
         self.infer, self.yaw = infer, yaw
@@ -83,6 +90,9 @@ class MugSession:
         if tray is not None and contextual != callable(infer):
             raise ValueError("托盘任务需要限定指令或带观测的模型接口。")
         self.tray = tray
+        # Research options, off by default until a human adopts them.
+        self.heading_compensation = heading_compensation
+        self.tile_clearance_m = tile_clearance_m
         self.vision = vision or contextual or tray is not None
         self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
         self.task = json.loads(Path(self.config["task"]).read_text(encoding="utf-8"))
@@ -119,7 +129,8 @@ class MugSession:
                         tile=self.tray.tile if execute else plan.tile)
         else:
             destination = self.config["zones"][plan.zone]
-        fixture = dict(self.config["fixture"], source_xy_m=plan.center_xy_m, destination_xy_m=destination)
+        fixture = dict(self.config["fixture"], source_xy_m=plan.center_xy_m, destination_xy_m=destination,
+                       heading_compensation=self.heading_compensation)
         physical_pose = (self.config["fixture"]["source_xy_m"], self.yaw) if self.vision and execute else None
         return mug.trial(Path(task["model"]), task, plan.yaw, PARTS[plan.part], fixture,
                          physical_pose=physical_pose)
@@ -140,16 +151,23 @@ class MugSession:
             plan = Plan(self.revision, yaw, area, part, center, xy, tile, x)
             _, report, _ = self.simulate(plan)
             ok = placed(report, part)
+            reason = report["reason"]
             if tile:
                 phases = report["phase_checkpoints"]
                 blocked = phases[-1].get("blocking_contacts", []) if phases else []
-                row.setdefault("landing_trials", []).append(dict(part=part, x_m=x, passed=ok,
-                                                                 reason=report["reason"], contacts=blocked))
+                trial = dict(part=part, x_m=x, passed=ok, reason=reason, contacts=blocked)
+                if ok and self.tile_clearance_m is not None:
+                    gap = tile_gap(report, tile)
+                    trial["tile_gap_m"] = gap
+                    if gap < self.tile_clearance_m:
+                        ok = trial["passed"] = False
+                        reason = trial["reason"] = "tile_clearance_below_minimum"
+                row.setdefault("landing_trials", []).append(trial)
             if ok:
-                return plan, dict(passed=True, reason=report["reason"])
-            if report["reason"].endswith(":descend"):
+                return plan, dict(passed=True, reason=reason)
+            if reason.endswith(":descend"):
                 break  # Changing only the destination cannot change the approach to the cup.
-        return None, dict(passed=False, reason=report["reason"] if slots else "no_space")
+        return None, dict(passed=False, reason=reason if slots else "no_space")
 
     def _space_feedback(self, row, reply):
         if self.tray is not None and not row["observation"]["tray"]["landing_x_m"]:

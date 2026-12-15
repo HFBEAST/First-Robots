@@ -113,3 +113,52 @@ class TrayTests(unittest.TestCase):
         other = capture_mug_depth(dict(self.task, tray_xy_m=[.355, -.12]), [.355, 0], 180)
         with self.assertRaisesRegex(ValueError, "位置不一致"):
             estimate_mug([self.pairs[0], other[1]], with_tray=True)
+
+
+@unittest.skipUnless(AVAILABLE, "Requires simulation dependencies")
+class HeadingCompensationTests(unittest.TestCase):
+    """Research options stay off by default. No physics is stepped here."""
+
+    @classmethod
+    def setUpClass(cls):
+        import mujoco
+        s = MugSession(None)
+        cls.base, cls.fixture = dict(s.task, tray_xy_m=(.355, .12)), s.config["fixture"]
+        cls.robot = mujoco.MjModel.from_xml_path(cls.base["model"])
+
+    def configure(self, dest, **extra):
+        fixture = dict(self.fixture, source_xy_m=[.355, 0], destination_xy_m=dest, **extra)
+        return mug.configure(self.base, 180, "handle", fixture, model=self.robot)
+
+    def test_default_keeps_world_offset(self):
+        self.assertEqual(MugSession(None).heading_compensation, False)
+        self.assertIsNone(MugSession(None).tile_clearance_m)
+        task = self.configure([.355, .12])
+        self.assertNotIn("heading_compensation", task)
+        np.testing.assert_allclose(np.subtract(task["place_site_world_m"][:2], [.355, .12]),
+                                   np.subtract(task["grasp_site_world_m"][:2], [.355, 0]))
+
+    def test_compensation_rotates_offset_toward_the_turned_heading(self):
+        plain = self.configure([.355, .12])
+        task = self.configure([.355, .12], heading_compensation=True)
+        info = task["heading_compensation"]
+        self.assertTrue(info["applied"])
+        self.assertLess(info["residual_m"], 1e-5)
+        offset = np.subtract(plain["place_site_world_m"][:2], [.355, .12])
+        moved = np.subtract(task["place_site_world_m"][:2], [.355, .12])
+        self.assertAlmostEqual(np.linalg.norm(moved), np.linalg.norm(offset), places=9)
+        turn = np.degrees(np.arctan2(moved[1], moved[0]) - np.arctan2(offset[1], offset[0]))
+        self.assertAlmostEqual(turn, info["place_heading_deg"] - info["grasp_heading_deg"], places=6)
+        self.assertGreater(turn, 15)  # Turning toward +Y rotates the held mug counter-clockwise.
+        self.assertEqual(task["transfer_site_world_m"][:2], task["place_site_world_m"][:2])
+        self.assertEqual(task["grasp_site_world_m"], plain["grasp_site_world_m"])
+
+    def test_compensation_requires_robot_model(self):
+        fixture = dict(self.fixture, source_xy_m=[.355, 0], destination_xy_m=[.355, .12], heading_compensation=True)
+        with self.assertRaises(ValueError):
+            mug.configure(self.base, 180, "handle", fixture)
+
+    def test_tile_gap_uses_settled_preview_centre(self):
+        from first_robots.mug_session import tile_gap
+        report = {"final_cylinder_center_world_m": [.3827, .145, .059]}
+        self.assertAlmostEqual(tile_gap(report, (.305, .004)), .3827 - .305 - tray.TILE_HALF - mug.BASE_RADIUS)

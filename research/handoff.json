@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T12:28:10.873487Z",
+  "updated_at": "2026-12-15T12:40:10.529616Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "handle_landing_offset_diagnosed",
+  "phase": "mug_landing_compensation_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -34,14 +34,14 @@
     "EXP-20261215-025-mug-tray-placement"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "025 已完成，禁止重跑。落点偏差已只读诊断（research/reports/20261215-mug-handle-landing-offset.md）：放置点未随底座转角旋转抓取偏移，夹把约 25–34 mm，另有松爪落平 9–14 mm、下垂 4–7 mm。等待人工选择旋转补偿、按预演末态选落点或两者结合，并确认最小间隙，然后冻结新 ID 离线验证，不调用模型。",
+  "next": "按 EXP-20261215-026-mug-landing-compensation 预登记协议在干净检出离线运行，不调用模型。旧公式须逐数组复现已存轨迹，新公式须满足 10 mm 方块间隙；失败保留原始记录并停止。之后冻结托盘线，回到 W02 主线。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-026-mug-landing-compensation",
   "verified": [
     {
       "time": "2026-12-15",

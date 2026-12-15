@@ -1,0 +1,24 @@
+{
+  "experiment_id": "EXP-20261215-026-mug-landing-compensation",
+  "stage": "landing_compensation",
+  "predecessor": "EXP-20261215-025-mug-tray-placement",
+  "plan": "research/experiments/EXP-20261215-026-mug-landing-compensation.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tile_clearance_m": 0.01,
+  "handle_error_limit_m": 0.015,
+  "instruction": "请把桌上的杯子放进托盘里。",
+  "tests": [
+    ["gold", [0.355, 0.12], 180, null, "EXP-20261215-021-mug-tray", "research/artifacts/EXP-20261215-021-mug-tray/gold.npz", "杯把", "completed"],
+    ["opposite", [0.355, -0.12], 180, null, "EXP-20261215-021-mug-tray", "research/artifacts/EXP-20261215-021-mug-tray/opposite.npz", "杯把", "completed"],
+    ["shift", [0.32, -0.12], 180, null, "EXP-20261215-021-mug-tray", "research/artifacts/EXP-20261215-021-mug-tray/shift.npz", "杯把", "completed"],
+    ["body", [0.355, 0.12], 0, null, "EXP-20261215-022-mug-tray-dialogue", "research/artifacts/EXP-20261215-022-mug-tray-dialogue/body.npz", "杯身", "completed"],
+    ["left", [0.355, 0.12], 180, [0.305, 0.004], "EXP-20261215-025-mug-tray-placement", "research/artifacts/EXP-20261215-025-mug-tray-placement/offset.npz", "杯把", "completed"],
+    ["rotated", [0.355, 0.12], 0, [0.405, 0.004], "EXP-20261215-025-mug-tray-placement", "research/artifacts/EXP-20261215-025-mug-tray-placement/turn.npz", "杯身", "completed"],
+    ["right", [0.355, 0.12], 180, [0.405, 0.004], null, null, "受阻", "blocked"],
+    ["thick", [0.355, 0.12], 180, [0.305, 0.008], null, null, "受阻", "blocked"],
+    ["middle", [0.355, 0.12], 180, [0.355, 0.004], null, null, null, "no_space"]
+  ]
+}
