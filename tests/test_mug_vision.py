@@ -11,7 +11,7 @@ AVAILABLE = importlib.util.find_spec("mujoco") and importlib.util.find_spec("num
 if AVAILABLE:
     import numpy as np
     from first_robots.mug_session import MugSession
-    from first_robots.mug_vision import capture_mug_depth, estimate_mug
+    from first_robots.mug_vision import capture_mug_depth, estimate_handle_heading, estimate_mug
 
 
 @unittest.skipUnless(AVAILABLE, "Requires simulation dependencies")
@@ -41,6 +41,25 @@ class MugVisionTests(unittest.TestCase):
                       capture_mug_depth(self.task, [.355, 0], 45)):
             with self.assertRaises(ValueError):
                 estimate_mug(pairs)
+
+    def test_optional_heading_is_continuous_and_default_vote_is_unchanged(self):
+        oblique = capture_mug_depth(self.task, [.355, 0], 45)
+        with self.assertRaises(ValueError):
+            estimate_mug(oblique)
+        result = estimate_handle_heading(oblique)
+        self.assertLess(abs(result["heading_deg"] - 45), 2)
+        self.assertEqual(result["method"], "mug-handle-heading-v1")
+        back = estimate_handle_heading(self.pairs)
+        self.assertLess(abs((back["heading_deg"] - 180 + 180) % 360 - 180), 2)
+        self.assertEqual(back["center_xy_m"], estimate_mug(self.pairs)["center_xy_m"])
+
+    def test_heading_rejects_missing_or_mismatched_views(self):
+        a, b = self.pairs
+        before, current, calibration = a
+        for pairs in ([a], [a, a], [(before, before, calibration), b],
+                      [(before, replace(current, scene_version="old"), calibration), b]):
+            with self.assertRaises(ValueError):
+                estimate_handle_heading(pairs)
 
     def test_plan_uses_pixels_even_when_world_parameters_disagree(self):
         s = MugSession(lambda _: dict(text="搬杯|甲|未提", eos=True), 0, vision=True)

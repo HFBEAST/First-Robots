@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:22:13.417207Z",
+  "updated_at": "2026-12-15T13:28:35.193175Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_autonomous_night_round2",
+  "phase": "mug_heading_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -36,14 +36,14 @@
     "EXP-20261215-027-mug-tray-language"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 research/HANDOFF.md《无人值守研究》节的第二轮队列推进：R1 连续朝向感知 → R2 任意朝向抓取可行性图 → R3 语音噪声说法（Astra）→ R4 甲乙区朝向补偿 → R5 作品页；每份报告提交前由独立子代理只读复核。",
+  "next": "R1：按 EXP-20261215-028-mug-heading 预登记协议在共享验证工作树检出冻结提交后运行 run_mug_heading.py（只观测、无模型）。之后 R2–R5 按 HANDOFF 第二轮队列。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-028-mug-heading",
   "verified": [
     {
       "time": "2026-12-15",
@@ -359,6 +359,18 @@
           "docs/日语讲稿-单杯托盘.md"
         ],
         "open": "未试讲、时长未实测；措辞待所有者确认。"
+      },
+      {
+        "local_time": "2026-12-15T22:28+09:00",
+        "item": "R1 连续朝向感知 · 冻结",
+        "status": "frozen",
+        "done": "新增可选 mug_vision.estimate_handle_heading（杯把顶面点、双路单位向量融合），estimate_mug 默认三方向投票不变，抽出共享函数后 81 项测试通过。冻结 028：grid 24 角、两个平移位置各 12 个未见离格角、有盘 15 角、3 个负对照，误差 ≤3° 为研究判据（不采纳）。开发运行只看过 grid 与 tray 两组（最大 0.33°）；离格组冻结前只核对场景能静置，未跑估计器。",
+        "evidence": [
+          "research/experiments/EXP-20261215-028-mug-heading.md",
+          "research/configs/EXP-20261215-028-mug-heading.json",
+          "research/protocols/mug_heading.py"
+        ],
+        "open": "尚未正式运行。"
       }
     ],
     "pending_decisions": [

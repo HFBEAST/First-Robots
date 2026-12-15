@@ -1,0 +1,138 @@
+{
+  "experiment_id": "EXP-20261215-028-mug-heading",
+  "stage": "heading",
+  "predecessor": "EXP-20261215-027-mug-tray-language",
+  "plan": "research/experiments/EXP-20261215-028-mug-heading.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "error_limit_deg": 3.0,
+  "tray_handle_clearance_m": 0.005,
+  "gold": "grid_180",
+  "saved_frames": [
+    "grid_45",
+    "grid_180",
+    "offgrid_a_37",
+    "tray_225"
+  ],
+  "groups": [
+    {
+      "name": "grid",
+      "source_xy_m": [
+        0.355,
+        0.0
+      ],
+      "yaws": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180,
+        195,
+        210,
+        225,
+        240,
+        255,
+        270,
+        285,
+        300,
+        315,
+        330,
+        345
+      ]
+    },
+    {
+      "name": "offgrid_a",
+      "source_xy_m": [
+        0.33,
+        0.03
+      ],
+      "yaws": [
+        4,
+        37,
+        52,
+        71,
+        98,
+        113,
+        142,
+        161,
+        203,
+        236,
+        284,
+        327
+      ]
+    },
+    {
+      "name": "offgrid_b",
+      "source_xy_m": [
+        0.375,
+        -0.03
+      ],
+      "yaws": [
+        4,
+        37,
+        52,
+        71,
+        98,
+        113,
+        142,
+        161,
+        203,
+        236,
+        284,
+        327
+      ]
+    },
+    {
+      "name": "tray",
+      "source_xy_m": [
+        0.355,
+        0.0
+      ],
+      "tray_xy_m": [
+        0.355,
+        0.12
+      ],
+      "yaws": [
+        0,
+        15,
+        165,
+        180,
+        195,
+        210,
+        225,
+        240,
+        255,
+        270,
+        285,
+        300,
+        315,
+        330,
+        345
+      ]
+    }
+  ],
+  "negatives": [
+    [
+      "cylinder",
+      "cylinder"
+    ],
+    [
+      "one_view",
+      "one_view"
+    ],
+    [
+      "empty",
+      "empty"
+    ]
+  ]
+}

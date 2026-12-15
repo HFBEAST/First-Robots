@@ -32,13 +32,12 @@ def capture_mug_depth(task, source_xy_m, yaw):
                                  observation, lambda m, d: mug.contacts(m, d, "handle"))
 
 
-def estimate_mug(pairs, *, with_tray=False):
-    """No pose, geometry ID, controller or simulator state in the inputs."""
+def _mug_clouds(pairs, with_tray):
     if len(pairs) != 2 or {cur.frame_id for _, cur, _ in pairs} != {"fixed_depth_01", "fixed_depth_02"}:
         raise ValueError("需要两个不同的固定相机视角")
     clouds, counts = [], {}
+    version = TRAY_VERSION if with_tray else VERSION
     for before, after, cal in pairs:
-        version = TRAY_VERSION if with_tray else VERSION
         if after.scene_version != version:
             raise ValueError("杯子场景版本不一致")
         mask, components = depth_foreground(before, after, cal)
@@ -47,13 +46,17 @@ def estimate_mug(pairs, *, with_tray=False):
         points = unproject_pixels(after, cal, np.column_stack(np.nonzero(mask)[::-1]))
         clouds.append(points)
         counts[after.frame_id] = dict(foreground=len(points))
+    full = clouds
     if with_tray:
-        full = clouds
         clouds = [cloud[cloud[:, 2] > 2*tray.TOP] for cloud in full]
         if not all(map(len, clouds)):
             raise ValueError("无法观测杯子，请检查双相机视野")
+    return version, full, clouds, counts
+
+
+def _rim_center(clouds):
     all_points = np.vstack(clouds)
-    half_depth, half_width, half_height = mug.HANDLE_HALF_SIZE
+    half_height = mug.HANDLE_HALF_SIZE[2]
     # The rim extends above the entire handle. Use the upper half of that gap.
     top = all_points[:, 2].max()
     rim = all_points[all_points[:, 2] > top - (.055 - half_height) / 2, :2]
@@ -62,7 +65,14 @@ def estimate_mug(pairs, *, with_tray=False):
     outer = (mug.WALL_RADIUS + mug.WALL_HALF_WIDTH) / np.cos(np.pi / 24)
     if np.any(high - low < 2 * inner) or np.any(high - low > 2 * outer):
         raise ValueError("杯沿轮廓与当前杯型不符")
-    center = (low + high) / 2
+    return (low + high) / 2, low, high, len(rim)
+
+
+def estimate_mug(pairs, *, with_tray=False):
+    """No pose, geometry ID, controller or simulator state in the inputs."""
+    version, full, clouds, counts = _mug_clouds(pairs, with_tray)
+    half_depth, half_width, _ = mug.HANDLE_HALF_SIZE
+    center, low, high, rim_points = _rim_center(clouds)
     votes = []
     for cloud, (_, cur, _) in zip(clouds, pairs, strict=True):
         xy = cloud[:, :2] - center
@@ -84,7 +94,56 @@ def estimate_mug(pairs, *, with_tray=False):
     if votes[0] != votes[1]:
         raise ValueError("两台相机的杯把方向不一致")
     result = dict(source=version, center_xy_m=center.tolist(), yaw=votes[0], cameras=counts,
-                  rim_span_m=(high - low).tolist(), rim_points=len(rim))
+                  rim_span_m=(high - low).tolist(), rim_points=rim_points)
+    if with_tray:
+        result["tray"] = tray.locate(full, center, np.hypot(mug.HANDLE_OFFSET + half_depth, half_width),
+                                     mug.WALL_RADIUS + mug.WALL_HALF_WIDTH)
+    return result
+
+
+HEADING_VERSION = "mug-handle-heading-v1"
+# Estimator consistency checks for this simulated mug, not adopted sensor or safety thresholds.
+HEADING_TOP_BAND_M = .003
+HEADING_MIN_POINTS = 30
+HEADING_MAX_DISAGREEMENT_DEG = 10.
+
+
+def estimate_handle_heading(pairs, *, with_tray=False):
+    """Optional continuous handle direction. The default three-pose vote in estimate_mug is unchanged.
+
+    Each camera sees the handle's side faces differently, which biases a plain mean of all handle points
+    by several degrees. Only the top face of the handle, seen by both elevated cameras, is averaged.
+    """
+    version, full, clouds, counts = _mug_clouds(pairs, with_tray)
+    half_depth, half_width, _ = mug.HANDLE_HALF_SIZE
+    center, low, high, rim_points = _rim_center(clouds)
+    units = []
+    for cloud, (_, cur, _) in zip(clouds, pairs, strict=True):
+        xy = cloud[:, :2] - center
+        outer = np.linalg.norm(xy, axis=1) >= mug.HANDLE_OFFSET - half_depth
+        if not outer.any():
+            raise ValueError("缺少杯把观测，请重新观察")
+        z = cloud[outer, 2]
+        top = xy[outer][z > z.max() - HEADING_TOP_BAND_M]
+        if len(top) < HEADING_MIN_POINTS:
+            raise ValueError("缺少杯把观测，请重新观察")
+        direction = top.mean(axis=0)
+        unit = direction / np.linalg.norm(direction)
+        forward, lateral = top @ unit, top @ np.array([-unit[1], unit[0]])
+        if (not mug.HANDLE_OFFSET - half_depth <= forward.mean() <= mug.HANDLE_OFFSET + half_depth
+                or np.abs(lateral).max() > half_width + HEADING_TOP_BAND_M):
+            raise ValueError("杯把形状与当前杯型不符")
+        units.append(unit)
+        counts[cur.frame_id].update(handle_top=len(top),
+                                    heading_deg=float(np.degrees(np.arctan2(unit[1], unit[0])) % 360))
+    disagreement = float(np.degrees(np.arccos(np.clip(units[0] @ units[1], -1, 1))))
+    if disagreement > HEADING_MAX_DISAGREEMENT_DEG:
+        raise ValueError("两台相机的杯把方向不一致")
+    mean = units[0] + units[1]
+    result = dict(source=version, method=HEADING_VERSION, center_xy_m=center.tolist(),
+                  heading_deg=float(np.degrees(np.arctan2(mean[1], mean[0])) % 360),
+                  camera_disagreement_deg=disagreement, cameras=counts,
+                  rim_span_m=(high - low).tolist(), rim_points=rim_points)
     if with_tray:
         result["tray"] = tray.locate(full, center, np.hypot(mug.HANDLE_OFFSET + half_depth, half_width),
                                      mug.WALL_RADIUS + mug.WALL_HALF_WIDTH)
