@@ -36,9 +36,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--yaw", type=int, choices=(0, 90, 180), default=180, help="模拟杯把方向（度）")
     parser.add_argument("--vision", action="store_true", help="mug 使用双固定深度观测，--yaw 仅设置仿真场景")
     tray = parser.add_mutually_exclusive_group()
-    tray.add_argument("--tray-xy", type=float, nargs=2, metavar=("X", "Y"), help="离线托盘任务，米制坐标仅用于仿真布景")
-    tray.add_argument("--missing-tray", action="store_true", help="离线托盘任务，仿真桌面无托盘")
-    parser.add_argument("--astra", action="store_true", help="mug 启用双深度和 Azure Astra，每次会话最多 6 次计费请求")
+    tray.add_argument("--tray-xy", type=float, nargs=2, metavar=("X", "Y"), help="托盘任务，米制坐标仅用于仿真布景")
+    tray.add_argument("--missing-tray", action="store_true", help="托盘任务，仿真桌面无托盘")
+    parser.add_argument("--astra", action="store_true", help="mug 启用双深度和按用量计费的 Azure Astra")
     parser.add_argument("--weights", type=Path, default=Path(".venv/models/Qwen3-4B-Instruct-2507"))
     parser.add_argument("--llm-python", type=Path, default=Path(sys.executable))
     parser.add_argument("--gif", type=Path, help="mug 成功后把实际仿真轨迹保存为新 GIF")
@@ -49,8 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     tray_mode = args.tray_xy is not None or args.missing_tray
-    if tray_mode and (args.command != "mug" or args.astra):
-        parser.error("托盘模式仅用于离线 mug，不支持 --astra。")
+    if tray_mode and args.command != "mug":
+        parser.error("托盘模式仅用于 mug。")
     if (args.vision or args.astra) and args.command != "mug":
         parser.error("--vision 和 --astra 仅用于 mug")
     if args.command == "mug":
@@ -62,15 +62,14 @@ def main(argv: list[str] | None = None) -> int:
             from .mug_language import local_model
             from .mug_session import MugSession, MAX_TURNS, TrayScene
 
-            tray = None
-            if tray_mode:
-                tray = TrayScene(tuple(args.tray_xy) if args.tray_xy else None)
+            tray = TrayScene(tuple(args.tray_xy) if args.tray_xy else None) if tray_mode else None
+            if args.astra:
+                from .mug_astra import astra_model
+                model = astra_model(tray=tray_mode)
+                mode = "双固定深度 · Azure Astra（按用量计费，发送本轮文字与结构化仿真状态）"
+            elif tray_mode:
                 model = nullcontext((None, None))
                 mode = "双固定深度 · 离线限定指令"
-            elif args.astra:
-                from .mug_astra import astra_model
-                model = astra_model()
-                mode = "双固定深度 · Azure Astra（最多 6 次计费请求，发送本轮文字与结构化仿真状态）"
             else:
                 model = local_model(args.llm_python, args.weights)
                 mode = "本地 Qwen · " + ("双固定深度观测" if args.vision else f"已知朝向 {args.yaw}°")

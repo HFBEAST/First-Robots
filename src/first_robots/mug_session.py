@@ -9,8 +9,26 @@ from .mug_vision import capture_mug_depth, estimate_mug
 
 PARTS = {"杯把": "handle", "杯身": "body"}
 ZONES = {"甲": ("甲", "窗"), "乙": ("乙", "门")}
+TRAY = {"托盘": ("托盘",)}
 CONFIG = Path("config/sim_mug.json")
 MAX_TURNS = 16
+
+
+def tray_unreachable(previews):
+    return bool(previews) and all(p["reason"] in ("endpoint_preflight_blocked:transfer",
+                                                   "endpoint_preflight_blocked:lower") for p in previews)
+
+
+def tray_contradiction(text, restriction):
+    """Veto explicit negatives even if a proposed action looks physically feasible."""
+    if re.search(r"(?:别|不要|不许|禁止|不能|不用|先不)(?:把[^，。！？,]{0,10})?(?:放|送|搬|移|往|用)[^，。！？,]{0,8}托盘", text):
+        return True
+    for label, names in (("杯把", "杯把|把手"), ("杯身", "杯身|杯体")):
+        denied = re.search(rf"(?:别|不要|不许|不能|禁止)(?:碰|抓|夹|握|接触)(?:它的)?(?:{names})", text)
+        only = re.search(rf"只(?:能|准|许|允许)?(?:碰|抓|夹|握|接触)(?:它的)?(?:{names})", text)
+        if (denied and restriction in ("不限", label)) or (only and restriction != label):
+            return True
+    return False
 
 
 def explicit_redirect(text, previous, proposed):
@@ -59,8 +77,8 @@ class MugSession:
             raise ValueError("仅支持 0、90、180 度仿真姿态。")
         self.infer, self.yaw = infer, yaw
         self.contextual = contextual
-        if tray is not None and (contextual or infer is not None):
-            raise ValueError("托盘实验仅使用离线限定指令。")
+        if tray is not None and contextual != callable(infer):
+            raise ValueError("托盘任务需要限定指令或带观测的模型接口。")
         self.tray = tray
         self.vision = vision or contextual or tray is not None
         self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -152,7 +170,7 @@ class MugSession:
             self.reset()
             return reply("cancelled", "已取消，未启动搬运。")
 
-        if self.tray is not None:
+        if self.tray is not None and not self.contextual:
             if re.fullmatch(r"(?:请)?把(?:带把手的)?杯子放(?:到|进)托盘里[。！!]?", text):
                 self.requested, self.zone = True, "托盘"
             elif text != "重新观察" or not self.requested:
@@ -160,19 +178,29 @@ class MugSession:
                 return reply("clarify", "请明确说“把带把手的杯子放到托盘里”。当前仅支持这一项离线任务。")
             return self._preview(row, reply)
 
+        zones = TRAY if self.tray is not None else ZONES
+        recheck = self.tray is not None and text == "重新观察"
+        if recheck:
+            if not (self.requested and self.zone):
+                return reply("clarify", "请重新说明搬杯要求和目的地。")
+            return self._preview(row, reply)
         proposal = None
         if self.contextual:
             try:
                 yaw, center = self._locate(row)
             except ValueError as error:
+                if self.tray is not None:
+                    self.reset()
+                    return reply("unobserved", f"观测失败。{error}。未启动搬运。调整后请重新说明要求。")
                 return reply("unobserved", f"观测失败。{error}。未启动搬运。")
             previous = dict(active=self.requested, zone=self.zone, restriction=self.restriction,
                             status=self.last_status, proposed=current.part if current else None)
             capabilities = {}
-            for area in ZONES:
+            target = tuple(row["observation"]["tray"]["center_xy_m"]) if self.tray is not None else None
+            for area in zones:
                 capabilities[area] = {}
                 for part in PARTS:
-                    _, report, _ = self.simulate(Plan(self.revision, yaw, area, part, center))
+                    _, report, _ = self.simulate(Plan(self.revision, yaw, area, part, center, target))
                     capabilities[area][part] = dict(passed=placed(report, part), reason=report["reason"])
             context = row["context"] = dict(previous=previous, observation=row["observation"],
                                             previews=capabilities)
@@ -186,7 +214,7 @@ class MugSession:
                 return reply("invalid", "模型建议格式无效，已撤回计划。")
             proposal = row["proposal"] = fields.pop()
         if not raw["eos"] or len(fields) != 3 or fields[0] not in ("搬杯", "补充", "取消", "未知", "冲突") or (
-                fields[1] not in (*ZONES, "未提", "撤回") or fields[2] not in (*PARTS, "未提", "不限")):
+                fields[1] not in (*zones, "未提", "撤回") or fields[2] not in (*PARTS, "未提", "不限")):
             self.reset()
             return reply("invalid", "模型回复不完整或格式无效，已撤回计划，请重新说明。")
         action, zone, part = fields
@@ -204,16 +232,26 @@ class MugSession:
             self.reset()
             return reply("clarify", "无法确认修改内容，旧计划已撤回。请重新说明搬杯要求。")
         self.requested = True
+        if self.tray is not None and part == "不限" and self.restriction != "不限" and not re.search(
+                r"不限|都行|都可以|解除|不再限制|随便|怎么.*都", text):
+            self.zone = None
+            return reply("clarify", "原抓法限制仍保留。请明确是否解除限制及最终目的地。")
         if part != "未提":
             self.restriction = part
-        mentioned = [z for z, words in ZONES.items() if any(w in text for w in words)]
-        if action == "补充" and explicit_redirect(text, self.zone, zone):
-            mentioned = [zone]
-        if zone == "撤回" or ((mentioned or zone in ZONES) and mentioned != [zone]):
+        mentioned = [z for z, words in zones.items() if any(w in text for w in words)]
+        if self.tray is not None and (tray_contradiction(text, self.restriction)
+                                      or any(w in text for words in ZONES.values() for w in words)):
             self.zone = None
-        elif zone in ZONES:
+            return reply("clarify", "目的地或抓法需要重新确认，旧计划已撤回。请说明是否要放入托盘及允许的抓法。")
+        if self.tray is None and action == "补充" and explicit_redirect(text, self.zone, zone):
+            mentioned = [zone]
+        if zone == "撤回" or ((mentioned or zone in zones) and mentioned != [zone]):
+            self.zone = None
+        elif zone in zones:
             self.zone = zone
         if not self.zone:
+            if self.tray is not None:
+                return reply("clarify", "已看到托盘。请确认是否要把杯子放入托盘？")
             return reply("clarify", "请确认杯子要放到靠窗的甲区，还是靠门的乙区？")
 
         if self.contextual:
@@ -222,17 +260,22 @@ class MugSession:
             row["previews"] = [dict(part=k, **evidence[k]) for k in allowed]
             feasible = [k for k in allowed if evidence[k]["passed"]]
             if proposal in feasible:
-                self.plan = Plan(self.revision, yaw, self.zone, proposal, center)
+                self.plan = Plan(self.revision, yaw, self.zone, proposal, center, target)
                 row["part"] = proposal
                 basis = f"按要求只夹{proposal}" if self.restriction != "不限" else f"建议夹{proposal}"
                 if len(feasible) < len(allowed):
                     other = next(k for k in allowed if k not in feasible)
                     basis = f"夹{other}的预演未通过，" + basis
-                return reply("ready", f"{basis}，放到{self.zone}区。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。")
+                destination = "托盘里" if target else f"{self.zone}区"
+                return reply("ready", f"{basis}，放到{destination}。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。")
             if proposal == "受阻" and not feasible:
+                if target and tray_unreachable(row["previews"]):
+                    return reply("blocked", "已看到托盘，但当前抓法无法到达放置位置。请把托盘移近后说“重新观察”。未启动搬运。")
                 detail = "下探会碰撞" if all(c["reason"].endswith(":descend") and
                         "penetration" in c["reason"] for c in row["previews"]) else "未通过预演"
                 return reply("blocked", f"夹{'或'.join(allowed)}{detail}。未启动搬运，请调整抓法或杯子朝向。")
+            if self.tray is not None:
+                self.zone = None
             return reply("clarify", "当前建议无法确认，未启动搬运。请明确最终区域和允许的抓法。")
 
         return self._preview(row, reply)
@@ -256,8 +299,7 @@ class MugSession:
                 destination = "托盘里" if target else f"{self.zone}区"
                 return reply("ready", prefix + f"计划夹{candidate}，把空杯放到{destination}。预演通过，尚未搬运。"
                              "输入“确认执行”、修改要求或取消。")
-        if target and all(c["reason"].startswith("endpoint_preflight_blocked:") and
-                          c["reason"].split(":")[-1] in ("transfer", "lower") for c in row["previews"]):
+        if target and tray_unreachable(row["previews"]):
             return reply("blocked", "已看到托盘，但当前抓法无法到达放置位置。请把托盘移近后说“重新观察”。未启动搬运。")
         explanations = []
         for check in row["previews"]:

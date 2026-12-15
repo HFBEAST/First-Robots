@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T10:57:07.6945392Z",
+  "updated_at": "2026-12-15T11:10:24.0255229Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_completed",
+  "phase": "mug_tray_dialogue_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -30,14 +30,14 @@
     "EXP-20261215-021-mug-tray"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "把托盘作为 Astra 的可选目的地，先离线检查否定、部位限制和缺盘反馈，再用单独授权的小组新表达验证。保留确认前复查与落盘验收，不启动真机。",
+  "next": "按 EXP-20261215-022-mug-tray-dialogue 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-022-mug-tray-dialogue",
   "verified": [
     {
       "time": "2026-12-15",

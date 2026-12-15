@@ -8,7 +8,7 @@ import subprocess
 
 MODEL = "gpt-6.2-astra"
 VERSION = "2026-11-17"
-LIMIT = 6
+LIMIT = 6  # Frozen 019 protocol only. Interactive sessions use MAX_TURNS.
 OPTIONS = dict(model=MODEL, max_completion_tokens=1536, reasoning_effort="low")
 SYSTEM = """你负责一只带把空杯的中文搬运对话。甲区靠窗，乙区靠门。输入为当前指令、前一轮任务、双深度观测和独立仿真预演。预演是能力证据，绝不代表用户偏好或已经搬运。
 只返回一行四个字段，用半角竖线分开，不要解释。前三项只写本轮变化，第四项根据合并后的任务和预演判断。
@@ -16,6 +16,14 @@ SYSTEM = """你负责一只带把空杯的中文搬运对话。甲区靠窗，�
 二、甲、乙、撤回（只撤销目标区）、未提。禁止猜目的地。否定旧区并给出新区时只填新区。
 三、杯把（只能碰把手或禁止碰杯身）、杯身（只能碰杯体或要把手留给人）、不限（明确解除限制）、未提。未提沿用上轮限制，不得擅自放宽。
 四、杯把、杯身、追问、受阻、停止。取消填停止。缺目标、未知或冲突填追问。有目的地时只从该区预演 passed 为 true 且满足用户限制的部位中选择，优先满足用户偏好。没有合规部位填受阻。不得把受阻的硬限制改为偏好。不要输出执行确认或控制量。"""
+
+
+TRAY_SYSTEM = """你负责桌上一只带把空杯的中文搬运对话。输入含当前指令、上一轮任务、双深度观测与仿真预演。唯一可选目的地是托盘，看到托盘不代表用户已经选择。禁止猜目的地、发出确认或控制量。
+只返回一行四个字段，用半角竖线分开。前三项只写本轮变化，第四项按合并后的任务和预演判断。
+一、搬杯（明确要求搬杯）、补充（已有任务的补充或改口）、取消（整单取消或暂停）、冲突（互斥要求）、未知（提问、其他物品或不支持）。
+二、托盘（明确要求放进托盘）、撤回（只否定目的地）、未提（未改变）。
+三、杯把（只允许碰把手或禁碰杯身）、杯身（只允许碰杯身或禁碰把手）、不限（明确解除限制）、未提（沿用原限制）。不擅自解除限制。
+四、杯把、杯身、追问、受阻、停止。取消填停止。缺目的地、未知、冲突或撤回目的地填追问。仅从满足部位限制且预演 passed 为 true 的部位中选择。没有可行部位填受阻。"""
 
 
 def request(host, token, messages):
@@ -40,7 +48,7 @@ def request(host, token, messages):
 
 
 @contextmanager
-def astra_model():
+def astra_model(*, tray=False):
     host = os.environ.get("AZURE_OPENAI_HOST", "")
     if not re.fullmatch(r"[a-z0-9-]+\.openai\.azure\.com", host):
         raise ValueError("请设置 AZURE_OPENAI_HOST，仅填写 Azure OpenAI 主机名。")
@@ -50,14 +58,10 @@ def astra_model():
     if auth.returncode or not auth.stdout.strip():
         raise RuntimeError("请检查 Azure CLI 登录状态和资源访问权限。")
     token = auth.stdout.decode("ascii").strip()
-    attempts = 0
+    system = TRAY_SYSTEM if tray else SYSTEM
 
     def infer(text, context):
-        nonlocal attempts
-        if attempts >= LIMIT:
-            raise RuntimeError("本次会话已达 6 次模型调用上限。")
-        attempts += 1
         payload = json.dumps(dict(instruction=text, **context), ensure_ascii=False, allow_nan=False)
-        return request(host, token, [{"role": "system", "content": SYSTEM}, {"role": "user", "content": payload}])
+        return request(host, token, [{"role": "system", "content": system}, {"role": "user", "content": payload}])
 
     yield MODEL, infer

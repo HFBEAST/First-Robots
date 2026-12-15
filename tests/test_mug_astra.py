@@ -11,7 +11,7 @@ from first_robots import mug_astra
 
 AVAILABLE = importlib.util.find_spec("mujoco") and importlib.util.find_spec("numpy")
 if AVAILABLE:
-    from first_robots.mug_session import MugSession
+    from first_robots.mug_session import MugSession, TrayScene
 
 
 class AstraTests(unittest.TestCase):
@@ -22,16 +22,17 @@ class AstraTests(unittest.TestCase):
                 self.fail()
             login.assert_not_called()
 
-    def test_failed_request_consumes_budget_and_does_not_retry(self):
+    def test_no_automatic_retry_or_legacy_six_request_cutoff(self):
         with patch.dict(os.environ, AZURE_OPENAI_HOST="example.openai.azure.com"), patch.object(
                 mug_astra.subprocess, "run", return_value=Mock(returncode=0, stdout=b"test-only")), patch.object(
-                mug_astra, "request", side_effect=TimeoutError) as send, mug_astra.astra_model() as (_, infer):
+                mug_astra, "request", side_effect=[TimeoutError] + ["ok"]*6) as send, mug_astra.astra_model(tray=True) as (_, infer):
+            with self.assertRaises(TimeoutError):
+                infer("搬杯", {"previous": None})
+            self.assertEqual(send.call_count, 1)
             for _ in range(6):
-                with self.assertRaises(TimeoutError):
-                    infer("搬杯", {"previous": None})
-            with self.assertRaises(RuntimeError):
-                infer("超额", {})
-            self.assertEqual(send.call_count, 6)
+                self.assertEqual(infer("搬杯", {"previous": None}), "ok")
+            self.assertEqual(send.call_count, 7)
+            self.assertEqual(send.call_args.args[2][0]["content"], mug_astra.TRAY_SYSTEM)
             self.assertEqual(json.loads(send.call_args.args[2][1]["content"]), {"instruction": "搬杯", "previous": None})
 
 
@@ -64,6 +65,38 @@ class ProposalTests(unittest.TestCase):
             s = self.make(answer)
             self.assertNotEqual(s.turn("杯子到甲区，限夹杯身")["status"], "ready")
             self.assertEqual(s.turn("确认执行")["status"], "no_plan")
+
+    def tray_session(self, *responses):
+        s = self.make(*responses)
+        s.tray = TrayScene((.355, .12))
+        s.observe.return_value["tray"] = dict(center_xy_m=[.354, .121])
+        return s
+
+    @patch("first_robots.mug_session.placed", return_value=True)
+    def test_tray_veto_and_no_invented_goal(self, _):
+        for text, reply in [
+            ("别把杯子放到托盘里", "搬杯|托盘|未提|杯把"),
+            ("把杯子放到托盘里，别碰杯把", "搬杯|托盘|未提|杯把"),
+            ("把杯子放到托盘里，只能抓杯把", "搬杯|托盘|杯身|杯身"),
+            ("帮我移一下杯子", "搬杯|托盘|未提|杯把"),
+            ("把杯子放到托盘或甲区", "搬杯|托盘|未提|杯把"),
+            ("把杯子放到托盘", "搬杯|托盘|杯身|杯把"),
+        ]:
+            s = self.tray_session(reply)
+            self.assertEqual(s.turn(text)["status"], "clarify")
+            self.assertEqual(s.turn("确认执行")["status"], "no_plan")
+            self.assertEqual(s.turn("重新观察")["status"], "clarify")
+            self.assertFalse(s.trace)
+
+    @patch("first_robots.mug_session.placed", return_value=True)
+    def test_tray_correction_cannot_silently_drop_constraint(self, _):
+        s = self.tray_session("搬杯|未提|杯身|追问", "补充|托盘|不限|杯把")
+        s.turn("移动杯子，只能碰杯身")
+        r = s.turn("放进托盘")
+        self.assertEqual(r["restriction"], "杯身")
+        self.assertIsNone(s.plan)
+        self.assertEqual(r["context"]["previous"]["restriction"], "杯身")
+        self.assertEqual(set(r["context"]["previews"]), {"托盘"})
 
     def test_missing_observation_or_local_cancel_uses_no_api(self):
         s = self.make()
