@@ -281,8 +281,10 @@
     ],
     "guide": "research/HANDOFF.md《无人值守研究》节",
     "lock": ".git/first-robots-autonomy.lock",
-    "astra_request_cap": 60,
+    "astra_request_cap": 100,
     "log": [],
-    "pending_decisions": []
+    "pending_decisions": [],
+    "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
+    "astra_authorized": "2026-12-15 所有者授权本夜按预登记场景使用 Astra，主机名运行时发现，不落盘。"
   }
 }

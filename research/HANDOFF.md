@@ -10,13 +10,22 @@
 
 项目所有者 2026-12-15 授权：在此时段内按[路线图](../docs/roadmap.md) W02 主线自主推进，不等人工审核。授权到 2026-12-16 09:00 自动失效，之后恢复正常人工确认。定时任务每小时启动一个新会话，按本节执行。
 
+**核心原则。** 一切以第一目标为准：交付能在日本机器人软件、具身智能应用岗位面试中独立演示、讲清、复现的作品（中文指令与机器人任务判断）。犹豫时停下来重新评估：这一步是否让作品更可演示、更可解释、更可复现？证据是否足够？有没有更小、更直接的做法？可以据此调整下列顺序、缩小范围或跳过某项，但要在 `autonomy.log` 写明理由。不为补功能放宽门禁，不把单次结果说成普遍能力。
+
 **开始前。** 当前时间不早于截止时间就直接结束。查看 `.git/first-robots-autonomy.lock`：存在且修改时间在 75 分钟内，说明另一个会话在工作，直接结束；否则写入本会话开始时间并接手。按本文“接手时”核对 Git、检查点和残留进程。若上一会话中断（锁过期、有未提交改动或未登记的运行产物），先按“接手时”第 2 条处理，保留现场，不覆盖。每完成一个阶段就更新锁文件的修改时间。
 
 **按顺序做，每项先写计划再执行。** 已完成的项在 `handoff.json` 的 `autonomy.log` 里有记录，跳过即可。
 1. 干净环境复现：在系统临时目录 `git clone` origin，优先在 WSL 发行版 ROS2-Embody 里建项目内虚拟环境，按 `requirements-simulation.txt` 固定版本安装（不用 sudo，不改系统包）；不可用时改用 Windows 新检出加现有解释器，并写明这一限制。按 [overview](../docs/overview.md) 原文命令跑测试和离线托盘三条路径：完成、缺盘或不可达、确认前取消。只记录与文档不符之处，修文档或代码前先说明原因。
 2. 只读盘点深度相机：用 `Get-PnpDevice` 等只读命令列出 Orbbec 设备台数和状态，不打开数据流、不启动设备。写入路线图 W05 分支判断的依据。
 3. 三段演示素材：在仿真中离线生成“同杯换指令”“同指令换姿态”“应停而停”三段 GIF 或 MP4，复用已冻结的模型原答或限定指令，不发新的付费请求。
-4. W02 语言测试：仅当当前进程已有 `AZURE_OPENAI_HOST` 且 `az account show` 成功时，冻结新 ID 设计未见转述、否定与冲突的合成句子，单轮夜间上限 60 次请求，不重试。条件不满足就跳过并记录原因，不改用 Qwen。
+4. W02 语言测试（所有者 2026-12-15 已授权本夜使用 Astra）：冻结新 ID，设计未见转述、否定与冲突的合成中文句子，按预登记场景派发，整晚合计不超过 100 次请求，不重试。主机名不写入任何文件或日志，只在运行命令的同一个 PowerShell 进程里自动发现：
+
+   ```powershell
+   $env:AZURE_OPENAI_HOST = (az cognitiveservices account list --query "[?kind=='OpenAI']" -o json | ConvertFrom-Json | Where-Object { (az cognitiveservices account deployment list -n $_.name -g $_.resourceGroup --query "[?name=='gpt-6.2-astra' && sku.name=='GlobalStandard'] | length(@)" -o tsv) -eq '1' } | Select-Object -First 1 | ForEach-Object { ([uri]$_.properties.endpoint).Host })
+   if (-not $env:AZURE_OPENAI_HOST) { throw 'Astra deployment not found' }
+   ```
+
+   之后在同一命令里运行实验。`az account show` 失败或找不到部署就跳过并记录，不改用 Qwen。每次派发前确认部署版本仍为 2026-11-17，用量写入结果和 `azure_budget`。
 5. 一页日语讲稿草稿：放在 `docs/`，只引用已验证的证据。
 
 **夜间也不做的事。** 不连接或驱动真机、不开相机数据流；不重跑或覆盖已完成 ID；不删除证据或他人文件（`.idea/`、`templates/test pro.py` 保持原状）；不强推、不改历史；不采纳阈值、默认行为或能力版本，需要决定的写进 `autonomy.pending_decisions`；不发消息、不购买、不改系统或账户设置；首个技术门禁失败就停止该分支，保留失败记录后转下一项。
