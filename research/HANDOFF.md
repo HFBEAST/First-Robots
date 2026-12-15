@@ -59,7 +59,7 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 ```powershell
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
-if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -notin 'contact','azure') {
+if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -notin 'contact','azure','scenarios') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
   $weights = (Resolve-Path research/sources/Qwen3-4B-Instruct-2507 -ErrorAction Stop).Path
 }
@@ -79,7 +79,7 @@ if ($stage -eq 'contact') {
   & $sim research/experiments/run_mug_clarify.py --config $cfg --llm-python $llm --weights $weights
 } elseif ($stage -eq 'zone') {
   & $sim research/experiments/run_mug_zone.py --config $cfg --llm-python $llm --weights $weights
-} elseif ($stage -eq 'azure') {
+} elseif ($stage -in 'azure','scenarios') {
   throw "See Azure authorization and budget below before a new paid run"
 } else { throw "Read the new protocol first" }
 ```
@@ -91,6 +91,8 @@ if ($stage -eq 'contact') {
 009 的原句和分支均已看过，下一轮只可作开发诊断，不能再作未知测试集。
 
 ### Azure 授权与预算
+
+012 使用本轮新的 Astra 授权，含控制最多 26 次。未启动且有有效授权时使用 `& $sim -X utf8 research/experiments/run_mug_azure.py --config $cfg --allow-scenario-requests`。若存在 `research/artifacts/<ID>/progress.jsonl`，先逐项核对 attempt 和 response，缺少回复的尝试也计入预算。保留现场，不复跑同一 ID。复核已完成研究只用上方只读命令。
 
 011 单次授权仅覆盖六次合成对话推理。后续接手先读 `attempts`、`skipped` 与运行状态，禁止自动重复。授权不延伸至不同部署或新任务。
 开始前核对当前 Azure CLI 账号、租户、目标部署和模型版本。仅在当前进程设置 `AZURE_OPENAI_HOST` 为用户指定的 Azure OpenAI 主机名，不含协议与路径。不得把主机、租户、账号、认证头写入记录。未执行且满足上述检查的已授权新任务才可用 `& $sim -X utf8 research/experiments/run_mug_azure.py --config $cfg --allow-six-requests`。
