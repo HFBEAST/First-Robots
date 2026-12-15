@@ -6,6 +6,16 @@
 
 > 请在 First-Robots 根目录按 AGENTS.md 读取 project.json 和指定文档，按 research/HANDOFF.md 只读核对工作区和 research/handoff.json。核验通过后从 next 继续，冻结新实验后再执行。保留失败记录，禁止覆盖旧 ID、连接真机或自动采纳结论。同步更新知识库与共享检查点。若发现冲突，先说明冲突和证据。
 
+## Claude 与 Codex 互相接替
+
+两边用同一套目录、环境和状态，任何一方都能从另一方停下的地方继续。2026-12-15 所有者确认。
+
+- **主检出**：项目根目录的 master。共享状态只有本文件和 `handoff.json`，每阶段提交并推送，不另写私有状态。
+- **仿真解释器**：主检出的 `research/.venvs/mrbtp-demo-py312`（Python 3.12.11、mujoco 3.12.0、numpy 2.5.2、experiment-management 0.5.1），正式运行用它的绝对路径。为复现而新建的环境只用于复现报告，并写明差异。
+- **正式运行检出**：共用 Codex 的验证工作树 `~/.codex/worktrees/single-arm-motion-verification/First-Robots`，分离 HEAD。运行前在其中 `git checkout --detach <冻结提交>`；若留有上一轮的未跟踪产物，先逐字节核对与主检出已提交内容一致再移除，不一致就保留现场并停止。该工作树缺失时，用 `git worktree add --detach` 在同一路径重建。运行后把产物复制回主检出，按 LF 规范化核对输入哈希再提交。
+- **写入锁**：Claude、Codex 或人工开始写入前都检查 `.git/first-robots-autonomy.lock`。75 分钟内存在就不接手；否则写入“代理名、开始时间”，每阶段刷新，结束删除。
+- **Astra 主机名**：只在运行命令的进程内用《无人值守研究》节的片段发现，不写入任何文件。
+
 ## 无人值守研究 · 2026-12-15 22:00 至 2026-12-16 09:00（日本时间）
 
 项目所有者 2026-12-15 授权：在此时段内按[路线图](../docs/roadmap.md) W02 主线自主推进，不等人工审核。授权到 2026-12-16 09:00 自动失效，之后恢复正常人工确认。定时任务每小时启动一个新会话，按本节执行。

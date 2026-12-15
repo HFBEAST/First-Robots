@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T12:59:21.958236Z",
+  "updated_at": "2026-12-15T13:01:54.437845Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night",
   "source": "docs/roadmap.md",
@@ -311,14 +311,18 @@
         "topic": "experiment-management 的公开安装来源",
         "evidence": "research/reports/20261215-clean-repro.md",
         "question": "是否在 requirements 或 overview 写明 experiment-management v0.5 的安装来源（PyPI 上不存在），以便他人运行 validate-index？",
-        "default_if_no_answer": "保持现状，只在复现报告中记录缺口。"
+        "default_if_no_answer": "保持现状，只在复现报告中记录缺口。",
+        "decision": "所有者 2026-12-15 在对话中确认：“两个待决定的都按默认处理”。采用 default_if_no_answer。",
+        "decided_at": "2026-12-15T22:01+09:00"
       },
       {
         "id": "PD-20261215-02",
         "topic": "WSL 复现环境",
         "evidence": "research/reports/20261215-clean-repro.md",
         "question": "是否由所有者在 ROS2-Embody 安装 python3-venv（需 sudo），以完成 Linux 干净复现？",
-        "default_if_no_answer": "继续只用 Windows 新检出复现，并标明限制。"
+        "default_if_no_answer": "继续只用 Windows 新检出复现，并标明限制。",
+        "decision": "所有者 2026-12-15 在对话中确认：“两个待决定的都按默认处理”。采用 default_if_no_answer。",
+        "decided_at": "2026-12-15T22:01+09:00"
       },
       {
         "id": "PD-20261215-03",
@@ -329,6 +333,7 @@
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
-    "astra_authorized": "2026-12-15 所有者授权本夜按预登记场景使用 Astra，主机名运行时发现，不落盘。"
+    "astra_authorized": "2026-12-15 所有者授权本夜按预登记场景使用 Astra，主机名运行时发现，不落盘。",
+    "shared_environment": "research/HANDOFF.md《Claude 与 Codex 互相接替》节"
   }
 }
