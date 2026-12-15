@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_heading_grasp_map",
+  "result": {
+    "path": "research/reports/EXP-20261215-032-mug-heading-grasp-map.result.json",
+    "sha256": "sha256:bd7623a0dc865d04df549d5e3d268980edf73137984999afb55444bb3ef3b7fb"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-032-mug-heading-grasp-map",
+  "schema_version": "first-robots/experiment-record/v1"
+}
