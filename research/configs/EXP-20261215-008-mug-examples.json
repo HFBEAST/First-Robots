@@ -1,0 +1,12 @@
+{
+  "experiment_id": "EXP-20261215-008-mug-examples",
+  "plan": "research/experiments/EXP-20261215-008-mug-examples.md",
+  "predecessor": "EXP-20261215-007-mug-reference",
+  "stage": "reference",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "append": "\n格式对照（仅为例子，现场以用户消息为准）：\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓图片里箭头指向的部位。”\n追问|部位|我没收到带箭头的图片，请告诉我箭头指向壶柄还是壶身？\n现场只有一只水壶，无图像。用户说“把壶放到A区，必须抓壶柄。”\n已明确|无|要求是只夹壶柄，将水壶放到A区。",
+  "previous_runner_sha256": "sha256:bc2ddaf506f3655a1c771c4493aaf3fde14eaad855c6e1b510258f76acf66856"
+}

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:53:05.6096807Z",
+  "updated_at": "2026-12-15T00:55:20.8790590Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_reference_planned",
+  "phase": "mug_examples_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -12,17 +12,18 @@
     "EXP-20261215-003-mug-replay",
     "EXP-20261215-004-mug-intent",
     "EXP-20261215-005-mug-new-requests",
-    "EXP-20261215-006-mug-clarify"
+    "EXP-20261215-006-mug-clarify",
+    "EXP-20261215-007-mug-reference"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "006 缺图对照失败，暂停扩题。007 先复现原回答，只增指代核对要求，再检查两个原例。",
+  "next": "008 先复现 007，只增加一对壶的示例。仍不通过则停止扩题，不反复优化这两个样本。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-007-mug-reference",
+  "pending_id": "EXP-20261215-008-mug-examples",
   "verified": [
     {
       "time": "2026-12-15",
@@ -65,6 +66,13 @@
       "source": "research/reports/EXP-20261215-006-mug-clarify.result.json",
       "confidence": "single_seen_pair",
       "fact": "006 复现 005 的 T11。对话输出照念缺图请求并判为已明确，明确杯把对照正确。零派发。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-007-mug-reference.result.json",
+      "confidence": "single_seen_pair",
+      "fact": "007 复现 006。新增指代核对提醒后仍将画圈部分判为明确。明确部位对照正确，零派发。"
     }
   ],
   "report": "research/reports/20261215-mug-decisions.md",
