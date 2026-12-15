@@ -118,13 +118,17 @@ if ($stage -eq 'contact') {
 
 ### 020–021 托盘
 
-[020–021](reports/20261215-mug-tray.md) 已完成，禁止重跑旧 ID。看 [23](../docs/技术知识库/23-托盘视觉定位与落盘验收.md) 和 [021 逐轮证据](reports/EXP-20261215-021-mug-tray.result.json)。托盘模式仅支持限定语法。下轮先从离线语言接口和反馈开始，旧模型不作为例行对照。托盘移位发生在确认之前，不可延伸到运动中。单独重制派生图和视频可在独立检出设置 `$env:PYTHONPATH='src;.'` 后运行 `& $sim -X utf8 -B -m research.protocols.mug_tray_figure`，依赖微软雅黑和 FFmpeg。只覆盖派生图和视频。
+[020–021](reports/20261215-mug-tray.md) 已完成，禁止重跑旧 ID。看 [23](../docs/技术知识库/23-托盘视觉定位与落盘验收.md) 和 [021 逐轮证据](reports/EXP-20261215-021-mug-tray.result.json)。021 只验证限定语法，后续对话见 022–023。托盘移位发生在确认之前，不可延伸到运动中。单独重制派生图和视频可在独立检出设置 `$env:PYTHONPATH='src;.'` 后运行 `& $sim -X utf8 -B -m research.protocols.mug_tray_figure`，依赖微软雅黑和 FFmpeg。只覆盖派生图和视频。
+
+### 022–023 托盘语言与动作
+
+[022–023](reports/20261215-mug-tray-astra.md) 已完成。核对[技术笔记 24](../docs/技术知识库/24-托盘对话与模型建议复核.md)与同一份交接 JSON。022 注入答复，023 使用现场 Astra。不要重复派发。重制对照画面使用 `& $sim -X utf8 -B -m research.protocols.mug_tray_astra_figure`，环境同上。仅在新的冻结配置和未使用的 ID 下，核对账号、租户、部署及预算后才可运行 `run_mug_tray_astra.py --config $cfg --allow-azure`。派发记录见 progress.jsonl。
 
 ### Azure 授权与预算
 
 2026-12-15 更新。当前项目 Astra 仿真研究按自然月约 20,000 日元估算。常规合成任务不设统一六次上限，按预登记的场景和轮次派发，禁止重试或重复同一 ID。保留每次用量，记录费用估算范围。临近预算时先复核。只发送合成文字与结构化仿真状态，无原图、私人信息和真机。历史单轮限制仅供追溯。
 
-019 已完成，6 次尝试均已返回，本轮预算用完。[结果与证据](reports/20261215-mug-astra-session.md)只读复查。Astra 是当前主线，不再常规重跑 Qwen。下文仅供追溯。
+019 已完成，当时的 6 次尝试均已返回。[结果与证据](reports/20261215-mug-astra-session.md)只读复查。Astra 是当前主线，不再常规重跑 Qwen。下文仅供追溯。
 
 019 为单独的一轮 Astra 单杯仿真，最多 6 次，无重试。使用前检查当前账号、租户、部署版本和是否有同 ID 的进度。仅在尚未派发且授权有效时运行 `& $sim -X utf8 -B research/experiments/run_mug_astra_session.py --config $cfg --allow-six-requests`。出现 attempt 就计一次。已有进度或结果时只复查，不再运行。不自动改用 Qwen。
 

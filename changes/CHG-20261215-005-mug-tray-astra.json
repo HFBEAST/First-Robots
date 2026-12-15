@@ -1,0 +1,101 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261215-005-mug-tray-astra",
+  "title": "Evaluate live Astra proposals for simulated mug-to-tray sessions",
+  "started_at": "2026-12-15T11:10:44.978208Z",
+  "ended_at": "2026-12-15T11:13:15.927239Z",
+  "timestamp_scope": "Formal 022 and 023 execution window",
+  "code": {
+    "commit": "10499b08bbcf1237472e938302a707e295865b26",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean verification checkout for 023, preceded by 022 at 31121df."
+  },
+  "scope": {
+    "summary": "Optional live tray proposals, explicit negative constraints and reobservation. Track measured usage by month instead of a fixed six-call limit for new sessions.",
+    "paths": [
+      "research/configs/EXP-20261215-022-mug-tray-dialogue.json",
+      "research/experiments/EXP-20261215-022-mug-tray-dialogue.md",
+      "research/experiments/EXP-20261215-022-mug-tray-dialogue.record.json",
+      "research/experiments/run_mug_tray_dialogue.py",
+      "research/protocols/mug_tray_dialogue.py",
+      "research/handoff.json",
+      "research/configs/EXP-20261215-023-mug-tray-astra.json",
+      "research/experiments/EXP-20261215-023-mug-tray-astra.md",
+      "research/experiments/EXP-20261215-023-mug-tray-astra.record.json",
+      "research/experiments/run_mug_tray_astra.py",
+      "research/protocols/mug_tray_astra.py",
+      "src/first_robots/mug_session.py",
+      "src/first_robots/mug_astra.py",
+      "src/first_robots/cli.py",
+      "tests/test_mug_astra.py",
+      "README.md",
+      "docs/overview.md",
+      "docs/architecture.md",
+      "docs/status.md",
+      "docs/roadmap.md",
+      "docs/技术知识库/README.md",
+      "docs/技术知识库/24-托盘对话与模型建议复核.md",
+      "research/README.md",
+      "research/HANDOFF.md",
+      "research/reports/20261215-mug-tray-astra.md",
+      "research/reports/20261215-mug-tray-astra.png",
+      "research/reports/20261215-mug-tray-astra.mp4",
+      "research/protocols/mug_tray_astra_figure.py"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "69 tests passed without skips. Checked unsupported proposals, explicit negatives, preserving restrictions and no automatic retries."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_tray_dialogue.py",
+        "--config",
+        "research/configs/EXP-20261215-022-mug-tray-dialogue.json"
+      ],
+      "status": "passed",
+      "detail": "Nine simulated sessions with injected proposals. 70 inputs and five artifacts verified."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_tray_astra.py",
+        "--config",
+        "research/configs/EXP-20261215-023-mug-tray-astra.json",
+        "--allow-azure"
+      ],
+      "status": "passed",
+      "detail": "Ten paid requests for eight synthetic scenarios. Three matching placements, five no-execution outcomes. 72 inputs and three artifacts verified. No retries or skips. Do not rerun."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Omit --astra to prevent paid inference. Revert the product and test changes from 31121df to restore prior limits. Keep the experimental evidence. Actual Azure charges may differ from the estimate."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261215-022-mug-tray-dialogue",
+      "EXP-20261215-023-mug-tray-astra"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Single simulated empty mug and tray. No real-world movement, accuracy or billing guarantees."
+    ]
+  }
+}

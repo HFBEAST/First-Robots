@@ -8,6 +8,8 @@
 
 ## 近期研究安排
 
+[022–023 Astra 托盘选择、改口与取消](reports/20261215-mug-tray-astra.md) · [夹杯把与杯身的对照视频](reports/20261215-mug-tray-astra.mp4)。现场用量及估算见报告。
+
 [020–021 视觉托盘与落盘验收](reports/20261215-mug-tray.md) · [两路深度图](reports/20261215-mug-tray-depth.png) · [三个放置位置的轨迹](reports/20261215-mug-tray.mp4)。仅离线限定指令，无模型推理。
 
 [019 Astra 与双深度现场决策](reports/20261215-mug-astra-session.md) 已完成，六次请求均有记录。复核使用原答。旧模型对照留档，不再例行运行。

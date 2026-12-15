@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T11:12:15.0983829Z",
+  "updated_at": "2026-12-15T11:13:37.9960719Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_astra_planned",
+  "phase": "mug_tray_astra_completed",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -28,17 +28,18 @@
     "EXP-20261215-019-mug-astra-session",
     "EXP-20261215-020-mug-tray-vision",
     "EXP-20261215-021-mug-tray",
-    "EXP-20261215-022-mug-tray-dialogue"
+    "EXP-20261215-022-mug-tray-dialogue",
+    "EXP-20261215-023-mug-tray-astra"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 EXP-20261215-023-mug-tray-astra 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
+  "next": "先验证托盘内已有物体时的判断。固定单杯和盘型，仅改变盘内占用，先确认能否从深度区分空位与被占用位置，未确认可放时不派发。保留新指令、改口和抓法限制。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-023-mug-tray-astra",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -193,9 +194,16 @@
       "source": "research/reports/EXP-20261215-022-mug-tray-dialogue.result.json",
       "confidence": "injected_dialogue_simulation",
       "fact": "022 注入四字段答复，9 组托盘会话通过。夹把和夹身共三次仿真落盘，拒绝明确否定下的错误建议。未调用模型。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-023-mug-tray-astra.result.json",
+      "confidence": "synthetic_chinese_live_astra_virtual_depth",
+      "fact": "023 八组托盘会话，Astra 现场 10 次均符合预登记，三次确认后落盘并复现 022 轨迹，五组未执行，缺盘未推理。"
     }
   ],
-  "report": "research/reports/EXP-20261215-022-mug-tray-dialogue.result.json",
+  "report": "research/reports/20261215-mug-tray-astra.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -203,7 +211,7 @@
     "跨桌面和真实用户泛化、在线对话变更传递与异步撤销",
     "持杯取消后持续持稳、受控制动和任意中途状态重新规划",
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
-    "多物体、旋转或被占用托盘、Astra 现场托盘指令、真实表达泛化和多种抓法均可行时的偏好排序"
+    "多物体、旋转或被占用托盘、真实表达泛化和多种抓法均可行时的偏好排序"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。"
@@ -220,5 +228,21 @@
     "docs/技术知识库/22-Astra与仿真可行性.md",
     "docs/技术知识库/23-托盘视觉定位与落盘验收.md",
     "docs/技术知识库/24-托盘对话与模型建议复核.md"
-  ]
+  ],
+  "azure_budget": {
+    "time": "2026-12-15",
+    "version": 1,
+    "source": "research/reports/20261215-mug-tray-astra.md",
+    "confidence": "public_retail_estimate_only",
+    "period": "2026-12",
+    "monthly_reference_jpy": 20000,
+    "known_runs": [
+      "EXP-20261215-011-mug-azure",
+      "EXP-20261215-012-mug-scenarios",
+      "EXP-20261215-019-mug-astra-session",
+      "EXP-20261215-023-mug-tray-astra"
+    ],
+    "estimated_jpy": 44.39,
+    "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
+  }
 }
