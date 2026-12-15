@@ -61,7 +61,8 @@ $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
 if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -notin 'contact','azure','scenarios','revision','motion_revision') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
-  $weights = (Resolve-Path research/sources/Qwen3-4B-Instruct-2507 -ErrorAction Stop).Path
+  $weightRoot = if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -eq 'session') { '.venv/models' } else { 'research/sources' }
+  $weights = (Resolve-Path "$weightRoot/Qwen3-4B-Instruct-2507" -ErrorAction Stop).Path
 }
 # 到此已记录环境路径。现在切换到同一冻结提交的干净检出，然后运行余下命令。
 & $sim -X utf8 -m research.protocols.check_handoff
@@ -83,6 +84,8 @@ if ($stage -eq 'contact') {
   & $sim research/experiments/run_mug_revision.py --config $cfg
 } elseif ($stage -eq 'motion_revision') {
   & $sim research/experiments/run_mug_motion_revision.py --config $cfg
+} elseif ($stage -eq 'session') {
+  & $sim -X utf8 -B research/experiments/run_mug_session.py --config $cfg --llm-python $llm --weights $weights
 } elseif ($stage -in 'azure','scenarios') {
   throw "See Azure authorization and budget below before a new paid run"
 } else { throw "Read the new protocol first" }

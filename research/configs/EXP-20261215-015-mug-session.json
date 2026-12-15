@@ -1,0 +1,26 @@
+{
+  "experiment_id": "EXP-20261215-015-mug-session",
+  "stage": "session",
+  "predecessor": "EXP-20261215-014-mug-motion-revision",
+  "plan": "research/experiments/EXP-20261215-015-mug-session.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "model_run": "EXP-20261215-002-mug-language",
+  "physics_run": "EXP-20261215-001-mug-contact",
+  "zones_run": "EXP-20261215-013-mug-plan-revision",
+  "tests": [
+    ["gold",180,["把杯子放到甲区，只能抓杯把。","确认执行"],["ready","completed"],"甲","杯把","杯把"],
+    ["free",180,["把杯子放到甲区。","确认执行"],["ready","completed"],"甲","不限","杯把"],
+    ["body",0,["把杯子放到甲区。","确认执行"],["ready","completed"],"甲","不限","杯身"],
+    ["blocked",90,["把杯子放到甲区。","确认执行"],["blocked","no_plan"],"甲","不限",null],
+    ["limited",180,["把杯子搬到甲区，只能夹杯身。","确认执行"],["blocked","no_plan"],"甲","杯身",null],
+    ["complete",180,["帮我把杯子挪一下。","乙区","确认执行"],["clarify","ready","completed"],"乙","不限","杯把"],
+    ["redirect",180,["把杯子放到甲区，只能抓杯把。","改到乙区。","确认执行"],["ready","ready","completed"],"乙","杯把","杯把"],
+    ["cancel",180,["把杯子放到甲区，只能抓杯把。","算了，不搬了。","确认执行"],["ready","cancelled","no_plan"],null,"不限",null],
+    ["withdraw",180,["把杯子放到甲区，只能抓杯把。","先不决定放在哪里了。","确认执行"],["ready","clarify","no_plan"],null,"杯把",null],
+    ["conflict",180,["把杯子放到甲区，必须抓杯把，又不能碰杯把。","确认执行"],["clarify","no_plan"],null,"不限",null],
+    ["unknown",180,["把杯子放到甲区，只能抓杯把。","把瓶子放到甲区","确认执行"],["ready","unsupported","no_plan"],null,"不限",null]
+  ]
+}

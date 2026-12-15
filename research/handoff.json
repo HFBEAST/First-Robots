@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T09:04:18.0212160Z",
+  "updated_at": "2026-12-15T09:11:02.2196307Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_session_integration",
+  "phase": "mug_session_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -23,14 +23,14 @@
     "EXP-20261215-014-mug-motion-revision"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先集成独立单杯仿真入口和本地模型，冻结完整会话验收。持杯中断、任意重规划与偏好优化见 docs/backlog.md。",
+  "next": "核对独立检出后按 015 预登记单杯会话，用本地模型和已知姿态，检查 11 段对话的实际控制与反馈。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-015-mug-session",
   "verified": [
     {
       "time": "2026-12-15",
