@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_tray_vision",
+  "result": {
+    "path": "research/reports/EXP-20261215-020-mug-tray-vision.result.json",
+    "sha256": "sha256:e5d9a984ae88df84f0a6b400e85fa4ba7dc7d09b28c9c0b7b1cb645af0ee5a51"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-020-mug-tray-vision",
+  "schema_version": "first-robots/experiment-record/v1"
+}
