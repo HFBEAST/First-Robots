@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T03:34+09:00",
+  "updated_at": "2026-12-16T03:35+09:00",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
@@ -653,6 +653,17 @@
         ],
         "open": "视频未经所有者观看；产品会话不支持任意朝向，演示须口头说明是研究侧。",
         "review": "独立只读子代理核对：无必须修改；数字、ffprobe 时长/帧数、034 与 032 共有字段全部相等、脚本只读。建议：“逐字段相同”改为门禁字段相同并列出未比较字段、fixture_settle 段标签改“杯子静置”、口头说明产品会话对 30° 拒绝且 90° 不动只来自研究侧预演、页脚“一次运行”措辞。均已修正并重新生成视频。"
+      },
+      {
+        "local_time": "2026-12-16T03:35+09:00",
+        "item": "会话结束",
+        "status": "released",
+        "done": "本会话完成 R2 报告复核提交、R9 诊断、R7 讲稿同步、R8 冻结（未运行）、补充 R10 演示素材；锁文件已删除。共享验证工作树留有 034 的 5 个未跟踪副本（与 master 逐字节一致），下次运行前按规则核对后移除。",
+        "evidence": [
+          "research/handoff.json"
+        ],
+        "open": "下一会话先试 az account get-access-token；可用则运行 033（R8），再视剩余额度做 R6；仍不可用则 08:00 前不必新增实验，08:00 后写夜间总结。",
+        "adjustment": "非 Astra 项已做完，继续扩充范围对作品的边际价值低于保持证据链清晰，因此本会话在此结束。"
       }
     ],
     "pending_decisions": [
