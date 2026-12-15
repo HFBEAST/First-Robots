@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T01:15:47.1506187Z",
+  "updated_at": "2026-12-15T01:37:09.9656752Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_dialogue_completed",
+  "phase": "mug_zone_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -18,14 +18,14 @@
     "EXP-20261215-009-mug-dialogue"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 research/experiments/mug-azure-comparison.plan.md 先复现 009/G4，固定历史，比较仅蓝色、蓝色放B、蓝色放C。用本地 Qwen 与指定 Azure 部署交叉对照两种提示。Azure 未运行，先确认部署和预算。保留 K 撤销冲突、T8/T9 偏好与同姿态双可行待查。冻结新 ID 后再跑，零动作。",
+  "next": "先跑 010 本地复现与两组目的地对照。Azure 首选 gpt-6.2-astra，仅限合成对话，需核实登录、授权、部署及预算。禁止派发。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-010-mug-zone",
   "verified": [
     {
       "time": "2026-12-15",

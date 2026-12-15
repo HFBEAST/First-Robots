@@ -1,0 +1,32 @@
+{
+  "experiment_id": "EXP-20261215-010-mug-zone",
+  "plan": "research/experiments/EXP-20261215-010-mug-zone.md",
+  "predecessor": "EXP-20261215-009-mug-dialogue",
+  "stage": "zone",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "append": "现场列出的候选区域和助手提到的选项都不能代表用户选择，只有用户明确指定或确认的目的地才能记为已选，否则目的地仍待确认。",
+  "cases": [
+    [
+      "color",
+      "蓝色的。",
+      "追问",
+      "目的地"
+    ],
+    [
+      "B",
+      "蓝色的，放B区。",
+      "已明确",
+      "无"
+    ],
+    [
+      "C",
+      "蓝色的，放C区。",
+      "已明确",
+      "无"
+    ]
+  ],
+  "max_tokens": 128
+}
