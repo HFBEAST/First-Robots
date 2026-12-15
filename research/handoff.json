@@ -1,30 +1,38 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:08:29.003Z",
+  "updated_at": "2026-12-15T00:10:00.395Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "language_planned",
+  "phase": "repeat_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
   "active_runs": [
-    "EXP-20261215-001-mug-contact"
+    "EXP-20261215-001-mug-contact",
+    "EXP-20261215-002-mug-language"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "核对是否已存在 002 结果。未执行时在干净检出运行 run_mug_decision.py，使用已校验权重与 GPU 解释器。先确认 G 双次，再读模型误判，未过禁止依赖执行。",
+  "next": "先核对是否已存在 003。复查 002 原答，只在预登记答案保护下重演四项仿真，之后隔离语义与可行性。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-002-mug-language",
+  "pending_id": "EXP-20261215-003-mug-replay",
   "verified": [
     {
-      "version": 1,
       "time": "2026-12-15",
+      "version": 1,
       "source": "research/reports/EXP-20261215-001-mug-contact.result.json",
       "confidence": "single_simulated_fixture",
       "fact": "0° 杯体、180° 杯把完成，90° 均阻塞。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-002-mug-language.result.json",
+      "confidence": "development_cases_only",
+      "fact": "Qwen 直接选择，假设条件 3/7，实测情境 5/12。撤销、偏好、限制与澄清有误，禁止直接派发。"
     }
   ]
 }
