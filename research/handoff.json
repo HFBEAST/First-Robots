@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:47:38.506042Z",
+  "updated_at": "2026-12-15T14:00:42.178140Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_autonomous_night_round2",
+  "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -38,7 +38,7 @@
     "EXP-20261215-030-mug-zone-compensation"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "第二轮队列已无可做项：R1 失败停止（PD-04），R2 未开始，R3–R5 完成。08:00 前不开新实验；08:00 后写 research/reports/20261216-night-summary.md 并删除锁。其余等待所有者决定 PD-03 至 PD-06。",
+  "next": "按 research/HANDOFF.md 第三轮队列推进：R1b 连续朝向重测（新 ID，门禁改为与 c7890df 逐字段相同）→ R2 任意朝向抓取图 → R7 讲稿同步 → R9 3.3° 诊断 → R8 漏字与否定丢失（Astra）→ R6 现场演示。队列未完不得停在等待决定；08:00 后写夜间总结。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -508,7 +508,9 @@
         "topic": "R1 连续朝向重测",
         "evidence": "research/reports/EXP-20261215-028-mug-heading.review.md",
         "question": "是否以新 ID 重测连续朝向：把“默认投票未变”门禁改为与 c7890df 原文 estimate_mug 逐字段相同，正例更正为 63，offgrid_a_4 标为已见？通过后再做 R2。",
-        "default_if_no_answer": "不重测；连续朝向估计器保持可选、未验证，R2 不开始。"
+        "default_if_no_answer": "不重测；连续朝向估计器保持可选、未验证，R2 不开始。",
+        "decision": "2026-12-15 23:00 主导会话改判：属于协议缺陷修正，按 HANDOFF 新 ID 规则自主执行（R1b），不是阈值或默认采纳。所有者此前授权“按计划自主研究、犹豫时重新评估”。",
+        "decided_at": "2026-12-15T23:00+09:00"
       },
       {
         "id": "PD-20261215-05",
@@ -536,6 +538,17 @@
         "R3",
         "R4",
         "R5"
+      ]
+    },
+    "round3": {
+      "requested": "2026-12-15 23:00 主导会话：纠正空转，补充队列",
+      "queue": [
+        "R1b",
+        "R2",
+        "R7",
+        "R9",
+        "R8",
+        "R6"
       ]
     }
   },
