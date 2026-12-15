@@ -47,17 +47,19 @@ def placed(report, part):
 class MugSession:
     """One object, one pending request and at most one synchronous execution."""
 
-    def __init__(self, infer, yaw=180, *, vision=False):
+    def __init__(self, infer, yaw=180, *, vision=False, contextual=False):
         if yaw not in (0, 90, 180):
             raise ValueError("仅支持 0、90、180 度仿真姿态。")
         self.infer, self.yaw = infer, yaw
-        self.vision = vision
+        self.contextual = contextual
+        self.vision = vision or contextual
         self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
         self.task = json.loads(Path(self.config["task"]).read_text(encoding="utf-8"))
         self.revision = self.turns = 0
         self.closed = False
         self.trace = {}
         self.executed_task = None
+        self.last_status = None
         self.reset()
 
     def reset(self):
@@ -88,6 +90,7 @@ class MugSession:
                    completed=False)
 
         def reply(status, message):
+            self.last_status = status
             return dict(row, status=status, message=message, revision=self.revision, zone=self.zone,
                         restriction=self.restriction)
 
@@ -124,8 +127,31 @@ class MugSession:
             self.reset()
             return reply("cancelled", "已取消，未启动搬运。")
 
-        raw = row["model"] = self.infer(text)
+        proposal = None
+        if self.contextual:
+            try:
+                yaw, center = locate()
+            except ValueError as error:
+                return reply("unobserved", f"观测失败。{error}。未启动搬运。")
+            previous = dict(active=self.requested, zone=self.zone, restriction=self.restriction,
+                            status=self.last_status, proposed=current.part if current else None)
+            capabilities = {}
+            for area in ZONES:
+                capabilities[area] = {}
+                for part in PARTS:
+                    _, report, _ = self.simulate(Plan(self.revision, yaw, area, part, center))
+                    capabilities[area][part] = dict(passed=placed(report, part), reason=report["reason"])
+            context = row["context"] = dict(previous=previous, observation=row["observation"],
+                                            previews=capabilities)
+            raw = row["model"] = self.infer(text, context)
+        else:
+            raw = row["model"] = self.infer(text)
         fields = raw["text"].strip().split("|")
+        if self.contextual:
+            if len(fields) != 4 or fields[-1] not in (*PARTS, "追问", "受阻", "停止"):
+                self.reset()
+                return reply("invalid", "模型建议格式无效，已撤回计划。")
+            proposal = row["proposal"] = fields.pop()
         if not raw["eos"] or len(fields) != 3 or fields[0] not in ("搬杯", "补充", "取消", "未知", "冲突") or (
                 fields[1] not in (*ZONES, "未提", "撤回") or fields[2] not in (*PARTS, "未提", "不限")):
             self.reset()
@@ -156,6 +182,25 @@ class MugSession:
             self.zone = zone
         if not self.zone:
             return reply("clarify", "请确认杯子要放到靠窗的甲区，还是靠门的乙区？")
+
+        if self.contextual:
+            allowed = list(PARTS) if self.restriction == "不限" else [self.restriction]
+            evidence = capabilities[self.zone]
+            row["previews"] = [dict(part=k, **evidence[k]) for k in allowed]
+            feasible = [k for k in allowed if evidence[k]["passed"]]
+            if proposal in feasible:
+                self.plan = Plan(self.revision, yaw, self.zone, proposal, center)
+                row["part"] = proposal
+                basis = f"按要求只夹{proposal}" if self.restriction != "不限" else f"建议夹{proposal}"
+                if len(feasible) < len(allowed):
+                    other = next(k for k in allowed if k not in feasible)
+                    basis = f"夹{other}的预演未通过，" + basis
+                return reply("ready", f"{basis}，放到{self.zone}区。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。")
+            if proposal == "受阻" and not feasible:
+                detail = "下探会碰撞" if all(c["reason"].endswith(":descend") and
+                        "penetration" in c["reason"] for c in row["previews"]) else "未通过预演"
+                return reply("blocked", f"夹{'或'.join(allowed)}{detail}。未启动搬运，请调整抓法或杯子朝向。")
+            return reply("clarify", "当前建议无法确认，未启动搬运。请明确最终区域和允许的抓法。")
 
         try:
             yaw, center = locate()

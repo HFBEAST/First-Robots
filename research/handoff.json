@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T10:29:17.0029326Z",
+  "updated_at": "2026-12-15T10:32:38.0116166Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_joint_completed",
+  "phase": "astra_integration",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -27,7 +27,7 @@
     "EXP-20261215-018-mug-joint"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "复核模型分工。在相同字段契约下另测复杂指令和现场模型与双深度组合，云端实验按新预算执行，旧授权不重复使用。",
+  "next": "接入 Astra 和双深度现场判断，保留旧实验，不再常规重跑 Qwen。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -171,7 +171,7 @@
     "跨桌面和真实用户泛化、在线对话变更传递与异步撤销",
     "持杯取消后持续持稳、受控制动和任意中途状态重新规划",
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
-    "新语料泛化、现场模型与视觉组合及同接口模型对照"
+    "新语料泛化与现场模型和视觉组合"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。"

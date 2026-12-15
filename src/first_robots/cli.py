@@ -34,6 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--instruction")
     parser.add_argument("--yaw", type=int, choices=(0, 90, 180), default=180, help="模拟杯把方向（度）")
     parser.add_argument("--vision", action="store_true", help="mug 使用双固定深度观测，--yaw 仅设置仿真场景")
+    parser.add_argument("--astra", action="store_true", help="mug 启用双深度和 Azure Astra，每次会话最多 6 次计费请求")
     parser.add_argument("--weights", type=Path, default=Path(".venv/models/Qwen3-4B-Instruct-2507"))
     parser.add_argument("--llm-python", type=Path, default=Path(sys.executable))
     parser.add_argument("--gif", type=Path, help="mug 成功后把实际仿真轨迹保存为新 GIF")
@@ -43,8 +44,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.vision and args.command != "mug":
-        parser.error("--vision 仅用于 mug")
+    if (args.vision or args.astra) and args.command != "mug":
+        parser.error("--vision 和 --astra 仅用于 mug")
     if args.command == "mug":
         if args.config:
             parser.error("mug 使用固定单杯场景，不能覆盖配置。")
@@ -54,10 +55,16 @@ def main(argv: list[str] | None = None) -> int:
             from .mug_language import local_model
             from .mug_session import MugSession, MAX_TURNS
 
-            mode = "双固定深度观测" if args.vision else f"已知朝向 {args.yaw}°"
-            print(f"单杯仿真 · {mode} · 甲区靠窗，乙区靠门。准备本地 Qwen 模型…", flush=True)
-            with local_model(args.llm_python, args.weights) as (_, infer):
-                session = MugSession(infer, args.yaw, vision=args.vision)
+            if args.astra:
+                from .mug_astra import astra_model
+                model = astra_model()
+                mode = "双固定深度 · Azure Astra（最多 6 次计费请求，发送本轮文字与结构化仿真状态）"
+            else:
+                model = local_model(args.llm_python, args.weights)
+                mode = "本地 Qwen · " + ("双固定深度观测" if args.vision else f"已知朝向 {args.yaw}°")
+            print(f"单杯仿真 · {mode} · 甲区靠窗，乙区靠门。", flush=True)
+            with model as (_, infer):
+                session = MugSession(infer, args.yaw, vision=args.vision, contextual=args.astra)
                 for index in range(MAX_TURNS):
                     text = args.instruction if index == 0 and args.instruction is not None else input("你 > ")
                     if text.strip() == "退出":
