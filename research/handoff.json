@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T23:13+09:00",
+  "updated_at": "2026-12-16T03:20+09:00",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
@@ -40,7 +40,7 @@
     "EXP-20261215-032-mug-heading-grasp-map"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "第三轮队列：R2（032）已运行通过，证据已提交；报告草稿 research/reports/20261215-mug-heading-grasp-map.md 与派生图/图协议未提交，等待独立子代理复核（上一会话用量耗尽时复核未返回，需重新复核后提交）→ R9 3.3° 诊断（思路：用 030 shift.npz 回放 qpos 求 gripperframe 实际水平朝向，对比 IK 预期 13.8° 与杯子 17.1°，区分夹爪多转与杯在爪中打滑）→ R7 讲稿同步 → R8 Astra（剩余 23 次）→ R6。08:00 后写夜间总结。",
+  "next": "第三轮队列：R2（032）报告已复核提交 → R9 3.3° 诊断报告已写（research/reports/20261216-mug-turn-diagnosis.md），待复核后提交 → R7 讲稿同步 → R8 Astra（剩余 23 次）→ R6。08:00 后写夜间总结。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -264,10 +264,10 @@
       "version": 1,
       "source": "research/reports/EXP-20261215-032-mug-heading-grasp-map.result.json",
       "confidence": "deterministic_noise_free_sim_24_headings_research_side",
-      "fact": "032 研究侧朝向—抓法图（空托盘、杯心 0.355,0）：24 个朝向中 11 个有可行抓法（夹杯身 0–60°、300–345°；夹杯把 180°、195°），预演通过的 11 个组合按真实姿态执行全部成功；75–165°、210–285° 两种抓法预演均未通过。默认路径 0/90/180 对照一致。产品会话未改。"
+      "fact": "032 研究侧朝向—抓法图（空托盘、杯心 0.355,0）：24 个朝向中 11 个有可行抓法（夹杯身 0–60°、300–345°；夹杯把 180°、195°），预演通过的 11 个组合按真实姿态执行全部成功；75–165°、210–285° 两种抓法预演均未通过（本次托盘选侧规则下：30–150° 托盘在 −Y，其余 +Y；未做同朝向换侧对照）。默认路径 0/90/180 对照一致。产品会话未改。"
     }
   ],
-  "report": "research/reports/20261215-mug-heading-recheck.md",
+  "report": "research/reports/20261215-mug-heading-grasp-map.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -540,6 +540,19 @@
         ],
         "open": "报告与图（research/reports/20261215-mug-heading-grasp-map.md/.png、research/protocols/mug_grasp_map_figure.py）留在工作区未提交：独立复核子代理在用量上限前未返回。下一会话须重新启动复核、修正后提交。R9、R7、R8、R6 未开始。",
         "adjustment": "Claude 用量到上限，按任务第 8 条中断，下一会话凭日志接续。"
+      },
+      {
+        "local_time": "2026-12-16T03:20+09:00",
+        "item": "R2 朝向—抓法图 · 报告复核与提交",
+        "status": "done",
+        "done": "Claude 定时任务 03:16 接手（锁不存在；工作区为上一会话留下的 032 报告/图/图协议与 .idea、templates；无 run_mug 进程；check_handoff 通过）。重新启动独立只读子代理复核 032 报告后修正并提交。",
+        "evidence": [
+          "research/reports/20261215-mug-heading-grasp-map.md",
+          "research/reports/20261215-mug-heading-grasp-map.png",
+          "research/protocols/mug_grasp_map_figure.py"
+        ],
+        "open": "R9 报告复核中；R7、R8、R6 未开始。",
+        "review": "独立只读子代理核对：全部总数、逐角原因、误差、余量、默认路径对照、提交与时间与 JSON 一致；图只读 JSON。必须修改：表中“碰撞/穿透”与 sampled/actual 标签不一致（135/150 实为实际穿透，270/285 实为采样碰撞）；解读把托盘选侧与朝向混为一谈。建议：杯心误差写 0.254 mm、90° 演示为未经产品会话验证的推断且需托盘在 −Y、“系统”改为研究侧协议、注明 180° 已见、每种抓法只试一个落点候选、030 对比限定夹杯把、H1 注明不采纳阈值。均已修正。图脚本把托盘侧文字写死（与 JSON 一致），未改动。"
       }
     ],
     "pending_decisions": [
