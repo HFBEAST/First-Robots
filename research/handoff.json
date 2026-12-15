@@ -697,6 +697,17 @@
         ],
         "open": "033（R8）冻结未运行、R6 未做，均等 PD-20261216-07。08:00 后写 research/reports/20261216-night-summary.md。",
         "adjustment": "非 Astra 项已全部完成，无新证据来源；只记录检查并释放锁，避免稀释证据链。"
+      },
+      {
+        "local_time": "2026-12-16T07:16+09:00",
+        "item": "会话检查（Azure 仍不可用）",
+        "status": "released",
+        "done": "接手核对：工作区干净（仅 .idea/ 与 templates/test pro.py 未跟踪，未动）、与 origin/master 同步、无残留 python 进程、无锁。az account get-access-token 仍返回 AADSTS70043，未发送任何 Astra 请求。",
+        "evidence": [
+          "research/handoff.json"
+        ],
+        "open": "033（R8）冻结未运行、R6 未做，均等 PD-20261216-07。下一会话（08:00 后）在 08:50 前写 research/reports/20261216-night-summary.md。",
+        "adjustment": "非 Astra 项已全部完成，无新证据来源；时间早于 08:00 不写总结，只记录检查并释放锁。"
       }
     ],
     "pending_decisions": [
