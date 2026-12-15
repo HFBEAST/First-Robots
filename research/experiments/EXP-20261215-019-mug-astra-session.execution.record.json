@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_astra_session",
+  "result": {
+    "path": "research/reports/EXP-20261215-019-mug-astra-session.result.json",
+    "sha256": "sha256:4a7b3d7c967185fc17baaf26ae4684f3a90bb79ff42cf39e4aa509acef0ca390"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-019-mug-astra-session",
+  "schema_version": "first-robots/experiment-record/v1"
+}
