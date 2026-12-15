@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T09:16:08.6881369Z",
+  "updated_at": "2026-12-15T09:52:10.0197204Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_session_completed",
+  "phase": "mug_unseen_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -24,14 +24,14 @@
     "EXP-20261215-015-mug-session"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "固定 015 场景与提示，用未参与调试的新表达在仿真派发前检查否定、撤回与抓法限制，分别评估字段和动作提议。之后优先接入仿真杯心和把手观测。暂缓项见 docs/backlog.md。",
+  "next": "按 EXP-20261215-016-mug-unseen 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-016-mug-unseen",
   "verified": [
     {
       "time": "2026-12-15",

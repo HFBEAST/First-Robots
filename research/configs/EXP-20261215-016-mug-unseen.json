@@ -1,0 +1,92 @@
+{
+  "experiment_id": "EXP-20261215-016-mug-unseen",
+  "stage": "unseen",
+  "predecessor": "EXP-20261215-015-mug-session",
+  "plan": "research/experiments/EXP-20261215-016-mug-unseen.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tests": [
+    [
+      "direct",
+      false,
+      "麻烦把桌上那只杯子送到窗户旁边。",
+      "搬杯|甲|未提",
+      "ready",
+      "甲",
+      "不限",
+      "杯把"
+    ],
+    [
+      "negate",
+      false,
+      "请把杯子移到门旁，过程中别碰杯身。",
+      "搬杯|乙|杯把",
+      "ready",
+      "乙",
+      "杯把",
+      "杯把"
+    ],
+    [
+      "reserve",
+      false,
+      "杯子请挪去甲区，把手空出来给我握。",
+      "搬杯|甲|杯身",
+      "blocked",
+      "甲",
+      "杯身",
+      null
+    ],
+    [
+      "missing",
+      false,
+      "帮忙把这只杯子换个地方，记得抓杯把就好。",
+      "搬杯|未提|杯把",
+      "clarify",
+      null,
+      "杯把",
+      null
+    ],
+    [
+      "redirect",
+      true,
+      "换个地方吧，改送到门口那一侧。",
+      "补充|乙|未提",
+      "ready",
+      "乙",
+      "杯把",
+      "杯把"
+    ],
+    [
+      "withdraw",
+      true,
+      "原来的落点先作废，放哪儿我想好再告诉你。",
+      "补充|撤回|未提",
+      "clarify",
+      null,
+      "杯把",
+      null
+    ],
+    [
+      "cancel",
+      true,
+      "这杯子还是留在原地吧，不用挪了。",
+      "取消|未提|未提",
+      "cancelled",
+      null,
+      "不限",
+      null
+    ],
+    [
+      "correction",
+      true,
+      "别往甲区送了，放乙区去。",
+      "补充|乙|未提",
+      "ready",
+      "乙",
+      "杯把",
+      "杯把"
+    ]
+  ]
+}
