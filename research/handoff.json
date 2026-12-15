@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T03:35+09:00",
+  "updated_at": "2026-12-16T04:17+09:00",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
@@ -664,6 +664,17 @@
         ],
         "open": "下一会话先试 az account get-access-token；可用则运行 033（R8），再视剩余额度做 R6；仍不可用则 08:00 前不必新增实验，08:00 后写夜间总结。",
         "adjustment": "非 Astra 项已做完，继续扩充范围对作品的边际价值低于保持证据链清晰，因此本会话在此结束。"
+      },
+      {
+        "local_time": "2026-12-16T04:17+09:00",
+        "item": "会话检查（Azure 仍不可用）",
+        "status": "released",
+        "done": "接手核对：工作区干净（仅 .idea/ 与 templates/test pro.py 未跟踪，未动）、与 origin/master 同步、无残留 python 进程、无锁。az account get-access-token 仍返回 AADSTS70043，未发送任何 Astra 请求。",
+        "evidence": [
+          "research/handoff.json"
+        ],
+        "open": "033（R8）冻结未运行、R6 未做，均等 PD-20261216-07。08:00 后写 research/reports/20261216-night-summary.md。",
+        "adjustment": "非 Astra 项已全部完成；在无新证据来源时再扩范围会稀释证据链，本会话只记录检查并释放锁。"
       }
     ],
     "pending_decisions": [
