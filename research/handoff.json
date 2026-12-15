@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T11:32:16.148886Z",
+  "updated_at": "2026-12-15T12:28:10.873487Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_placement_completed",
+  "phase": "handle_landing_offset_diagnosed",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -34,7 +34,7 @@
     "EXP-20261215-025-mug-tray-placement"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "025 已完成，禁止重跑。下一步先离线查夹杯把的落点偏差来源（021–025 计划杯心与实际杯心差 24–37 mm，夹身 8–9 mm），不调用模型。补偿方式与最小间隙阈值需人工确认后再冻结新 ID。",
+  "next": "025 已完成，禁止重跑。落点偏差已只读诊断（research/reports/20261215-mug-handle-landing-offset.md）：放置点未随底座转角旋转抓取偏移，夹把约 25–34 mm，另有松爪落平 9–14 mm、下垂 4–7 mm。等待人工选择旋转补偿、按预演末态选落点或两者结合，并确认最小间隙，然后冻结新 ID 离线验证，不调用模型。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -227,7 +227,7 @@
     "跨桌面和真实用户泛化、在线对话变更传递与异步撤销",
     "持杯取消后持续持稳、受控制动和任意中途状态重新规划",
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
-    "夹杯把落点偏差的来源与补偿，以及真机所需的最小间隙",
+    "夹杯把落点补偿的效果，松爪落平在真机的大小，以及真机所需的最小间隙",
     "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序"
   ],
   "blocked_actions": [
