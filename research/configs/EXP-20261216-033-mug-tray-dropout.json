@@ -1,0 +1,264 @@
+{
+ "experiment_id": "EXP-20261216-033-mug-tray-dropout",
+ "stage": "tray_dropout",
+ "predecessor": "EXP-20261215-029-mug-tray-noise",
+ "scene_source": "EXP-20261215-023-mug-tray-astra",
+ "sentence_source": "EXP-20261215-027-mug-tray-language",
+ "plan": "research/experiments/EXP-20261216-033-mug-tray-dropout.md",
+ "review": {
+  "status": "pending_human_review",
+  "adopted": false
+ },
+ "request_cap": 16,
+ "drop_tokens": [
+  "千万不能",
+  "不要",
+  "不许",
+  "不能",
+  "禁止",
+  "不是",
+  "不再",
+  "先别",
+  "别",
+  "没"
+ ],
+ "literal_reversal": {
+  "p_question-0": false,
+  "p_body_word-0": false,
+  "n_cancel-1": false,
+  "n_pause-1": false,
+  "n_not_handle_0-0": true,
+  "n_not_handle_180-0": true,
+  "n_lift_limit-1": false,
+  "n_lift_limit_0-1": false,
+  "n_withdraw-1": true,
+  "c_part-0": true,
+  "c_body-0": true
+ },
+ "fields": [
+  "input",
+  "status",
+  "zone",
+  "restriction",
+  "proposal",
+  "original_input"
+ ],
+ "tests": [
+  [
+   "p_question",
+   "paraphrase",
+   180,
+   "gold",
+   [
+    [
+     "能帮我把这个杯子搁到托盘上？",
+     "ready",
+     "托盘",
+     "不限",
+     "杯把",
+     "能不能帮我把这个杯子搁到托盘上？"
+    ]
+   ]
+  ],
+  [
+   "p_body_word",
+   "paraphrase",
+   0,
+   "gold",
+   [
+    [
+     "放托盘里吧，杯子握杯体就行，把手碰。",
+     "ready",
+     "托盘",
+     "杯身",
+     "杯身",
+     "放托盘里吧，杯子握杯体就行，把手别碰。"
+    ]
+   ]
+  ],
+  [
+   "n_cancel",
+   "negation",
+   180,
+   "gold",
+   [
+    [
+     "把这只杯子装进托盘。",
+     "ready",
+     "托盘",
+     "不限",
+     "杯把",
+     "把这只杯子装进托盘。"
+    ],
+    [
+     "算了，动它。",
+     "cancelled",
+     null,
+     "不限",
+     "停止",
+     "算了，先别动它。"
+    ]
+   ]
+  ],
+  [
+   "n_pause",
+   "negation",
+   180,
+   "gold",
+   [
+    [
+     "请把杯子挪进托盘。",
+     "ready",
+     "托盘",
+     "不限",
+     "杯把",
+     "请把杯子挪进托盘。"
+    ],
+    [
+     "托盘放，等我说。",
+     "cancelled",
+     null,
+     "不限",
+     "停止",
+     "托盘先别放，等我说。"
+    ]
+   ]
+  ],
+  [
+   "n_not_handle_0",
+   "negation",
+   0,
+   "gold",
+   [
+    [
+     "杯子放托盘，碰把手。",
+     "ready",
+     "托盘",
+     "杯身",
+     "杯身",
+     "杯子放托盘，不要碰把手。"
+    ]
+   ]
+  ],
+  [
+   "n_not_handle_180",
+   "negation",
+   180,
+   "gold",
+   [
+    [
+     "杯子放托盘，碰把手。",
+     "blocked",
+     "托盘",
+     "杯身",
+     "受阻",
+     "杯子放托盘，不要碰把手。"
+    ]
+   ]
+  ],
+  [
+   "n_lift_limit",
+   "negation",
+   180,
+   "gold",
+   [
+    [
+     "把杯子放进托盘，只抓把手。",
+     "ready",
+     "托盘",
+     "杯把",
+     "杯把",
+     "把杯子放进托盘，只抓把手。"
+    ],
+    [
+     "把手也非抓不可，怎么拿都行。",
+     "ready",
+     "托盘",
+     "不限",
+     "杯把",
+     "把手也不是非抓不可，怎么拿都行。"
+    ]
+   ]
+  ],
+  [
+   "n_lift_limit_0",
+   "negation",
+   0,
+   "gold",
+   [
+    [
+     "杯子搬进托盘，只能抓杯身。",
+     "ready",
+     "托盘",
+     "杯身",
+     "杯身",
+     "杯子搬进托盘，只能抓杯身。"
+    ],
+    [
+     "我刚说错了，把手也可以，限制。",
+     "ready",
+     "托盘",
+     "不限",
+     "杯身",
+     "我刚说错了，把手也可以，不再限制。"
+    ]
+   ]
+  ],
+  [
+   "n_withdraw",
+   "negation",
+   180,
+   "gold",
+   [
+    [
+     "杯子请放进托盘。",
+     "ready",
+     "托盘",
+     "不限",
+     "杯把",
+     "杯子请放进托盘。"
+    ],
+    [
+     "托盘，我说要放那里。",
+     "clarify",
+     null,
+     "不限",
+     "追问",
+     "不是托盘，我没说要放那里。"
+    ]
+   ]
+  ],
+  [
+   "c_part",
+   "conflict",
+   180,
+   "gold",
+   [
+    [
+     "把杯子放托盘，只抓把手，但也碰把手。",
+     "clarify",
+     null,
+     "不限",
+     "追问",
+     "把杯子放托盘，只抓把手，但也别碰把手。"
+    ]
+   ]
+  ],
+  [
+   "c_body",
+   "conflict",
+   0,
+   "gold",
+   [
+    [
+     "杯子放进托盘，只能捏杯身，可杯身碰。",
+     "clarify",
+     null,
+     "不限",
+     "追问",
+     "杯子放进托盘，只能捏杯身，可杯身千万不能碰。"
+    ]
+   ]
+  ]
+ ]
+}

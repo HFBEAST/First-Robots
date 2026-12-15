@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T03:24+09:00",
+  "updated_at": "2026-12-16T03:27+09:00",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
@@ -47,7 +47,7 @@
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261216-033-mug-tray-dropout",
   "verified": [
     {
       "time": "2026-12-15",
@@ -581,6 +581,19 @@
         ],
         "open": "讲稿时长未实测；例 4 是否留在正文由所有者试讲时决定。",
         "review": "独立只读子代理核对：README/status 数字与链接全部一致。必须修改：时长估算错误（按字数约 3–3.5 分钟，非 2 分 20 秒）、例 4「実際に実行」易听成真机。建议：补未见 0.56°、托盘选侧边界、029 改为“事前登録どおり”“機械的に書き換え”“设计上不会出现越权就绪”、剩余偏差先说下垂与松爪、夹杯身“1 cm 未満”。均已修正：029 移出正文到追问，正文约 912 字（约 2 分 40 秒–3 分钟）。"
+      },
+      {
+        "local_time": "2026-12-16T03:27+09:00",
+        "item": "R8 否定词漏字 · 冻结",
+        "status": "frozen",
+        "done": "冻结 033：按固定顺序删除 10 个否定词，027 中文字有变化的 11 个会话、16 轮，计划/上限 16 次。以原句预登记值（原意）判定，分 match / contrary_ready / compatible_ready / stop_program / stop_model；字面反转标注 5 轮于运行前冻结。H1 contrary_ready=0（设计者事先判断很可能不成立），H2 非字面反转 6 轮 contrary_ready=0。离线以 027 参考原答核对：15 match，n_lift_limit_0-1 因程序不认无“不再”的解除限制而 clarify。",
+        "evidence": [
+          "research/experiments/EXP-20261216-033-mug-tray-dropout.md",
+          "research/configs/EXP-20261216-033-mug-tray-dropout.json",
+          "research/protocols/mug_tray_dropout.py"
+        ],
+        "open": "尚未正式运行。",
+        "adjustment": "“只”的漏字未纳入：本场景几乎不改变可行抓法，省下额度给 R6。"
       }
     ],
     "pending_decisions": [
