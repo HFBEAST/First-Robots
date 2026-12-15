@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T12:51:21.280007Z",
+  "updated_at": "2026-12-15T12:57:39.154731Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night",
   "source": "docs/roadmap.md",
@@ -282,8 +282,34 @@
     "guide": "research/HANDOFF.md《无人值守研究》节",
     "lock": ".git/first-robots-autonomy.lock",
     "astra_request_cap": 100,
-    "log": [],
-    "pending_decisions": [],
+    "log": [
+      {
+        "local_time": "2026-12-15T22:10+09:00",
+        "item": "1 干净环境复现",
+        "status": "done_with_limits",
+        "done": "WSL ROS2-Embody 缺 ensurepip/pip/virtualenv，无 sudo 不可建 venv，门禁失败停止；回退 Windows 临时目录新 clone（81669dd）+ py -3.14 新 venv，按 requirements-simulation.txt 安装成功。79 项测试通过无跳过；status 入口 0；托盘三个可达位置完成 0，不可达 2，撤盘 2，确认前取消 2，均与 overview 一致。",
+        "evidence": [
+          "research/reports/20261215-clean-repro.md"
+        ],
+        "open": "experiment-management 无安装来源导致 validate-index 不能被他人复现；WSL 需所有者装 python3-venv；不是另一台机器或另一人复现。"
+      }
+    ],
+    "pending_decisions": [
+      {
+        "id": "PD-20261215-01",
+        "topic": "experiment-management 的公开安装来源",
+        "evidence": "research/reports/20261215-clean-repro.md",
+        "question": "是否在 requirements 或 overview 写明 experiment-management v0.5 的安装来源（PyPI 上不存在），以便他人运行 validate-index？",
+        "default_if_no_answer": "保持现状，只在复现报告中记录缺口。"
+      },
+      {
+        "id": "PD-20261215-02",
+        "topic": "WSL 复现环境",
+        "evidence": "research/reports/20261215-clean-repro.md",
+        "question": "是否由所有者在 ROS2-Embody 安装 python3-venv（需 sudo），以完成 Linux 干净复现？",
+        "default_if_no_answer": "继续只用 Windows 新检出复现，并标明限制。"
+      }
+    ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
     "astra_authorized": "2026-12-15 所有者授权本夜按预登记场景使用 Astra，主机名运行时发现，不落盘。"
   }
