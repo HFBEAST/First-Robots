@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:46:32.114309Z",
+  "updated_at": "2026-12-15T13:47:38.506042Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round2",
   "source": "docs/roadmap.md",
@@ -38,7 +38,7 @@
     "EXP-20261215-030-mug-zone-compensation"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "R5 作品页（README 演示入口）已起草，待独立复核后提交。之后 08:00 后写夜间总结。R1 重测见 PD-04，语音归一见 PD-05，甲乙区补偿采纳见 PD-06。",
+  "next": "第二轮队列已无可做项：R1 失败停止（PD-04），R2 未开始，R3–R5 完成。08:00 前不开新实验；08:00 后写 research/reports/20261216-night-summary.md 并删除锁。其余等待所有者决定 PD-03 至 PD-06。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -461,6 +461,20 @@
         ],
         "open": "shift 组杯子转角比补偿角多约 3.3°，原因未查；采纳由所有者决定（PD-06）。",
         "review": "独立只读子代理核对：25 个数字、残差、提交和干净状态均一致。指出刚性定义措辞、H1 应写“不成立”、yi_body 抵消解释需注明为推断、shift 组不能说夹爪实际转角、PD-06 未写入。均已修正并写入 PD-06。"
+      },
+      {
+        "local_time": "2026-12-15T22:47+09:00",
+        "item": "R5 作品页",
+        "status": "done",
+        "done": "README 顶部新增“面试演示入口”表：三段演示、027、029、026/030 的已验证结论与边界，并列出尚未验证项；docs/status.md 新增第二轮条目。HANDOFF 第二轮队列写入进度。",
+        "evidence": [
+          "README.md",
+          "docs/status.md",
+          "research/HANDOFF.md"
+        ],
+        "open": "讲稿未同步新增的 029/030 内容；演示视频未新增。",
+        "adjustment": "R2 因 R1 门禁失败按规则未做；队列做完后不再自行增加实验，避免偏离所有者确认的范围。",
+        "review": "独立只读子代理核对：9 个链接存在，数字与报告一致，无把仿真说成真机或未采纳说成默认。指出 013–014 边界缺改口拒绝与持稳未验证、027 措辞、030 乙区夹杯身变差未提、默认三方向量化、status 中开发数据与测试数未注明。均已修正。"
       }
     ],
     "pending_decisions": [
