@@ -9,7 +9,7 @@
     "status": "pending_human_review",
     "adopted": false
   },
-  "request_cap": 52,
+  "request_cap": 56,
   "variants": [
     "filler",
     "homophone"

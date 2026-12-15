@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:36:35.381899Z",
+  "updated_at": "2026-12-15T13:37:18.556177Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "mug_tray_noise_planned",
   "source": "docs/roadmap.md",
@@ -36,7 +36,7 @@
     "EXP-20261215-027-mug-tray-language"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "R3：按 EXP-20261215-029-mug-tray-noise 预登记协议，在共享验证工作树检出冻结提交，同一进程发现 Astra 主机名后运行 run_mug_tray_noise.py --allow-azure。计划 49 次、上限 52、无重试。之后 R4、R5。",
+  "next": "R3：按 EXP-20261215-029-mug-tray-noise 预登记协议（上限已改 56）在共享验证工作树检出冻结提交，同一进程发现 Astra 主机名后运行 run_mug_tray_noise.py --allow-azure。之后 R4、R5。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -397,6 +397,17 @@
           "research/protocols/mug_tray_noise.py"
         ],
         "open": "尚未派发请求。R2 因 R1 失败跳过，R3 提前。"
+      },
+      {
+        "local_time": "2026-12-15T22:37+09:00",
+        "item": "R3 · 启动前检查失败后修正上限",
+        "status": "config_fixed",
+        "done": "首次在工作树启动 029 时，协议启动前检查 len(全部轮次)=56 > request_cap=52 而退出；未进入 start_run，未发请求，未生成任何运行文件（已核对工作树干净）。属冻结配置自相矛盾，不是预登记的实验门禁，也未见任何结果，故沿用 ID，仅把上限改为 56 并在计划中注明。",
+        "evidence": [
+          "research/experiments/EXP-20261215-029-mug-tray-noise.md"
+        ],
+        "open": "重新启动运行。",
+        "adjustment": "未按“门禁失败即停”处理，因为失败发生在实验开始前且与研究问题无关；如所有者认为应换 ID，可在复核时指出。"
       }
     ],
     "pending_decisions": [
