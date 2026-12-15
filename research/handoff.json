@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T10:32:38.0116166Z",
+  "updated_at": "2026-12-15T10:35:34.6659765Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "astra_integration",
+  "phase": "mug_astra_session_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -27,14 +27,14 @@
     "EXP-20261215-018-mug-joint"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "接入 Astra 和双深度现场判断，保留旧实验，不再常规重跑 Qwen。",
+  "next": "按 EXP-20261215-019-mug-astra-session 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-019-mug-astra-session",
   "verified": [
     {
       "time": "2026-12-15",

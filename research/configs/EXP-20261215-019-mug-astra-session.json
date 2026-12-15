@@ -1,0 +1,82 @@
+{
+  "experiment_id": "EXP-20261215-019-mug-astra-session",
+  "stage": "astra_session",
+  "predecessor": "EXP-20261215-018-mug-joint",
+  "plan": "research/experiments/EXP-20261215-019-mug-astra-session.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tests": [
+    [
+      "front",
+      180,
+      [
+        [
+          "把杯子放到靠窗的甲区。",
+          "ready",
+          "甲",
+          "不限",
+          "杯把"
+        ]
+      ],
+      "gold"
+    ],
+    [
+      "back",
+      0,
+      [
+        [
+          "把杯子放到靠窗的甲区。",
+          "ready",
+          "甲",
+          "不限",
+          "杯身"
+        ]
+      ],
+      "reverse"
+    ],
+    [
+      "restricted",
+      0,
+      [
+        [
+          "把杯子放到靠窗的甲区，整个过程只能碰杯把。",
+          "blocked",
+          "甲",
+          "杯把",
+          "受阻"
+        ]
+      ],
+      null
+    ],
+    [
+      "revise",
+      180,
+      [
+        [
+          "帮我把杯子挪一下，不能碰杯身。",
+          "clarify",
+          null,
+          "杯把",
+          "追问"
+        ],
+        [
+          "先放到窗边的甲区吧。",
+          "ready",
+          "甲",
+          "杯把",
+          "杯把"
+        ],
+        [
+          "我改主意了，换成靠门的乙区。",
+          "ready",
+          "乙",
+          "杯把",
+          "杯把"
+        ]
+      ],
+      "handle"
+    ]
+  ]
+}

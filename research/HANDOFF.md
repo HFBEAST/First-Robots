@@ -60,7 +60,7 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
 $stage = (Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage
-if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint') {
+if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
   $weightRoot = if ($stage -in 'session','unseen') { '.venv/models' } else { 'research/sources' }
   $weights = (Resolve-Path "$weightRoot/Qwen3-4B-Instruct-2507" -ErrorAction Stop).Path
@@ -93,7 +93,7 @@ if ($stage -eq 'contact') {
   & $sim -X utf8 -B research/experiments/run_mug_vision.py --config $cfg
 } elseif ($stage -eq 'joint') {
   & $sim -X utf8 -B research/experiments/run_mug_joint.py --config $cfg
-} elseif ($stage -in 'azure','scenarios') {
+} elseif ($stage -in 'azure','scenarios','astra_session') {
   throw "See Azure authorization and budget below before a new paid run"
 } else { throw "Read the new protocol first" }
 ```
@@ -115,6 +115,8 @@ if ($stage -eq 'contact') {
 复查可直接播放报告中的 MP4。仅需重新生成展示文件时，在独立检出用上述仿真环境、Pillow、微软雅黑字体和 FFmpeg，设置 `$env:PYTHONPATH='src;.'` 后运行 `& $sim -X utf8 -B -m research.protocols.mug_revision_figure`。会覆盖派生的 PNG、MP4，不重跑实验、不调用模型。
 
 ### Azure 授权与预算
+
+019 为单独的一轮 Astra 单杯仿真，最多 6 次，无重试。使用前检查当前账号、租户、部署版本和是否有同 ID 的进度。仅在尚未派发且授权有效时运行 `& $sim -X utf8 -B research/experiments/run_mug_astra_session.py --config $cfg --allow-six-requests`。出现 attempt 就计一次。已有进度或结果时只复查，不再运行。不自动改用 Qwen。
 
 012 已全部完成，26 次请求均有回复。复核请查看 [012 报告](reports/20261215-mug-scenarios.md)，禁止重复派发。以下为历史运行方法。
 
