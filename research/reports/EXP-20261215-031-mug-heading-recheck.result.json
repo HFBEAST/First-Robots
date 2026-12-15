@@ -1,0 +1,1690 @@
+{
+  "observations": {
+    "conditions": {
+      "grid_0": {
+        "camera_disagreement_deg": 3.6542826590582558,
+        "center_error_mm": 0.248670474095547,
+        "commanded_yaw_deg": 0,
+        "default_matches_reference": true,
+        "default_vote": 0,
+        "error_deg": -1.9996193714177934e-06,
+        "error_vs_commanded_deg": -1.999613459702232e-06,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 206,
+          "fixed_depth_02": 206
+        },
+        "heading_deg": 359.9999980003866,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.8271433291486119,
+          "fixed_depth_02": 1.8271393299098975
+        },
+        "truth_xy_m": [
+          0.35511983015801046,
+          -2.547303917582602e-14
+        ],
+        "truth_yaw_deg": 5.939196757510976e-12,
+        "within_limit": true
+      },
+      "grid_105": {
+        "camera_disagreement_deg": 0.5132989704183434,
+        "center_error_mm": 0.196440086957091,
+        "commanded_yaw_deg": 105,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.24413211411422253,
+        "error_vs_commanded_deg": -0.24413211411467728,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 138,
+          "fixed_depth_02": 256
+        },
+        "heading_deg": 104.75586788588532,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.012517371094247665,
+          "fixed_depth_02": -0.5007815993226927
+        },
+        "truth_xy_m": [
+          0.354968985672715,
+          0.00011574704518270223
+        ],
+        "truth_yaw_deg": 104.99999999999953,
+        "within_limit": true
+      },
+      "grid_120": {
+        "camera_disagreement_deg": 1.7916560730679691,
+        "center_error_mm": 0.11508720935143384,
+        "commanded_yaw_deg": 120,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.19802349196254454,
+        "error_vs_commanded_deg": -0.19802349196029922,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 142,
+          "fixed_depth_02": 243
+        },
+        "heading_deg": 119.8019765080397,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.6978045445714542,
+          "fixed_depth_02": -1.0938515284965433
+        },
+        "truth_xy_m": [
+          0.35494008492117757,
+          0.0001037759606796363
+        ],
+        "truth_yaw_deg": 120.00000000000223,
+        "within_limit": true
+      },
+      "grid_135": {
+        "camera_disagreement_deg": 2.3461776961877487,
+        "center_error_mm": 0.10253719289558404,
+        "commanded_yaw_deg": 135,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.22775228221814814,
+        "error_vs_commanded_deg": -0.22775228221925659,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 150,
+          "fixed_depth_02": 226
+        },
+        "heading_deg": 134.77224771778074,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.9453365658757491,
+          "fixed_depth_02": -1.400841130312017
+        },
+        "truth_xy_m": [
+          0.3549152672826288,
+          8.473271736349867e-05
+        ],
+        "truth_yaw_deg": 134.9999999999989,
+        "within_limit": true
+      },
+      "grid_15": {
+        "camera_disagreement_deg": 3.8378442690374914,
+        "center_error_mm": 0.2500855150554098,
+        "commanded_yaw_deg": 15,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.3308377812209926,
+        "error_vs_commanded_deg": -0.330837781219401,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 191,
+          "fixed_depth_02": 228
+        },
+        "heading_deg": 14.669162218780603,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -2.2497599157396735,
+          "fixed_depth_02": 1.5880843532976883
+        },
+        "truth_xy_m": [
+          0.3551157470449588,
+          3.101432721575423e-05
+        ],
+        "truth_yaw_deg": 15.000000000001602,
+        "within_limit": true
+      },
+      "grid_150": {
+        "camera_disagreement_deg": 2.973664144423036,
+        "center_error_mm": 0.08495068910608966,
+        "commanded_yaw_deg": 150,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.058654884908037275,
+        "error_vs_commanded_deg": -0.05865488490613302,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 158,
+          "fixed_depth_02": 202
+        },
+        "heading_deg": 149.94134511509387,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.4281771873035325,
+          "fixed_depth_02": -1.5454869571195502
+        },
+        "truth_xy_m": [
+          0.3548962240394376,
+          5.9915078775562494e-05
+        ],
+        "truth_yaw_deg": 150.0000000000019,
+        "within_limit": true
+      },
+      "grid_165": {
+        "camera_disagreement_deg": 3.468297447647606,
+        "center_error_mm": 0.07120733897888783,
+        "commanded_yaw_deg": 165,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.02770471678346098,
+        "error_vs_commanded_deg": 0.027704716784228367,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 169,
+          "fixed_depth_02": 189
+        },
+        "heading_deg": 165.02770471678423,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.7618534406070978,
+          "fixed_depth_02": -1.7064440070402043
+        },
+        "truth_xy_m": [
+          0.3548842529549136,
+          3.1014327260865046e-05
+        ],
+        "truth_yaw_deg": 165.00000000000077,
+        "within_limit": true
+      },
+      "grid_180": {
+        "camera_disagreement_deg": 3.627334596705316,
+        "center_error_mm": 0.06403724194176925,
+        "commanded_yaw_deg": 180,
+        "default_matches_reference": true,
+        "default_vote": 180,
+        "error_deg": 5.587718831634447e-05,
+        "error_vs_commanded_deg": 5.5877183712027545e-05,
+        "frames": "research/artifacts/EXP-20261215-031-mug-heading-recheck/grid_180.npz",
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 176,
+          "fixed_depth_02": 176
+        },
+        "heading_deg": 180.0000558771837,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.8137231755409857,
+          "fixed_depth_02": -1.8136114211643246
+        },
+        "truth_xy_m": [
+          0.3548801698420405,
+          -1.97941172055812e-14
+        ],
+        "truth_yaw_deg": 179.9999999999954,
+        "within_limit": true
+      },
+      "grid_195": {
+        "camera_disagreement_deg": 3.468296342548537,
+        "center_error_mm": 0.0711711417062451,
+        "commanded_yaw_deg": 195,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.027684379519058666,
+        "error_vs_commanded_deg": -0.027684379519342883,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 189,
+          "fixed_depth_02": 169
+        },
+        "heading_deg": 194.97231562048066,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.7064637917551693,
+          "fixed_depth_02": -1.761832550793315
+        },
+        "truth_xy_m": [
+          0.3548842529560325,
+          -3.101432695894394e-05
+        ],
+        "truth_yaw_deg": 194.99999999999972,
+        "within_limit": true
+      },
+      "grid_210": {
+        "camera_disagreement_deg": 2.9736734655728423,
+        "center_error_mm": 0.0847284136984498,
+        "commanded_yaw_deg": 210,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.05885988543775511,
+        "error_vs_commanded_deg": 0.058859885434856096,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 202,
+          "fixed_depth_02": 158
+        },
+        "heading_deg": 210.05885988543486,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.545696618224241,
+          "fixed_depth_02": -1.4279768473487309
+        },
+        "truth_xy_m": [
+          0.3548962240389859,
+          -5.9915079041539046e-05
+        ],
+        "truth_yaw_deg": 209.9999999999971,
+        "within_limit": true
+      },
+      "grid_225": {
+        "camera_disagreement_deg": 2.346177284094418,
+        "center_error_mm": 0.10251669391512579,
+        "commanded_yaw_deg": 225,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.22735563165616668,
+        "error_vs_commanded_deg": 0.22735563165846884,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 226,
+          "fixed_depth_02": 150
+        },
+        "heading_deg": 225.22735563165847,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.400444273703556,
+          "fixed_depth_02": -0.9457330103911659
+        },
+        "truth_xy_m": [
+          0.3549152672825548,
+          -8.473271743134417e-05
+        ],
+        "truth_yaw_deg": 225.0000000000023,
+        "within_limit": true
+      },
+      "grid_240": {
+        "camera_disagreement_deg": 1.7916483135612085,
+        "center_error_mm": 0.11476061372844223,
+        "commanded_yaw_deg": 240,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.19788861051756612,
+        "error_vs_commanded_deg": 0.19788861051540607,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 243,
+          "fixed_depth_02": 142
+        },
+        "heading_deg": 240.1978886105154,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.0937127672982,
+          "fixed_depth_02": -0.697935546263011
+        },
+        "truth_xy_m": [
+          0.3549400849211155,
+          -0.00010377596078669623
+        ],
+        "truth_yaw_deg": 239.99999999999784,
+        "within_limit": true
+      },
+      "grid_255": {
+        "camera_disagreement_deg": 0.5133137089947817,
+        "center_error_mm": 0.1964051516232857,
+        "commanded_yaw_deg": 255,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.24413021237728572,
+        "error_vs_commanded_deg": 0.24413021237074872,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 256,
+          "fixed_depth_02": 138
+        },
+        "heading_deg": 255.24413021237075,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.50078706687421,
+          "fixed_depth_02": -0.012526642119610187
+        },
+        "truth_xy_m": [
+          0.35496898567323715,
+          -0.00011574704335589975
+        ],
+        "truth_yaw_deg": 254.99999999999346,
+        "within_limit": true
+      },
+      "grid_270": {
+        "camera_disagreement_deg": 0.21711685269525027,
+        "center_error_mm": 0.2009855365924808,
+        "commanded_yaw_deg": 270,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.19685636534075002,
+        "error_vs_commanded_deg": 0.1968563653568367,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 265,
+          "fixed_depth_02": 147
+        },
+        "heading_deg": 270.19685636535684,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.08829793899269589,
+          "fixed_depth_02": 0.30541479168880414
+        },
+        "truth_xy_m": [
+          0.3549999999999309,
+          -0.00011983015772868066
+        ],
+        "truth_yaw_deg": 270.0000000000161,
+        "within_limit": true
+      },
+      "grid_285": {
+        "camera_disagreement_deg": 0.6962042565503721,
+        "center_error_mm": 0.20119680284268598,
+        "commanded_yaw_deg": 285,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.31651267453469245,
+        "error_vs_commanded_deg": 0.3165126745327598,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 262,
+          "fixed_depth_02": 152
+        },
+        "heading_deg": 285.31651267453276,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.031589453740309636,
+          "fixed_depth_02": 0.6646148028096377
+        },
+        "truth_xy_m": [
+          0.35503101432675666,
+          -0.00011574704318657896
+        ],
+        "truth_yaw_deg": 284.99999999999807,
+        "within_limit": true
+      },
+      "grid_30": {
+        "camera_disagreement_deg": 2.919460778260348,
+        "center_error_mm": 0.25407393074204426,
+        "commanded_yaw_deg": 30,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.1816088159823721,
+        "error_vs_commanded_deg": -0.1816088159806668,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 178,
+          "fixed_depth_02": 248
+        },
+        "heading_deg": 29.818391184019326,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.6413392051126152,
+          "fixed_depth_02": 1.2781215731478994
+        },
+        "truth_xy_m": [
+          0.35510377596015247,
+          5.9915078520670405e-05
+        ],
+        "truth_yaw_deg": 30.000000000001684,
+        "within_limit": true
+      },
+      "grid_300": {
+        "camera_disagreement_deg": 1.5816205722066476,
+        "center_error_mm": 0.19888734439309913,
+        "commanded_yaw_deg": 300,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.30382046012749697,
+        "error_vs_commanded_deg": 0.3038204601288612,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 267,
+          "fixed_depth_02": 164
+        },
+        "heading_deg": 300.30382046012886,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.48698982597596796,
+          "fixed_depth_02": 1.094630746230962
+        },
+        "truth_xy_m": [
+          0.3550599150793226,
+          -0.00010377596153982911
+        ],
+        "truth_yaw_deg": 300.00000000000136,
+        "within_limit": true
+      },
+      "grid_315": {
+        "camera_disagreement_deg": 2.4241578814954803,
+        "center_error_mm": 0.19408150349182887,
+        "commanded_yaw_deg": 315,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.3087981173551384,
+        "error_vs_commanded_deg": 0.30879811735781004,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 263,
+          "fixed_depth_02": 170
+        },
+        "heading_deg": 315.3087981173578,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.9032808233925493,
+          "fixed_depth_02": 1.5208770581028261
+        },
+        "truth_xy_m": [
+          0.3550847327162247,
+          -8.473271624110886e-05
+        ],
+        "truth_yaw_deg": 315.0000000000027,
+        "within_limit": true
+      },
+      "grid_330": {
+        "camera_disagreement_deg": 2.919357962981236,
+        "center_error_mm": 0.25401051625855686,
+        "commanded_yaw_deg": 330,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.18130735209030036,
+        "error_vs_commanded_deg": 0.18130735209734894,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 248,
+          "fixed_depth_02": 178
+        },
+        "heading_deg": 330.18130735209735,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.278371629400283,
+          "fixed_depth_02": 1.6409863335809405
+        },
+        "truth_xy_m": [
+          0.35510377596096887,
+          -5.9915079035442224e-05
+        ],
+        "truth_yaw_deg": 330.00000000000705,
+        "within_limit": true
+      },
+      "grid_345": {
+        "camera_disagreement_deg": 3.837888798940972,
+        "center_error_mm": 0.24992978636879065,
+        "commanded_yaw_deg": 345,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.3309511745069358,
+        "error_vs_commanded_deg": 0.33095117450557154,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 228,
+          "fixed_depth_02": 191
+        },
+        "heading_deg": 345.33095117450557,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.5879932249636681,
+          "fixed_depth_02": 2.2498955739775397
+        },
+        "truth_xy_m": [
+          0.3551157470448305,
+          -3.101432718237977e-05
+        ],
+        "truth_yaw_deg": 344.99999999999864,
+        "within_limit": true
+      },
+      "grid_45": {
+        "camera_disagreement_deg": 2.4241740484905883,
+        "center_error_mm": 0.19412760847128677,
+        "commanded_yaw_deg": 45,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.30887382345909487,
+        "error_vs_commanded_deg": -0.3088738234557127,
+        "frames": "research/artifacts/EXP-20261215-031-mug-heading-recheck/grid_45.npz",
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 170,
+          "fixed_depth_02": 263
+        },
+        "heading_deg": 44.691126176544294,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.5209608477044583,
+          "fixed_depth_02": 0.9032132007862401
+        },
+        "truth_xy_m": [
+          0.3550847327172959,
+          8.473271727487074e-05
+        ],
+        "truth_yaw_deg": 45.000000000003396,
+        "within_limit": true
+      },
+      "grid_60": {
+        "camera_disagreement_deg": 1.5816113447795686,
+        "center_error_mm": 0.19896100054623675,
+        "commanded_yaw_deg": 60,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.3038267955346896,
+        "error_vs_commanded_deg": -0.3038267955295737,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 164,
+          "fixed_depth_02": 267
+        },
+        "heading_deg": 59.69617320447044,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.0946324679244412,
+          "fixed_depth_02": 0.48697887685509045
+        },
+        "truth_xy_m": [
+          0.35505991507898166,
+          0.0001037759608906242
+        ],
+        "truth_yaw_deg": 60.00000000000512,
+        "within_limit": true
+      },
+      "grid_75": {
+        "camera_disagreement_deg": 0.6961403103476814,
+        "center_error_mm": 0.20113911948278784,
+        "commanded_yaw_deg": 75,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.31651789873484404,
+        "error_vs_commanded_deg": -0.31651789873654934,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 152,
+          "fixed_depth_02": 262
+        },
+        "heading_deg": 74.68348210126346,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.6645880539088296,
+          "fixed_depth_02": 0.03155225643916992
+        },
+        "truth_xy_m": [
+          0.35503101432681694,
+          0.00011574704347486457
+        ],
+        "truth_yaw_deg": 74.9999999999983,
+        "within_limit": true
+      },
+      "grid_90": {
+        "camera_disagreement_deg": 0.21712515153276535,
+        "center_error_mm": 0.20108231664592394,
+        "commanded_yaw_deg": 90,
+        "default_matches_reference": true,
+        "default_vote": 90,
+        "error_deg": -0.19681841164089064,
+        "error_vs_commanded_deg": -0.19681841164316438,
+        "group": "grid",
+        "handle_top_points": {
+          "fixed_depth_01": 147,
+          "fixed_depth_02": 265
+        },
+        "heading_deg": 89.80318158835684,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.30538098740720443,
+          "fixed_depth_02": -0.08825583587452002
+        },
+        "truth_xy_m": [
+          0.35499999999999077,
+          0.0001198301584973036
+        ],
+        "truth_yaw_deg": 89.99999999999771,
+        "within_limit": true
+      },
+      "offgrid_a_113": {
+        "camera_disagreement_deg": 0.684484198249604,
+        "center_error_mm": 0.17687588470430643,
+        "commanded_yaw_deg": 113,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.4850894706545432,
+        "error_vs_commanded_deg": -0.4850894706491147,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 121,
+          "fixed_depth_02": 273
+        },
+        "heading_deg": 112.51491052935089,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.1428473715299674,
+          "fixed_depth_02": -0.8273315697790622
+        },
+        "truth_xy_m": [
+          0.32995317862705503,
+          0.030110304242285033
+        ],
+        "truth_yaw_deg": 113.00000000000541,
+        "within_limit": true
+      },
+      "offgrid_a_142": {
+        "camera_disagreement_deg": 2.605564558437533,
+        "center_error_mm": 0.0936260592854984,
+        "commanded_yaw_deg": 142,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.1538429068909295,
+        "error_vs_commanded_deg": -0.15384290688524516,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 134,
+          "fixed_depth_02": 232
+        },
+        "heading_deg": 141.84615709311475,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.148939372327817,
+          "fixed_depth_02": -1.4566251861096475
+        },
+        "truth_xy_m": [
+          0.3299055725468156,
+          0.030073774811951885
+        ],
+        "truth_yaw_deg": 142.00000000000568,
+        "within_limit": true
+      },
+      "offgrid_a_161": {
+        "camera_disagreement_deg": 3.8005385645604712,
+        "center_error_mm": 0.05518064242297039,
+        "commanded_yaw_deg": 161,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.22859332035125135,
+        "error_vs_commanded_deg": -0.22859332034940394,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 143,
+          "fixed_depth_02": 211
+        },
+        "heading_deg": 160.7714066796506,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.6716759619290258,
+          "fixed_depth_02": -2.1288626026315285
+        },
+        "truth_xy_m": [
+          0.32988669835932577,
+          0.03003901288352357
+        ],
+        "truth_yaw_deg": 161.00000000000185,
+        "within_limit": true
+      },
+      "offgrid_a_203": {
+        "camera_disagreement_deg": 3.5043721120643103,
+        "center_error_mm": 0.05884360345647612,
+        "commanded_yaw_deg": 203,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.45967650683522265,
+        "error_vs_commanded_deg": 0.4596765068296804,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 162,
+          "fixed_depth_02": 177
+        },
+        "heading_deg": 203.45967650682968,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 2.211862562867367,
+          "fixed_depth_02": -1.2925095491968932
+        },
+        "truth_xy_m": [
+          0.32988969575802635,
+          0.029953178627135174
+        ],
+        "truth_yaw_deg": 202.99999999999446,
+        "within_limit": true
+      },
+      "offgrid_a_236": {
+        "camera_disagreement_deg": 1.6995692109740776,
+        "center_error_mm": 0.12045654872954173,
+        "commanded_yaw_deg": 236,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.3276893461913062,
+        "error_vs_commanded_deg": 0.3276893461882935,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 208,
+          "fixed_depth_02": 155
+        },
+        "heading_deg": 236.3276893461883,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.1774739516782802,
+          "fixed_depth_02": -0.5220952592956678
+        },
+        "truth_xy_m": [
+          0.3299329918261542,
+          0.029900656296861644
+        ],
+        "truth_yaw_deg": 235.999999999997,
+        "within_limit": true
+      },
+      "offgrid_a_284": {
+        "camera_disagreement_deg": 0.7095772802626171,
+        "center_error_mm": 0.16045568053293188,
+        "commanded_yaw_deg": 284,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.266765493846151,
+        "error_vs_commanded_deg": 0.26676549384910686,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 225,
+          "fixed_depth_02": 165
+        },
+        "heading_deg": 284.2667654938491,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.08802314628496788,
+          "fixed_depth_02": 0.6215541339773267
+        },
+        "truth_xy_m": [
+          0.33002898953912285,
+          0.02988372930916032
+        ],
+        "truth_yaw_deg": 284.00000000000296,
+        "within_limit": true
+      },
+      "offgrid_a_327": {
+        "camera_disagreement_deg": 2.985917043745909,
+        "center_error_mm": 0.17871237956092595,
+        "commanded_yaw_deg": 327,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.14333507435992487,
+        "error_vs_commanded_deg": 0.1433350743570827,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 217,
+          "fixed_depth_02": 194
+        },
+        "heading_deg": 327.1433350743571,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.349623447512954,
+          "fixed_depth_02": 1.6362935962328038
+        },
+        "truth_xy_m": [
+          0.3301004980268797,
+          0.029934735818257733
+        ],
+        "truth_yaw_deg": 326.99999999999716,
+        "within_limit": true
+      },
+      "offgrid_a_37": {
+        "camera_disagreement_deg": 2.794504138672753,
+        "center_error_mm": 0.3218757358632225,
+        "commanded_yaw_deg": 37,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.299223056029291,
+        "error_vs_commanded_deg": -0.29922305602815413,
+        "frames": "research/artifacts/EXP-20261215-031-mug-heading-recheck/offgrid_a_37.npz",
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 154,
+          "fixed_depth_02": 280
+        },
+        "heading_deg": 36.70077694397184,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.6964751253656232,
+          "fixed_depth_02": 1.0980290133070127
+        },
+        "truth_xy_m": [
+          0.3300957006189017,
+          0.03007211558896439
+        ],
+        "truth_yaw_deg": 37.00000000000113,
+        "within_limit": true
+      },
+      "offgrid_a_52": {
+        "camera_disagreement_deg": 2.219354145430364,
+        "center_error_mm": 0.32193079879530684,
+        "commanded_yaw_deg": 52,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.3602318050436395,
+        "error_vs_commanded_deg": -0.3602318050444069,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 143,
+          "fixed_depth_02": 289
+        },
+        "heading_deg": 51.639768194955586,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.4699088777587406,
+          "fixed_depth_02": 0.7494452676714616
+        },
+        "truth_xy_m": [
+          0.3300737748119801,
+          0.030094427453266258
+        ],
+        "truth_yaw_deg": 51.999999999999226,
+        "within_limit": true
+      },
+      "offgrid_a_7": {
+        "camera_disagreement_deg": 3.2718186166798593,
+        "center_error_mm": 0.31843383677608394,
+        "commanded_yaw_deg": 7,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.051256640250244345,
+        "error_vs_commanded_deg": -0.051256640248908525,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 169,
+          "fixed_depth_02": 238
+        },
+        "heading_deg": 6.948743359751097,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.6871659485902342,
+          "fixed_depth_02": 1.5846526680897455
+        },
+        "truth_xy_m": [
+          0.3301189369624265,
+          0.030014603622700864
+        ],
+        "truth_yaw_deg": 7.000000000001339,
+        "within_limit": true
+      },
+      "offgrid_a_71": {
+        "camera_disagreement_deg": 0.8880586411102042,
+        "center_error_mm": 0.09464298376938525,
+        "commanded_yaw_deg": 71,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.5586662657447619,
+        "error_vs_commanded_deg": -0.5586662657511852,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 134,
+          "fixed_depth_02": 285
+        },
+        "heading_deg": 70.4413337342488,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.0026955862997227,
+          "fixed_depth_02": -0.11463694518982948
+        },
+        "truth_xy_m": [
+          0.33003901288309617,
+          0.030113301639542112
+        ],
+        "truth_yaw_deg": 70.99999999999356,
+        "within_limit": true
+      },
+      "offgrid_a_98": {
+        "camera_disagreement_deg": 0.3320235909635243,
+        "center_error_mm": 0.17306691176411626,
+        "commanded_yaw_deg": 98,
+        "default_matches_reference": true,
+        "default_vote": 90,
+        "error_deg": -0.33674471162890995,
+        "error_vs_commanded_deg": -0.33674471162720465,
+        "group": "offgrid_a",
+        "handle_top_points": {
+          "fixed_depth_01": 127,
+          "fixed_depth_02": 284
+        },
+        "heading_deg": 97.66325528837281,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.17073291614784125,
+          "fixed_depth_02": -0.5027565071099502
+        },
+        "truth_xy_m": [
+          0.3299833228652804,
+          0.030118663979495846
+        ],
+        "truth_yaw_deg": 98.0000000000017,
+        "within_limit": true
+      },
+      "offgrid_b_113": {
+        "camera_disagreement_deg": 1.1316503832902047,
+        "center_error_mm": 0.26332963960414907,
+        "commanded_yaw_deg": 113,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.16583628281648544,
+        "error_vs_commanded_deg": -0.1658362828129043,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 161,
+          "fixed_depth_02": 233
+        },
+        "heading_deg": 112.8341637171871,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.39998890882873184,
+          "fixed_depth_02": -0.7316614744617596
+        },
+        "truth_xy_m": [
+          0.37495317862703365,
+          -0.029889695757685544
+        ],
+        "truth_yaw_deg": 113.0000000000036,
+        "within_limit": true
+      },
+      "offgrid_b_142": {
+        "camera_disagreement_deg": 2.6684448276583184,
+        "center_error_mm": 0.24485766588799585,
+        "commanded_yaw_deg": 142,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.05466518332306691,
+        "error_vs_commanded_deg": -0.05466518332801229,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 179,
+          "fixed_depth_02": 202
+        },
+        "heading_deg": 141.945334816672,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.2795572305061,
+          "fixed_depth_02": -1.3888875971522339
+        },
+        "truth_xy_m": [
+          0.3749055725471228,
+          -0.02992622518834728
+        ],
+        "truth_yaw_deg": 141.99999999999505,
+        "within_limit": true
+      },
+      "offgrid_b_161": {
+        "camera_disagreement_deg": 3.1723876859263145,
+        "center_error_mm": 0.08952815878671548,
+        "commanded_yaw_deg": 161,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.14676156634357085,
+        "error_vs_commanded_deg": -0.14676156635027837,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 189,
+          "fixed_depth_02": 184
+        },
+        "heading_deg": 160.85323843364972,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.4394322766195842,
+          "fixed_depth_02": -1.7329554093067259
+        },
+        "truth_xy_m": [
+          0.37488669835948085,
+          -0.02996098711656869
+        ],
+        "truth_yaw_deg": 160.9999999999933,
+        "within_limit": true
+      },
+      "offgrid_b_203": {
+        "camera_disagreement_deg": 3.4102584725478726,
+        "center_error_mm": 0.23589349226594636,
+        "commanded_yaw_deg": 203,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.03320638022671574,
+        "error_vs_commanded_deg": -0.03320638022688627,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 227,
+          "fixed_depth_02": 148
+        },
+        "heading_deg": 202.9667936197731,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.6719228560471606,
+          "fixed_depth_02": -1.7383356165005637
+        },
+        "truth_xy_m": [
+          0.37488969575844916,
+          -0.030046821372660456
+        ],
+        "truth_yaw_deg": 202.99999999999983,
+        "within_limit": true
+      },
+      "offgrid_b_236": {
+        "camera_disagreement_deg": 2.073793060639162,
+        "center_error_mm": 0.22954296159439333,
+        "commanded_yaw_deg": 236,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.0051699252041430555,
+        "error_vs_commanded_deg": 0.0051699252121579775,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 278,
+          "fixed_depth_02": 135
+        },
+        "heading_deg": 236.00516992521216,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.0420664555235248,
+          "fixed_depth_02": -1.0317266051152387
+        },
+        "truth_xy_m": [
+          0.3749329918260689,
+          -0.030099343703180202
+        ],
+        "truth_yaw_deg": 236.00000000000801,
+        "within_limit": true
+      },
+      "offgrid_b_284": {
+        "camera_disagreement_deg": 0.5265742165645818,
+        "center_error_mm": 0.18307729314210358,
+        "commanded_yaw_deg": 284,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.1640001005842464,
+        "error_vs_commanded_deg": 0.164000100594194,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 310,
+          "fixed_depth_02": 137
+        },
+        "heading_deg": 284.1640001005942,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.09928700769870602,
+          "fixed_depth_02": 0.42728720886719884
+        },
+        "truth_xy_m": [
+          0.3750289895387714,
+          -0.03011627068955666
+        ],
+        "truth_yaw_deg": 284.00000000000995,
+        "within_limit": true
+      },
+      "offgrid_b_327": {
+        "camera_disagreement_deg": 2.978370744233704,
+        "center_error_mm": 0.2307593001273164,
+        "commanded_yaw_deg": 327,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.23076354188970072,
+        "error_vs_commanded_deg": 0.23076354189953463,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 292,
+          "fixed_depth_02": 166
+        },
+        "heading_deg": 327.23076354189953,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.2584218302272348,
+          "fixed_depth_02": 1.7199489140065793
+        },
+        "truth_xy_m": [
+          0.3751004980260277,
+          -0.030065264181253958
+        ],
+        "truth_yaw_deg": 327.00000000000983,
+        "within_limit": true
+      },
+      "offgrid_b_37": {
+        "camera_disagreement_deg": 2.7010162779433933,
+        "center_error_mm": 0.2702123010173661,
+        "commanded_yaw_deg": 37,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.067665335319532,
+        "error_vs_commanded_deg": -0.06766533531774144,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 204,
+          "fixed_depth_02": 232
+        },
+        "heading_deg": 36.932334664682266,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.4181734742911374,
+          "fixed_depth_02": 1.2828428036521018
+        },
+        "truth_xy_m": [
+          0.3750957006192714,
+          -0.029927884410760525
+        ],
+        "truth_yaw_deg": 37.00000000000179,
+        "within_limit": true
+      },
+      "offgrid_b_4": {
+        "camera_disagreement_deg": 3.377838485073105,
+        "center_error_mm": 0.22129560733539916,
+        "commanded_yaw_deg": 4,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.10482126958876847,
+        "error_vs_commanded_deg": 0.1048212695944244,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 233,
+          "fixed_depth_02": 194
+        },
+        "heading_deg": 4.104821269594433,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.5840979729478022,
+          "fixed_depth_02": 1.7937405121253391
+        },
+        "truth_xy_m": [
+          0.3751195382575946,
+          -0.029991641070765497
+        ],
+        "truth_yaw_deg": 4.0000000000056675,
+        "within_limit": true
+      },
+      "offgrid_b_52": {
+        "camera_disagreement_deg": 2.0698777085773905,
+        "center_error_mm": 0.28986268560981926,
+        "commanded_yaw_deg": 52,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.1409369495905537,
+        "error_vs_commanded_deg": -0.140936949596977,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 192,
+          "fixed_depth_02": 244
+        },
+        "heading_deg": 51.85906305040302,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.1758758038791086,
+          "fixed_depth_02": 0.8940019046980012
+        },
+        "truth_xy_m": [
+          0.3750737748117444,
+          -0.029905572546995857
+        ],
+        "truth_yaw_deg": 51.999999999993584,
+        "within_limit": true
+      },
+      "offgrid_b_71": {
+        "camera_disagreement_deg": 0.8605278580436578,
+        "center_error_mm": 0.21064157271305278,
+        "commanded_yaw_deg": 71,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.18296813721730132,
+        "error_vs_commanded_deg": -0.1829681372187224,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 173,
+          "fixed_depth_02": 251
+        },
+        "heading_deg": 70.81703186278129,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.6132320662394477,
+          "fixed_depth_02": 0.2472957918049019
+        },
+        "truth_xy_m": [
+          0.3750390128832463,
+          -0.02988669836008638
+        ],
+        "truth_yaw_deg": 70.99999999999858,
+        "within_limit": true
+      },
+      "offgrid_b_98": {
+        "camera_disagreement_deg": 0.4827920204517892,
+        "center_error_mm": 0.2962144077345506,
+        "commanded_yaw_deg": 98,
+        "default_matches_reference": true,
+        "default_vote": 90,
+        "error_deg": -0.11472974959821158,
+        "error_vs_commanded_deg": -0.11472974960037163,
+        "group": "offgrid_b",
+        "handle_top_points": {
+          "fixed_depth_01": 159,
+          "fixed_depth_02": 239
+        },
+        "heading_deg": 97.88527025039961,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.1266662606271609,
+          "fixed_depth_02": -0.35612575982355565
+        },
+        "truth_xy_m": [
+          0.37498332286529373,
+          -0.029881336020724295
+        ],
+        "truth_yaw_deg": 97.99999999999783,
+        "within_limit": true
+      },
+      "tray_0": {
+        "camera_disagreement_deg": 3.6542826590582558,
+        "center_error_mm": 0.248670474095547,
+        "commanded_yaw_deg": 0,
+        "default_matches_reference": true,
+        "default_vote": 0,
+        "error_deg": -1.9996193714177934e-06,
+        "error_vs_commanded_deg": -1.999613459702232e-06,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 206,
+          "fixed_depth_02": 206
+        },
+        "heading_deg": 359.9999980003866,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.8271433291486119,
+          "fixed_depth_02": 1.8271393299098975
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.35511983015801046,
+          -2.547303917582602e-14
+        ],
+        "truth_yaw_deg": 5.939196757510976e-12,
+        "within_limit": true
+      },
+      "tray_15": {
+        "camera_disagreement_deg": 3.8378442690374914,
+        "center_error_mm": 0.2500855150554098,
+        "commanded_yaw_deg": 15,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.3308377812209926,
+        "error_vs_commanded_deg": -0.330837781219401,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 191,
+          "fixed_depth_02": 228
+        },
+        "heading_deg": 14.669162218780603,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -2.2497599157396735,
+          "fixed_depth_02": 1.5880843532976883
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3551157470449588,
+          3.101432721575423e-05
+        ],
+        "truth_yaw_deg": 15.000000000001602,
+        "within_limit": true
+      },
+      "tray_165": {
+        "camera_disagreement_deg": 3.468297447647606,
+        "center_error_mm": 0.07120733897888783,
+        "commanded_yaw_deg": 165,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.02770471678346098,
+        "error_vs_commanded_deg": 0.027704716784228367,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 169,
+          "fixed_depth_02": 189
+        },
+        "heading_deg": 165.02770471678423,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.7618534406070978,
+          "fixed_depth_02": -1.7064440070402043
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3548842529549136,
+          3.1014327260865046e-05
+        ],
+        "truth_yaw_deg": 165.00000000000077,
+        "within_limit": true
+      },
+      "tray_180": {
+        "camera_disagreement_deg": 3.627334596705316,
+        "center_error_mm": 0.06403724194176925,
+        "commanded_yaw_deg": 180,
+        "default_matches_reference": true,
+        "default_vote": 180,
+        "error_deg": 5.587718831634447e-05,
+        "error_vs_commanded_deg": 5.5877183712027545e-05,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 176,
+          "fixed_depth_02": 176
+        },
+        "heading_deg": 180.0000558771837,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.8137231755409857,
+          "fixed_depth_02": -1.8136114211643246
+        },
+        "tray_center_xy_m": [
+          0.3550155352492574,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3548801698420405,
+          -1.97941172055812e-14
+        ],
+        "truth_yaw_deg": 179.9999999999954,
+        "within_limit": true
+      },
+      "tray_195": {
+        "camera_disagreement_deg": 3.468296342548537,
+        "center_error_mm": 0.0711711417062451,
+        "commanded_yaw_deg": 195,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": -0.027684379519058666,
+        "error_vs_commanded_deg": -0.027684379519342883,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 189,
+          "fixed_depth_02": 169
+        },
+        "heading_deg": 194.97231562048066,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.7064637917551693,
+          "fixed_depth_02": -1.761832550793315
+        },
+        "tray_center_xy_m": [
+          0.3550118328150526,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3548842529560325,
+          -3.101432695894394e-05
+        ],
+        "truth_yaw_deg": 194.99999999999972,
+        "within_limit": true
+      },
+      "tray_210": {
+        "camera_disagreement_deg": 2.9736734655728423,
+        "center_error_mm": 0.0847284136984498,
+        "commanded_yaw_deg": 210,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.05885988543775511,
+        "error_vs_commanded_deg": 0.058859885434856096,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 202,
+          "fixed_depth_02": 158
+        },
+        "heading_deg": 210.05885988543486,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.545696618224241,
+          "fixed_depth_02": -1.4279768473487309
+        },
+        "tray_center_xy_m": [
+          0.3550118328150526,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3548962240389859,
+          -5.9915079041539046e-05
+        ],
+        "truth_yaw_deg": 209.9999999999971,
+        "within_limit": true
+      },
+      "tray_225": {
+        "camera_disagreement_deg": 2.346177284094418,
+        "center_error_mm": 0.10251669391512579,
+        "commanded_yaw_deg": 225,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.22735563165616668,
+        "error_vs_commanded_deg": 0.22735563165846884,
+        "frames": "research/artifacts/EXP-20261215-031-mug-heading-recheck/tray_225.npz",
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 226,
+          "fixed_depth_02": 150
+        },
+        "heading_deg": 225.22735563165847,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.400444273703556,
+          "fixed_depth_02": -0.9457330103911659
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3549152672825548,
+          -8.473271743134417e-05
+        ],
+        "truth_yaw_deg": 225.0000000000023,
+        "within_limit": true
+      },
+      "tray_240": {
+        "camera_disagreement_deg": 1.7916483135612085,
+        "center_error_mm": 0.11476061372844223,
+        "commanded_yaw_deg": 240,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.19788861051756612,
+        "error_vs_commanded_deg": 0.19788861051540607,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 243,
+          "fixed_depth_02": 142
+        },
+        "heading_deg": 240.1978886105154,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 1.0937127672982,
+          "fixed_depth_02": -0.697935546263011
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3549400849211155,
+          -0.00010377596078669623
+        ],
+        "truth_yaw_deg": 239.99999999999784,
+        "within_limit": true
+      },
+      "tray_255": {
+        "camera_disagreement_deg": 0.5133137089947817,
+        "center_error_mm": 0.1964051516232857,
+        "commanded_yaw_deg": 255,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.24413021237728572,
+        "error_vs_commanded_deg": 0.24413021237074872,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 256,
+          "fixed_depth_02": 138
+        },
+        "heading_deg": 255.24413021237075,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.50078706687421,
+          "fixed_depth_02": -0.012526642119610187
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.35496898567323715,
+          -0.00011574704335589975
+        ],
+        "truth_yaw_deg": 254.99999999999346,
+        "within_limit": true
+      },
+      "tray_270": {
+        "camera_disagreement_deg": 0.21711685269525027,
+        "center_error_mm": 0.2009855365924808,
+        "commanded_yaw_deg": 270,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.19685636534075002,
+        "error_vs_commanded_deg": 0.1968563653568367,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 265,
+          "fixed_depth_02": 147
+        },
+        "heading_deg": 270.19685636535684,
+        "per_camera_error_deg": {
+          "fixed_depth_01": 0.08829793899269589,
+          "fixed_depth_02": 0.30541479168880414
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3549999999999309,
+          -0.00011983015772868066
+        ],
+        "truth_yaw_deg": 270.0000000000161,
+        "within_limit": true
+      },
+      "tray_285": {
+        "camera_disagreement_deg": 0.6962042565503721,
+        "center_error_mm": 0.20119680284268598,
+        "commanded_yaw_deg": 285,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.31651267453469245,
+        "error_vs_commanded_deg": 0.3165126745327598,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 262,
+          "fixed_depth_02": 152
+        },
+        "heading_deg": 285.31651267453276,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.031589453740309636,
+          "fixed_depth_02": 0.6646148028096377
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.35503101432675666,
+          -0.00011574704318657896
+        ],
+        "truth_yaw_deg": 284.99999999999807,
+        "within_limit": true
+      },
+      "tray_300": {
+        "camera_disagreement_deg": 1.5816205722066476,
+        "center_error_mm": 0.19888734439309913,
+        "commanded_yaw_deg": 300,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.30382046012749697,
+        "error_vs_commanded_deg": 0.3038204601288612,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 267,
+          "fixed_depth_02": 164
+        },
+        "heading_deg": 300.30382046012886,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.48698982597596796,
+          "fixed_depth_02": 1.094630746230962
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3550599150793226,
+          -0.00010377596153982911
+        ],
+        "truth_yaw_deg": 300.00000000000136,
+        "within_limit": true
+      },
+      "tray_315": {
+        "camera_disagreement_deg": 2.4241578814954803,
+        "center_error_mm": 0.19408150349182887,
+        "commanded_yaw_deg": 315,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.3087981173551384,
+        "error_vs_commanded_deg": 0.30879811735781004,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 263,
+          "fixed_depth_02": 170
+        },
+        "heading_deg": 315.3087981173578,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -0.9032808233925493,
+          "fixed_depth_02": 1.5208770581028261
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3550847327162247,
+          -8.473271624110886e-05
+        ],
+        "truth_yaw_deg": 315.0000000000027,
+        "within_limit": true
+      },
+      "tray_330": {
+        "camera_disagreement_deg": 2.919357962981236,
+        "center_error_mm": 0.25401051625855686,
+        "commanded_yaw_deg": 330,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.18130735209030036,
+        "error_vs_commanded_deg": 0.18130735209734894,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 248,
+          "fixed_depth_02": 178
+        },
+        "heading_deg": 330.18130735209735,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.278371629400283,
+          "fixed_depth_02": 1.6409863335809405
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.35510377596096887,
+          -5.9915079035442224e-05
+        ],
+        "truth_yaw_deg": 330.00000000000705,
+        "within_limit": true
+      },
+      "tray_345": {
+        "camera_disagreement_deg": 3.837888798940972,
+        "center_error_mm": 0.24992978636879065,
+        "commanded_yaw_deg": 345,
+        "default_matches_reference": true,
+        "default_vote": "rejected: 杯把方向不在当前支持范围内",
+        "error_deg": 0.3309511745069358,
+        "error_vs_commanded_deg": 0.33095117450557154,
+        "group": "tray",
+        "handle_top_points": {
+          "fixed_depth_01": 228,
+          "fixed_depth_02": 191
+        },
+        "heading_deg": 345.33095117450557,
+        "per_camera_error_deg": {
+          "fixed_depth_01": -1.5879932249636681,
+          "fixed_depth_02": 2.2498955739775397
+        },
+        "tray_center_xy_m": [
+          0.35500825148810666,
+          0.1200065634068886
+        ],
+        "truth_xy_m": [
+          0.3551157470448305,
+          -3.101432718237977e-05
+        ],
+        "truth_yaw_deg": 344.99999999999864,
+        "within_limit": true
+      }
+    },
+    "negatives": {
+      "cylinder": {
+        "rejection": "缺少杯把观测，请重新观察"
+      },
+      "empty": {
+        "rejection": "fixed_depth_01 无法分离单只杯子"
+      },
+      "one_view": {
+        "rejection": "需要两个不同的固定相机视角"
+      }
+    },
+    "research_criterion_met": true,
+    "skipped": [],
+    "statistics": {
+      "by_group": {
+        "grid": 0.3309511745069358,
+        "offgrid_a": 0.5586662657447619,
+        "offgrid_b": 0.23076354188970072,
+        "tray": 0.3309511745069358
+      },
+      "count": 63,
+      "default_accepted": {
+        "grid_0": 0,
+        "grid_180": 180,
+        "grid_90": 90,
+        "offgrid_a_98": 90,
+        "offgrid_b_98": 90,
+        "tray_0": 0,
+        "tray_180": 180
+      },
+      "max_abs_error_deg": 0.5586662657447619,
+      "max_camera_disagreement_deg": 3.837888798940972,
+      "max_center_error_mm": 0.32193079879530684,
+      "max_per_camera_abs_error_deg": 2.2498955739775397,
+      "mean_abs_error_deg": 0.20038695261323636,
+      "over_limit": [],
+      "unseen_max_abs_error_deg": 0.5586662657447619
+    }
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-031-mug-heading-recheck",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
