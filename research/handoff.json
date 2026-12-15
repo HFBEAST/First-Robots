@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:56:37.0632142Z",
+  "updated_at": "2026-12-15T00:59:54.9118660Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_dialogue_planned",
+  "phase": "mug_dialogue_completed",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -14,17 +14,18 @@
     "EXP-20261215-005-mug-new-requests",
     "EXP-20261215-006-mug-clarify",
     "EXP-20261215-007-mug-reference",
-    "EXP-20261215-008-mug-examples"
+    "EXP-20261215-008-mug-examples",
+    "EXP-20261215-009-mug-dialogue"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "009 先在新进程复核 008，然后检查 006 已冻结的新句、已明确对照与两轮补充。只做离线对话。",
+  "next": "先隔离 009/G4。只改第二轮补充是否含目的地及其值，比较仅蓝色、蓝色放B、蓝色放C。核实目的地授权来源，不将候选当选择。保留 K 撤销冲突、T8/T9 偏好与同姿态双可行待查。继续离线零派发，冻结新 ID 后再跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-009-mug-dialogue",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -81,9 +82,16 @@
       "source": "research/reports/EXP-20261215-008-mug-examples.result.json",
       "confidence": "single_seen_pair_with_examples",
       "fact": "008 复现 007，加入水壶示例后缺图追问具体部位，明确杯把时复述正确。旧题两项符合，零派发。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-009-mug-dialogue.result.json",
+      "confidence": "eight_designed_dialogues_no_dispatch",
+      "fact": "009 复现 008。8 条缺信息请求中 5 条发问、3 条完整。跨轮补全严格命中 1/8。G4 擅自选 C，K 撤销时状态和文字矛盾。33 条记录完整，零派发。"
     }
   ],
-  "report": "research/reports/20261215-mug-decisions.md",
+  "report": "research/reports/20261215-mug-clarification.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "在线物理预测与视觉杯把识别",

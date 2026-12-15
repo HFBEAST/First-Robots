@@ -82,3 +82,6 @@ if ($stage -eq 'contact') {
 
 权重文件清单与 SHA-256 见 [002 配置](configs/EXP-20261215-002-mug-language.json)。模型进程只接收消息和加载参数。
 实际 CUDA 推理要使用同一 GPU 环境。原始响应在 result.json，物理轨迹在 artifacts，命令和依赖在 runs。
+澄清实验技术通过只表示记录有效。006、007 的 `golden_passed=false` 是保留的模型错误，008 才通过原题，009 已复现。
+在冻结提交复查历史输入，注意用运行时工作树的换行格式。007 的[准备记录](experiments/EXP-20261215-007-mug-reference.md)列出差异。
+009 的原句和分支均已看过，下一轮只可作开发诊断，不能再作未知测试集。
