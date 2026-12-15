@@ -24,19 +24,22 @@ class ObservationError(ValueError):
 def capture_scene_depth(model_path: Path, configuration: dict, observation: dict) -> DepthPairs:
     """Render same-pose empty/current depth once in a separate virtual scene."""
     duration = configuration["fixture_settle_s"]
-    if not 0 < duration <= 60:
-        raise ValueError("Invalid bounded fixture-settle duration")
-    if len(observation["cameras"]) != 2:
-        raise ValueError("Two fixed depth cameras are required")
     spec = mujoco.MjSpec.from_file(str(model_path))
     add_fixed_cameras(spec, observation)
     empty_model = spec.compile()
     empty_data = mujoco.MjData(empty_model)
     model, data = build_cylinder_scene(model_path, configuration, scene_spec=spec)
+    return capture_settled_pairs(empty_model, empty_data, model, data, duration, observation, cylinder_contacts)
+
+
+def capture_settled_pairs(empty_model, empty_data, model, data, duration, observation, contact_check):
+    """Capture a paired background at the same settled arm pose for each depth camera."""
+    if not 0 < duration <= 60 or len(observation["cameras"]) != 2:
+        raise ValueError("Invalid paired-depth capture settings")
     for _ in range(int(np.ceil(duration / model.opt.timestep))):
         mujoco.mj_step(model, data)
     mujoco.mj_forward(model, data)
-    contacts = cylinder_contacts(model, data)
+    contacts = contact_check(model, data)
     if (not np.isfinite(data.qpos).all() or not np.isfinite(data.qvel).all() or any(w.number for w in data.warning)
             or contacts["forbidden_penetrations"] or not contacts["floor_support_force_n"] > 0):
         raise ValueError("Invalid settled observation scene")

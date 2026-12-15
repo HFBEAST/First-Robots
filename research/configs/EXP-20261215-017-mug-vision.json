@@ -1,0 +1,66 @@
+{
+  "experiment_id": "EXP-20261215-017-mug-vision",
+  "stage": "vision",
+  "predecessor": "EXP-20261215-016-mug-unseen",
+  "plan": "research/experiments/EXP-20261215-017-mug-vision.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tests": [
+    [
+      "gold",
+      180,
+      0,
+      null
+    ],
+    [
+      "shift",
+      180,
+      0.02,
+      null
+    ],
+    [
+      "reverse",
+      0,
+      0,
+      null
+    ],
+    [
+      "side",
+      90,
+      0,
+      null
+    ],
+    [
+      "diagonal",
+      45,
+      0,
+      "方向"
+    ],
+    [
+      "negative_y",
+      270,
+      0,
+      "方向"
+    ],
+    [
+      "one_view",
+      180,
+      0,
+      "两个不同"
+    ],
+    [
+      "empty",
+      180,
+      0,
+      "无法分离"
+    ],
+    [
+      "cylinder",
+      null,
+      0,
+      "缺少杯把"
+    ]
+  ]
+}

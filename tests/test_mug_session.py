@@ -16,6 +16,19 @@ def session(*answers, yaw=180):
 
 @unittest.skipUnless(AVAILABLE, "Requires simulation dependencies")
 class MugSessionTests(unittest.TestCase):
+    def test_two_names_need_explicit_replacement_and_matching_intent(self):
+        s = session("搬杯|甲|杯把", "补充|乙|未提", "补充|甲|未提")
+        s.turn("杯子送到甲区，只碰杯把")
+        r = s.turn("别往甲区送了，放乙区去。")
+        self.assertEqual((r["zone"], r["part"], r["restriction"]), ("乙", "杯把", "杯把"))
+        self.assertEqual(s.turn("不要往乙区搬了，改送到甲区。")["zone"], "甲")
+        for text, answer in [("别往甲区送了，放乙区去。", "甲"), ("甲区或乙区", "乙"),
+                             ("不要往甲区送，乙区也别放", "乙"), ("别往乙区送了，放甲区去。", "甲")]:
+            s = session("搬杯|甲|杯把", f"补充|{answer}|未提")
+            s.turn("杯子送到甲区，只碰杯把")
+            self.assertEqual(s.turn(text)["status"], "clarify")
+            self.assertEqual(s.turn("确认执行")["status"], "no_plan")
+
     def test_missing_and_changed_zone_keep_grasp_and_use_only_new_plan(self):
         s = session("搬杯|未提|杯把", "补充|甲|未提", "补充|乙|未提")
         self.assertEqual(s.turn("帮我挪一下这个杯子，只能碰把手")["status"], "clarify")

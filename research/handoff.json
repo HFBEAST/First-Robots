@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T09:52:10.0197204Z",
+  "updated_at": "2026-12-15T09:57:07.5208734Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_unseen_planned",
+  "phase": "mug_vision_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -21,17 +21,18 @@
     "EXP-20261215-012-mug-scenarios",
     "EXP-20261215-013-mug-plan-revision",
     "EXP-20261215-014-mug-motion-revision",
-    "EXP-20261215-015-mug-session"
+    "EXP-20261215-015-mug-session",
+    "EXP-20261215-016-mug-unseen"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 EXP-20261215-016-mug-unseen 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
+  "next": "按 EXP-20261215-017-mug-vision 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-016-mug-unseen",
+  "pending_id": "EXP-20261215-017-mug-vision",
   "verified": [
     {
       "time": "2026-12-15",
@@ -137,9 +138,16 @@
       "source": "research/reports/EXP-20261215-015-mug-session.result.json",
       "confidence": "local_qwen_single_known_pose_per_session_development_cases",
       "fact": "015 现场推理 16 次，11 段开发会话均符合预期。5 次完成并重现物理轨迹，6 次未启动。两条补充消息的动作字段仍有偏差。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-016-mug-unseen.result.json",
+      "confidence": "eight_predeclared_utterances",
+      "fact": "016 新句字段 8/8，系统 7/8，双地名纠正被误拦，零派发。"
     }
   ],
-  "report": "research/reports/20261215-mug-session.md",
+  "report": "research/reports/20261215-mug-unseen.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "在线物理预测与视觉杯把识别",
@@ -158,6 +166,7 @@
     "docs/技术知识库/16-缺失信息与澄清对话.md",
     "docs/技术知识库/17-改口撤销与约束冲突.md",
     "docs/技术知识库/18-任务版本与运动中改口.md",
-    "docs/技术知识库/19-单杯对话与仿真执行.md"
+    "docs/技术知识库/19-单杯对话与仿真执行.md",
+    "docs/技术知识库/20-新指令与区域纠正.md"
   ]
 }

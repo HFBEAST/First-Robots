@@ -10,11 +10,15 @@ import numpy as np
 from . import grasping
 
 JAW = {"gripper": "fixed_jaw_force_n", "moving_jaw_so101_v1": "moving_jaw_force_n"}
+HANDLE_OFFSET = .067
+HANDLE_HALF_SIZE = (.009, .014, .046)
+WALL_RADIUS = .033
+WALL_HALF_WIDTH = .002
 
 
-def scene(path, task, yaw):
+def scene(path, task, yaw, *, scene_spec=None):
     """A free rigid mug. All dimensions in m. The controller tracks the outer body envelope."""
-    spec = mujoco.MjSpec.from_file(str(path))
+    spec = scene_spec if scene_spec is not None else mujoco.MjSpec.from_file(str(path))
     obj = spec.worldbody.add_body()
     obj.name = "task_cylinder"
     obj.pos = task["cylinder"]["initial_center_world_m"]
@@ -37,9 +41,9 @@ def scene(path, task, yaw):
     add("body_base", [0, 0, -.052], [.035, .003], .012)
     for i in range(24):
         t = math.pi * i / 12
-        add(f"body_wall_{i}", [.033 * math.cos(t), .033 * math.sin(t), .003],
-            [.002, .035 * math.tan(math.pi / 24), .052], .030 / 24, t)
-    add("handle_grip", [.067, 0, 0], [.009, .014, .046], .006)
+        add(f"body_wall_{i}", [WALL_RADIUS * math.cos(t), WALL_RADIUS * math.sin(t), .003],
+            [WALL_HALF_WIDTH, .035 * math.tan(math.pi / 24), .052], .030 / 24, t)
+    add("handle_grip", [HANDLE_OFFSET, 0, 0], HANDLE_HALF_SIZE, .006)
     for sign in (1, -1):
         add(f"handle_link_{sign}", [.050, 0, .041 * sign], [.017, .007, .005], .001)
     model = spec.compile()
@@ -94,7 +98,7 @@ def configure(base, yaw, part, fixture):
     theta = math.radians(yaw)
     offset = np.array(style["xy_offset_m"])
     if part == "handle":
-        offset += .067 * np.array([math.cos(theta), math.sin(theta)])
+        offset += HANDLE_OFFSET * np.array([math.cos(theta), math.sin(theta)])
     for phase in ("pregrasp", "grasp", "lift", "transfer", "place"):
         xy = (dest if phase in ("transfer", "place") else origin) + offset
         z = style["z_m"] if phase in ("grasp", "place") else .160
@@ -112,7 +116,7 @@ def trial(path, base, yaw, part, fixture):
     obj = model.body("task_cylinder")
     if (model.nq != 13 or not np.isclose(obj.mass[0], task["cylinder"]["mass_kg"])
             or not np.allclose(data.geom("handle_grip").xpos[:2] - data.body("task_cylinder").xpos[:2],
-                               .067 * np.array([math.cos(math.radians(yaw)), math.sin(math.radians(yaw))]))):
+                               HANDLE_OFFSET * np.array([math.cos(math.radians(yaw)), math.sin(math.radians(yaw))]))):
         raise ValueError("Incorrect free mug fixture")
     facts = {"mass_kg": float(obj.mass[0]), "com_local_m": obj.ipos.tolist(),
              "handle_world_m": data.geom("handle_grip").xpos.tolist(), "task": task}

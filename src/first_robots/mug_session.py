@@ -1,6 +1,7 @@
 """Single virtual mug. A language proposal never authorizes execution."""
 from dataclasses import dataclass
 import json
+import re
 from pathlib import Path
 
 from . import mug
@@ -9,6 +10,12 @@ PARTS = {"杯把": "handle", "杯身": "body"}
 ZONES = {"甲": ("甲", "窗"), "乙": ("乙", "门")}
 CONFIG = Path("config/sim_mug.json")
 MAX_TURNS = 16
+
+
+def explicit_redirect(text, previous, proposed):
+    """Only accept an explicit negated old destination followed by a positive replacement."""
+    match = re.fullmatch(r"(?:别|不要)(?:往|向)(甲|乙)区(?:送|搬|放)了?[，,。]\s*(?:改为|改)?(?:放|送|搬)(?:到|去)?(甲|乙)区(?:去|吧)?[。！!]?", text)
+    return bool(match and previous != proposed and match.groups() == (previous, proposed))
 
 
 @dataclass(frozen=True)
@@ -116,6 +123,8 @@ class MugSession:
         if part != "未提":
             self.restriction = part
         mentioned = [z for z, words in ZONES.items() if any(w in text for w in words)]
+        if action == "补充" and explicit_redirect(text, self.zone, zone):
+            mentioned = [zone]
         if zone == "撤回" or ((mentioned or zone in ZONES) and mentioned != [zone]):
             self.zone = None
         elif zone in ZONES:
