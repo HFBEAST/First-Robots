@@ -1,0 +1,72 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261215-002-mug-depth-session",
+  "title": "Bind optional virtual mug session to paired depth with pre-execution recheck",
+  "started_at": "2026-12-15T10:27:38.863694Z",
+  "ended_at": "2026-12-15T10:27:58.126485Z",
+  "timestamp_scope": "Joint replay verification in 018",
+  "code": {
+    "commit": "f871beacd303d57a9f1a2c06dec7459af84a6a53",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached verification checkout"
+  },
+  "scope": {
+    "summary": "Require visual evidence for the optional mug --vision path. Keep the configured baseline, preserve the true scene during execution and fix an explicit two-zone correction.",
+    "paths": [
+      "src/first_robots/mug.py",
+      "src/first_robots/visual_grasping.py",
+      "src/first_robots/mug_vision.py",
+      "tests/test_mug_vision.py",
+      "src/first_robots/cli.py",
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_session.py",
+      "research/protocols/mug_unseen.py",
+      "research/protocols/mug_vision.py",
+      "research/protocols/mug_joint.py"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "57 passed, no skips. Includes substituted camera frames, failed recheck, physical pose isolation and explicit redirects."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_joint.py",
+        "--config",
+        "research/configs/EXP-20261215-018-mug-joint.json"
+      ],
+      "status": "passed",
+      "detail": "Five verified placements, three blocked, one withdrawn on scene change. Frozen verified language replies, no model inference in 018."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Omit --vision for the prior configured mode. Revert camera and redirect integration together with their tests for full rollback. Preserve formal records. Virtual only."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261215-016-mug-unseen",
+      "EXP-20261215-017-mug-vision",
+      "EXP-20261215-018-mug-joint"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "One simulated fixture and discrete directions. No physical tolerance, live camera or primary model adoption."
+    ]
+  }
+}

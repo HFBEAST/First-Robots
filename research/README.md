@@ -8,6 +8,8 @@
 
 ## 近期研究安排
 
+[016 语言验证](reports/20261215-mug-unseen.md) · [017 双深度与 018 联合控制](reports/20261215-mug-camera.md)。先核对三字段原答与决策差异。018 只重放已核对的原答。
+
 当前主线为[带把杯的指令与部位选择](experiments/mug.plan.md)。跨 Agent 续研从[交接说明](HANDOFF.md)进入，
 从[结构化检查点](handoff.json)核对实际状态。启动前先查现有运行，保留失败与未查条件。
 [001–005 配对结果](reports/20261215-mug-decisions.md)含接触图、实际命中、误判、数据和各轮来源。
