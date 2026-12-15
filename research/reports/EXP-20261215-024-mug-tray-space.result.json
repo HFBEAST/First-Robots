@@ -1,0 +1,433 @@
+{
+  "observations": {
+    "conditions": {
+      "conflict": {
+        "frames": "research/artifacts/EXP-20261215-024-mug-tray-space/conflict.npz",
+        "rejection": "盘中物品的轮廓或高度不一致，请重新观察"
+      },
+      "empty": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 180,
+              "foreground": 9806,
+              "handle": 813
+            },
+            "fixed_depth_02": {
+              "direction_deg": 180,
+              "foreground": 23359,
+              "handle": 814
+            }
+          },
+          "center_xy_m": [
+            0.35481613261602585,
+            4.5164734063796175e-08
+          ],
+          "rim_points": 1086,
+          "rim_span_m": [
+            0.06990225616889639,
+            0.06999607440164857
+          ],
+          "source": "mug-tray-paired-depth-v1",
+          "tray": {
+            "bed_height_prior_m": 0.004,
+            "center_xy_m": [
+              0.3550155352492574,
+              0.1200065634068886
+            ],
+            "landing_x_m": [
+              0.3550155352492574
+            ],
+            "tile": null,
+            "views": [
+              {
+                "bed": 2338,
+                "center_xy_m": [
+                  0.35502159897732444,
+                  0.12000170658543785
+                ],
+                "rim": 830,
+                "span_m": [
+                  0.2099304511909898,
+                  0.15199905315157303
+                ]
+              },
+              {
+                "bed": 11824,
+                "center_xy_m": [
+                  0.35500947152119033,
+                  0.12001142022833935
+                ],
+                "rim": 2407,
+                "span_m": [
+                  0.20996430697108748,
+                  0.1519777723444789
+                ]
+              }
+            ]
+          },
+          "yaw": 180
+        },
+        "frames": "research/artifacts/EXP-20261215-024-mug-tray-space/empty.npz"
+      },
+      "left": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 180,
+              "foreground": 9806,
+              "handle": 813
+            },
+            "fixed_depth_02": {
+              "direction_deg": 180,
+              "foreground": 23359,
+              "handle": 814
+            }
+          },
+          "center_xy_m": [
+            0.35481613261602585,
+            4.5164734063796175e-08
+          ],
+          "rim_points": 1086,
+          "rim_span_m": [
+            0.06990225616889639,
+            0.06999607440164857
+          ],
+          "source": "mug-tray-paired-depth-v1",
+          "tray": {
+            "bed_height_prior_m": 0.004,
+            "center_xy_m": [
+              0.3550155352492574,
+              0.1200065634068886
+            ],
+            "landing_x_m": [
+              0.40001146335953863,
+              0.410013499304398,
+              0.3900094274146793
+            ],
+            "tile": [
+              0.3050073914698199,
+              0.004
+            ],
+            "views": [
+              {
+                "bed": 2186,
+                "center_xy_m": [
+                  0.35502159897732444,
+                  0.12000170658543785
+                ],
+                "rim": 830,
+                "span_m": [
+                  0.2099304511909898,
+                  0.15199905315157303
+                ]
+              },
+              {
+                "bed": 8758,
+                "center_xy_m": [
+                  0.35500947152119033,
+                  0.12001142022833935
+                ],
+                "rim": 2407,
+                "span_m": [
+                  0.20996430697108748,
+                  0.1519777723444789
+                ]
+              }
+            ]
+          },
+          "yaw": 180
+        },
+        "frames": "research/artifacts/EXP-20261215-024-mug-tray-space/left.npz"
+      },
+      "middle": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 180,
+              "foreground": 9806,
+              "handle": 813
+            },
+            "fixed_depth_02": {
+              "direction_deg": 180,
+              "foreground": 23359,
+              "handle": 814
+            }
+          },
+          "center_xy_m": [
+            0.35481613261602585,
+            4.5164734063796175e-08
+          ],
+          "rim_points": 1086,
+          "rim_span_m": [
+            0.06990225616889639,
+            0.06999607440164857
+          ],
+          "source": "mug-tray-paired-depth-v1",
+          "tray": {
+            "bed_height_prior_m": 0.004,
+            "center_xy_m": [
+              0.3550155352492574,
+              0.1200065634068886
+            ],
+            "landing_x_m": [],
+            "tile": [
+              0.35500026508029103,
+              0.004
+            ],
+            "views": [
+              {
+                "bed": 1982,
+                "center_xy_m": [
+                  0.35502159897732444,
+                  0.12000170658543785
+                ],
+                "rim": 830,
+                "span_m": [
+                  0.2099304511909898,
+                  0.15199905315157303
+                ]
+              },
+              {
+                "bed": 8546,
+                "center_xy_m": [
+                  0.35500947152119033,
+                  0.12001142022833935
+                ],
+                "rim": 2407,
+                "span_m": [
+                  0.20996430697108748,
+                  0.1519777723444789
+                ]
+              }
+            ]
+          },
+          "yaw": 180
+        },
+        "frames": "research/artifacts/EXP-20261215-024-mug-tray-space/middle.npz"
+      },
+      "right": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 180,
+              "foreground": 9806,
+              "handle": 813
+            },
+            "fixed_depth_02": {
+              "direction_deg": 180,
+              "foreground": 23359,
+              "handle": 814
+            }
+          },
+          "center_xy_m": [
+            0.35481613261602585,
+            4.5164734063796175e-08
+          ],
+          "rim_points": 1086,
+          "rim_span_m": [
+            0.06990225616889639,
+            0.06999607440164857
+          ],
+          "source": "mug-tray-paired-depth-v1",
+          "tray": {
+            "bed_height_prior_m": 0.004,
+            "center_xy_m": [
+              0.3550155352492574,
+              0.1200065634068886
+            ],
+            "landing_x_m": [
+              0.3100241620056984,
+              0.3000198486274779,
+              0.3200284753839188
+            ],
+            "tile": [
+              0.40503278876213933,
+              0.004
+            ],
+            "views": [
+              {
+                "bed": 1075,
+                "center_xy_m": [
+                  0.35502159897732444,
+                  0.12000170658543785
+                ],
+                "rim": 830,
+                "span_m": [
+                  0.2099304511909898,
+                  0.15199905315157303
+                ]
+              },
+              {
+                "bed": 8302,
+                "center_xy_m": [
+                  0.35500947152119033,
+                  0.12001142022833935
+                ],
+                "rim": 2407,
+                "span_m": [
+                  0.20996430697108748,
+                  0.1519777723444789
+                ]
+              }
+            ]
+          },
+          "yaw": 180
+        },
+        "frames": "research/artifacts/EXP-20261215-024-mug-tray-space/right.npz"
+      },
+      "rotated": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 0,
+              "foreground": 9603,
+              "handle": 804
+            },
+            "fixed_depth_02": {
+              "direction_deg": 0,
+              "foreground": 23318,
+              "handle": 804
+            }
+          },
+          "center_xy_m": [
+            0.355368500632106,
+            0.0
+          ],
+          "rim_points": 1086,
+          "rim_span_m": [
+            0.06973852728109292,
+            0.06999730255802616
+          ],
+          "source": "mug-tray-paired-depth-v1",
+          "tray": {
+            "bed_height_prior_m": 0.004,
+            "center_xy_m": [
+              0.35500825148810666,
+              0.1200065634068886
+            ],
+            "landing_x_m": [
+              0.310020520125123,
+              0.3000143858066148,
+              0.32002665444363115
+            ],
+            "tile": [
+              0.40503278876213933,
+              0.004
+            ],
+            "views": [
+              {
+                "bed": 1237,
+                "center_xy_m": [
+                  0.35500703145502294,
+                  0.12000170658543785
+                ],
+                "rim": 1000,
+                "span_m": [
+                  0.20995958623559285,
+                  0.15199905315157303
+                ]
+              },
+              {
+                "bed": 8298,
+                "center_xy_m": [
+                  0.35500947152119033,
+                  0.12001142022833935
+                ],
+                "rim": 2406,
+                "span_m": [
+                  0.20996430697108748,
+                  0.1519777723444789
+                ]
+              }
+            ]
+          },
+          "yaw": 0
+        },
+        "frames": "research/artifacts/EXP-20261215-024-mug-tray-space/rotated.npz"
+      },
+      "single": {
+        "frames": "research/artifacts/EXP-20261215-024-mug-tray-space/single.npz",
+        "rejection": "两台相机未同时看清盘中物品，请检查遮挡"
+      },
+      "thick": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 180,
+              "foreground": 9806,
+              "handle": 813
+            },
+            "fixed_depth_02": {
+              "direction_deg": 180,
+              "foreground": 23359,
+              "handle": 814
+            }
+          },
+          "center_xy_m": [
+            0.35481613261602585,
+            4.5164734063796175e-08
+          ],
+          "rim_points": 1086,
+          "rim_span_m": [
+            0.06990225616889639,
+            0.06999607440164857
+          ],
+          "source": "mug-tray-paired-depth-v1",
+          "tray": {
+            "bed_height_prior_m": 0.004,
+            "center_xy_m": [
+              0.3550155352492574,
+              0.1200065634068886
+            ],
+            "landing_x_m": [
+              0.4000111903644718,
+              0.4100133628068646,
+              0.390009017922079
+            ],
+            "tile": [
+              0.3050068454796862,
+              0.008
+            ],
+            "views": [
+              {
+                "bed": 2163,
+                "center_xy_m": [
+                  0.35502159897732444,
+                  0.12000170658543785
+                ],
+                "rim": 989,
+                "span_m": [
+                  0.2099304511909898,
+                  0.15199905315157303
+                ]
+              },
+              {
+                "bed": 8592,
+                "center_xy_m": [
+                  0.35500947152119033,
+                  0.12001142022833935
+                ],
+                "rim": 5530,
+                "span_m": [
+                  0.20996430697108748,
+                  0.1519777723444789
+                ]
+              }
+            ]
+          },
+          "yaw": 180
+        },
+        "frames": "research/artifacts/EXP-20261215-024-mug-tray-space/thick.npz"
+      }
+    },
+    "skipped": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-024-mug-tray-space",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

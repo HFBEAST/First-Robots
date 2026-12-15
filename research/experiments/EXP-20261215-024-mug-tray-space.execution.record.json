@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_tray_space",
+  "result": {
+    "path": "research/reports/EXP-20261215-024-mug-tray-space.result.json",
+    "sha256": "sha256:4ff516297e0535806a4ca4640f8c94c0fd10b2e7d2333f8b1a0ead60e0304698"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-024-mug-tray-space",
+  "schema_version": "first-robots/experiment-record/v1"
+}
