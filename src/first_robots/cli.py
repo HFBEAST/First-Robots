@@ -38,6 +38,7 @@ def build_parser() -> argparse.ArgumentParser:
     tray = parser.add_mutually_exclusive_group()
     tray.add_argument("--tray-xy", type=float, nargs=2, metavar=("X", "Y"), help="托盘任务，米制坐标仅用于仿真布景")
     tray.add_argument("--missing-tray", action="store_true", help="托盘任务，仿真桌面无托盘")
+    parser.add_argument("--tile", type=float, nargs=2, metavar=("X", "HEIGHT"), help="仿真盘内方块的世界 X 和厚度，单位米")
     parser.add_argument("--astra", action="store_true", help="mug 启用双深度和按用量计费的 Azure Astra")
     parser.add_argument("--weights", type=Path, default=Path(".venv/models/Qwen3-4B-Instruct-2507"))
     parser.add_argument("--llm-python", type=Path, default=Path(sys.executable))
@@ -49,6 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     tray_mode = args.tray_xy is not None or args.missing_tray
+    if args.tile and not args.tray_xy:
+        parser.error("--tile 需要 --tray-xy。")
     if tray_mode and args.command != "mug":
         parser.error("托盘模式仅用于 mug。")
     if (args.vision or args.astra) and args.command != "mug":
@@ -63,6 +66,8 @@ def main(argv: list[str] | None = None) -> int:
             from .mug_session import MugSession, MAX_TURNS, TrayScene
 
             tray = TrayScene(tuple(args.tray_xy) if args.tray_xy else None) if tray_mode else None
+            if args.tile:
+                tray.tile = tuple(args.tile)
             if args.astra:
                 from .mug_astra import astra_model
                 model = astra_model(tray=tray_mode)

@@ -45,12 +45,15 @@ class Plan:
     part: str
     center_xy_m: tuple[float, float]
     tray_xy_m: tuple[float, float] | None = None
+    tile: tuple[float, float] | None = None
+    landing_x_m: float | None = None
 
 
 @dataclass
 class TrayScene:
     """Physical simulator fixture. None means the tray is absent."""
     xy_m: tuple[float, float] | None
+    tile: tuple[float, float] | None = None
 
 
 def placed(report, part):
@@ -98,7 +101,7 @@ class MugSession:
     def observe(self):
         xy = self.config["fixture"]["source_xy_m"]
         if self.tray is not None:
-            scene = dict(self.task, tray_xy_m=self.tray.xy_m)
+            scene = dict(self.task, tray_xy_m=self.tray.xy_m, tile=self.tray.tile)
             return estimate_mug(capture_mug_depth(scene, xy, self.yaw), with_tray=True)
         if self.vision:
             return estimate_mug(capture_mug_depth(self.task, xy, self.yaw))
@@ -109,8 +112,11 @@ class MugSession:
         if self.tray is not None:
             if plan.zone != "托盘" or plan.tray_xy_m is None:
                 raise ValueError("缺少托盘观测")
-            destination = plan.tray_xy_m
-            task = dict(task, tray_xy_m=self.tray.xy_m if execute else destination)
+            if plan.landing_x_m is None:
+                raise ValueError("缺少可放置位置")
+            destination = (plan.landing_x_m, plan.tray_xy_m[1])
+            task = dict(task, tray_xy_m=self.tray.xy_m if execute else plan.tray_xy_m,
+                        tile=self.tray.tile if execute else plan.tile)
         else:
             destination = self.config["zones"][plan.zone]
         fixture = dict(self.config["fixture"], source_xy_m=plan.center_xy_m, destination_xy_m=destination)
@@ -124,6 +130,38 @@ class MugSession:
         if self.vision:
             row["observation"] = observation
         return observation["yaw"], tuple(observation["center_xy_m"])
+
+    def _candidate(self, row, yaw, center, area, part):
+        target = row.get("observation", {}).get("tray")
+        xy = tuple(target["center_xy_m"]) if target else None
+        tile = tuple(target["tile"]) if target and target.get("tile") else None
+        slots = target["landing_x_m"] if target else [None]
+        for x in slots:
+            plan = Plan(self.revision, yaw, area, part, center, xy, tile, x)
+            _, report, _ = self.simulate(plan)
+            ok = placed(report, part)
+            if tile:
+                phases = report["phase_checkpoints"]
+                blocked = phases[-1].get("blocking_contacts", []) if phases else []
+                row.setdefault("landing_trials", []).append(dict(part=part, x_m=x, passed=ok,
+                                                                 reason=report["reason"], contacts=blocked))
+            if ok:
+                return plan, dict(passed=True, reason=report["reason"])
+            if report["reason"].endswith(":descend"):
+                break  # Changing only the destination cannot change the approach to the cup.
+        return None, dict(passed=False, reason=report["reason"] if slots else "no_space")
+
+    def _space_feedback(self, row, reply):
+        if self.tray is not None and not row["observation"]["tray"]["landing_x_m"]:
+            if self.contextual:
+                self.reset()
+            return reply("no_space", "盘内剩余空间放不下整个杯底。请挪开盘中物品后重新说明要求。未启动搬运。")
+
+    def _destination(self, plan):
+        if not plan.tile:
+            return "托盘里" if plan.tray_xy_m else f"{plan.zone}区"
+        side = "正" if plan.landing_x_m > plan.tray_xy_m[0] else "负"
+        return f"托盘内避开方块的空位（X 轴{side}向一侧）"
 
     def turn(self, text):
         if self.closed or self.turns >= MAX_TURNS:
@@ -149,6 +187,11 @@ class MugSession:
                 return reply("unobserved", f"复查失败，原计划已撤回。{error}。未启动搬运。" + retry)
             if self.tray is not None and tuple(row["observation"]["tray"]["center_xy_m"]) != current.tray_xy_m:
                 return reply("changed", "托盘位置已改变，原计划已撤回，未启动搬运。请说“重新观察”，再确认新计划。")
+            if self.tray is not None:
+                target = row["observation"]["tray"]
+                tile = tuple(target["tile"]) if target.get("tile") else None
+                if tile != current.tile or current.landing_x_m not in target["landing_x_m"]:
+                    return reply("changed", "托盘内的物品或空位已改变，原计划已撤回。请重新观察并确认。未启动搬运。")
             if pose != (current.yaw, current.center_xy_m):
                 return reply("changed", "复查时杯子位置或把手方向发生变化，已撤回计划。请重新说明要求。")
             self.closed = True
@@ -193,15 +236,17 @@ class MugSession:
                     self.reset()
                     return reply("unobserved", f"观测失败。{error}。未启动搬运。调整后请重新说明要求。")
                 return reply("unobserved", f"观测失败。{error}。未启动搬运。")
+            space = self._space_feedback(row, reply)
+            if space:
+                return space
             previous = dict(active=self.requested, zone=self.zone, restriction=self.restriction,
                             status=self.last_status, proposed=current.part if current else None)
             capabilities = {}
-            target = tuple(row["observation"]["tray"]["center_xy_m"]) if self.tray is not None else None
+            plans = {}
             for area in zones:
                 capabilities[area] = {}
                 for part in PARTS:
-                    _, report, _ = self.simulate(Plan(self.revision, yaw, area, part, center, target))
-                    capabilities[area][part] = dict(passed=placed(report, part), reason=report["reason"])
+                    plans[area, part], capabilities[area][part] = self._candidate(row, yaw, center, area, part)
             context = row["context"] = dict(previous=previous, observation=row["observation"],
                                             previews=capabilities)
             raw = row["model"] = self.infer(text, context)
@@ -260,17 +305,19 @@ class MugSession:
             row["previews"] = [dict(part=k, **evidence[k]) for k in allowed]
             feasible = [k for k in allowed if evidence[k]["passed"]]
             if proposal in feasible:
-                self.plan = Plan(self.revision, yaw, self.zone, proposal, center, target)
+                self.plan = plans[self.zone, proposal]
                 row["part"] = proposal
                 basis = f"按要求只夹{proposal}" if self.restriction != "不限" else f"建议夹{proposal}"
                 if len(feasible) < len(allowed):
                     other = next(k for k in allowed if k not in feasible)
                     basis = f"夹{other}的预演未通过，" + basis
-                destination = "托盘里" if target else f"{self.zone}区"
+                destination = self._destination(self.plan)
                 return reply("ready", f"{basis}，放到{destination}。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。")
             if proposal == "受阻" and not feasible:
-                if target and tray_unreachable(row["previews"]):
+                if self.tray is not None and tray_unreachable(row["previews"]):
                     return reply("blocked", "已看到托盘，但当前抓法无法到达放置位置。请把托盘移近后说“重新观察”。未启动搬运。")
+                if row.get("landing_trials"):
+                    return reply("blocked", "盘内有空位，但允许的抓法在所试位置均未通过预演。请调整盘中物品或杯子朝向。未启动搬运。")
                 detail = "下探会碰撞" if all(c["reason"].endswith(":descend") and
                         "penetration" in c["reason"] for c in row["previews"]) else "未通过预演"
                 return reply("blocked", f"夹{'或'.join(allowed)}{detail}。未启动搬运，请调整抓法或杯子朝向。")
@@ -286,20 +333,22 @@ class MugSession:
         except ValueError as error:
             retry = "调整好后请说“重新观察”。" if self.tray is not None else ""
             return reply("unobserved", f"观测失败。{error}。未启动搬运。" + retry)
-        target = tuple(row["observation"]["tray"]["center_xy_m"]) if self.tray is not None else None
+        space = self._space_feedback(row, reply)
+        if space:
+            return space
         for candidate in (PARTS if self.restriction == "不限" else [self.restriction]):
-            plan = Plan(self.revision, yaw, self.zone, candidate, center, target)
-            _, report, _ = self.simulate(plan)
-            ok = placed(report, candidate)
-            row["previews"].append(dict(part=candidate, passed=ok, reason=report["reason"]))
-            if ok:
+            plan, check = self._candidate(row, yaw, center, self.zone, candidate)
+            row["previews"].append(dict(part=candidate, **check))
+            if plan:
                 self.plan = plan
                 row["part"] = candidate
                 prefix = "夹杯把的预演未通过。" if len(row["previews"]) == 2 else ""
-                destination = "托盘里" if target else f"{self.zone}区"
+                destination = self._destination(plan)
                 return reply("ready", prefix + f"计划夹{candidate}，把空杯放到{destination}。预演通过，尚未搬运。"
                              "输入“确认执行”、修改要求或取消。")
-        if target and tray_unreachable(row["previews"]):
+        if row.get("landing_trials"):
+            return reply("blocked", "盘内有空位，但允许的抓法在所试位置均未通过预演。请调整盘中物品或杯子朝向。未启动搬运。")
+        if self.tray is not None and tray_unreachable(row["previews"]):
             return reply("blocked", "已看到托盘，但当前抓法无法到达放置位置。请把托盘移近后说“重新观察”。未启动搬运。")
         explanations = []
         for check in row["previews"]:

@@ -93,9 +93,9 @@ if ($stage -eq 'contact') {
   & $sim -X utf8 -B research/experiments/run_mug_vision.py --config $cfg
 } elseif ($stage -eq 'joint') {
   & $sim -X utf8 -B research/experiments/run_mug_joint.py --config $cfg
-} elseif ($stage -in 'tray_vision','tray','tray_dialogue','tray_space','tray_placement') {
+} elseif ($stage -in 'tray_vision','tray','tray_dialogue','tray_space') {
   & $sim -X utf8 -B "research/experiments/run_mug_$stage.py" --config $cfg
-} elseif ($stage -in 'azure','scenarios','astra_session','tray_astra') {
+} elseif ($stage -in 'azure','scenarios','astra_session','tray_astra','tray_placement') {
   throw "See Azure authorization and budget below before a new paid run"
 } else { throw "Read the new protocol first" }
 ```

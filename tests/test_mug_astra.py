@@ -69,7 +69,7 @@ class ProposalTests(unittest.TestCase):
     def tray_session(self, *responses):
         s = self.make(*responses)
         s.tray = TrayScene((.355, .12))
-        s.observe.return_value["tray"] = dict(center_xy_m=[.354, .121])
+        s.observe.return_value["tray"] = dict(center_xy_m=[.354, .121], landing_x_m=[.354], tile=None)
         return s
 
     @patch("first_robots.mug_session.placed", return_value=True)

@@ -67,6 +67,48 @@ class TrayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MugSession(lambda _: None, tray=TrayScene(None))
 
+    def test_center_occupied_requires_no_model_or_motion(self):
+        def forbidden(*args):
+            self.fail("No space must stop before proposing or previewing")
+
+        s = MugSession(forbidden, contextual=True, tray=TrayScene(self.xy, (.355, .004)))
+        s.simulate = forbidden
+        row = s.turn(REQUEST)
+        self.assertEqual(row["status"], "no_space")
+        self.assertEqual(row["observation"]["tray"]["landing_x_m"], [])
+        self.assertEqual(s.turn("确认执行")["status"], "no_plan")
+        self.assertFalse(s.trace)
+
+    def test_tile_changes_without_tray_movement_revoke_confirmation(self):
+        s = MugSession(None, tray=TrayScene(self.xy, (.305, .004)))
+        row = s.turn(REQUEST)
+        self.assertEqual(row["status"], "ready")
+        self.assertIn("tray_tile", str(row["landing_trials"][0]["contacts"]))
+        self.assertTrue(row["landing_trials"][-1]["passed"])
+        self.assertGreater(s.plan.landing_x_m, s.plan.tray_xy_m[0])
+        s.tray.tile = (.305, .008)
+        changed = s.turn("确认执行")
+        self.assertEqual(changed["status"], "changed")
+        self.assertEqual(changed["observation"]["tray"]["center_xy_m"], row["observation"]["tray"]["center_xy_m"])
+        self.assertFalse(s.trace)
+        self.assertEqual(s.turn("确认执行")["status"], "no_plan")
+
+    def test_visible_space_does_not_guarantee_transfer(self):
+        s = MugSession(None, tray=TrayScene(self.xy, (.305, .008)))
+        r = s.turn(REQUEST)
+        self.assertEqual(r["status"], "blocked")
+        self.assertTrue(r["observation"]["tray"]["landing_x_m"])
+        self.assertTrue(any("tray_tile" in str(t["contacts"]) for t in r["landing_trials"]))
+        self.assertFalse(s.trace)
+        self.assertIsNone(s.plan)
+
+    def test_occupancy_and_bed_visibility_require_observations(self):
+        occupied = capture_mug_depth(dict(self.task, tile=(.305, .004)), [.355, 0], 180)
+        with self.assertRaisesRegex(ValueError, "未同时"):
+            estimate_mug([occupied[0], self.pairs[1]], with_tray=True)
+        with self.assertRaisesRegex(ValueError, "底面"):
+            tray._landings([np.array([[.35, .12, .004]])], np.array(self.xy), None, .035)
+
     def test_conflicting_views_do_not_average_to_the_table_center(self):
         other = capture_mug_depth(dict(self.task, tray_xy_m=[.355, -.12]), [.355, 0], 180)
         with self.assertRaisesRegex(ValueError, "位置不一致"):
