@@ -14,8 +14,9 @@ def check(state, root=ROOT):
     research = root / "research"
     listed = state["active_runs"]
     pending = state.get("pending_id")
+    failed = state.get("failed_runs", [])
     recorded = {p.stem for p in (research / "runs").glob("EXP-*-mug-*.json")}
-    unlisted = recorded.difference(listed)
+    unlisted = recorded.difference(listed, failed)
     if unlisted:
         raise ValueError(f"Check newer or interrupted runs first: {sorted(unlisted)}")
     if len(set(listed)) != len(listed) or not state["next"] or not state["updated_at"]:
@@ -49,6 +50,21 @@ def check(state, root=ROOT):
                 raise ValueError(f"Artifact mismatch: {item['path']}")
             count += 1
         previous = rid
+    for rid in failed:
+        # Preserved failures: consistent IDs, recorded as not passed, artifacts intact. Not in the predecessor chain.
+        manifest = json.loads(read(research / f"runs/{rid}.json"))
+        report = json.loads(read(research / f"reports/{rid}.result.json"))
+        record = json.loads(read(research / f"experiments/{rid}.execution.record.json"))
+        if rid in listed or not (manifest["run_id"] == report["run_id"] == record["run_id"] == rid
+                                 and manifest["results"]["passed"] is False and not manifest["code"]["dirty_at_start"]):
+            raise ValueError(f"Review failed run state manually: {rid}")
+        for item in [*manifest["artifacts"], record["result"]]:
+            path = (root / item["path"]).resolve()
+            if not path.is_relative_to(research.resolve()) or not path.is_file():
+                raise ValueError(f"Missing or out-of-scope artifact: {item['path']}")
+            if "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+                raise ValueError(f"Artifact mismatch: {item['path']}")
+            count += 1
     if [fact["source"] for fact in state["verified"]] != [f"research/reports/{rid}.result.json" for rid in listed]:
         raise ValueError("Verified facts do not match the ordered mug runs")
     for fact in state["verified"]:
