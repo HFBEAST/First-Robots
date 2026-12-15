@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:01:51Z",
+  "updated_at": "2026-12-15T00:05:18.340Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_development",
+  "phase": "contact_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
   "active_runs": [],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "核对夹爪和杯子接触，保存开发诊断，再冻结 001。模型尚未评价。",
+  "next": "检查 001 是否已有输出。若未运行，干净检出运行 run_mug.py --config research/configs/EXP-20261215-001-mug-contact.json。通过后再评价中文模型。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
-  "guide": "research/HANDOFF.md"
+  "guide": "research/HANDOFF.md",
+  "plan": "research/experiments/EXP-20261215-001-mug-contact.md",
+  "pending_id": "EXP-20261215-001-mug-contact"
 }

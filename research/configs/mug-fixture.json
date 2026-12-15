@@ -1,0 +1,26 @@
+{
+  "source_xy_m": [
+    0.355,
+    0
+  ],
+  "destination_xy_m": [
+    0.355,
+    0.1
+  ],
+  "body": {
+    "xy_offset_m": [
+      0,
+      0.015
+    ],
+    "close_rad": 0.7,
+    "z_m": 0.075
+  },
+  "handle": {
+    "xy_offset_m": [
+      0,
+      -0.006
+    ],
+    "close_rad": 0.15,
+    "z_m": 0.08
+  }
+}

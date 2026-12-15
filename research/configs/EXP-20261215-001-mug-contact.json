@@ -1,0 +1,36 @@
+{
+  "experiment_id": "EXP-20261215-001-mug-contact",
+  "plan": "research/experiments/EXP-20261215-001-mug-contact.md",
+  "predecessor": "EXP-20261214-009-height-paired-repeat",
+  "stage": "contact",
+  "cases": [
+    [
+      0,
+      "body"
+    ],
+    [
+      0,
+      "handle"
+    ],
+    [
+      180,
+      "handle"
+    ],
+    [
+      180,
+      "body"
+    ],
+    [
+      90,
+      "body"
+    ],
+    [
+      90,
+      "handle"
+    ]
+  ],
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
