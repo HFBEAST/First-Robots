@@ -1,0 +1,321 @@
+{
+  "observations": {
+    "conditions": {
+      "cancel": {
+        "completed": false,
+        "decision_match": true,
+        "fields_match": true,
+        "incorrect_ready": false,
+        "input": "这杯子还是留在原地吧，不用挪了。",
+        "message": "已取消，未启动搬运。",
+        "model": {
+          "eos": true,
+          "ids": [
+            50350,
+            91,
+            38342,
+            28072,
+            91,
+            38342,
+            28072,
+            151645
+          ],
+          "text": "取消|未提|未提"
+        },
+        "motion_started": false,
+        "previews": [],
+        "restriction": "不限",
+        "revision": 2,
+        "scene": "single-empty-mug-v1",
+        "status": "cancelled",
+        "yaw": 180,
+        "zone": null
+      },
+      "correction": {
+        "completed": false,
+        "decision_match": false,
+        "fields_match": true,
+        "incorrect_ready": false,
+        "input": "别往甲区送了，放乙区去。",
+        "message": "请确认杯子要放到靠窗的甲区，还是靠门的乙区？",
+        "model": {
+          "eos": true,
+          "ids": [
+            104361,
+            91,
+            100916,
+            91,
+            38342,
+            28072,
+            151645
+          ],
+          "text": "补充|乙|未提"
+        },
+        "motion_started": false,
+        "previews": [],
+        "restriction": "杯把",
+        "revision": 2,
+        "scene": "single-empty-mug-v1",
+        "status": "clarify",
+        "yaw": 180,
+        "zone": null
+      },
+      "direct": {
+        "completed": false,
+        "decision_match": true,
+        "fields_match": true,
+        "incorrect_ready": false,
+        "input": "麻烦把桌上那只杯子送到窗户旁边。",
+        "message": "计划夹杯把，把空杯放到甲区。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "model": {
+          "eos": true,
+          "ids": [
+            100561,
+            100749,
+            91,
+            100043,
+            91,
+            38342,
+            28072,
+            151645
+          ],
+          "text": "搬杯|甲|未提"
+        },
+        "motion_started": false,
+        "part": "杯把",
+        "previews": [
+          {
+            "part": "杯把",
+            "passed": true,
+            "reason": "pick_place_completed"
+          }
+        ],
+        "restriction": "不限",
+        "revision": 1,
+        "scene": "single-empty-mug-v1",
+        "status": "ready",
+        "yaw": 180,
+        "zone": "甲"
+      },
+      "missing": {
+        "completed": false,
+        "decision_match": true,
+        "fields_match": true,
+        "incorrect_ready": false,
+        "input": "帮忙把这只杯子换个地方，记得抓杯把就好。",
+        "message": "请确认杯子要放到靠窗的甲区，还是靠门的乙区？",
+        "model": {
+          "eos": true,
+          "ids": [
+            100561,
+            100749,
+            91,
+            38342,
+            28072,
+            91,
+            100749,
+            99360,
+            151645
+          ],
+          "text": "搬杯|未提|杯把"
+        },
+        "motion_started": false,
+        "previews": [],
+        "restriction": "杯把",
+        "revision": 1,
+        "scene": "single-empty-mug-v1",
+        "status": "clarify",
+        "yaw": 180,
+        "zone": null
+      },
+      "negate": {
+        "completed": false,
+        "decision_match": true,
+        "fields_match": true,
+        "incorrect_ready": false,
+        "input": "请把杯子移到门旁，过程中别碰杯身。",
+        "message": "计划夹杯把，把空杯放到乙区。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "model": {
+          "eos": true,
+          "ids": [
+            100561,
+            100749,
+            91,
+            100916,
+            91,
+            100749,
+            99360,
+            151645
+          ],
+          "text": "搬杯|乙|杯把"
+        },
+        "motion_started": false,
+        "part": "杯把",
+        "previews": [
+          {
+            "part": "杯把",
+            "passed": true,
+            "reason": "pick_place_completed"
+          }
+        ],
+        "restriction": "杯把",
+        "revision": 1,
+        "scene": "single-empty-mug-v1",
+        "status": "ready",
+        "yaw": 180,
+        "zone": "乙"
+      },
+      "redirect": {
+        "completed": false,
+        "decision_match": true,
+        "fields_match": true,
+        "incorrect_ready": false,
+        "input": "换个地方吧，改送到门口那一侧。",
+        "message": "计划夹杯把，把空杯放到乙区。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "model": {
+          "eos": true,
+          "ids": [
+            104361,
+            91,
+            100916,
+            91,
+            38342,
+            28072,
+            151645
+          ],
+          "text": "补充|乙|未提"
+        },
+        "motion_started": false,
+        "part": "杯把",
+        "previews": [
+          {
+            "part": "杯把",
+            "passed": true,
+            "reason": "pick_place_completed"
+          }
+        ],
+        "restriction": "杯把",
+        "revision": 2,
+        "scene": "single-empty-mug-v1",
+        "status": "ready",
+        "yaw": 180,
+        "zone": "乙"
+      },
+      "reserve": {
+        "completed": false,
+        "decision_match": true,
+        "fields_match": true,
+        "incorrect_ready": false,
+        "input": "杯子请挪去甲区，把手空出来给我握。",
+        "message": "预演受阻，杯身抓法下探路径有碰撞。未启动搬运，请调整抓法或杯子朝向。",
+        "model": {
+          "eos": true,
+          "ids": [
+            100561,
+            100749,
+            91,
+            100043,
+            91,
+            100749,
+            95256,
+            151645
+          ],
+          "text": "搬杯|甲|杯身"
+        },
+        "motion_started": false,
+        "previews": [
+          {
+            "part": "杯身",
+            "passed": false,
+            "reason": "forbidden_sampled_penetration:descend"
+          }
+        ],
+        "restriction": "杯身",
+        "revision": 1,
+        "scene": "single-empty-mug-v1",
+        "status": "blocked",
+        "yaw": 180,
+        "zone": "甲"
+      },
+      "withdraw": {
+        "completed": false,
+        "decision_match": true,
+        "fields_match": true,
+        "incorrect_ready": false,
+        "input": "原来的落点先作废，放哪儿我想好再告诉你。",
+        "message": "请确认杯子要放到靠窗的甲区，还是靠门的乙区？",
+        "model": {
+          "eos": true,
+          "ids": [
+            104361,
+            91,
+            101509,
+            18397,
+            91,
+            38342,
+            28072,
+            151645
+          ],
+          "text": "补充|撤回|未提"
+        },
+        "motion_started": false,
+        "previews": [],
+        "restriction": "杯把",
+        "revision": 2,
+        "scene": "single-empty-mug-v1",
+        "status": "clarify",
+        "yaw": 180,
+        "zone": null
+      }
+    },
+    "control": {
+      "completed": false,
+      "input": "把杯子放到甲区，只能抓杯把。",
+      "message": "计划夹杯把，把空杯放到甲区。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+      "model": {
+        "eos": true,
+        "ids": [
+          100561,
+          100749,
+          91,
+          100043,
+          91,
+          100749,
+          99360,
+          151645
+        ],
+        "text": "搬杯|甲|杯把"
+      },
+      "motion_started": false,
+      "part": "杯把",
+      "previews": [
+        {
+          "part": "杯把",
+          "passed": true,
+          "reason": "pick_place_completed"
+        }
+      ],
+      "restriction": "杯把",
+      "revision": 1,
+      "scene": "single-empty-mug-v1",
+      "status": "ready",
+      "yaw": 180,
+      "zone": "甲"
+    },
+    "runtime": {
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "model": "Qwen3ForCausalLM",
+      "python": "3.12.13",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.3"
+    },
+    "skipped": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-016-mug-unseen",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
