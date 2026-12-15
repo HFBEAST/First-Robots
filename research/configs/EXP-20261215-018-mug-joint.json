@@ -1,0 +1,75 @@
+{
+  "experiment_id": "EXP-20261215-018-mug-joint",
+  "stage": "joint",
+  "predecessor": "EXP-20261215-017-mug-vision",
+  "plan": "research/experiments/EXP-20261215-018-mug-joint.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tests": [
+    [
+      "gold",
+      "direct",
+      "gold",
+      "completed",
+      "杯把"
+    ],
+    [
+      "reverse",
+      "direct",
+      "reverse",
+      "completed",
+      "杯身"
+    ],
+    [
+      "side",
+      "direct",
+      "side",
+      "blocked",
+      null
+    ],
+    [
+      "limited",
+      "reserve",
+      "gold",
+      "blocked",
+      null
+    ],
+    [
+      "body",
+      "reserve",
+      "reverse",
+      "completed",
+      "杯身"
+    ],
+    [
+      "handle",
+      "negate",
+      "gold",
+      "completed",
+      "杯把"
+    ],
+    [
+      "forbidden",
+      "negate",
+      "reverse",
+      "blocked",
+      null
+    ],
+    [
+      "shift",
+      "direct",
+      "shift",
+      "completed",
+      "杯把"
+    ],
+    [
+      "changed",
+      "direct",
+      "gold",
+      "changed",
+      null
+    ]
+  ]
+}

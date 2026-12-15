@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from . import mug
+from .mug_vision import capture_mug_depth, estimate_mug
 
 PARTS = {"杯把": "handle", "杯身": "body"}
 ZONES = {"甲": ("甲", "窗"), "乙": ("乙", "门")}
@@ -24,6 +25,7 @@ class Plan:
     yaw: int
     zone: str
     part: str
+    center_xy_m: tuple[float, float]
 
 
 def placed(report, part):
@@ -45,10 +47,11 @@ def placed(report, part):
 class MugSession:
     """One object, one pending request and at most one synchronous execution."""
 
-    def __init__(self, infer, yaw=180):
+    def __init__(self, infer, yaw=180, *, vision=False):
         if yaw not in (0, 90, 180):
             raise ValueError("仅支持 0、90、180 度仿真姿态。")
         self.infer, self.yaw = infer, yaw
+        self.vision = vision
         self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
         self.task = json.loads(Path(self.config["task"]).read_text(encoding="utf-8"))
         self.revision = self.turns = 0
@@ -62,9 +65,18 @@ class MugSession:
         self.zone = self.plan = None
         self.restriction = "不限"
 
-    def simulate(self, plan):
-        fixture = dict(self.config["fixture"], destination_xy_m=self.config["zones"][plan.zone])
-        return mug.trial(Path(self.task["model"]), self.task, plan.yaw, PARTS[plan.part], fixture)
+    def observe(self):
+        xy = self.config["fixture"]["source_xy_m"]
+        if self.vision:
+            return estimate_mug(capture_mug_depth(self.task, xy, self.yaw))
+        return dict(source="configured", center_xy_m=xy, yaw=self.yaw)
+
+    def simulate(self, plan, *, execute=False):
+        fixture = dict(self.config["fixture"], source_xy_m=plan.center_xy_m,
+                       destination_xy_m=self.config["zones"][plan.zone])
+        physical_pose = (self.config["fixture"]["source_xy_m"], self.yaw) if self.vision and execute else None
+        return mug.trial(Path(self.task["model"]), self.task, plan.yaw, PARTS[plan.part], fixture,
+                         physical_pose=physical_pose)
 
     def turn(self, text):
         if self.closed or self.turns >= MAX_TURNS:
@@ -72,18 +84,31 @@ class MugSession:
         self.turns += 1
         current, self.plan = self.plan, None
         text = text.strip()
-        row = dict(input=text, yaw=self.yaw, scene=self.config["scene"], previews=[], motion_started=False,
+        row = dict(input=text, yaw=None if self.vision else self.yaw, scene=self.config["scene"], previews=[], motion_started=False,
                    completed=False)
 
         def reply(status, message):
             return dict(row, status=status, message=message, revision=self.revision, zone=self.zone,
                         restriction=self.restriction)
 
+        def locate():
+            observation = self.observe()
+            row["yaw"] = observation["yaw"]
+            if self.vision:
+                row["observation"] = observation
+            return observation["yaw"], tuple(observation["center_xy_m"])
+
         if text == "确认执行":
-            if not current or current.revision != self.revision or current.yaw != self.yaw:
+            if not current or current.revision != self.revision:
                 return reply("no_plan", "没有可执行的当前计划，请重新说明任务。")
+            try:
+                pose = locate()
+            except ValueError as error:
+                return reply("unobserved", f"复查失败，原计划已撤回。{error}。未启动搬运。")
+            if pose != (current.yaw, current.center_xy_m):
+                return reply("changed", "复查时杯子位置或把手方向发生变化，已撤回计划。请重新说明要求。")
             self.closed = True
-            facts, report, self.trace = self.simulate(current)
+            facts, report, self.trace = self.simulate(current, execute=True)
             row.update(part=current.part, report=report, motion_started=report["motion_started"])
             if not placed(report, current.part):
                 return reply("failed", "仿真未通过搬运验收，请检查当前状态。原因 " + report["reason"])
@@ -132,8 +157,12 @@ class MugSession:
         if not self.zone:
             return reply("clarify", "请确认杯子要放到靠窗的甲区，还是靠门的乙区？")
 
+        try:
+            yaw, center = locate()
+        except ValueError as error:
+            return reply("unobserved", f"观测失败。{error}。未启动搬运。")
         for candidate in (PARTS if self.restriction == "不限" else [self.restriction]):
-            plan = Plan(self.revision, self.yaw, self.zone, candidate)
+            plan = Plan(self.revision, yaw, self.zone, candidate, center)
             _, report, _ = self.simulate(plan)
             ok = placed(report, candidate)
             row["previews"].append(dict(part=candidate, passed=ok, reason=report["reason"]))

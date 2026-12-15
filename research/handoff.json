@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T09:57:07.5208734Z",
+  "updated_at": "2026-12-15T10:27:20.3083139Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_vision_planned",
+  "phase": "mug_joint_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -22,17 +22,18 @@
     "EXP-20261215-013-mug-plan-revision",
     "EXP-20261215-014-mug-motion-revision",
     "EXP-20261215-015-mug-session",
-    "EXP-20261215-016-mug-unseen"
+    "EXP-20261215-016-mug-unseen",
+    "EXP-20261215-017-mug-vision"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 EXP-20261215-017-mug-vision 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
+  "next": "按 EXP-20261215-018-mug-joint 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-017-mug-vision",
+  "pending_id": "EXP-20261215-018-mug-joint",
   "verified": [
     {
       "time": "2026-12-15",
@@ -145,9 +146,16 @@
       "source": "research/reports/EXP-20261215-016-mug-unseen.result.json",
       "confidence": "eight_predeclared_utterances",
       "fact": "016 新句字段 8/8，系统 7/8，双地名纠正被误拦，零派发。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-017-mug-vision.result.json",
+      "confidence": "fixed_geometry_virtual_depth",
+      "fact": "双固定虚拟深度观测 4 次定位和方向判断符合，5 项拒绝，无任务运动。"
     }
   ],
-  "report": "research/reports/20261215-mug-unseen.md",
+  "report": "research/reports/EXP-20261215-017-mug-vision.result.json",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "在线物理预测与视觉杯把识别",

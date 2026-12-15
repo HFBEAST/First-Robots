@@ -106,22 +106,28 @@ def configure(base, yaw, part, fixture):
     return task
 
 
-def trial(path, base, yaw, part, fixture):
+def trial(path, base, yaw, part, fixture, *, physical_pose=None):
     if part not in ("handle", "body"):
         raise ValueError("Unregistered candidate")
     if yaw not in (0, 90, 180):
         raise ValueError("Unknown mug pose")
     task = configure(base, yaw, part, fixture)
-    model, data = scene(path, task, yaw)
+    # Control targets stay bound to the estimate. Only the physical scene uses the actual pose.
+    scene_yaw = yaw
+    if physical_pose is not None:
+        source_xy, scene_yaw = physical_pose
+        task["cylinder"]["initial_center_world_m"][:2] = source_xy
+    model, data = scene(path, task, scene_yaw)
     obj = model.body("task_cylinder")
     if (model.nq != 13 or not np.isclose(obj.mass[0], task["cylinder"]["mass_kg"])
             or not np.allclose(data.geom("handle_grip").xpos[:2] - data.body("task_cylinder").xpos[:2],
-                               HANDLE_OFFSET * np.array([math.cos(math.radians(yaw)), math.sin(math.radians(yaw))]))):
+                               HANDLE_OFFSET * np.array([math.cos(math.radians(scene_yaw)), math.sin(math.radians(scene_yaw))]))):
         raise ValueError("Incorrect free mug fixture")
     facts = {"mass_kg": float(obj.mass[0]), "com_local_m": obj.ipos.tolist(),
              "handle_world_m": data.geom("handle_grip").xpos.tolist(), "task": task}
     result, trace = grasping._simulate_scene(model, data, task, lambda m, d: contacts(m, d, part))
-    result["scope"] = "Single empty simulated mug, known pose, selected region, no camera"
+    result["scope"] = ("Single empty simulated mug, known pose, selected region, no camera"
+                       if physical_pose is None else "Paired-depth targets with separate simulated mug pose")
     return facts, result, trace
 
 

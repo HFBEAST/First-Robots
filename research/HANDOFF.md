@@ -60,9 +60,9 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
 $stage = (Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage
-if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision') {
+if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
-  $weightRoot = if ($stage -in 'session','unseen','joint') { '.venv/models' } else { 'research/sources' }
+  $weightRoot = if ($stage -in 'session','unseen') { '.venv/models' } else { 'research/sources' }
   $weights = (Resolve-Path "$weightRoot/Qwen3-4B-Instruct-2507" -ErrorAction Stop).Path
 }
 # 到此已记录环境路径。现在切换到同一冻结提交的干净检出，然后运行余下命令。
@@ -92,7 +92,7 @@ if ($stage -eq 'contact') {
 } elseif ($stage -eq 'vision') {
   & $sim -X utf8 -B research/experiments/run_mug_vision.py --config $cfg
 } elseif ($stage -eq 'joint') {
-  & $sim -X utf8 -B research/experiments/run_mug_joint.py --config $cfg --llm-python $llm --weights $weights
+  & $sim -X utf8 -B research/experiments/run_mug_joint.py --config $cfg
 } elseif ($stage -in 'azure','scenarios') {
   throw "See Azure authorization and budget below before a new paid run"
 } else { throw "Read the new protocol first" }
