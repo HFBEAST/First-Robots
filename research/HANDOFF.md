@@ -59,7 +59,7 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 ```powershell
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
-if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -ne 'contact') {
+if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -notin 'contact','azure') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
   $weights = (Resolve-Path research/sources/Qwen3-4B-Instruct-2507 -ErrorAction Stop).Path
 }
@@ -79,6 +79,8 @@ if ($stage -eq 'contact') {
   & $sim research/experiments/run_mug_clarify.py --config $cfg --llm-python $llm --weights $weights
 } elseif ($stage -eq 'zone') {
   & $sim research/experiments/run_mug_zone.py --config $cfg --llm-python $llm --weights $weights
+} elseif ($stage -eq 'azure') {
+  throw "See Azure authorization and budget below before a new paid run"
 } else { throw "Read the new protocol first" }
 ```
 
@@ -87,3 +89,8 @@ if ($stage -eq 'contact') {
 澄清实验技术通过只表示记录有效。006、007 的 `golden_passed=false` 是保留的模型错误，008 才通过原题，009 已复现。
 在冻结提交复查历史输入，注意用运行时工作树的换行格式。007 的[准备记录](experiments/EXP-20261215-007-mug-reference.md)列出差异。
 009 的原句和分支均已看过，下一轮只可作开发诊断，不能再作未知测试集。
+
+### Azure 授权与预算
+
+011 单次授权仅覆盖六次合成对话推理。后续接手先读 `attempts`、`skipped` 与运行状态，禁止自动重复。授权不延伸至不同部署或新任务。
+开始前核对当前 Azure CLI 账号、租户、目标部署和模型版本。仅在当前进程设置 `AZURE_OPENAI_HOST` 为用户指定的 Azure OpenAI 主机名，不含协议与路径。不得把主机、租户、账号、认证头写入记录。未执行且满足上述检查的已授权新任务才可用 `& $sim -X utf8 research/experiments/run_mug_azure.py --config $cfg --allow-six-requests`。

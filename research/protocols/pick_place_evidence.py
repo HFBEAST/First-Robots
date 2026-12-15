@@ -50,7 +50,8 @@ def start_run(script: Path, config: Path, parameters: dict, inputs: list[Path], 
     return recorder
 
 
-def finish_run(recorder: RunRecorder, summary: dict, passed: bool, criteria: str) -> None:
+def finish_run(recorder: RunRecorder, summary: dict, passed: bool, criteria: str, *,
+               note: str = "Deterministic null seed exception in plan. Virtual inputs only, pending human review.") -> None:
     rid = recorder.manifest["run_id"]
     result_path = ROOT / "research/reports" / f"{rid}.result.json"
     record_path = ROOT / "research/experiments" / f"{rid}.execution.record.json"
@@ -65,4 +66,4 @@ def finish_run(recorder: RunRecorder, summary: dict, passed: bool, criteria: str
     write_json_pair(first_path=record_path, first_content=record, second_path=result_path, second_content=result)
     recorder.add_artifact(record_path)
     recorder.add_artifact(result_path)
-    recorder.complete(passed=passed, criteria=criteria, note="Deterministic null seed exception in plan. Virtual inputs only, pending human review.")
+    recorder.complete(passed=passed, criteria=criteria, note=note)

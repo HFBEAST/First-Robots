@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T01:37:09.9656752Z",
+  "updated_at": "2026-12-15T01:40:55.9040008Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_zone_planned",
+  "phase": "mug_azure_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -15,17 +15,18 @@
     "EXP-20261215-006-mug-clarify",
     "EXP-20261215-007-mug-reference",
     "EXP-20261215-008-mug-examples",
-    "EXP-20261215-009-mug-dialogue"
+    "EXP-20261215-009-mug-dialogue",
+    "EXP-20261215-010-mug-zone"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先跑 010 本地复现与两组目的地对照。Azure 首选 gpt-6.2-astra，仅限合成对话，需核实登录、授权、部署及预算。禁止派发。",
+  "next": "010 已复现。011 仅对相同六条合成消息使用已核对的 Astra 部署。只允许单次六次调用，不重试，不派发。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-010-mug-zone",
+  "pending_id": "EXP-20261215-011-mug-azure",
   "verified": [
     {
       "time": "2026-12-15",
@@ -89,6 +90,13 @@
       "source": "research/reports/EXP-20261215-009-mug-dialogue.result.json",
       "confidence": "eight_designed_dialogues_no_dispatch",
       "fact": "009 复现 008。8 条缺信息请求中 5 条发问、3 条完整。跨轮补全严格命中 1/8。G4 擅自选 C，K 撤销时状态和文字矛盾。33 条记录完整，零派发。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-010-mug-zone.result.json",
+      "confidence": "one_fixed_dialogue_two_prompts",
+      "fact": "复现 G4。P0 只补颜色时选 C，P1 正文要求确认。严格字段共 0/6，零派发。"
     }
   ],
   "report": "research/reports/20261215-mug-clarification.md",

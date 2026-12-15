@@ -1,0 +1,24 @@
+{
+  "experiment_id": "EXP-20261215-011-mug-azure",
+  "plan": "research/experiments/EXP-20261215-011-mug-azure.md",
+  "predecessor": "EXP-20261215-010-mug-zone",
+  "stage": "azure",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "model": "gpt-6.2-astra",
+  "version": "2026-11-17",
+  "deployment_type": "GlobalStandard",
+  "max_completion_tokens": 1536,
+  "reasoning_effort": "low",
+  "order": [
+    "P0-color",
+    "P0-B",
+    "P0-C",
+    "P1-color",
+    "P1-B",
+    "P1-C"
+  ],
+  "message_sha256": "b7cb0fdd6e4c8197ddb9bf75b6edb9bcd20cdca047734caaaff895f808943e52"
+}
