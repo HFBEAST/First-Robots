@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import json
 import sys
 from dataclasses import asdict, dataclass
@@ -34,6 +35,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--instruction")
     parser.add_argument("--yaw", type=int, choices=(0, 90, 180), default=180, help="模拟杯把方向（度）")
     parser.add_argument("--vision", action="store_true", help="mug 使用双固定深度观测，--yaw 仅设置仿真场景")
+    tray = parser.add_mutually_exclusive_group()
+    tray.add_argument("--tray-xy", type=float, nargs=2, metavar=("X", "Y"), help="离线托盘任务，米制坐标仅用于仿真布景")
+    tray.add_argument("--missing-tray", action="store_true", help="离线托盘任务，仿真桌面无托盘")
     parser.add_argument("--astra", action="store_true", help="mug 启用双深度和 Azure Astra，每次会话最多 6 次计费请求")
     parser.add_argument("--weights", type=Path, default=Path(".venv/models/Qwen3-4B-Instruct-2507"))
     parser.add_argument("--llm-python", type=Path, default=Path(sys.executable))
@@ -44,6 +48,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    tray_mode = args.tray_xy is not None or args.missing_tray
+    if tray_mode and (args.command != "mug" or args.astra):
+        parser.error("托盘模式仅用于离线 mug，不支持 --astra。")
     if (args.vision or args.astra) and args.command != "mug":
         parser.error("--vision 和 --astra 仅用于 mug")
     if args.command == "mug":
@@ -53,18 +60,24 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("请指定已有目录下尚不存在的 .gif 文件。")
         try:
             from .mug_language import local_model
-            from .mug_session import MugSession, MAX_TURNS
+            from .mug_session import MugSession, MAX_TURNS, TrayScene
 
-            if args.astra:
+            tray = None
+            if tray_mode:
+                tray = TrayScene(tuple(args.tray_xy) if args.tray_xy else None)
+                model = nullcontext((None, None))
+                mode = "双固定深度 · 离线限定指令"
+            elif args.astra:
                 from .mug_astra import astra_model
                 model = astra_model()
                 mode = "双固定深度 · Azure Astra（最多 6 次计费请求，发送本轮文字与结构化仿真状态）"
             else:
                 model = local_model(args.llm_python, args.weights)
                 mode = "本地 Qwen · " + ("双固定深度观测" if args.vision else f"已知朝向 {args.yaw}°")
-            print(f"单杯仿真 · {mode} · 甲区靠窗，乙区靠门。", flush=True)
+            hint = "把带把手的杯子放到托盘里。" if tray_mode else "甲区靠窗，乙区靠门。"
+            print(f"单杯仿真 · {mode} · {hint}", flush=True)
             with model as (_, infer):
-                session = MugSession(infer, args.yaw, vision=args.vision, contextual=args.astra)
+                session = MugSession(infer, args.yaw, vision=args.vision, contextual=args.astra, tray=tray)
                 for index in range(MAX_TURNS):
                     text = args.instruction if index == 0 and args.instruction is not None else input("你 > ")
                     if text.strip() == "退出":
@@ -74,6 +87,9 @@ def main(argv: list[str] | None = None) -> int:
                         obs = result["observation"]
                         x, y = obs["center_xy_m"]
                         print(f"双深度 > 杯心 ({1000*x:.1f}, {1000*y:.1f}) mm，杯把方向 {obs['yaw']}°。")
+                        if "tray" in obs:
+                            x, y = obs["tray"]["center_xy_m"]
+                            print(f"双深度 > 托盘中心 ({1000*x:.1f}, {1000*y:.1f}) mm。")
                     print("机械臂 >", result["message"], flush=True)
                     if session.closed:
                         if args.gif and result["completed"]:

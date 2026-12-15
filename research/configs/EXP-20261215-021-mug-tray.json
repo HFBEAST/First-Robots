@@ -1,0 +1,60 @@
+{
+  "experiment_id": "EXP-20261215-021-mug-tray",
+  "stage": "tray",
+  "predecessor": "EXP-20261215-020-mug-tray-vision",
+  "plan": "research/experiments/EXP-20261215-021-mug-tray.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tests": [
+    [
+      "gold",
+      "gold",
+      null,
+      "completed"
+    ],
+    [
+      "opposite",
+      "opposite",
+      null,
+      "completed"
+    ],
+    [
+      "shift",
+      "shift",
+      null,
+      "completed"
+    ],
+    [
+      "far",
+      "far",
+      null,
+      "blocked"
+    ],
+    [
+      "missing",
+      "missing",
+      null,
+      "unobserved"
+    ],
+    [
+      "clipped",
+      "clipped",
+      null,
+      "unobserved"
+    ],
+    [
+      "moved",
+      "gold",
+      "opposite",
+      "changed"
+    ],
+    [
+      "removed",
+      "gold",
+      "missing",
+      "unobserved"
+    ]
+  ]
+}

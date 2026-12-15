@@ -26,6 +26,13 @@ class Plan:
     zone: str
     part: str
     center_xy_m: tuple[float, float]
+    tray_xy_m: tuple[float, float] | None = None
+
+
+@dataclass
+class TrayScene:
+    """Physical simulator fixture. None means the tray is absent."""
+    xy_m: tuple[float, float] | None
 
 
 def placed(report, part):
@@ -47,12 +54,15 @@ def placed(report, part):
 class MugSession:
     """One object, one pending request and at most one synchronous execution."""
 
-    def __init__(self, infer, yaw=180, *, vision=False, contextual=False):
+    def __init__(self, infer, yaw=180, *, vision=False, contextual=False, tray=None):
         if yaw not in (0, 90, 180):
             raise ValueError("仅支持 0、90、180 度仿真姿态。")
         self.infer, self.yaw = infer, yaw
         self.contextual = contextual
-        self.vision = vision or contextual
+        if tray is not None and (contextual or infer is not None):
+            raise ValueError("托盘实验仅使用离线限定指令。")
+        self.tray = tray
+        self.vision = vision or contextual or tray is not None
         self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
         self.task = json.loads(Path(self.config["task"]).read_text(encoding="utf-8"))
         self.revision = self.turns = 0
@@ -69,16 +79,33 @@ class MugSession:
 
     def observe(self):
         xy = self.config["fixture"]["source_xy_m"]
+        if self.tray is not None:
+            scene = dict(self.task, tray_xy_m=self.tray.xy_m)
+            return estimate_mug(capture_mug_depth(scene, xy, self.yaw), with_tray=True)
         if self.vision:
             return estimate_mug(capture_mug_depth(self.task, xy, self.yaw))
         return dict(source="configured", center_xy_m=xy, yaw=self.yaw)
 
     def simulate(self, plan, *, execute=False):
-        fixture = dict(self.config["fixture"], source_xy_m=plan.center_xy_m,
-                       destination_xy_m=self.config["zones"][plan.zone])
+        task = self.task
+        if self.tray is not None:
+            if plan.zone != "托盘" or plan.tray_xy_m is None:
+                raise ValueError("缺少托盘观测")
+            destination = plan.tray_xy_m
+            task = dict(task, tray_xy_m=self.tray.xy_m if execute else destination)
+        else:
+            destination = self.config["zones"][plan.zone]
+        fixture = dict(self.config["fixture"], source_xy_m=plan.center_xy_m, destination_xy_m=destination)
         physical_pose = (self.config["fixture"]["source_xy_m"], self.yaw) if self.vision and execute else None
-        return mug.trial(Path(self.task["model"]), self.task, plan.yaw, PARTS[plan.part], fixture,
+        return mug.trial(Path(task["model"]), task, plan.yaw, PARTS[plan.part], fixture,
                          physical_pose=physical_pose)
+
+    def _locate(self, row):
+        observation = self.observe()
+        row["yaw"] = observation["yaw"]
+        if self.vision:
+            row["observation"] = observation
+        return observation["yaw"], tuple(observation["center_xy_m"])
 
     def turn(self, text):
         if self.closed or self.turns >= MAX_TURNS:
@@ -94,20 +121,16 @@ class MugSession:
             return dict(row, status=status, message=message, revision=self.revision, zone=self.zone,
                         restriction=self.restriction)
 
-        def locate():
-            observation = self.observe()
-            row["yaw"] = observation["yaw"]
-            if self.vision:
-                row["observation"] = observation
-            return observation["yaw"], tuple(observation["center_xy_m"])
-
         if text == "确认执行":
             if not current or current.revision != self.revision:
                 return reply("no_plan", "没有可执行的当前计划，请重新说明任务。")
             try:
-                pose = locate()
+                pose = self._locate(row)
             except ValueError as error:
-                return reply("unobserved", f"复查失败，原计划已撤回。{error}。未启动搬运。")
+                retry = "调整好后请说“重新观察”。" if self.tray is not None else ""
+                return reply("unobserved", f"复查失败，原计划已撤回。{error}。未启动搬运。" + retry)
+            if self.tray is not None and tuple(row["observation"]["tray"]["center_xy_m"]) != current.tray_xy_m:
+                return reply("changed", "托盘位置已改变，原计划已撤回，未启动搬运。请说“重新观察”，再确认新计划。")
             if pose != (current.yaw, current.center_xy_m):
                 return reply("changed", "复查时杯子位置或把手方向发生变化，已撤回计划。请重新说明要求。")
             self.closed = True
@@ -117,6 +140,8 @@ class MugSession:
                 return reply("failed", "仿真未通过搬运验收，请检查当前状态。原因 " + report["reason"])
             row["completed"] = True
             self.executed_task = facts["task"]
+            if self.tray is not None:
+                return reply("completed", f"已夹{current.part}把杯子放进托盘，杯底完全在盘内，已松爪并确认托盘承重。")
             return reply("completed", f"已夹住{current.part}将杯底放入{current.zone}区，已松爪并确认台面支撑。")
 
         self.revision += 1
@@ -127,10 +152,18 @@ class MugSession:
             self.reset()
             return reply("cancelled", "已取消，未启动搬运。")
 
+        if self.tray is not None:
+            if re.fullmatch(r"(?:请)?把(?:带把手的)?杯子放(?:到|进)托盘里[。！!]?", text):
+                self.requested, self.zone = True, "托盘"
+            elif text != "重新观察" or not self.requested:
+                self.reset()
+                return reply("clarify", "请明确说“把带把手的杯子放到托盘里”。当前仅支持这一项离线任务。")
+            return self._preview(row, reply)
+
         proposal = None
         if self.contextual:
             try:
-                yaw, center = locate()
+                yaw, center = self._locate(row)
             except ValueError as error:
                 return reply("unobserved", f"观测失败。{error}。未启动搬运。")
             previous = dict(active=self.requested, zone=self.zone, restriction=self.restriction,
@@ -202,12 +235,17 @@ class MugSession:
                 return reply("blocked", f"夹{'或'.join(allowed)}{detail}。未启动搬运，请调整抓法或杯子朝向。")
             return reply("clarify", "当前建议无法确认，未启动搬运。请明确最终区域和允许的抓法。")
 
+        return self._preview(row, reply)
+
+    def _preview(self, row, reply):
         try:
-            yaw, center = locate()
+            yaw, center = self._locate(row)
         except ValueError as error:
-            return reply("unobserved", f"观测失败。{error}。未启动搬运。")
+            retry = "调整好后请说“重新观察”。" if self.tray is not None else ""
+            return reply("unobserved", f"观测失败。{error}。未启动搬运。" + retry)
+        target = tuple(row["observation"]["tray"]["center_xy_m"]) if self.tray is not None else None
         for candidate in (PARTS if self.restriction == "不限" else [self.restriction]):
-            plan = Plan(self.revision, yaw, self.zone, candidate, center)
+            plan = Plan(self.revision, yaw, self.zone, candidate, center, target)
             _, report, _ = self.simulate(plan)
             ok = placed(report, candidate)
             row["previews"].append(dict(part=candidate, passed=ok, reason=report["reason"]))
@@ -215,8 +253,12 @@ class MugSession:
                 self.plan = plan
                 row["part"] = candidate
                 prefix = "夹杯把的预演未通过。" if len(row["previews"]) == 2 else ""
-                return reply("ready", prefix + f"计划夹{candidate}，把空杯放到{self.zone}区。预演通过，尚未搬运。"
+                destination = "托盘里" if target else f"{self.zone}区"
+                return reply("ready", prefix + f"计划夹{candidate}，把空杯放到{destination}。预演通过，尚未搬运。"
                              "输入“确认执行”、修改要求或取消。")
+        if target and all(c["reason"].startswith("endpoint_preflight_blocked:") and
+                          c["reason"].split(":")[-1] in ("transfer", "lower") for c in row["previews"]):
+            return reply("blocked", "已看到托盘，但当前抓法无法到达放置位置。请把托盘移近后说“重新观察”。未启动搬运。")
         explanations = []
         for check in row["previews"]:
             reason = check["reason"]

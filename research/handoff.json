@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T10:52:19.8757211Z",
+  "updated_at": "2026-12-15T10:55:59.1649085Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_vision_planned",
+  "phase": "mug_tray_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -25,17 +25,18 @@
     "EXP-20261215-016-mug-unseen",
     "EXP-20261215-017-mug-vision",
     "EXP-20261215-018-mug-joint",
-    "EXP-20261215-019-mug-astra-session"
+    "EXP-20261215-019-mug-astra-session",
+    "EXP-20261215-020-mug-tray-vision"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 EXP-20261215-020-mug-tray-vision 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
+  "next": "按 EXP-20261215-021-mug-tray 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-020-mug-tray-vision",
+  "pending_id": "EXP-20261215-021-mug-tray",
   "verified": [
     {
       "time": "2026-12-15",
@@ -169,9 +170,16 @@
       "source": "research/reports/EXP-20261215-019-mug-astra-session.result.json",
       "confidence": "six_live_synthetic_turns_known_mug",
       "fact": "019 使用 Azure Astra 和模拟双深度，6 条建议符合，三次确认后放置、一次受阻，补充和改口保留部位。无重试。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-020-mug-tray-vision.result.json",
+      "confidence": "axis_aligned_tray_sim_depth",
+      "fact": "双固定仿真深度在四个已知盘型位置均正确定位，五项观测缺失或不一致均拒绝，无抓取。"
     }
   ],
-  "report": "research/reports/20261215-mug-astra-session.md",
+  "report": "research/reports/EXP-20261215-020-mug-tray-vision.result.json",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -193,6 +201,7 @@
     "docs/技术知识库/19-单杯对话与仿真执行.md",
     "docs/技术知识库/20-新指令与区域纠正.md",
     "docs/技术知识库/21-双深度识别杯把与抓取.md",
-    "docs/技术知识库/22-Astra与仿真可行性.md"
+    "docs/技术知识库/22-Astra与仿真可行性.md",
+    "docs/技术知识库/23-托盘视觉定位与落盘验收.md"
   ]
 }
