@@ -12,6 +12,7 @@
 从[结构化检查点](handoff.json)核对实际状态。启动前先查现有运行，保留失败与未查条件。
 [001–005 配对结果](reports/20261215-mug-decisions.md)含接触图、实际命中、误判、数据和各轮来源。
 [006–009 澄清对话](reports/20261215-mug-clarification.md)含缺图反例、补充前后对照、原文及字段错误。
+[010–011 目的地授权](reports/20261215-mug-zone-comparison.md)对照本地与云端两种提示。仅复查已有结果，六次 Azure 授权已用完。
 
 [转职研究计划](../docs/roadmap.md)安排接下来三个月的优先级。[固定高度与抓法选择原方案](experiments/grasp-selection-comparison.plan.md)
 已完成 006–009 的[仿真对照、数据表与新进程复现](reports/20261214-height-comparison.md)。

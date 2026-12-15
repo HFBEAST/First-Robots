@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T01:40:55.9040008Z",
+  "updated_at": "2026-12-15T01:43:35.8882440Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_azure_planned",
+  "phase": "mug_zone_comparison_completed",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -16,17 +16,18 @@
     "EXP-20261215-007-mug-reference",
     "EXP-20261215-008-mug-examples",
     "EXP-20261215-009-mug-dialogue",
-    "EXP-20261215-010-mug-zone"
+    "EXP-20261215-010-mug-zone",
+    "EXP-20261215-011-mug-azure"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "010 已复现。011 仅对相同六条合成消息使用已核对的 Astra 部署。只允许单次六次调用，不重试，不派发。",
+  "next": "Azure 单次六次授权已全部用完，不重复派发。先离线冻结独立新题和判据，保留 K 取消冲突、T8/T9 偏好及同姿态两抓法可行性。必要的新云端测试单独确认预算。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-011-mug-azure",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -97,14 +98,22 @@
       "source": "research/reports/EXP-20261215-010-mug-zone.result.json",
       "confidence": "one_fixed_dialogue_two_prompts",
       "fact": "复现 G4。P0 只补颜色时选 C，P1 正文要求确认。严格字段共 0/6，零派发。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-011-mug-azure.result.json",
+      "confidence": "one_fixed_history_three_endings_two_prompts",
+      "fact": "Astra 2026-11-17 与 010 输入一致，严格字段命中 6/6。六次推理共 3352 token，无重试、无跳过、零动作。"
     }
   ],
-  "report": "research/reports/20261215-mug-clarification.md",
+  "report": "research/reports/20261215-mug-zone-comparison.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "在线物理预测与视觉杯把识别",
     "无预登记标准答案时的安全派发",
-    "真机、盛液与向人交接"
+    "真机、盛液与向人交接",
+    "跨新场景的云端表现与取消一致性"
   ],
   "blocked_actions": [
     "未确认不得把研究判断写入默认入口或启用实际设备"
