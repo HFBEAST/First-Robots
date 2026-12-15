@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T03:28+09:00",
+  "updated_at": "2026-12-16T03:29+09:00",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
@@ -47,7 +47,7 @@
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-033-mug-tray-dropout",
+  "pending_id": "EXP-20261216-034-mug-turn-demo",
   "verified": [
     {
       "time": "2026-12-15",
@@ -605,6 +605,19 @@
         ],
         "open": "R8（033）与 R6 都需要 Astra，等所有者重新 az login 后可由任一会话原样运行 033（ID 未使用，额度 77/100 未变）。",
         "adjustment": "不能代为登录（属账户认证操作）。R6 同样跳过。按核心原则补充 R10：为 032 的“转动杯子”做演示素材。"
+      },
+      {
+        "local_time": "2026-12-16T03:29+09:00",
+        "item": "R10 转动杯子演示素材 · 冻结",
+        "status": "frozen",
+        "done": "冻结 034：用 032 函数原样重算 30°/90°/180°，门禁为与 032 结果逐字段相同，执行轨迹保存供派生视频。冻结前只在已见的 180° 离线核对一致。",
+        "evidence": [
+          "research/experiments/EXP-20261216-034-mug-turn-demo.md",
+          "research/configs/EXP-20261216-034-mug-turn-demo.json",
+          "research/protocols/mug_turn_demo.py"
+        ],
+        "open": "尚未正式运行。033 仍为已冻结未运行（等待 Azure 登录），pending_id 暂指向 034；033 运行时需手动指定。",
+        "adjustment": "队列剩余 R8/R6 依赖 Astra 而不可做；按核心原则补充最直接提升可演示性的一项。"
       }
     ],
     "pending_decisions": [
@@ -685,7 +698,8 @@
         "R7",
         "R9",
         "R8",
-        "R6"
+        "R6",
+        "R10"
       ]
     }
   },

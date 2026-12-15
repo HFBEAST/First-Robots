@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-20261216-034-mug-turn-demo",
+  "stage": "turn_demo",
+  "predecessor": "EXP-20261215-032-mug-heading-grasp-map",
+  "reference_run": "EXP-20261215-032-mug-heading-grasp-map",
+  "plan": "research/experiments/EXP-20261216-034-mug-turn-demo.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "demo_yaws": [
+    30,
+    90,
+    180
+  ]
+}
