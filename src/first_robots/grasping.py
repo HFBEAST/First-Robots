@@ -7,6 +7,7 @@ import mujoco
 import numpy as np
 
 from .simulation import ALL_JOINTS
+from . import tray
 
 PICK_PLACE_PHASES = (("pregrasp", "pregrasp_site_world_m", False), ("descend", "grasp_site_world_m", False), ("close", None, True), ("lift", "lift_site_world_m", True), ("transfer", "transfer_site_world_m", True), ("lower", "place_site_world_m", True), ("release", None, False), ("retreat", "transfer_site_world_m", False))
 
@@ -168,11 +169,15 @@ def _simulate_scene(model, data, configuration, contact_check):
     trace = {name: [] for name in ("time_s", "qpos", "qvel", "ctrl", "cylinder_center_m", "site_world_m", "phase", "fixed_jaw_force_n", "moving_jaw_force_n", "floor_support_force_n")}
     checkpoints = []
     solutions = {}
+    if "tray_xy_m" in configuration:
+        trace["tray_support_force_n"] = []
 
     def capture(phase: str) -> str | None:
         mujoco.mj_forward(model, data)
         contacts = contact_check(model, data)
         values = {"time_s": float(data.time), "qpos": data.qpos.copy(), "qvel": data.qvel.copy(), "ctrl": data.ctrl.copy(), "cylinder_center_m": data.xpos[body_id].copy(), "site_world_m": data.site_xpos[site_id].copy(), "phase": phase, **{name: contacts[name] for name in ("fixed_jaw_force_n", "moving_jaw_force_n", "floor_support_force_n")}}
+        if "tray_support_force_n" in trace:
+            values["tray_support_force_n"] = contacts["tray_support_force_n"]
         for name, value in values.items():
             trace[name].append(value)
         if not np.isfinite(data.qpos).all() or not np.isfinite(data.qvel).all() or not np.isfinite(data.ctrl).all():
@@ -244,7 +249,8 @@ def _simulate_scene(model, data, configuration, contact_check):
             if phase in ("close", "lift", "transfer") and not (contacts["fixed_jaw_force_n"] > 0 and contacts["moving_jaw_force_n"] > 0):
                 reason = "no_opposed_jaw_contact:" + phase
                 break
-            if phase in ("lift", "transfer") and not (last["cylinder_bottom_z_m"] > 0 and contacts["floor_support_force_n"] == 0):
+            if phase in ("lift", "transfer") and not (last["cylinder_bottom_z_m"] > 0 and contacts["floor_support_force_n"] == 0
+                                                     and contacts.get("tray_support_force_n", 0) == 0):
                 reason = "object_not_lifted:" + phase
                 break
         if reason == "pick_place_completed":
@@ -255,10 +261,17 @@ def _simulate_scene(model, data, configuration, contact_check):
     radial_error = float(np.linalg.norm(final_center[:2] - region_center[:2]))
     region_contains_cylinder = bool(radial_error + configuration["cylinder"]["radius_m"] <= region["radius_m"])
     contacts = contact_check(model, data)
-    released_on_support = bool(contacts["floor_support_force_n"] > 0 and contacts["fixed_jaw_force_n"] == 0 and contacts["moving_jaw_force_n"] == 0)
+    support = "tray_support_force_n" if "tray_xy_m" in configuration else "floor_support_force_n"
+    released_on_support = bool(contacts[support] > 0 and contacts["fixed_jaw_force_n"] == 0 and contacts["moving_jaw_force_n"] == 0)
+    if "tray_xy_m" in configuration:
+        margin = tray.margin_xy(model, data)
+        region_contains_cylinder = bool(np.all(margin >= 0))
+        released_on_support &= bool(contacts["floor_support_force_n"] == 0)
     if reason == "pick_place_completed" and not (region_contains_cylinder and released_on_support):
         reason = "placement_postcondition_failed"
     report = {"reason": reason, "completed": reason == "pick_place_completed", "motion_started": bool(data.time > 0), "preflight": preflight, "phase_checkpoints": checkpoints, "side_pose_solutions": solutions, "final_cylinder_center_world_m": final_center.tolist(), "evaluation_only_radial_error_to_b_m": radial_error, "region_b_contains_cylinder": region_contains_cylinder, "released_on_support": released_on_support, "final_cylinder_free_joint_velocity": data.qvel[6:].tolist(), "scope": "known-coordinate synthetic cylinder contact task; no camera or natural-language input"}
+    if "tray_xy_m" in configuration:
+        report["tray"] = dict(margin_xy_m=margin.tolist(), support_n=contacts[support])
     return report, {name: np.asarray(values) for name, values in trace.items()}
 
 
@@ -282,6 +295,9 @@ def _render_replay(model, data, configuration, trace, frame_stride):
             data.qpos[:] = trace["qpos"][index]
             mujoco.mj_forward(model, data)
             renderer.update_scene(data, camera)
+            if "tray_xy_m" in configuration:
+                frames.append(renderer.render().copy())
+                continue
             region = configuration["placement_region"]
             marker = renderer.scene.geoms[renderer.scene.ngeom]
             mujoco.mjv_initGeom(marker, type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=np.array([region["radius_m"], 0.001, 0]), pos=np.array([*region["center_world_m"][:2], 0.002]), mat=np.eye(3).ravel(), rgba=np.array([0.1, 0.9, 0.3, 0.45]))

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T10:38:58.1491545Z",
+  "updated_at": "2026-12-15T10:52:19.8757211Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_astra_session_completed",
+  "phase": "mug_tray_vision_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -28,14 +28,14 @@
     "EXP-20261215-019-mug-astra-session"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "优先离线验证目标区域视觉定位和失效。固定杯子与指令，改变标记位置或可见性。旧模型只在确有复用理由时恢复，不例行跑分。019 预算已用完。",
+  "next": "按 EXP-20261215-020-mug-tray-vision 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-020-mug-tray-vision",
   "verified": [
     {
       "time": "2026-12-15",

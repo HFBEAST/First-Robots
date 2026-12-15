@@ -7,7 +7,7 @@ import math
 import mujoco
 import numpy as np
 
-from . import grasping
+from . import grasping, tray
 
 JAW = {"gripper": "fixed_jaw_force_n", "moving_jaw_so101_v1": "moving_jaw_force_n"}
 HANDLE_OFFSET = .067
@@ -19,6 +19,8 @@ WALL_HALF_WIDTH = .002
 def scene(path, task, yaw, *, scene_spec=None):
     """A free rigid mug. All dimensions in m. The controller tracks the outer body envelope."""
     spec = scene_spec if scene_spec is not None else mujoco.MjSpec.from_file(str(path))
+    if task.get("tray_xy_m") is not None:
+        tray.add_tray(spec, task["tray_xy_m"])
     obj = spec.worldbody.add_body()
     obj.name = "task_cylinder"
     obj.pos = task["cylinder"]["initial_center_world_m"]
@@ -61,6 +63,7 @@ def contacts(model, data, part):
     jaws = {model.body(b).id: k for b, k in JAW.items()}
     forces = {k: 0. for k in JAW.values()}
     forces["floor_support_force_n"] = 0.
+    forces["tray_support_force_n"] = 0.
     blocked, parts = [], set()
     for i, ct in enumerate(data.contact):
         g, h = int(ct.geom1), int(ct.geom2)
@@ -73,6 +76,9 @@ def contacts(model, data, part):
         mujoco.mj_contactForce(model, data, i, force)
         if a == mug:
             name = model.geom(g).name
+            if model.geom(h).name == "tray_base" and name == "body_base":
+                forces["tray_support_force_n"] += float(force[0])
+                continue
             if h == floor and name == "body_base":
                 forces["floor_support_force_n"] += float(force[0])
                 continue
@@ -103,6 +109,9 @@ def configure(base, yaw, part, fixture):
         xy = (dest if phase in ("transfer", "place") else origin) + offset
         z = style["z_m"] if phase in ("grasp", "place") else .160
         task[phase + "_site_world_m"] = [*xy.tolist(), z]
+    if "tray_xy_m" in task:
+        task["place_site_world_m"][2] += tray.BED
+        task["placement_region"]["center_world_m"][2] += tray.BED
     return task
 
 

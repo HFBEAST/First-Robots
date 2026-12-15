@@ -6,13 +6,14 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from . import mug
+from . import mug, tray
 from .depth import add_fixed_cameras, unproject_pixels
 from .perception import depth_foreground
 from .visual_grasping import capture_settled_pairs
 
 CAMERAS = Path("config/sim_depth_observation.json")
 VERSION = "mug-paired-depth-v1"
+TRAY_VERSION = "mug-tray-paired-depth-v1"
 
 
 def capture_mug_depth(task, source_xy_m, yaw):
@@ -20,7 +21,7 @@ def capture_mug_depth(task, source_xy_m, yaw):
     task = copy.deepcopy(task)
     task["cylinder"]["initial_center_world_m"][:2] = source_xy_m
     observation = json.loads(CAMERAS.read_text(encoding="utf-8"))
-    observation["scene_version"] = VERSION
+    observation["scene_version"] = TRAY_VERSION if "tray_xy_m" in task else VERSION
     spec = mujoco.MjSpec.from_file(task["model"])
     add_fixed_cameras(spec, observation)
     empty = spec.compile()
@@ -31,20 +32,26 @@ def capture_mug_depth(task, source_xy_m, yaw):
                                  observation, lambda m, d: mug.contacts(m, d, "handle"))
 
 
-def estimate_mug(pairs):
+def estimate_mug(pairs, *, with_tray=False):
     """No pose, geometry ID, controller or simulator state in the inputs."""
     if len(pairs) != 2 or {cur.frame_id for _, cur, _ in pairs} != {"fixed_depth_01", "fixed_depth_02"}:
         raise ValueError("需要两个不同的固定相机视角")
     clouds, counts = [], {}
     for before, after, cal in pairs:
-        if after.scene_version != VERSION:
+        version = TRAY_VERSION if with_tray else VERSION
+        if after.scene_version != version:
             raise ValueError("杯子场景版本不一致")
         mask, components = depth_foreground(before, after, cal)
-        if len(components) != 1:
+        if not with_tray and len(components) != 1:
             raise ValueError(f"{after.frame_id} 无法分离单只杯子")
         points = unproject_pixels(after, cal, np.column_stack(np.nonzero(mask)[::-1]))
         clouds.append(points)
         counts[after.frame_id] = dict(foreground=len(points))
+    if with_tray:
+        full = clouds
+        clouds = [cloud[cloud[:, 2] > 2*tray.TOP] for cloud in full]
+        if not all(map(len, clouds)):
+            raise ValueError("无法观测杯子，请检查双相机视野")
     all_points = np.vstack(clouds)
     half_depth, half_width, half_height = mug.HANDLE_HALF_SIZE
     # The rim extends above the entire handle. Use the upper half of that gap.
@@ -76,5 +83,8 @@ def estimate_mug(pairs):
         counts[cur.frame_id].update(handle=len(grip), direction_deg=candidates[0])
     if votes[0] != votes[1]:
         raise ValueError("两台相机的杯把方向不一致")
-    return dict(source=VERSION, center_xy_m=center.tolist(), yaw=votes[0], cameras=counts,
-                rim_span_m=(high - low).tolist(), rim_points=len(rim))
+    result = dict(source=version, center_xy_m=center.tolist(), yaw=votes[0], cameras=counts,
+                  rim_span_m=(high - low).tolist(), rim_points=len(rim))
+    if with_tray:
+        result["tray"] = tray.locate(full, center, np.hypot(mug.HANDLE_OFFSET + half_depth, half_width))
+    return result

@@ -1,0 +1,72 @@
+{
+  "experiment_id": "EXP-20261215-020-mug-tray-vision",
+  "stage": "tray_vision",
+  "predecessor": "EXP-20261215-019-mug-astra-session",
+  "plan": "research/experiments/EXP-20261215-020-mug-tray-vision.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tests": [
+    [
+      "gold",
+      [
+        0.355,
+        0.12
+      ],
+      null
+    ],
+    [
+      "opposite",
+      [
+        0.355,
+        -0.12
+      ],
+      null
+    ],
+    [
+      "shift",
+      [
+        0.32,
+        -0.12
+      ],
+      null
+    ],
+    [
+      "far",
+      [
+        0.54,
+        -0.12
+      ],
+      null
+    ],
+    [
+      "missing",
+      null,
+      "未识别到托盘"
+    ],
+    [
+      "clipped",
+      [
+        0.8,
+        -0.12
+      ],
+      "托盘边界"
+    ],
+    [
+      "one_view",
+      null,
+      "两个不同"
+    ],
+    [
+      "one_tray_view",
+      null,
+      "未识别到托盘"
+    ],
+    [
+      "disagree",
+      null,
+      "位置不一致"
+    ]
+  ]
+}
