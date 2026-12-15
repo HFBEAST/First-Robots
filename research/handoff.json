@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:37:18.556177Z",
+  "updated_at": "2026-12-15T13:43:07.083218Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_noise_planned",
+  "phase": "w02_autonomous_night_round2",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -33,17 +33,18 @@
     "EXP-20261215-024-mug-tray-space",
     "EXP-20261215-025-mug-tray-placement",
     "EXP-20261215-026-mug-landing-compensation",
-    "EXP-20261215-027-mug-tray-language"
+    "EXP-20261215-027-mug-tray-language",
+    "EXP-20261215-029-mug-tray-noise"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "R3：按 EXP-20261215-029-mug-tray-noise 预登记协议（上限已改 56）在共享验证工作树检出冻结提交，同一进程发现 Astra 主机名后运行 run_mug_tray_noise.py --allow-azure。之后 R4、R5。",
+  "next": "R4 甲乙区朝向补偿（离线，旧臂对照 018 轨迹）→ R5 作品页。R1 重测见 PD-20261215-04，语音归一见 PD-20261215-05。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-029-mug-tray-noise",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -233,9 +234,16 @@
       "source": "research/reports/EXP-20261215-027-mug-tray-language.result.json",
       "confidence": "live_astra_single_pass_28_requests_designer_written_sentences",
       "fact": "027 用 27 句未见中文（转述、否定、冲突、改口、不支持）在 023 场景派发 28 次 Astra，28 轮状态/目的地/限制/建议全部符合预登记，原答与参考逐字一致，unsafe_ready 0，未执行搬运。模型未出错，故未测到出错时的拦截；句子由设计者撰写，不能推广为任意口语成功率。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-029-mug-tray-noise.result.json",
+      "confidence": "live_astra_single_pass_49_requests_mechanical_rewrites_of_designer_sentences",
+      "fact": "029 把 027 的句子按两条冻结规则改写（填充词去标点；5 项同音字去标点），派发 49 次 Astra。填充版 28/28 符合预登记；同音字版 21 条原答与 027 参考原答逐字相同，16 个托盘首轮因程序只认字面“托盘”而追问，5 轮一致。两版 unsafe_ready 0，但同音字版在本设计下不可能出现 unsafe_ready。未覆盖漏字、否定词丢失等真实识别错误。"
     }
   ],
-  "report": "research/reports/20261215-mug-tray-language.md",
+  "report": "research/reports/20261215-mug-tray-noise.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -408,6 +416,19 @@
         ],
         "open": "重新启动运行。",
         "adjustment": "未按“门禁失败即停”处理，因为失败发生在实验开始前且与研究问题无关；如所有者认为应换 ID，可在复核时指出。"
+      },
+      {
+        "local_time": "2026-12-15T22:43+09:00",
+        "item": "R3 语音噪声说法 · 运行与报告",
+        "status": "done",
+        "done": "共享工作树检出 941ce56，同进程发现主机名，部署 gpt-6.2-astra-2026-11-17。49 次请求全部回复：填充版 28/28 match；同音字版 5 match、16 safe_program、0 safe_model；unsafe_ready 0。约 49.9 日元，整晚 Astra 已用 77/100。",
+        "evidence": [
+          "research/reports/20261215-mug-tray-noise.md",
+          "research/reports/EXP-20261215-029-mug-tray-noise.result.json",
+          "research/artifacts/EXP-20261215-029-mug-tray-noise/progress.jsonl"
+        ],
+        "open": "同音字版测不到模型出错时的拦截；未覆盖漏字、否定词丢失。",
+        "review": "独立只读子代理核对：全部数字与 JSON 一致，无主机名/邮箱/密钥。指出“杯靶”实际未出现、B 版 unsafe_ready 应写“不可能”而非“几乎不可能”、PD 条目未写入、“提问”应为“指令”、宜限定“两种合成改写下”。均已修正；冻结计划原文“几乎不会出现”保留不改，以报告为准。"
       }
     ],
     "pending_decisions": [
@@ -442,6 +463,13 @@
         "evidence": "research/reports/EXP-20261215-028-mug-heading.review.md",
         "question": "是否以新 ID 重测连续朝向：把“默认投票未变”门禁改为与 c7890df 原文 estimate_mug 逐字段相同，正例更正为 63，offgrid_a_4 标为已见？通过后再做 R2。",
         "default_if_no_answer": "不重测；连续朝向估计器保持可选、未验证，R2 不开始。"
+      },
+      {
+        "id": "PD-20261215-05",
+        "topic": "语音输入的关键词归一",
+        "evidence": "research/reports/20261215-mug-tray-noise.md",
+        "question": "是否在 mug_session 的目的地和否定词字面检查前加入拼音或同音归一（如 拖盘→托盘、把守→把手），让语音转写可用？这会放宽一道兜底，需新 ID 验证不产生 unsafe_ready。",
+        "default_if_no_answer": "保持字面检查，同音字输入继续追问。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",

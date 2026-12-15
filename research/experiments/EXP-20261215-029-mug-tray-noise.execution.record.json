@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_tray_noise",
+  "result": {
+    "path": "research/reports/EXP-20261215-029-mug-tray-noise.result.json",
+    "sha256": "sha256:9baebd71bd622df56acdcbf8bca8a1cb387b9707eb55b5739c7a1e9f21e5dc43"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-029-mug-tray-noise",
+  "schema_version": "first-robots/experiment-record/v1"
+}
