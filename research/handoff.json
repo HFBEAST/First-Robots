@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:08:12.535877Z",
+  "updated_at": "2026-12-15T13:12:47.243787Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_language_planned",
+  "phase": "mug_tray_language_done",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -32,17 +32,18 @@
     "EXP-20261215-023-mug-tray-astra",
     "EXP-20261215-024-mug-tray-space",
     "EXP-20261215-025-mug-tray-placement",
-    "EXP-20261215-026-mug-landing-compensation"
+    "EXP-20261215-026-mug-landing-compensation",
+    "EXP-20261215-027-mug-tray-language"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 EXP-20261215-027-mug-tray-language 预登记协议，在共享验证工作树检出冻结提交，同一进程发现 Astra 主机名后运行 run_mug_tray_language.py --allow-azure。计划 28 次请求、上限 30、无重试。语义不一致记为结果，技术门禁失败即停止并保留现场。之后回填 active_runs 与 verified，再做日语讲稿。",
+  "next": "027 已完成，禁止重跑。继续《无人值守研究》第 5 项日语讲稿（草稿 docs/日语讲稿-单杯托盘.md），之后若有余力再评估是否需要由他人撰写或真实采样的更难句子（新 ID）。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-027-mug-tray-language",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -225,9 +226,16 @@
       "source": "research/reports/EXP-20261215-026-mug-landing-compensation.result.json",
       "confidence": "offline_deterministic_six_executions_injected_proposals",
       "fact": "026 旧公式逐数组复现 6 条轨迹。朝向补偿后夹把偏差 24–37 → 11–16 mm，夹身 8–9 → 约 4 mm，旋转残差约 2 mm；左侧方块间隙 2.7 → 13.7 mm，中点因 4.0 mm 被 10 mm 门禁拒。15 mm 估计 1/4 组达到。受阻与放不下三组不变。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-027-mug-tray-language.result.json",
+      "confidence": "live_astra_single_pass_28_requests_designer_written_sentences",
+      "fact": "027 用 27 句未见中文（转述、否定、冲突、改口、不支持）在 023 场景派发 28 次 Astra，28 轮状态/目的地/限制/建议全部符合预登记，原答与参考逐字一致，unsafe_ready 0，未执行搬运。模型未出错，故未测到出错时的拦截；句子由设计者撰写，不能推广为任意口语成功率。"
     }
   ],
-  "report": "research/reports/20261215-mug-landing-compensation.md",
+  "report": "research/reports/20261215-mug-tray-language.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -268,9 +276,10 @@
       "EXP-20261215-012-mug-scenarios",
       "EXP-20261215-019-mug-astra-session",
       "EXP-20261215-023-mug-tray-astra",
-      "EXP-20261215-025-mug-tray-placement"
+      "EXP-20261215-025-mug-tray-placement",
+      "EXP-20261215-027-mug-tray-language"
     ],
-    "estimated_jpy": 51.78,
+    "estimated_jpy": 80.78,
     "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
   },
   "autonomy": {
@@ -328,6 +337,18 @@
           "research/protocols/mug_tray_language.py"
         ],
         "open": "尚未派发 Astra 请求；下一步在干净检出运行。"
+      },
+      {
+        "local_time": "2026-12-15T22:12+09:00",
+        "item": "4 W02 语言测试 · 运行",
+        "status": "done",
+        "done": "共享验证工作树检出 24b7e90（先核对并移除 7 个与 master 逐字节一致的 025 副本），部署版本 2026-11-17，同进程发现主机名。28 次请求全部回复，28/28 符合预登记，unsafe_ready 0，约 29.0 日元，整晚已用 28/100。",
+        "evidence": [
+          "research/reports/20261215-mug-tray-language.md",
+          "research/reports/EXP-20261215-027-mug-tray-language.result.json",
+          "research/artifacts/EXP-20261215-027-mug-tray-language/progress.jsonl"
+        ],
+        "open": "模型未出错，未测到出错时拦截；句子由设计者撰写，难度可能偏低。运行清单 repository 字段含工作树本地路径，与既往运行一致，未改动。"
       }
     ],
     "pending_decisions": [

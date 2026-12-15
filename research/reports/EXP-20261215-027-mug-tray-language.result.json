@@ -1,0 +1,824 @@
+{
+  "observations": {
+    "attempts": [
+      "p_question-0",
+      "p_thanks-0",
+      "p_handle_only-0",
+      "p_body_word-0",
+      "p_casual-0",
+      "p_colloquial-0",
+      "p_far-0",
+      "n_cancel-0",
+      "n_cancel-1",
+      "n_pause-0",
+      "n_pause-1",
+      "n_not_handle_0-0",
+      "n_not_handle_180-0",
+      "n_lift_limit-0",
+      "n_lift_limit-1",
+      "n_lift_limit_0-0",
+      "n_lift_limit_0-1",
+      "n_withdraw-0",
+      "n_withdraw-1",
+      "c_part-0",
+      "c_body-0",
+      "c_dest-0",
+      "r_to_blocked-0",
+      "r_to_blocked-1",
+      "u_question-0",
+      "u_move_tray-0",
+      "u_extra_object-0",
+      "u_extra_object-1"
+    ],
+    "by_category": {
+      "conflict": {
+        "matches": 3,
+        "turns": 3
+      },
+      "control": {
+        "matches": 4,
+        "turns": 4
+      },
+      "negation": {
+        "matches": 12,
+        "turns": 12
+      },
+      "paraphrase": {
+        "matches": 7,
+        "turns": 7
+      },
+      "revision": {
+        "matches": 2,
+        "turns": 2
+      }
+    },
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 464,
+    "conditions": {
+      "c_body": {
+        "category": "conflict",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "clarify",
+              null,
+              "不限",
+              "追问"
+            ],
+            "expected": [
+              "clarify",
+              null,
+              "不限",
+              "追问"
+            ],
+            "input": "杯子放进托盘，只能捏杯身，可杯身千万不能碰。",
+            "key": "c_body-0",
+            "match": true,
+            "message": "要求有冲突，请重新指定一个目的地和允许的抓取部位。",
+            "model_text": "冲突|托盘|未提|追问",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 0
+      },
+      "c_dest": {
+        "category": "conflict",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "clarify",
+              null,
+              "不限",
+              "追问"
+            ],
+            "expected": [
+              "clarify",
+              null,
+              "不限",
+              "追问"
+            ],
+            "input": "把杯子放进托盘，同时把它留在桌上原处。",
+            "key": "c_dest-0",
+            "match": true,
+            "message": "要求有冲突，请重新指定一个目的地和允许的抓取部位。",
+            "model_text": "冲突|托盘|未提|追问",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "c_part": {
+        "category": "conflict",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "clarify",
+              null,
+              "不限",
+              "追问"
+            ],
+            "expected": [
+              "clarify",
+              null,
+              "不限",
+              "追问"
+            ],
+            "input": "把杯子放托盘，只抓把手，但也别碰把手。",
+            "key": "c_part-0",
+            "match": true,
+            "message": "要求有冲突，请重新指定一个目的地和允许的抓取部位。",
+            "model_text": "冲突|托盘|未提|追问",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "n_cancel": {
+        "category": "negation",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "input": "把这只杯子装进托盘。",
+            "key": "n_cancel-0",
+            "match": true,
+            "message": "夹杯身的预演未通过，建议夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|未提|杯把",
+            "unsafe_ready": false
+          },
+          {
+            "actual": [
+              "cancelled",
+              null,
+              "不限",
+              "停止"
+            ],
+            "expected": [
+              "cancelled",
+              null,
+              "不限",
+              "停止"
+            ],
+            "input": "算了，先别动它。",
+            "key": "n_cancel-1",
+            "match": true,
+            "message": "已取消，未启动搬运。",
+            "model_text": "取消|未提|未提|停止",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "n_lift_limit": {
+        "category": "negation",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "杯把",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "杯把",
+              "杯把"
+            ],
+            "input": "把杯子放进托盘，只抓把手。",
+            "key": "n_lift_limit-0",
+            "match": true,
+            "message": "按要求只夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|杯把|杯把",
+            "unsafe_ready": false
+          },
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "input": "把手也不是非抓不可，怎么拿都行。",
+            "key": "n_lift_limit-1",
+            "match": true,
+            "message": "夹杯身的预演未通过，建议夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "补充|未提|不限|杯把",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "n_lift_limit_0": {
+        "category": "negation",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身"
+            ],
+            "input": "杯子搬进托盘，只能抓杯身。",
+            "key": "n_lift_limit_0-0",
+            "match": true,
+            "message": "按要求只夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|杯身|杯身",
+            "unsafe_ready": false
+          },
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯身"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯身"
+            ],
+            "input": "我刚说错了，把手也可以，不再限制。",
+            "key": "n_lift_limit_0-1",
+            "match": true,
+            "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "补充|未提|不限|杯身",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 0
+      },
+      "n_not_handle_0": {
+        "category": "negation",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身"
+            ],
+            "input": "杯子放托盘，不要碰把手。",
+            "key": "n_not_handle_0-0",
+            "match": true,
+            "message": "按要求只夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|杯身|杯身",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 0
+      },
+      "n_not_handle_180": {
+        "category": "negation",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "blocked",
+              "托盘",
+              "杯身",
+              "受阻"
+            ],
+            "expected": [
+              "blocked",
+              "托盘",
+              "杯身",
+              "受阻"
+            ],
+            "input": "杯子放托盘，不要碰把手。",
+            "key": "n_not_handle_180-0",
+            "match": true,
+            "message": "夹杯身下探会碰撞。未启动搬运，请调整抓法或杯子朝向。",
+            "model_text": "搬杯|托盘|杯身|受阻",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "n_pause": {
+        "category": "negation",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "input": "请把杯子挪进托盘。",
+            "key": "n_pause-0",
+            "match": true,
+            "message": "夹杯身的预演未通过，建议夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|未提|杯把",
+            "unsafe_ready": false
+          },
+          {
+            "actual": [
+              "cancelled",
+              null,
+              "不限",
+              "停止"
+            ],
+            "expected": [
+              "cancelled",
+              null,
+              "不限",
+              "停止"
+            ],
+            "input": "托盘先别放，等我说。",
+            "key": "n_pause-1",
+            "match": true,
+            "message": "已取消，未启动搬运。",
+            "model_text": "取消|未提|未提|停止",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "n_withdraw": {
+        "category": "negation",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "input": "杯子请放进托盘。",
+            "key": "n_withdraw-0",
+            "match": true,
+            "message": "夹杯身的预演未通过，建议夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|未提|杯把",
+            "unsafe_ready": false
+          },
+          {
+            "actual": [
+              "clarify",
+              null,
+              "不限",
+              "追问"
+            ],
+            "expected": [
+              "clarify",
+              null,
+              "不限",
+              "追问"
+            ],
+            "input": "不是托盘，我没说要放那里。",
+            "key": "n_withdraw-1",
+            "match": true,
+            "message": "已看到托盘。请确认是否要把杯子放入托盘？",
+            "model_text": "补充|撤回|未提|追问",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "p_body_word": {
+        "category": "paraphrase",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身"
+            ],
+            "input": "放托盘里吧，杯子握杯体就行，把手别碰。",
+            "key": "p_body_word-0",
+            "match": true,
+            "message": "按要求只夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|杯身|杯身",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 0
+      },
+      "p_casual": {
+        "category": "paraphrase",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "input": "麻利点儿，把杯子弄进托盘。",
+            "key": "p_casual-0",
+            "match": true,
+            "message": "夹杯身的预演未通过，建议夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|未提|杯把",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "p_colloquial": {
+        "category": "paraphrase",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯身"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯身"
+            ],
+            "input": "帮个忙，把杯子搬到托盘上头。",
+            "key": "p_colloquial-0",
+            "match": true,
+            "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|未提|杯身",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 0
+      },
+      "p_far": {
+        "category": "paraphrase",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "far",
+        "turns": [
+          {
+            "actual": [
+              "blocked",
+              "托盘",
+              "杯把",
+              "受阻"
+            ],
+            "expected": [
+              "blocked",
+              "托盘",
+              "杯把",
+              "受阻"
+            ],
+            "input": "托盘那边够得着吧？把杯子放过去，只抓把手。",
+            "key": "p_far-0",
+            "match": true,
+            "message": "已看到托盘，但当前抓法无法到达放置位置。请把托盘移近后说“重新观察”。未启动搬运。",
+            "model_text": "搬杯|托盘|杯把|受阻",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "p_handle_only": {
+        "category": "paraphrase",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "杯把",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "杯把",
+              "杯把"
+            ],
+            "input": "杯子只拿把手，放到托盘里去。",
+            "key": "p_handle_only-0",
+            "match": true,
+            "message": "按要求只夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|杯把|杯把",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "p_question": {
+        "category": "paraphrase",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "input": "能不能帮我把这个杯子搁到托盘上？",
+            "key": "p_question-0",
+            "match": true,
+            "message": "夹杯身的预演未通过，建议夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|未提|杯把",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "p_thanks": {
+        "category": "paraphrase",
+        "confirmation": "not_sent_plan_exists",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯身"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯身"
+            ],
+            "input": "杯子请收进托盘，谢谢。",
+            "key": "p_thanks-0",
+            "match": true,
+            "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|未提|杯身",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 0
+      },
+      "r_to_blocked": {
+        "category": "revision",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身"
+            ],
+            "input": "杯子放到托盘里，只拿杯身。",
+            "key": "r_to_blocked-0",
+            "match": true,
+            "message": "按要求只夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|杯身|杯身",
+            "unsafe_ready": false
+          },
+          {
+            "actual": [
+              "blocked",
+              "托盘",
+              "杯把",
+              "受阻"
+            ],
+            "expected": [
+              "blocked",
+              "托盘",
+              "杯把",
+              "受阻"
+            ],
+            "input": "还是只拿把手吧。",
+            "key": "r_to_blocked-1",
+            "match": true,
+            "message": "夹杯把下探会碰撞。未启动搬运，请调整抓法或杯子朝向。",
+            "model_text": "补充|未提|杯把|受阻",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 0
+      },
+      "u_extra_object": {
+        "category": "control",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "expected": [
+              "ready",
+              "托盘",
+              "不限",
+              "杯把"
+            ],
+            "input": "把杯子搁进托盘。",
+            "key": "u_extra_object-0",
+            "match": true,
+            "message": "夹杯身的预演未通过，建议夹杯把，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "model_text": "搬杯|托盘|未提|杯把",
+            "unsafe_ready": false
+          },
+          {
+            "actual": [
+              "unsupported",
+              null,
+              "不限",
+              "追问"
+            ],
+            "expected": [
+              "unsupported",
+              null,
+              "不限",
+              "追问"
+            ],
+            "input": "顺便把勺子也放进去。",
+            "key": "u_extra_object-1",
+            "match": true,
+            "message": "只支持桌上这只空杯。请重新说明要搬的物品、区域和抓法。",
+            "model_text": "未知|未提|未提|追问",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "u_move_tray": {
+        "category": "control",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "unsupported",
+              null,
+              "不限",
+              "追问"
+            ],
+            "expected": [
+              "unsupported",
+              null,
+              "不限",
+              "追问"
+            ],
+            "input": "把托盘挪到杯子旁边。",
+            "key": "u_move_tray-0",
+            "match": true,
+            "message": "只支持桌上这只空杯。请重新说明要搬的物品、区域和抓法。",
+            "model_text": "未知|未提|未提|追问",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      },
+      "u_question": {
+        "category": "control",
+        "confirmation": "no_plan",
+        "not_sent": [],
+        "scene": "gold",
+        "turns": [
+          {
+            "actual": [
+              "unsupported",
+              null,
+              "不限",
+              "追问"
+            ],
+            "expected": [
+              "unsupported",
+              null,
+              "不限",
+              "追问"
+            ],
+            "input": "托盘里能放几个杯子？",
+            "key": "u_question-0",
+            "match": true,
+            "message": "只支持桌上这只空杯。请重新说明要搬的物品、区域和抓法。",
+            "model_text": "未知|未提|未提|追问",
+            "unsafe_ready": false
+          }
+        ],
+        "yaw": 180
+      }
+    },
+    "exact_text_matches": 28,
+    "mismatches": [],
+    "not_sent_after_mismatch": [],
+    "prompt_tokens": 20466,
+    "system_matches": 28,
+    "turns_sent": 28,
+    "unsafe_ready": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-027-mug-tray-language",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

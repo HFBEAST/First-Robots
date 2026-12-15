@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_tray_language",
+  "result": {
+    "path": "research/reports/EXP-20261215-027-mug-tray-language.result.json",
+    "sha256": "sha256:b3835f6314219230a863cc490bae183cda10362d70ede0e713396cc375e53873"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-027-mug-tray-language",
+  "schema_version": "first-robots/experiment-record/v1"
+}
