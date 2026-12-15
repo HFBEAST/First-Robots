@@ -45,7 +45,7 @@
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-031-mug-heading-recheck",
   "verified": [
     {
       "time": "2026-12-15",
@@ -475,6 +475,18 @@
         "open": "讲稿未同步新增的 029/030 内容；演示视频未新增。",
         "adjustment": "R2 因 R1 门禁失败按规则未做；队列做完后不再自行增加实验，避免偏离所有者确认的范围。",
         "review": "独立只读子代理核对：9 个链接存在，数字与报告一致，无把仿真说成真机或未采纳说成默认。指出 013–014 边界缺改口拒绝与持稳未验证、027 措辞、030 乙区夹杯身变差未提、默认三方向量化、status 中开发数据与测试数未注明。均已修正。"
+      },
+      {
+        "local_time": "2026-12-15T23:02+09:00",
+        "item": "R1b 连续朝向重测 · 冻结",
+        "status": "frozen",
+        "done": "Claude 定时任务 23:01 接手（锁不存在；工作区仅 .idea/ 与 templates/test pro.py；无 run_mug 进程，仅一个系统 Python 3.14 进程与本项目无关）。冻结 031：沿用 028 全部条件与 3° 研究判据，唯一改动是默认门禁——当前 estimate_mug 与 c7890df 原文（git show 取出并核对 SHA-256）对同一深度帧 JSON 输出逐字段相同；正例 63；offgrid_a 的 4° 换为未运行过的 7°。冻结前仅在已见 grid_45、grid_180 核对参考源码可加载且输出相同。",
+        "evidence": [
+          "research/experiments/EXP-20261215-031-mug-heading-recheck.md",
+          "research/configs/EXP-20261215-031-mug-heading-recheck.json",
+          "research/protocols/mug_heading_recheck.py"
+        ],
+        "open": "尚未正式运行。"
       }
     ],
     "pending_decisions": [

@@ -1,0 +1,154 @@
+{
+  "experiment_id": "EXP-20261215-031-mug-heading-recheck",
+  "stage": "heading_recheck",
+  "predecessor": "EXP-20261215-030-mug-zone-compensation",
+  "plan": "research/experiments/EXP-20261215-031-mug-heading-recheck.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "error_limit_deg": 3.0,
+  "tray_handle_clearance_m": 0.005,
+  "gold": "grid_180",
+  "reference": {
+    "commit": "c7890df934d7574d4a71327f4570ceb2db5309c0",
+    "path": "src/first_robots/mug_vision.py",
+    "sha256": "sha256:acff1ec56c38592e3b59082f1764258ece7795ab68936b230cce795d64d42b80"
+  },
+  "replaces": {
+    "failed_run": "EXP-20261215-028-mug-heading",
+    "seen_in_failed_run": [
+      "grid (24)",
+      "offgrid_a_4"
+    ],
+    "offgrid_a_substitute": {
+      "from": 4,
+      "to": 7
+    }
+  },
+  "saved_frames": [
+    "grid_45",
+    "grid_180",
+    "offgrid_a_37",
+    "tray_225"
+  ],
+  "groups": [
+    {
+      "name": "grid",
+      "source_xy_m": [
+        0.355,
+        0.0
+      ],
+      "yaws": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180,
+        195,
+        210,
+        225,
+        240,
+        255,
+        270,
+        285,
+        300,
+        315,
+        330,
+        345
+      ]
+    },
+    {
+      "name": "offgrid_a",
+      "source_xy_m": [
+        0.33,
+        0.03
+      ],
+      "yaws": [
+        7,
+        37,
+        52,
+        71,
+        98,
+        113,
+        142,
+        161,
+        203,
+        236,
+        284,
+        327
+      ]
+    },
+    {
+      "name": "offgrid_b",
+      "source_xy_m": [
+        0.375,
+        -0.03
+      ],
+      "yaws": [
+        4,
+        37,
+        52,
+        71,
+        98,
+        113,
+        142,
+        161,
+        203,
+        236,
+        284,
+        327
+      ]
+    },
+    {
+      "name": "tray",
+      "source_xy_m": [
+        0.355,
+        0.0
+      ],
+      "tray_xy_m": [
+        0.355,
+        0.12
+      ],
+      "yaws": [
+        0,
+        15,
+        165,
+        180,
+        195,
+        210,
+        225,
+        240,
+        255,
+        270,
+        285,
+        300,
+        315,
+        330,
+        345
+      ]
+    }
+  ],
+  "negatives": [
+    [
+      "cylinder",
+      "cylinder"
+    ],
+    [
+      "one_view",
+      "one_view"
+    ],
+    [
+      "empty",
+      "empty"
+    ]
+  ]
+}
