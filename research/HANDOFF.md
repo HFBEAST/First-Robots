@@ -116,7 +116,7 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
 $stage = (Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage
-if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session','tray_vision','tray','tray_dialogue','tray_astra','tray_space','tray_placement','landing_compensation','tray_language','heading','heading_recheck','tray_noise','zone_compensation') {
+if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session','tray_vision','tray','tray_dialogue','tray_astra','tray_space','tray_placement','landing_compensation','tray_language','heading','heading_recheck','heading_grasp_map','tray_noise','zone_compensation') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
   $weightRoot = if ($stage -in 'session','unseen') { '.venv/models' } else { 'research/sources' }
   $weights = (Resolve-Path "$weightRoot/Qwen3-4B-Instruct-2507" -ErrorAction Stop).Path
@@ -155,6 +155,8 @@ if ($stage -eq 'contact') {
   & $sim -X utf8 -B research/experiments/run_mug_landing_compensation.py --config $cfg
 } elseif ($stage -eq 'heading') {
   & $sim -X utf8 -B research/experiments/run_mug_heading.py --config $cfg
+} elseif ($stage -eq 'heading_grasp_map') {
+  & $sim -X utf8 -B research/experiments/run_mug_heading_grasp_map.py --config $cfg
 } elseif ($stage -eq 'heading_recheck') {
   & $sim -X utf8 -B research/experiments/run_mug_heading_recheck.py --config $cfg
 } elseif ($stage -eq 'zone_compensation') {

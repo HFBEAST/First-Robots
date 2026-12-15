@@ -1,0 +1,61 @@
+{
+  "experiment_id": "EXP-20261215-032-mug-heading-grasp-map",
+  "stage": "heading_grasp_map",
+  "predecessor": "EXP-20261215-031-mug-heading-recheck",
+  "plan": "research/experiments/EXP-20261215-032-mug-heading-grasp-map.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "source_xy_m": [
+    0.355,
+    0.0
+  ],
+  "trays": {
+    "gold": [
+      0.355,
+      0.12
+    ],
+    "opposite": [
+      0.355,
+      -0.12
+    ]
+  },
+  "tray_order": [
+    "gold",
+    "opposite"
+  ],
+  "tray_handle_clearance_m": 0.005,
+  "perception_limit_deg": 3.0,
+  "default_path_yaws": [
+    0,
+    90,
+    180
+  ],
+  "yaws": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210,
+    225,
+    240,
+    255,
+    270,
+    285,
+    300,
+    315,
+    330,
+    345
+  ]
+}

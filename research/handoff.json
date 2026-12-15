@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T23:07+09:00",
+  "updated_at": "2026-12-15T23:09+09:00",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night_round3",
   "source": "docs/roadmap.md",
@@ -46,7 +46,7 @@
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-032-mug-heading-grasp-map",
   "verified": [
     {
       "time": "2026-12-15",
@@ -508,6 +508,18 @@
         ],
         "open": "连续估计器仍为可选、未采纳；无噪声单杯型仿真。",
         "review": "独立只读子代理核对：全部数字、提交、哈希与 JSON 一致，预登记无放宽。必须修改：默认接受条件误写“grid/tray 的 0/90/180”（tray 无 90°）。建议：位置相关结论限定为一对对照、注明 ±12° 推算被否定、注明参考模块依赖文件未变及 JSON 比较的类型局限、补 57/63 符号相反比例。均已修正。另指出运行清单含本机路径（与既往运行一致，未改动）。"
+      },
+      {
+        "local_time": "2026-12-15T23:09+09:00",
+        "item": "R2 朝向—抓法图 · 冻结",
+        "status": "frozen",
+        "done": "冻结 032：杯心 (0.355,0)，24 个朝向，托盘按 5 mm 间距冻结规则取 ±0.12 m；连续估计器给目标，夹杯把/夹杯身各预演，通过者以真实姿态执行。门禁含 0/90/180 默认路径对照。研究侧协议 mug_heading_grasp_map，不改产品会话。开发只看过 180°。",
+        "evidence": [
+          "research/experiments/EXP-20261215-032-mug-heading-grasp-map.md",
+          "research/configs/EXP-20261215-032-mug-heading-grasp-map.json",
+          "research/protocols/mug_heading_grasp_map.py"
+        ],
+        "open": "尚未正式运行。"
       }
     ],
     "pending_decisions": [
