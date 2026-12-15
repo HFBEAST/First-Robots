@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_dialogue",
+  "result": {
+    "path": "research/reports/EXP-20261215-009-mug-dialogue.result.json",
+    "sha256": "sha256:5228dd6f6ae716dcbdeb4477e52917c5efa322a366eb58745c94f2a258617404"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-009-mug-dialogue",
+  "schema_version": "first-robots/experiment-record/v1"
+}
