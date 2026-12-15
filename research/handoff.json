@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T12:57:39.154731Z",
+  "updated_at": "2026-12-15T12:59:21.958236Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_autonomous_night",
   "source": "docs/roadmap.md",
@@ -292,6 +292,17 @@
           "research/reports/20261215-clean-repro.md"
         ],
         "open": "experiment-management 无安装来源导致 validate-index 不能被他人复现；WSL 需所有者装 python3-venv；不是另一台机器或另一人复现。"
+      },
+      {
+        "local_time": "2026-12-15T22:20+09:00",
+        "item": "2 只读盘点深度相机",
+        "status": "done",
+        "done": "Get-PnpDevice 只读盘点 VID 2BC5：当前 0 台在线；历史登记 1 组深度+彩色（2026-09-03）及 1 个额外彩色实例，实例号基于端口，无法证明第二台。路线图设备分支补一行依据。",
+        "evidence": [
+          "research/reports/20261215-orbbec-inventory.md",
+          "docs/roadmap.md"
+        ],
+        "open": "需所有者接上设备后再做只读复盘，才能确认台数。"
       }
     ],
     "pending_decisions": [
@@ -308,6 +319,13 @@
         "evidence": "research/reports/20261215-clean-repro.md",
         "question": "是否由所有者在 ROS2-Embody 安装 python3-venv（需 sudo），以完成 Linux 干净复现？",
         "default_if_no_answer": "继续只用 Windows 新检出复现，并标明限制。"
+      },
+      {
+        "id": "PD-20261215-03",
+        "topic": "W05 设备分支",
+        "evidence": "research/reports/20261215-orbbec-inventory.md",
+        "question": "是否在 W05 前接上 Astra Pro 并复盘台数？若只有 1 台，W05 只做单路采集和单位检查，还是直接走离线/仿真分支？",
+        "default_if_no_answer": "按路线图规则走离线或仿真分支，不用复制帧补齐。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
