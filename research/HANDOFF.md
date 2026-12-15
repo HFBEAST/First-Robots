@@ -37,3 +37,23 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 推理可复用同级目录 `../Qwen3-TTS/.venv/Scripts/python.exe` 的 PyTorch 2.11.0+cu128、Transformers 4.57.3 与 CUDA。只借用解释器。
 模型为 [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)，固定修订 cdbee75f17c01a7cc42f958dc650907174af0554，
 放在 `research/sources/Qwen3-4B-Instruct-2507`，未纳入 Git。没有 GPU 或权重时可先只读审核已有记录，禁止用人工或规则回答冒充模型输出。
+
+## 执行入口
+
+只有检查点列出待执行 ID 且现场没有同名运行或残留、前提通过时才使用。先在原项目设置绝对路径，再切换到已确认干净的验证检出。复核历史时只运行上面的校验命令。所有传入的文件必须与冻结提交一致。
+
+```powershell
+$llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe).Path
+$weights = (Resolve-Path research/sources/Qwen3-4B-Instruct-2507).Path
+$id = $state.pending_id
+if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
+$cfg = "research/configs/$id.json"
+if ((Get-Content $cfg -Raw -Encoding utf8 | ConvertFrom-Json).stage -eq 'contact') {
+  & $sim research/experiments/run_mug.py --config $cfg
+} else {
+  & $sim research/experiments/run_mug_decision.py --config $cfg --llm-python $llm --weights $weights
+}
+```
+
+权重文件清单与 SHA-256 见 [002 配置](configs/EXP-20261215-002-mug-language.json)。模型进程只接收消息和加载参数。
+实际 CUDA 推理要使用同一 GPU 环境。原始响应在 result.json，物理轨迹在 artifacts，命令和依赖在 runs。

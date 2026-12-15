@@ -1,20 +1,30 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:05:18.340Z",
+  "updated_at": "2026-12-15T00:08:29.003Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "contact_planned",
+  "phase": "language_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
-  "active_runs": [],
+  "active_runs": [
+    "EXP-20261215-001-mug-contact"
+  ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "检查 001 是否已有输出。若未运行，干净检出运行 run_mug.py --config research/configs/EXP-20261215-001-mug-contact.json。通过后再评价中文模型。",
+  "next": "核对是否已存在 002 结果。未执行时在干净检出运行 run_mug_decision.py，使用已校验权重与 GPU 解释器。先确认 G 双次，再读模型误判，未过禁止依赖执行。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "plan": "research/experiments/EXP-20261215-001-mug-contact.md",
-  "pending_id": "EXP-20261215-001-mug-contact"
+  "pending_id": "EXP-20261215-002-mug-language",
+  "verified": [
+    {
+      "version": 1,
+      "time": "2026-12-15",
+      "source": "research/reports/EXP-20261215-001-mug-contact.result.json",
+      "confidence": "single_simulated_fixture",
+      "fact": "0° 杯体、180° 杯把完成，90° 均阻塞。"
+    }
+  ]
 }
