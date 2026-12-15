@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_tray_placement",
+  "result": {
+    "path": "research/reports/EXP-20261215-025-mug-tray-placement.result.json",
+    "sha256": "sha256:71bfb085aa13c7d79619fb8baf382fe600dcaf79e50e69244ceaf0bba378fd51"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-025-mug-tray-placement",
+  "schema_version": "first-robots/experiment-record/v1"
+}
