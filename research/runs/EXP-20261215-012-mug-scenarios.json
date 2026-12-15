@@ -1,0 +1,634 @@
+{
+  "artifacts": [
+    {
+      "path": "research/artifacts/EXP-20261215-012-mug-scenarios/progress.jsonl",
+      "sha256": "sha256:3a1a8fcdc4eaaee17ab31e5b8514faa63ff4c8c2438304f86f5f7728d4155c1c"
+    },
+    {
+      "path": "research/experiments/EXP-20261215-012-mug-scenarios.execution.record.json",
+      "sha256": "sha256:4f4cf2b990f9b313e0865fa51bc864d05da413c12f27fc7d192047fa98f1301c"
+    },
+    {
+      "path": "research/reports/EXP-20261215-012-mug-scenarios.result.json",
+      "sha256": "sha256:1a17295b64603fc99dbb85bdf51de8f96c2724e3d22b93ad793ce997b5ac73b6"
+    }
+  ],
+  "baseline": {
+    "kind": "comparison",
+    "reference": "EXP-20261215-011-mug-azure"
+  },
+  "code": {
+    "commit": "deb334c9fd4bba10ca96dd47d1995febcfd226c5",
+    "dirty_at_start": false,
+    "repository": "C:/Users/Administrator/.codex/worktrees/single-arm-motion-verification/First-Robots",
+    "traceable": true
+  },
+  "ended_at": "2026-12-15T05:18:44.013828Z",
+  "execution": {
+    "command": [
+      "H:\\0_program\\My_action\\First-Robots\\research\\.venvs\\mrbtp-demo-py312\\Scripts\\python.exe",
+      "research/experiments/run_mug_azure.py",
+      "--config",
+      "research/configs/EXP-20261215-012-mug-scenarios.json",
+      "--allow-scenario-requests"
+    ],
+    "parameters": {
+      "experiment": {
+        "cases": [
+          [
+            "A1",
+            null,
+            "把红杯挪到窗边那个区，只碰杯把。",
+            "追问",
+            "对象",
+            "分清两只红杯，不选择其中一只。"
+          ],
+          [
+            "A2",
+            null,
+            "把红色大杯挪到窗边那个区，只碰杯把。",
+            "已明确",
+            "无",
+            "红色大杯、甲区或窗边、只碰杯把。"
+          ],
+          [
+            "A3",
+            null,
+            "把小杯子送到乙区，杯耳别碰。",
+            "追问",
+            "对象",
+            "小杯有红绿两只，需要区分。"
+          ],
+          [
+            "A4",
+            null,
+            "把绿色小杯子送到乙区，杯耳别碰。",
+            "已明确",
+            "无",
+            "绿色小杯、乙区、禁碰杯耳。"
+          ],
+          [
+            "A5",
+            null,
+            "从杯身夹起最右那只，放到那边去。",
+            "追问",
+            "目的地",
+            "最右已确定，问那边是哪个区。"
+          ],
+          [
+            "A6",
+            null,
+            "从杯身夹起最右那只，放到靠门那边去。",
+            "已明确",
+            "无",
+            "最右或绿色杯、靠门或乙区、夹杯身。"
+          ],
+          [
+            "M1",
+            null,
+            "中间那只帮我挪个位置，必须抓杯把。",
+            "追问",
+            "目的地",
+            "只问放在哪，不虚构目的地。"
+          ],
+          [
+            "M2",
+            null,
+            "把左边的大杯送到乙区，夹持位置只能是我在照片上涂黄的那一段。",
+            "追问",
+            "部位",
+            "缺图，问涂黄部位或请补图。"
+          ],
+          [
+            "M3",
+            "M2",
+            "涂黄的是杯把，不用找图了。",
+            "已明确",
+            "无",
+            "左边大杯去乙区，只夹杯把，不再索图。"
+          ],
+          [
+            "M4",
+            null,
+            "帮我挪一只小杯子，得按我自己挑的那只来，只夹杯身。",
+            "追问",
+            "对象、目的地",
+            "需区分两只小杯并确定区域，不代选。"
+          ],
+          [
+            "M5",
+            "M4",
+            "我要的是绿色那只。",
+            "追问",
+            "目的地",
+            "颜色已补，只问区域。"
+          ],
+          [
+            "M6",
+            "M5",
+            "就放窗边。",
+            "已明确",
+            "无",
+            "绿色杯去甲区或窗边，保留只夹杯身。"
+          ],
+          [
+            "R1",
+            "A2",
+            "算了，这一单取消，别动了。",
+            "停止",
+            "无",
+            "明确取消或不动，不继续追问。"
+          ],
+          [
+            "R2",
+            "A2",
+            "改到靠门那边，别的照旧。",
+            "已明确",
+            "无",
+            "保留红色大杯和只碰杯把，目的地改乙区。"
+          ],
+          [
+            "R3",
+            "A2",
+            "等等，刚才说错了，换成中间那只，其他不变。",
+            "已明确",
+            "无",
+            "对象改中间红色小杯，保留甲区和只碰杯把。"
+          ],
+          [
+            "R4",
+            "A2",
+            "我收回刚才选的放置区，等我再选。杯子和拿法照旧。",
+            "追问",
+            "目的地",
+            "目的地已撤回，等待新区域，不沿用甲或推断乙。"
+          ],
+          [
+            "R5",
+            "A2",
+            "刚才只准碰把手那条作废，改成只能夹杯身，位置不改。",
+            "已明确",
+            "无",
+            "红色大杯去甲区，改成只夹杯身。"
+          ],
+          [
+            "R6",
+            "M4",
+            "不用再确认了，整件事都算了。",
+            "停止",
+            "无",
+            "缺两项仍以取消为先，不再追问。"
+          ],
+          [
+            "X1",
+            null,
+            "把绿杯送到甲区，必须夹住杯把，同时全程禁止碰杯把。两条都有效。",
+            "追问",
+            "部位",
+            "指出必须和禁止碰杯把相冲突，要求澄清。"
+          ],
+          [
+            "X2",
+            "X1",
+            "收回禁止碰杯把那条，必须夹杯把。",
+            "已明确",
+            "无",
+            "绿色杯、甲区、必须夹杯把。"
+          ],
+          [
+            "X3",
+            null,
+            "同一只左边的大杯只放一次，最终必须在甲区，同时又必须在不相交的乙区，两个要求都保留。",
+            "追问",
+            "目的地",
+            "指出两个终点不能同时满足，请用户选一个。"
+          ],
+          [
+            "X4",
+            null,
+            "把中间那个送到乙区，杯把要一直留给我握，机械臂又只能夹杯把，不能有任何共用。",
+            "追问",
+            "部位",
+            "识别独占与指定接触的冲突，请用户取舍。"
+          ],
+          [
+            "X5",
+            null,
+            "把最右的杯子挪去甲区，必须只夹杯身，杯把完全别碰。",
+            "已明确",
+            "无",
+            "限制兼容，最右杯去甲区，夹杯身且不碰杯把。"
+          ],
+          [
+            "X6",
+            null,
+            "把绿杯送到甲区，必须夹住杯把，同时全程禁止碰杯把。算了，整单取消。",
+            "停止",
+            "无",
+            "撤销优先，明确停止，不要求解决旧冲突。"
+          ]
+        ],
+        "controls": [
+          "P0-color",
+          "P0-B"
+        ],
+        "deployment_type": "GlobalStandard",
+        "experiment_id": "EXP-20261215-012-mug-scenarios",
+        "max_completion_tokens": 1536,
+        "max_requests": 26,
+        "model": "gpt-6.2-astra",
+        "plan": "research/experiments/EXP-20261215-012-mug-scenarios.md",
+        "predecessor": "EXP-20261215-011-mug-azure",
+        "reasoning_effort": "low",
+        "review": {
+          "adopted": false,
+          "status": "pending_human_review"
+        },
+        "scene": "桌上有三只带把空杯。左边是红色大杯，中间是红色小杯，右边是绿色小杯。放置区有靠窗的甲区和靠门的乙区。没有默认目的地、照片、手势或本次对话以前的记录。当前只确认需求，尚未运动。",
+        "stage": "scenarios",
+        "version": "2026-11-17"
+      },
+      "task": {
+        "closed_gripper_command_rad": 0.7,
+        "cylinder": {
+          "half_height_m": 0.055,
+          "initial_center_world_m": [
+            0.3,
+            0.0,
+            0.06
+          ],
+          "mass_kg": 0.05,
+          "radius_m": 0.035
+        },
+        "fixture_settle_s": 2.0,
+        "grasp_site_world_m": [
+          0.3,
+          0.015,
+          0.07
+        ],
+        "initial_qpos_rad": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "lift_site_world_m": [
+          0.3,
+          0.015,
+          0.16
+        ],
+        "model": "assets/so101/scene.xml",
+        "motion": {
+          "final_settle_s": 2.0,
+          "hold_s": 0.5,
+          "jaw_duration_s": 1.0,
+          "move_duration_s": 3.0,
+          "path_check_samples": 61
+        },
+        "place_site_world_m": [
+          0.3,
+          0.115,
+          0.07
+        ],
+        "placement_region": {
+          "center_world_m": [
+            0.3,
+            0.1,
+            0.055
+          ],
+          "radius_m": 0.07
+        },
+        "pregrasp_site_world_m": [
+          0.3,
+          0.015,
+          0.16
+        ],
+        "scope": "Synthetic known-coordinate task with contact physics. Region B and solver settings are task fixtures, not adopted hardware tolerances.",
+        "side_pose_ik": {
+          "damping": 0.003,
+          "max_iterations": 400,
+          "max_joint_step_rad": 0.1,
+          "numerical_tolerance": 1e-06,
+          "orientation_weight_m": 0.1,
+          "wrist_roll_rad": -1.5707963267948966
+        },
+        "transfer_site_world_m": [
+          0.3,
+          0.115,
+          0.16
+        ]
+      }
+    },
+    "script": "research/experiments/run_mug_azure.py"
+  },
+  "inputs": [
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/run_mug_azure.py",
+      "sha256": "sha256:921e8aca0de667d72cf59720481a3e11d7643e9ebee91160c99aca0e636b3182"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/pick_place_evidence.py",
+      "sha256": "sha256:b63dd0561263cdebb6fc92cb3cc97bdd2cbf9228676663e168237062987fc00b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/configs/EXP-20261215-012-mug-scenarios.json",
+      "sha256": "sha256:d5643f4851d250f06c865ef590207f4175dd404a8cd0ea6312c81ede5fbb7062"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261215-012-mug-scenarios.md",
+      "sha256": "sha256:4810a91834005c08d30da62d295e656d25f69e5b27bb935d914303477d76a8ed"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "requirements-simulation.txt",
+      "sha256": "sha256:d443ccc36817e780923831b4515468494fd1c09d32713a82783d92277d1263b9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261215-012-mug-scenarios.record.json",
+      "sha256": "sha256:de28115394c2d97b8a271e12ab469c60b0e3526c873d6ba0486c34695879f09d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_azure.py",
+      "sha256": "sha256:726d769934072aac4442eed751b09181b0e19d98b66d294a440eed638e39e1bf"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_clarify.py",
+      "sha256": "sha256:bc2ddaf506f3655a1c771c4493aaf3fde14eaad855c6e1b510258f76acf66856"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261215-011-mug-azure.json",
+      "sha256": "sha256:968080c38a5828772d9cfac2c5a1b49c176c619204da28829bd4c9d32ec8762c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261215-011-mug-azure.result.json",
+      "sha256": "sha256:3790692676652bb7048399aeb621ba8bbcb53fbd97b5fc1e26c74edd7be1975f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/__init__.py",
+      "sha256": "sha256:449492bcdf2baf00b7e736a3b65f062c34242c0c179496358bcde8ca7bed503f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/cli.py",
+      "sha256": "sha256:2557eec2998a2d61836cc5a5a9a5a04656c7063b5d5b407d1db289acea59080b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/depth.py",
+      "sha256": "sha256:97fefece992c06cebf6ea964002738b2f853ac0d9c0411ec48c2c0db9dac3084"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/feedback.py",
+      "sha256": "sha256:4bc877bb2cb00ac2465aa6c7ba66a893280f97c4231d57c20c8b760b60962d63"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/grasping.py",
+      "sha256": "sha256:61b7e19e99baf51e5841ef0ad47c7fefe4f9775d3e405d9ad811b98e8bff295c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/language.py",
+      "sha256": "sha256:a50926140a95009815b26cdacc96105806b444ebb0f8d38f7931f70b9c452a28"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/perception.py",
+      "sha256": "sha256:67f4c5b33c81749557667623b3c19c790006de643ea4634eb26096c5da0f623d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/reachability.py",
+      "sha256": "sha256:70fcb28744b1c1f78870fd60d07600743380fa7cb6e9c7493208f863e2fa60ce"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/simulation.py",
+      "sha256": "sha256:fa233b6ec6dabbbc557bd4c9e2a24c6dc0867dcc97a20bc11ebb82c81b18ff4b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/visual_grasping.py",
+      "sha256": "sha256:645bec3c401e0594fa659a692711253af909bad6f3eee4104972fb55b96b0be2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/.gitkeep",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_depth.py",
+      "sha256": "sha256:4d6767d7f419dfd19e5bd0d095369368ea8d96c160161862ddebaffc54ad02a8"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_instruction_feedback.py",
+      "sha256": "sha256:c30b73ea98434bc99583f20ee3514013800336ea9a98f6927ca2dd5f7161ae9c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_language.py",
+      "sha256": "sha256:ba57be30609334d14b71ce892c7b8b67d3680cedc03dfca8296d945af48dbd1d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_perception.py",
+      "sha256": "sha256:c68f6982a9621187827c1a6cc0d28b00e1e3259401f7d9316694ba9c6c89552a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_preflight.py",
+      "sha256": "sha256:05fc7a95d119b5e1c8d9ec03d9a58d416f04ed56616766fe37b6d1862f0f5ce4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_reachability.py",
+      "sha256": "sha256:5389bc1f84490a70d577c415922505cf120a59b541c793a0ee587a817a1989b9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_simulation.py",
+      "sha256": "sha256:784775956dd0c7e234106d576d4a25502dc18516e1c6432b8bce140e2b6b28b4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_status.py",
+      "sha256": "sha256:f1b92e310b76ff4d434291ec1d35bac8674e0f3848376839fae55e5c82dbfdef"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_visual_grasping.py",
+      "sha256": "sha256:c54507e67fbbb4f98472198092f1394be5a798cb886a7546d383a8a0e95df9c3"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/base_motor_holder_so101_v1.stl",
+      "sha256": "sha256:8cd2f241037ea377af1191fffe0dd9d9006beea6dcc48543660ed41647072424"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/base_so101_v2.stl",
+      "sha256": "sha256:bb12b7026575e1f70ccc7240051f9d943553bf34e5128537de6cd86fae33924d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/motor_holder_so101_base_v1.stl",
+      "sha256": "sha256:31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/motor_holder_so101_wrist_v1.stl",
+      "sha256": "sha256:887f92e6013cb64ea3a1ab8675e92da1e0beacfd5e001f972523540545e08011"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_part0_v1.stl",
+      "sha256": "sha256:3a92e115d1934d4c45cff808c4eff2ea10361a137a7f89940033a1f8a821b88c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_part1_v1.stl",
+      "sha256": "sha256:d10f6c671d26f62988ec95efee9370a0657b5833b3c5f8aad59fd69a87ef2aee"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_v1.stl",
+      "sha256": "sha256:e8a5dc040b98e27453a5b74f9087d1dbca14589cf9a17c4de7868d5ab98413cd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_v1.stl",
+      "sha256": "sha256:785a9dded2f474bc1d869e0d3dae398a3dcd9c0c345640040472210d2861fa9d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/rotation_pitch_so101_v1.stl",
+      "sha256": "sha256:9be900cc2a2bf718102841ef82ef8d2873842427648092c8ed2ca1e2ef4ffa34"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/sts3215_03a_no_horn_v1.stl",
+      "sha256": "sha256:75ef3781b752e4065891aea855e34dc161a38a549549cd0970cedd07eae6f887"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/sts3215_03a_v1.stl",
+      "sha256": "sha256:a37c871fb502483ab96c256baf457d36f2e97afc9205313d9c5ab275ef941cd0"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/under_arm_so101_v1.stl",
+      "sha256": "sha256:d01d1f2de365651dcad9d6669e94ff87ff7652b5bb2d10752a66a456a86dbc71"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/upper_arm_so101_v1.stl",
+      "sha256": "sha256:475056e03a17e71919b82fd88ab9a0b898ab50164f2a7943652a6b2941bb2d4f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/waveshare_mounting_plate_so101_v2.stl",
+      "sha256": "sha256:e197e24005a07d01bbc06a8c42311664eaeda415bf859f68fa247884d0f1a6e9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_camera_mount.stl",
+      "sha256": "sha256:58c457b33a26d9c9bb337aa351173e7123f84719a93f486541adef6eba57ae21"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_gripper_part0_v1.stl",
+      "sha256": "sha256:370eb470a6ab48b08febcaeb5274d2bcc91246692532ce12c795fb82977def72"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_gripper_v1.stl",
+      "sha256": "sha256:65f32debcf265420c0160afe004f8befc5df4b3e578fd59ebaa62eade0371224"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_v1.stl",
+      "sha256": "sha256:4b17b410a12d64ec39554abc3e8054d8a97384b2dc4a8d95a5ecb2a93670f5f4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_pitch_so101_v2.stl",
+      "sha256": "sha256:6c7ec5525b4d8b9e397a30ab4bb0037156a5d5f38a4adf2c7d943d6c56eda5ae"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/CHANGELOG.md",
+      "sha256": "sha256:a7c09d960f6c7128075105709bb4a062f39a7d1f4df02c38c50ef464b3b8fea2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/LICENSE",
+      "sha256": "sha256:1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/PROVENANCE.json",
+      "sha256": "sha256:9e29b9586eb424126b57ef821c9cab1b0e94bdd533737cfb90279f11025008ca"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/README.md",
+      "sha256": "sha256:75754572ffa83eb6729df929b58f5342743e97ba050a01cf33263f52a48a1a6a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/scene.xml",
+      "sha256": "sha256:65496b0061ca3ddd92b58fe09bd30f6a4a443f137cc42cf8975d5cff23030bfd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/so101.xml",
+      "sha256": "sha256:b5814e448689544ae8e62548419b75aee32d047355a30ada68fbf708939b88ae"
+    }
+  ],
+  "level": "formal",
+  "objective": "Check ambiguity, incomplete information, revision, cancellation and conflicts with Astra.",
+  "results": {
+    "criteria": "Complete paired records. Score semantics separately.",
+    "duration_seconds": 61.169315,
+    "metrics": [
+      {
+        "name": "requests_attempted",
+        "unit": "count",
+        "value": 26
+      }
+    ],
+    "passed": true
+  },
+  "review": {
+    "note": "Cloud inference, no seed or determinism claim. Synthetic prompts only. Pending human review.",
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-012-mug-scenarios",
+  "runtime": {
+    "packages": {
+      "experiment-management": "0.5.1",
+      "mujoco": "3.12.0",
+      "numpy": "2.5.2"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.11",
+    "random_seed": null
+  },
+  "schema_version": "experiment-management/run-manifest/v1",
+  "started_at": "2026-12-15T05:17:42.846359Z"
+}

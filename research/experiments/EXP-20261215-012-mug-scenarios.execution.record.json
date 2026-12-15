@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_scenarios",
+  "result": {
+    "path": "research/reports/EXP-20261215-012-mug-scenarios.result.json",
+    "sha256": "sha256:1a17295b64603fc99dbb85bdf51de8f96c2724e3d22b93ad793ce997b5ac73b6"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-012-mug-scenarios",
+  "schema_version": "first-robots/experiment-record/v1"
+}
