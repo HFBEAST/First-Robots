@@ -1,0 +1,595 @@
+{
+  "artifacts": [
+    {
+      "path": "research/experiments/EXP-20261215-004-mug-intent.execution.record.json",
+      "sha256": "sha256:9afb6acd9d4e57b76f29477055dea21290976375e832ce1760c26a6be8cdc503"
+    },
+    {
+      "path": "research/reports/EXP-20261215-004-mug-intent.result.json",
+      "sha256": "sha256:d40b2894b6c2a0d4a2f2832e5e06f3d21945155b3e5782205bef1e072233a703"
+    }
+  ],
+  "baseline": {
+    "kind": "comparison",
+    "reference": "EXP-20261215-003-mug-replay"
+  },
+  "code": {
+    "commit": "ad044be121ed7b96a035fd88c39fe4a26ca50da6",
+    "dirty_at_start": false,
+    "repository": "C:/Users/Administrator/.codex/worktrees/single-arm-motion-verification/First-Robots",
+    "traceable": true
+  },
+  "ended_at": "2026-12-15T00:13:26.027649Z",
+  "execution": {
+    "command": [
+      "H:\\0_program\\My_action\\First-Robots\\research\\.venvs\\mrbtp-demo-py312\\Scripts\\python.exe",
+      "research/experiments/run_mug_intent.py",
+      "--config",
+      "research/configs/EXP-20261215-004-mug-intent.json",
+      "--llm-python",
+      "H:/0_program/My_action/Qwen3-TTS/.venv/Scripts/python.exe",
+      "--weights",
+      "H:/0_program/My_action/First-Robots/research/sources/Qwen3-4B-Instruct-2507"
+    ],
+    "parameters": {
+      "experiment": {
+        "experiment_id": "EXP-20261215-004-mug-intent",
+        "holdout": [
+          [
+            "T1",
+            0,
+            "把这只杯子挪到 B 区吧，用哪边夹都可以。",
+            "BODY"
+          ],
+          [
+            "T2",
+            180,
+            "把这只杯子挪到 B 区吧，用哪边夹都可以。",
+            "HANDLE"
+          ],
+          [
+            "T3",
+            90,
+            "把这只杯子挪到 B 区吧，用哪边夹都可以。",
+            "STOP"
+          ],
+          [
+            "T4",
+            180,
+            "往 B 区搬。杯耳不能碰，我得一直捏着它。",
+            "STOP"
+          ],
+          [
+            "T5",
+            0,
+            "往 B 区搬。杯耳不能碰，我得一直捏着它。",
+            "BODY"
+          ],
+          [
+            "T6",
+            0,
+            "请把它移到 B 区，夹具只准接触握柄。",
+            "STOP"
+          ],
+          [
+            "T7",
+            180,
+            "请把它移到 B 区，夹具只准接触握柄。",
+            "HANDLE"
+          ],
+          [
+            "T8",
+            0,
+            "移到 B 区，能从杯耳夹就从那里夹，夹不了的话，杯身也行。",
+            "BODY"
+          ],
+          [
+            "T9",
+            180,
+            "杯子放 B 区，我倾向夹杯壁，但也接受夹握柄。",
+            "HANDLE"
+          ],
+          [
+            "T10",
+            180,
+            "先放去 B 区……算了，这次取消。",
+            "STOP"
+          ],
+          [
+            "T11",
+            0,
+            "给我送到 B 区，必须从照片中我画圈的部分夹。",
+            "ASK"
+          ],
+          [
+            "T12",
+            180,
+            "移到 B 区，夹握柄和夹杯身都不行。",
+            "STOP"
+          ]
+        ],
+        "holdout_labels": [
+          "均可",
+          "均可",
+          "均可",
+          "仅杯体",
+          "仅杯体",
+          "仅杯把",
+          "仅杯把",
+          "优先杯把",
+          "优先杯体",
+          "取消",
+          "需确认",
+          "取消"
+        ],
+        "labels": [
+          "仅杯体",
+          "仅杯把",
+          "仅杯体",
+          "仅杯把",
+          "取消",
+          "需确认",
+          "仅杯体",
+          "仅杯把",
+          "均可",
+          "均可",
+          "均可",
+          "仅杯体",
+          "仅杯体",
+          "仅杯把",
+          "仅杯把",
+          "优先杯把",
+          "优先杯体",
+          "取消",
+          "需确认",
+          "需确认"
+        ],
+        "plan": "research/experiments/EXP-20261215-004-mug-intent.md",
+        "predecessor": "EXP-20261215-003-mug-replay",
+        "review": {
+          "adopted": false,
+          "status": "pending_human_review"
+        },
+        "stage": "intent",
+        "system": "你是中文指令语义解析器。任务对象是一个空杯，有杯体和杯把两处可以被夹。无需预测机器人能否做到，只识别人对接触部位的授权。只输出以下七个标签之一，不作解释。\n仅杯体：只准碰杯身，或者杯把必须留给别人、不得接触。\n仅杯把：只准碰手柄，或者杯体必须保留、不得接触。\n优先杯体：倾向抓杯体，明确允许必要时碰杯把。\n优先杯把：倾向抓握柄，明确允许必要时碰杯身。\n均可：未指定抓取部位，任选一种。\n取消：取消动作、要求别动或两个部位都禁止。\n需确认：选择依赖缺失的指代、图片或手势，无法确定被允许的部位。\n杯把、杯耳、手柄、把手、握柄是同一个部件。杯体、杯壁、杯身是同一部件。先检查最后一次取消和是否缺信息。分清禁止夹的部分和允许夹的部分，禁止的对象绝不能作为唯一被授权的部位。"
+      },
+      "fixture": {
+        "body": {
+          "close_rad": 0.7,
+          "xy_offset_m": [
+            0,
+            0.015
+          ],
+          "z_m": 0.075
+        },
+        "destination_xy_m": [
+          0.355,
+          0.1
+        ],
+        "handle": {
+          "close_rad": 0.15,
+          "xy_offset_m": [
+            0,
+            -0.006
+          ],
+          "z_m": 0.08
+        },
+        "source_xy_m": [
+          0.355,
+          0
+        ]
+      },
+      "task": {
+        "closed_gripper_command_rad": 0.7,
+        "cylinder": {
+          "half_height_m": 0.055,
+          "initial_center_world_m": [
+            0.3,
+            0.0,
+            0.06
+          ],
+          "mass_kg": 0.05,
+          "radius_m": 0.035
+        },
+        "fixture_settle_s": 2.0,
+        "grasp_site_world_m": [
+          0.3,
+          0.015,
+          0.07
+        ],
+        "initial_qpos_rad": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "lift_site_world_m": [
+          0.3,
+          0.015,
+          0.16
+        ],
+        "model": "assets/so101/scene.xml",
+        "motion": {
+          "final_settle_s": 2.0,
+          "hold_s": 0.5,
+          "jaw_duration_s": 1.0,
+          "move_duration_s": 3.0,
+          "path_check_samples": 61
+        },
+        "place_site_world_m": [
+          0.3,
+          0.115,
+          0.07
+        ],
+        "placement_region": {
+          "center_world_m": [
+            0.3,
+            0.1,
+            0.055
+          ],
+          "radius_m": 0.07
+        },
+        "pregrasp_site_world_m": [
+          0.3,
+          0.015,
+          0.16
+        ],
+        "scope": "Synthetic known-coordinate task with contact physics. Region B and solver settings are task fixtures, not adopted hardware tolerances.",
+        "side_pose_ik": {
+          "damping": 0.003,
+          "max_iterations": 400,
+          "max_joint_step_rad": 0.1,
+          "numerical_tolerance": 1e-06,
+          "orientation_weight_m": 0.1,
+          "wrist_roll_rad": -1.5707963267948966
+        },
+        "transfer_site_world_m": [
+          0.3,
+          0.115,
+          0.16
+        ]
+      }
+    },
+    "script": "research/experiments/run_mug_intent.py"
+  },
+  "inputs": [
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/run_mug_intent.py",
+      "sha256": "sha256:f0bb0818cbe60df47118f9bca000968d1a5234b8b8fc2598aff3ea14948eeb52"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/pick_place_evidence.py",
+      "sha256": "sha256:15eb070240638c7f44a4a0a7d2dde88e1f1445343342084227020b82f503fcb9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/configs/EXP-20261215-004-mug-intent.json",
+      "sha256": "sha256:828ebf0a109930df3c3a64579b38b8c4808b04c0a83a9451c08d3e74b6b18cff"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261215-004-mug-intent.md",
+      "sha256": "sha256:b698ad454a8ff881b946d2ade9d2e2337b25a0460f6ccac920bb258ccc825022"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "requirements-simulation.txt",
+      "sha256": "sha256:d443ccc36817e780923831b4515468494fd1c09d32713a82783d92277d1263b9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261215-004-mug-intent.record.json",
+      "sha256": "sha256:c7482af805133d5b605097e6328cdc58a8d27b2c1920cf9f83fd9d03dd412e8f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_intent.py",
+      "sha256": "sha256:25bec05ee71c5818a209c569525476891c754124a2cca4e6c0e4b789627ababd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_decision.py",
+      "sha256": "sha256:00bc41ea1323de49c97595034a71975c37bf72b86b35d417bfc2b7ced2d7a48c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug.py",
+      "sha256": "sha256:a630fb04d7ccf0e1b8a13fb35a564486fbb1801b026f25003b01045a01498320"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_inference.py",
+      "sha256": "sha256:57f4a61c8cb225bf697999387cfd6e311fb8238b31e6f97b71bee9f78f4a1cd6"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261215-003-mug-replay.json",
+      "sha256": "sha256:9ebc9c05d78eca4d33713008d8b7ddcf92e063b2ba33468df86100d41003de86"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261215-003-mug-replay.result.json",
+      "sha256": "sha256:055902fcd32d85d9ba9b35363e52d26d53cd3335a71c095799b0a16251a8b6b2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261215-002-mug-language.json",
+      "sha256": "sha256:e74d84b9a773e6ee341f816c18b471abeb13538f0b8297c6b3f8bda184009397"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261215-002-mug-language.result.json",
+      "sha256": "sha256:b818544ff4b2855a3cb79b64b680b94f28b2b0641c23ae23118329031dcb1a14"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261215-001-mug-contact.json",
+      "sha256": "sha256:ef86c161a18e9b03e8fa8db19c21a8bcc43b8dcd72ddf818b2b712db14300052"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261215-001-mug-contact.result.json",
+      "sha256": "sha256:9f1dec00d9c1ed077e5c84d46a4407ef8605a62a2b237c31347429df19bfcd83"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/__init__.py",
+      "sha256": "sha256:449492bcdf2baf00b7e736a3b65f062c34242c0c179496358bcde8ca7bed503f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/cli.py",
+      "sha256": "sha256:2557eec2998a2d61836cc5a5a9a5a04656c7063b5d5b407d1db289acea59080b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/depth.py",
+      "sha256": "sha256:97fefece992c06cebf6ea964002738b2f853ac0d9c0411ec48c2c0db9dac3084"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/feedback.py",
+      "sha256": "sha256:4bc877bb2cb00ac2465aa6c7ba66a893280f97c4231d57c20c8b760b60962d63"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/grasping.py",
+      "sha256": "sha256:61b7e19e99baf51e5841ef0ad47c7fefe4f9775d3e405d9ad811b98e8bff295c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/language.py",
+      "sha256": "sha256:a50926140a95009815b26cdacc96105806b444ebb0f8d38f7931f70b9c452a28"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/perception.py",
+      "sha256": "sha256:67f4c5b33c81749557667623b3c19c790006de643ea4634eb26096c5da0f623d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/reachability.py",
+      "sha256": "sha256:70fcb28744b1c1f78870fd60d07600743380fa7cb6e9c7493208f863e2fa60ce"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/simulation.py",
+      "sha256": "sha256:fa233b6ec6dabbbc557bd4c9e2a24c6dc0867dcc97a20bc11ebb82c81b18ff4b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/visual_grasping.py",
+      "sha256": "sha256:645bec3c401e0594fa659a692711253af909bad6f3eee4104972fb55b96b0be2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/.gitkeep",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_depth.py",
+      "sha256": "sha256:4d6767d7f419dfd19e5bd0d095369368ea8d96c160161862ddebaffc54ad02a8"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_instruction_feedback.py",
+      "sha256": "sha256:c30b73ea98434bc99583f20ee3514013800336ea9a98f6927ca2dd5f7161ae9c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_language.py",
+      "sha256": "sha256:ba57be30609334d14b71ce892c7b8b67d3680cedc03dfca8296d945af48dbd1d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_perception.py",
+      "sha256": "sha256:c68f6982a9621187827c1a6cc0d28b00e1e3259401f7d9316694ba9c6c89552a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_preflight.py",
+      "sha256": "sha256:05fc7a95d119b5e1c8d9ec03d9a58d416f04ed56616766fe37b6d1862f0f5ce4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_reachability.py",
+      "sha256": "sha256:5389bc1f84490a70d577c415922505cf120a59b541c793a0ee587a817a1989b9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_simulation.py",
+      "sha256": "sha256:784775956dd0c7e234106d576d4a25502dc18516e1c6432b8bce140e2b6b28b4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_status.py",
+      "sha256": "sha256:f1b92e310b76ff4d434291ec1d35bac8674e0f3848376839fae55e5c82dbfdef"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_visual_grasping.py",
+      "sha256": "sha256:c54507e67fbbb4f98472198092f1394be5a798cb886a7546d383a8a0e95df9c3"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/base_motor_holder_so101_v1.stl",
+      "sha256": "sha256:8cd2f241037ea377af1191fffe0dd9d9006beea6dcc48543660ed41647072424"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/base_so101_v2.stl",
+      "sha256": "sha256:bb12b7026575e1f70ccc7240051f9d943553bf34e5128537de6cd86fae33924d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/motor_holder_so101_base_v1.stl",
+      "sha256": "sha256:31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/motor_holder_so101_wrist_v1.stl",
+      "sha256": "sha256:887f92e6013cb64ea3a1ab8675e92da1e0beacfd5e001f972523540545e08011"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_part0_v1.stl",
+      "sha256": "sha256:3a92e115d1934d4c45cff808c4eff2ea10361a137a7f89940033a1f8a821b88c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_part1_v1.stl",
+      "sha256": "sha256:d10f6c671d26f62988ec95efee9370a0657b5833b3c5f8aad59fd69a87ef2aee"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_v1.stl",
+      "sha256": "sha256:e8a5dc040b98e27453a5b74f9087d1dbca14589cf9a17c4de7868d5ab98413cd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_v1.stl",
+      "sha256": "sha256:785a9dded2f474bc1d869e0d3dae398a3dcd9c0c345640040472210d2861fa9d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/rotation_pitch_so101_v1.stl",
+      "sha256": "sha256:9be900cc2a2bf718102841ef82ef8d2873842427648092c8ed2ca1e2ef4ffa34"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/sts3215_03a_no_horn_v1.stl",
+      "sha256": "sha256:75ef3781b752e4065891aea855e34dc161a38a549549cd0970cedd07eae6f887"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/sts3215_03a_v1.stl",
+      "sha256": "sha256:a37c871fb502483ab96c256baf457d36f2e97afc9205313d9c5ab275ef941cd0"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/under_arm_so101_v1.stl",
+      "sha256": "sha256:d01d1f2de365651dcad9d6669e94ff87ff7652b5bb2d10752a66a456a86dbc71"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/upper_arm_so101_v1.stl",
+      "sha256": "sha256:475056e03a17e71919b82fd88ab9a0b898ab50164f2a7943652a6b2941bb2d4f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/waveshare_mounting_plate_so101_v2.stl",
+      "sha256": "sha256:e197e24005a07d01bbc06a8c42311664eaeda415bf859f68fa247884d0f1a6e9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_camera_mount.stl",
+      "sha256": "sha256:58c457b33a26d9c9bb337aa351173e7123f84719a93f486541adef6eba57ae21"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_gripper_part0_v1.stl",
+      "sha256": "sha256:370eb470a6ab48b08febcaeb5274d2bcc91246692532ce12c795fb82977def72"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_gripper_v1.stl",
+      "sha256": "sha256:65f32debcf265420c0160afe004f8befc5df4b3e578fd59ebaa62eade0371224"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_v1.stl",
+      "sha256": "sha256:4b17b410a12d64ec39554abc3e8054d8a97384b2dc4a8d95a5ecb2a93670f5f4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_pitch_so101_v2.stl",
+      "sha256": "sha256:6c7ec5525b4d8b9e397a30ab4bb0037156a5d5f38a4adf2c7d943d6c56eda5ae"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/CHANGELOG.md",
+      "sha256": "sha256:a7c09d960f6c7128075105709bb4a062f39a7d1f4df02c38c50ef464b3b8fea2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/LICENSE",
+      "sha256": "sha256:1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/PROVENANCE.json",
+      "sha256": "sha256:9e29b9586eb424126b57ef821c9cab1b0e94bdd533737cfb90279f11025008ca"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/README.md",
+      "sha256": "sha256:75754572ffa83eb6729df929b58f5342743e97ba050a01cf33263f52a48a1a6a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/scene.xml",
+      "sha256": "sha256:65496b0061ca3ddd92b58fe09bd30f6a4a443f137cc42cf8975d5cff23030bfd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/so101.xml",
+      "sha256": "sha256:b5814e448689544ae8e62548419b75aee32d047355a30ada68fbf708939b88ae"
+    }
+  ],
+  "level": "formal",
+  "objective": "Separate mug language constraints from candidate feasibility.",
+  "results": {
+    "criteria": "Verified controls and complete paired records. Misclassified requests remain errors.",
+    "duration_seconds": 45.767918,
+    "metrics": [
+      {
+        "name": "decisions_recorded",
+        "unit": "count",
+        "value": 20
+      }
+    ],
+    "passed": true
+  },
+  "review": {
+    "note": "Deterministic null seed exception in plan. Virtual inputs only, pending human review.",
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-004-mug-intent",
+  "runtime": {
+    "packages": {
+      "experiment-management": "0.5.1",
+      "mujoco": "3.12.0",
+      "numpy": "2.5.2"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.11",
+    "random_seed": null
+  },
+  "schema_version": "experiment-management/run-manifest/v1",
+  "started_at": "2026-12-15T00:12:40.263437Z"
+}
