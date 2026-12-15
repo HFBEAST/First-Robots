@@ -5,8 +5,9 @@
 
 近期以转职作品和面试准备为先，发表视实验结果与进度决定。
 
-**最新研究**　[杯把还是杯体？](research/reports/20261215-mug-decisions.md) 对比模型直接选择与先理解用户限制再核对可行性。
-已有带把空杯的接触、搬运和停止记录，仅在研究目录。跨 Agent 续研请从[交接说明](research/HANDOFF.md)开始。
+**试用单杯对话**　用自己的中文输入，让本地 Qwen 提取要求，SO-101 在 MuJoCo 中预演、等待确认、执行并复核放置。当前只支持已知姿态的单只空杯。保留原圆柱指令入口。
+
+[运行与限制](docs/overview.md#单杯对话) · [改口搬到乙区的演示](research/reports/20261215-mug-session.gif) · [11 段验收对话](research/reports/20261215-mug-session.md) · [早期抓法对照](research/reports/20261215-mug-decisions.md) · [跨 Agent 交接](research/HANDOFF.md)
 
 [三个月转职研究计划](docs/roadmap.md) · [技术知识库](docs/技术知识库/README.md) · [演示与追问](docs/技术知识库/12-演示与追问.md) · [暂缓方向与恢复条件](docs/backlog.md)
 

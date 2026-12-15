@@ -39,7 +39,7 @@ XY 来自深度表面，Z 来自支撑平面与已知半高先验；缺失双源
 `language.py` 是离线有限中文祈使句基线：完整句式匹配后解析注册对象/区域，输出严格五字段意图。
 未知、缺失或歧义目标不生成意图；独立校验器拒绝版本错误、未注册 ID 及坐标/安全覆盖等额外字段。
 `visual_grasping.simulate_instruction_pick_place` 只允许当前圆柱→B 技能，再走原感知/控制门禁。
-这不是 LLM 或通用语言理解；`ground` CLI 只预览，不执行。实时模型/多 Agent 尚未接入。
+`ground` CLI 只预览，不执行。此圆柱入口保持确定性语法。
 
 `visual_grasping.simulate_scene_instruction` 使用同一派发函数，传入延迟采集函数。
 只有意图和技能匹配后，`capture_scene_depth` 才创建独立虚拟场景，静置并复核支撑和禁用接触，
@@ -60,6 +60,12 @@ XY 来自深度表面，Z 来自支撑平面与已知半高先验；缺失双源
 未确定项停止，显式列出未检查阶段。控制器记录 `preflight` 和 `motion_started`，后者不同于公开
 控制函数被调用。这个保守前提不判断容差邻域或替代抓法；ready 后仍使用原迭代 IK、采样路径、
 实际接触和终态门禁，不直接执行解析候选，也不保证搬运成功。
+
+## 单杯会话
+
+`mug` 入口使用 `config/sim_mug.json` 的单桌面、甲乙区域与夹持参数。由命令行指定朝向，未经过圆柱检测器。`mug_language.local_model` 在独立进程加载本地权重，每次只接收当前一句话，输出动作、区域变更、部位变更。`MugSession` 保存当次进程内的请求、限制、区域和版本。没有跨会话自然语言记忆。取消、未识别或格式错误撤销旧计划。模型无法发出执行确认。
+
+`mug.trial` 构建自由刚体空杯并检查允许的接触。与圆柱共用 `grasping._simulate_scene` 的关节、可达性、路径、夹持、释放检查。无限制时按杯把、杯身顺序预演，首个通过者入选。只允许一处时绝不回退到另一处。确认后创建独立仿真再次执行，结果和 GIF 均取自执行轨迹。已知初态在同步会话内固定，未实现执行中取消。`instruct` 不依赖本地模型。关停新功能只需不用 `mug`，旧入口仍可独立运行。
 
 ## 后续多机器人组件草案
 
@@ -93,7 +99,7 @@ instruction
 
 ## 对外入口
 
-- `scripts/run.ps1`：薄运行入口，提供状态、虚拟 reach/pick-place、ground 预览和 instruct 指令仿真。
+- `scripts/run.ps1` 提供状态、虚拟 reach/pick-place、ground 预览、instruct 指令仿真和 mug 会话，支持 UTF-8 管道。
 - `scripts/governance.ps1`：薄治理入口，转发到安装的 Experiment-Management CLI。
 - `src/first_robots/cli.py`：当前最小产品入口；后续不得承担可复用业务逻辑。
 

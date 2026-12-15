@@ -1,0 +1,122 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261215-001-simulated-mug-session",
+  "title": "Opt-in simulated single-mug dialogue with local inference and checked execution",
+  "started_at": "2026-12-15T09:11:19.127983Z",
+  "ended_at": "2026-12-15T09:11:56.169694Z",
+  "timestamp_scope": "Formal session verification in 015",
+  "code": {
+    "commit": "b4df21ff43fbac24a1df69e8c451ceddda81dd88",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached validation checkout before 015"
+  },
+  "scope": {
+    "summary": "Integrate the virtual mug fixture, constrained local language worker, session revisions and optional GIF replay. Keep the cylinder commands and deterministic control gates. Preserve all prior studies.",
+    "paths": [
+      "config/sim_mug.json",
+      "scripts/run.ps1",
+      "src/first_robots/cli.py",
+      "src/first_robots/grasping.py",
+      "src/first_robots/mug.py",
+      "src/first_robots/mug_language.py",
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_session.py",
+      "tests/test_status.py",
+      "README.md",
+      "docs/architecture.md",
+      "docs/overview.md",
+      "docs/roadmap.md",
+      "docs/status.md",
+      "docs/技术知识库/README.md",
+      "docs/技术知识库/19-单杯对话与仿真执行.md",
+      "research/HANDOFF.md",
+      "research/README.md",
+      "research/handoff.json",
+      "research/reports/20261215-mug-session.gif",
+      "research/reports/20261215-mug-session.md",
+      "docs/backlog.md",
+      "research/protocols/mug_session.py",
+      "research/experiments/run_mug_session.py",
+      "research/experiments/EXP-20261215-015-mug-session.md",
+      "research/experiments/EXP-20261215-015-mug-session.record.json",
+      "research/configs/EXP-20261215-015-mug-session.json"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "51 passed without skips in the project and an isolated product copy with no research directory. Includes invalid and truncated replies, blocked confirmation, swapped pose, stale plan and contradictory placement checks."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "research/experiments/run_mug_session.py",
+        "--config",
+        "research/configs/EXP-20261215-015-mug-session.json",
+        "--llm-python",
+        "<local-model-python>",
+        "--weights",
+        "<local-Qwen-directory>"
+      ],
+      "status": "passed",
+      "detail": "11 development sessions, 16 live local inferences, five placements matching ten arrays per case and six non-dispatches. Two imprecise action fields retained. No skipped cases. Input and artifact digests checked."
+    },
+    {
+      "kind": "powershell-entrypoint",
+      "command": [
+        "./scripts/run.ps1",
+        "mug",
+        "--llm-python",
+        "<local-model-python>",
+        "--gif",
+        "redirection.gif"
+      ],
+      "status": "passed",
+      "detail": "Initial PowerShell pipe lost input. Fixed UTF-8 stdin forwarding. Rechecked changed destination with live local inference in project and product-only copy. GIFs decoded but pixel differences also occur before encoding. Ten numeric arrays identical in controlled replay."
+    },
+    {
+      "kind": "execution-pairs",
+      "command": [
+        "python",
+        "-m",
+        "experiment_management",
+        "validate-pair",
+        ".",
+        "research/experiments/EXP-20261215-015-mug-session.execution.record.json"
+      ],
+      "status": "passed",
+      "detail": "Index, all 16 linked manifests and record pairs checked, including the retained deterministic null seed warnings."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Disable mug by using existing cylinder commands. Revert 5b4e92b and its entrypoint documentation together to remove the optional interface. Preserve formal inputs and historical evidence. No real controller or sensor is used."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261215-015-mug-session"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "One known virtual pose per session, fixed zones and an explicit confirmation step. No generalization, physical safety threshold or capability adoption."
+    ]
+  }
+}

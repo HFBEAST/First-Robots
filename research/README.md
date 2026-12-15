@@ -15,6 +15,7 @@
 [010–011 目的地授权](reports/20261215-mug-zone-comparison.md)对照本地与云端两种提示。仅复查已有结果，六次 Azure 授权已用完。
 [012 改口与冲突](reports/20261215-mug-scenarios.md)含两条旧题复核和 24 条新回复。26 次调用已完成，复查使用原始记录。
 [013–014 改口后的物理回放](reports/20261215-mug-revision.md)含派发前、运动中两组结果和三栏视频。只使用已保存的回复。
+[015 单杯对话与仿真执行](reports/20261215-mug-session.md)使用本地 Qwen 现场推理和产品会话接口。已知姿态，派发前确认。
 
 [转职研究计划](../docs/roadmap.md)安排接下来三个月的优先级。[固定高度与抓法选择原方案](experiments/grasp-selection-comparison.plan.md)
 已完成 006–009 的[仿真对照、数据表与新进程复现](reports/20261214-height-comparison.md)。
