@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_turn_demo",
+  "result": {
+    "path": "research/reports/EXP-20261216-034-mug-turn-demo.result.json",
+    "sha256": "sha256:e1e4a078d5aed1cc79c709743549f74b1da71f84861bf8b6aa272590605dd19b"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-034-mug-turn-demo",
+  "schema_version": "first-robots/experiment-record/v1"
+}
