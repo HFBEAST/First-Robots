@@ -8,6 +8,9 @@
 
 ## 近期研究安排
 
+当前主线为[带把杯的指令与部位选择](experiments/mug.plan.md)。跨 Agent 续研从[交接说明](HANDOFF.md)进入，
+从[结构化检查点](handoff.json)核对实际状态。启动前先查现有运行，保留失败与未查条件。
+
 [转职研究计划](../docs/roadmap.md)安排接下来三个月的优先级。[固定高度与抓法选择原方案](experiments/grasp-selection-comparison.plan.md)
 已完成 006–009 的[仿真对照、数据表与新进程复现](reports/20261214-height-comparison.md)。
 延后的课题和资料保留在原处，另见[恢复条件](../docs/backlog.md)。

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-15T00:01:51Z",
+  "scope": "SO-101 / mug simulation / job portfolio",
+  "phase": "mug_development",
+  "source": "docs/roadmap.md",
+  "confidence": "working_plan",
+  "review": "pending_human_review",
+  "active_runs": [],
+  "known_baseline": "EXP-20261214-009-height-paired-repeat",
+  "next": "核对夹爪和杯子接触，保存开发诊断，再冻结 001。模型尚未评价。",
+  "limits": [
+    "simulation_only",
+    "no_automatic_adoption",
+    "preserve_failed_runs"
+  ],
+  "guide": "research/HANDOFF.md"
+}
