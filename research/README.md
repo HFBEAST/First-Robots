@@ -8,6 +8,8 @@
 
 ## 近期研究安排
 
+[024–025 盘中有方块时的落点选择](reports/20261215-mug-tray-placement.md) · [逐组结果与回放](reports/EXP-20261215-025-mug-tray-placement.result.json)。含夹杯把落点偏差和用量估算。
+
 [022–023 Astra 托盘选择、改口与取消](reports/20261215-mug-tray-astra.md) · [夹杯把与杯身的对照视频](reports/20261215-mug-tray-astra.mp4)。现场用量及估算见报告。
 
 [020–021 视觉托盘与落盘验收](reports/20261215-mug-tray.md) · [两路深度图](reports/20261215-mug-tray-depth.png) · [三个放置位置的轨迹](reports/20261215-mug-tray.mp4)。仅离线限定指令，无模型推理。

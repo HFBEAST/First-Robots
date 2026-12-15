@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T11:26:48.9889801Z",
+  "updated_at": "2026-12-15T11:32:16.148886Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_placement_planned",
+  "phase": "mug_tray_placement_completed",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -30,17 +30,18 @@
     "EXP-20261215-021-mug-tray",
     "EXP-20261215-022-mug-tray-dialogue",
     "EXP-20261215-023-mug-tray-astra",
-    "EXP-20261215-024-mug-tray-space"
+    "EXP-20261215-024-mug-tray-space",
+    "EXP-20261215-025-mug-tray-placement"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 EXP-20261215-025-mug-tray-placement 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
+  "next": "025 已完成，禁止重跑。下一步先离线查夹杯把的落点偏差来源（021–025 计划杯心与实际杯心差 24–37 mm，夹身 8–9 mm），不调用模型。补偿方式与最小间隙阈值需人工确认后再冻结新 ID。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-025-mug-tray-placement",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -209,9 +210,16 @@
       "source": "research/reports/EXP-20261215-024-mug-tray-space.result.json",
       "confidence": "single_axis_aligned_tile_sim_depth",
       "fact": "双固定深度区分单个已知方块的占用、厚度与空侧。中央无候选，两种冲突观测拒绝。8 组只验证空间。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-025-mug-tray-placement.result.json",
+      "confidence": "single_known_tile_live_astra_sim_depth",
+      "fact": "025 八组符合预登记，Astra 7 次原答。左侧方块中点碰撞后改用外侧落点，转杯后夹身落盘，两次回放方块接触 0 帧。居中、另一侧、加厚、确认前加厚和只夹杯把五组未执行。夹杯把实际落点偏 36–37 mm，左侧间隙 2.69 mm。"
     }
   ],
-  "report": "research/reports/EXP-20261215-024-mug-tray-space.result.json",
+  "report": "research/reports/20261215-mug-tray-placement.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -219,7 +227,8 @@
     "跨桌面和真实用户泛化、在线对话变更传递与异步撤销",
     "持杯取消后持续持稳、受控制动和任意中途状态重新规划",
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
-    "多物体、旋转或被占用托盘、真实表达泛化和多种抓法均可行时的偏好排序"
+    "夹杯把落点偏差的来源与补偿，以及真机所需的最小间隙",
+    "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。"
@@ -241,7 +250,7 @@
   "azure_budget": {
     "time": "2026-12-15",
     "version": 1,
-    "source": "research/reports/20261215-mug-tray-astra.md",
+    "source": "research/reports/20261215-mug-tray-placement.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -249,9 +258,10 @@
       "EXP-20261215-011-mug-azure",
       "EXP-20261215-012-mug-scenarios",
       "EXP-20261215-019-mug-astra-session",
-      "EXP-20261215-023-mug-tray-astra"
+      "EXP-20261215-023-mug-tray-astra",
+      "EXP-20261215-025-mug-tray-placement"
     ],
-    "estimated_jpy": 44.39,
+    "estimated_jpy": 51.78,
     "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
   }
 }
