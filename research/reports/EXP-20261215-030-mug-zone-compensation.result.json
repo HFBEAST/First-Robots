@@ -1,0 +1,547 @@
+{
+  "observations": {
+    "conditions": {
+      "gold": {
+        "lower_than_old": true,
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 1.416507269051314,
+            "iterations": 7,
+            "place_heading_deg": 18.902611036400746,
+            "place_xy_m": [
+              0.2928989266418419,
+              0.07414547065281075
+            ],
+            "residual_m": 6.773897992617426e-06,
+            "shift_m": 0.020449983321278
+          },
+          "final_xy_m": [
+            0.35014209396137597,
+            0.10170271472093849
+          ],
+          "mug_turn_deg": 17.320174330889433,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 180,
+                "foreground": 5670,
+                "handle": 957
+              },
+              "fixed_depth_02": {
+                "direction_deg": 180,
+                "foreground": 5670,
+                "handle": 958
+              }
+            },
+            "center_xy_m": [
+              0.35481613261602585,
+              4.5164734063796175e-08
+            ],
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06990225616889639,
+              0.06999607440164857
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 180
+          },
+          "release_mm": 3.0529064751756363,
+          "rigid_mm": 1.0192584846736452,
+          "sag_mm": 1.456672250348747,
+          "target_xy_m": [
+            0.355,
+            0.1
+          ],
+          "total_mm": 5.14766825863908,
+          "trace": "research/artifacts/EXP-20261215-030-mug-zone-compensation/gold.npz",
+          "zone": "甲"
+        },
+        "old": {
+          "final_xy_m": [
+            0.34291075225555767,
+            0.12582654039150196
+          ],
+          "matches_saved_trace": "research/artifacts/EXP-20261215-018-mug-joint/gold.npz",
+          "mug_turn_deg": 21.70226926427986,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 180,
+                "foreground": 5670,
+                "handle": 957
+              },
+              "fixed_depth_02": {
+                "direction_deg": 180,
+                "foreground": 5670,
+                "handle": 958
+              }
+            },
+            "center_xy_m": [
+              0.35481613261602585,
+              4.5164734063796175e-08
+            ],
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06990225616889639,
+              0.06999607440164857
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 180
+          },
+          "release_mm": 3.0988082620171293,
+          "rigid_mm": 26.510471277304106,
+          "sag_mm": 1.4691155117693686,
+          "target_xy_m": [
+            0.355,
+            0.1
+          ],
+          "total_mm": 28.515962189980282,
+          "zone": "甲"
+        },
+        "scene": {
+          "dy_m": 0.0,
+          "reply": "搬杯|甲|未提",
+          "text": "把杯子放到甲区",
+          "yaw": 180
+        }
+      },
+      "handle": {
+        "lower_than_old": true,
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 1.416507269051314,
+            "iterations": 7,
+            "place_heading_deg": -16.20307604157178,
+            "place_xy_m": [
+              0.2893269792999497,
+              -0.0854379138812199
+            ],
+            "residual_m": 6.644866039391623e-06,
+            "shift_m": 0.020604860097040795
+          },
+          "final_xy_m": [
+            0.3520074463287826,
+            -0.09580446750361712
+          ],
+          "mug_turn_deg": 342.2215960212984,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 180,
+                "foreground": 5670,
+                "handle": 957
+              },
+              "fixed_depth_02": {
+                "direction_deg": 180,
+                "foreground": 5670,
+                "handle": 958
+              }
+            },
+            "center_xy_m": [
+              0.35481613261602585,
+              4.5164734063796175e-08
+            ],
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06990225616889639,
+              0.06999607440164857
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 180
+          },
+          "release_mm": 3.0535690001750195,
+          "rigid_mm": 1.0276636545586333,
+          "sag_mm": 1.4559808913680994,
+          "target_xy_m": [
+            0.355,
+            -0.1
+          ],
+          "total_mm": 5.1534328756006245,
+          "trace": "research/artifacts/EXP-20261215-030-mug-zone-compensation/handle.npz",
+          "zone": "乙"
+        },
+        "old": {
+          "final_xy_m": [
+            0.3496229189057712,
+            -0.12092027246248396
+          ],
+          "matches_saved_trace": "research/artifacts/EXP-20261215-018-mug-joint/handle.npz",
+          "mug_turn_deg": 337.94595673387124,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 180,
+                "foreground": 5670,
+                "handle": 957
+              },
+              "fixed_depth_02": {
+                "direction_deg": 180,
+                "foreground": 5670,
+                "handle": 958
+              }
+            },
+            "center_xy_m": [
+              0.35481613261602585,
+              4.5164734063796175e-08
+            ],
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06990225616889639,
+              0.06999607440164857
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 180
+          },
+          "release_mm": 3.110699701145299,
+          "rigid_mm": 24.52269390241991,
+          "sag_mm": 1.5340141310896251,
+          "target_xy_m": [
+            0.355,
+            -0.1
+          ],
+          "total_mm": 21.600250021665893,
+          "zone": "乙"
+        },
+        "scene": {
+          "dy_m": 0.0,
+          "reply": "搬杯|乙|杯把",
+          "text": "把杯子放到乙区，只能碰杯把",
+          "yaw": 180
+        }
+      },
+      "reverse": {
+        "lower_than_old": true,
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 4.91101288005985,
+            "iterations": 3,
+            "place_heading_deg": 22.239011817164116,
+            "place_xy_m": [
+              0.35053237892519284,
+              0.11431923049370808
+            ],
+            "residual_m": 1.8579286632215325e-07,
+            "shift_m": 0.004519190767024317
+          },
+          "final_xy_m": [
+            0.3568542912937975,
+            0.10297394087465449
+          ],
+          "mug_turn_deg": 17.368478434519368,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 0,
+                "foreground": 5628,
+                "handle": 945
+              },
+              "fixed_depth_02": {
+                "direction_deg": 0,
+                "foreground": 5628,
+                "handle": 945
+              }
+            },
+            "center_xy_m": [
+              0.355368500632106,
+              0.0
+            ],
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06973852728109292,
+              0.06999730255802616
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 0
+          },
+          "release_mm": 0.8937594541287888,
+          "rigid_mm": 0.576380281462239,
+          "sag_mm": 3.356758066571946,
+          "target_xy_m": [
+            0.355,
+            0.1
+          ],
+          "total_mm": 3.504671243953397,
+          "trace": "research/artifacts/EXP-20261215-030-mug-zone-compensation/reverse.npz",
+          "zone": "甲"
+        },
+        "old": {
+          "final_xy_m": [
+            0.3612550127913793,
+            0.10360023373684876
+          ],
+          "matches_saved_trace": "research/artifacts/EXP-20261215-018-mug-joint/reverse.npz",
+          "mug_turn_deg": 17.18753882829725,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 0,
+                "foreground": 5628,
+                "handle": 945
+              },
+              "fixed_depth_02": {
+                "direction_deg": 0,
+                "foreground": 5628,
+                "handle": 945
+              }
+            },
+            "center_xy_m": [
+              0.355368500632106,
+              0.0
+            ],
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06973852728109292,
+              0.06999730255802616
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 0
+          },
+          "release_mm": 0.9123065177643556,
+          "rigid_mm": 4.732779484225753,
+          "sag_mm": 3.3542502033686428,
+          "target_xy_m": [
+            0.355,
+            0.1
+          ],
+          "total_mm": 7.2171232482383605,
+          "zone": "甲"
+        },
+        "scene": {
+          "dy_m": 0.0,
+          "reply": "搬杯|甲|未提",
+          "text": "把杯子放到甲区",
+          "yaw": 0
+        }
+      },
+      "shift": {
+        "lower_than_old": true,
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 6.011942421676184,
+            "iterations": 7,
+            "place_heading_deg": 19.83451968154286,
+            "place_xy_m": [
+              0.29137380253570994,
+              0.07816637922296965
+            ],
+            "residual_m": 5.442454655156017e-06,
+            "shift_m": 0.016189073181030796
+          },
+          "final_xy_m": [
+            0.34863848919411944,
+            0.10706355000849183
+          ],
+          "mug_turn_deg": 17.09814224878221,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 180,
+                "foreground": 5403,
+                "handle": 910
+              },
+              "fixed_depth_02": {
+                "direction_deg": 180,
+                "foreground": 5940,
+                "handle": 1029
+              }
+            },
+            "center_xy_m": [
+              0.35480674082785835,
+              0.020000234975442316
+            ],
+            "rim_points": 1095,
+            "rim_span_m": [
+              0.06992604409680009,
+              0.06999698488717027
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 180
+          },
+          "release_mm": 3.032375690295334,
+          "rigid_mm": 6.3691289310534085,
+          "sag_mm": 1.1423132424777598,
+          "target_xy_m": [
+            0.355,
+            0.1
+          ],
+          "total_mm": 9.505922283282128,
+          "trace": "research/artifacts/EXP-20261215-030-mug-zone-compensation/shift.npz",
+          "zone": "甲"
+        },
+        "old": {
+          "final_xy_m": [
+            0.3433761561276091,
+            0.12603415230928625
+          ],
+          "matches_saved_trace": "research/artifacts/EXP-20261215-018-mug-joint/shift.npz",
+          "mug_turn_deg": 20.547522293239858,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 180,
+                "foreground": 5403,
+                "handle": 910
+              },
+              "fixed_depth_02": {
+                "direction_deg": 180,
+                "foreground": 5940,
+                "handle": 1029
+              }
+            },
+            "center_xy_m": [
+              0.35480674082785835,
+              0.020000234975442316
+            ],
+            "rim_points": 1095,
+            "rim_span_m": [
+              0.06992604409680009,
+              0.06999698488717027
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 180
+          },
+          "release_mm": 3.0351791966253683,
+          "rigid_mm": 26.466950868481945,
+          "sag_mm": 1.159547581287347,
+          "target_xy_m": [
+            0.355,
+            0.1
+          ],
+          "total_mm": 28.511240464645407,
+          "zone": "甲"
+        },
+        "scene": {
+          "dy_m": 0.02,
+          "reply": "搬杯|甲|未提",
+          "text": "把杯子放到甲区",
+          "yaw": 180
+        }
+      },
+      "yi_body": {
+        "lower_than_old": false,
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 4.91101288005985,
+            "iterations": 3,
+            "place_heading_deg": -12.86435823505345,
+            "place_xy_m": [
+              0.35957928998540606,
+              -0.08571608935796785
+            ],
+            "residual_m": 5.714201309622791e-08,
+            "shift_m": 0.004634941287549948
+          },
+          "final_xy_m": [
+            0.3582235128455862,
+            -0.09863578377756399
+          ],
+          "mug_turn_deg": -17.734868034377516,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 0,
+                "foreground": 5628,
+                "handle": 945
+              },
+              "fixed_depth_02": {
+                "direction_deg": 0,
+                "foreground": 5628,
+                "handle": 945
+              }
+            },
+            "center_xy_m": [
+              0.355368500632106,
+              0.0
+            ],
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06973852728109292,
+              0.06999730255802616
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 0
+          },
+          "release_mm": 0.8936110039383376,
+          "rigid_mm": 0.5765429365487874,
+          "sag_mm": 3.356382797205014,
+          "target_xy_m": [
+            0.355,
+            -0.1
+          ],
+          "total_mm": 3.500302982202656,
+          "trace": "research/artifacts/EXP-20261215-030-mug-zone-compensation/yi_body.npz",
+          "zone": "乙"
+        },
+        "old": {
+          "final_xy_m": [
+            0.35368689145979754,
+            -0.09790487013867262
+          ],
+          "mug_turn_deg": -17.79119356451617,
+          "observation": {
+            "cameras": {
+              "fixed_depth_01": {
+                "direction_deg": 0,
+                "foreground": 5628,
+                "handle": 945
+              },
+              "fixed_depth_02": {
+                "direction_deg": 0,
+                "foreground": 5628,
+                "handle": 945
+              }
+            },
+            "center_xy_m": [
+              0.355368500632106,
+              0.0
+            ],
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06973852728109292,
+              0.06999730255802616
+            ],
+            "source": "mug-paired-depth-v1",
+            "yaw": 0
+          },
+          "release_mm": 0.8723199073551239,
+          "rigid_mm": 4.2917303364556165,
+          "sag_mm": 3.3575290432003597,
+          "target_xy_m": [
+            0.355,
+            -0.1
+          ],
+          "total_mm": 2.47261464328316,
+          "zone": "乙"
+        },
+        "scene": {
+          "dy_m": 0.0,
+          "reply": "搬杯|乙|未提",
+          "text": "把杯子放到乙区",
+          "yaw": 0
+        }
+      }
+    },
+    "hypotheses": {
+      "all_lower_than_old": false,
+      "handle_new_mm": {
+        "gold": 5.14766825863908,
+        "handle": 5.1534328756006245,
+        "shift": 9.505922283282128
+      },
+      "handle_within_limit_mm": 15.0
+    },
+    "skipped": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-030-mug-zone-compensation",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_zone_compensation",
+  "result": {
+    "path": "research/reports/EXP-20261215-030-mug-zone-compensation.result.json",
+    "sha256": "sha256:9adeda6b581dadf59acfbb63af463199a0c1ee0362387457ce5514ed8e1fb1a3"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-030-mug-zone-compensation",
+  "schema_version": "first-robots/experiment-record/v1"
+}
