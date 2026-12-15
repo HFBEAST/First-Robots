@@ -1,0 +1,150 @@
+{
+  "observations": {
+    "conditions": {
+      "cylinder": {
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/cylinder.npz",
+        "rejection": "缺少杯把观测，请重新观察"
+      },
+      "diagonal": {
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/diagonal.npz",
+        "rejection": "杯把方向不在当前支持范围内"
+      },
+      "empty": {
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/empty.npz",
+        "rejection": "fixed_depth_01 无法分离单只杯子"
+      },
+      "gold": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 180,
+              "foreground": 5670,
+              "handle": 957
+            },
+            "fixed_depth_02": {
+              "direction_deg": 180,
+              "foreground": 5670,
+              "handle": 958
+            }
+          },
+          "center_xy_m": [
+            0.35481613261602585,
+            4.5164734063796175e-08
+          ],
+          "rim_points": 1086,
+          "rim_span_m": [
+            0.06990225616889639,
+            0.06999607440164857
+          ],
+          "source": "mug-paired-depth-v1",
+          "yaw": 180
+        },
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/gold.npz",
+        "offset_to_initial_mm": 0.18386738952121176
+      },
+      "negative_y": {
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/negative_y.npz",
+        "rejection": "杯把方向不在当前支持范围内"
+      },
+      "one_view": {
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/one_view.npz",
+        "rejection": "需要两个不同的固定相机视角"
+      },
+      "reverse": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 0,
+              "foreground": 5628,
+              "handle": 945
+            },
+            "fixed_depth_02": {
+              "direction_deg": 0,
+              "foreground": 5628,
+              "handle": 945
+            }
+          },
+          "center_xy_m": [
+            0.355368500632106,
+            0.0
+          ],
+          "rim_points": 1086,
+          "rim_span_m": [
+            0.06973852728109292,
+            0.06999730255802616
+          ],
+          "source": "mug-paired-depth-v1",
+          "yaw": 0
+        },
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/reverse.npz",
+        "offset_to_initial_mm": 0.368500632106028
+      },
+      "shift": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 180,
+              "foreground": 5403,
+              "handle": 910
+            },
+            "fixed_depth_02": {
+              "direction_deg": 180,
+              "foreground": 5940,
+              "handle": 1029
+            }
+          },
+          "center_xy_m": [
+            0.35480674082785835,
+            0.020000234975442316
+          ],
+          "rim_points": 1095,
+          "rim_span_m": [
+            0.06992604409680009,
+            0.06999698488717027
+          ],
+          "source": "mug-paired-depth-v1",
+          "yaw": 180
+        },
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/shift.npz",
+        "offset_to_initial_mm": 0.1932593149898053
+      },
+      "side": {
+        "estimate": {
+          "cameras": {
+            "fixed_depth_01": {
+              "direction_deg": 90,
+              "foreground": 4517,
+              "handle": 182
+            },
+            "fixed_depth_02": {
+              "direction_deg": 90,
+              "foreground": 4749,
+              "handle": 1511
+            }
+          },
+          "center_xy_m": [
+            0.35516497253538104,
+            0.00023480041828041753
+          ],
+          "rim_points": 1093,
+          "rim_span_m": [
+            0.06967350672467076,
+            0.07000499966619583
+          ],
+          "source": "mug-paired-depth-v1",
+          "yaw": 90
+        },
+        "frames": "research/artifacts/EXP-20261215-017-mug-vision/side.npz",
+        "offset_to_initial_mm": 0.2869619728373667
+      }
+    },
+    "skipped": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-017-mug-vision",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

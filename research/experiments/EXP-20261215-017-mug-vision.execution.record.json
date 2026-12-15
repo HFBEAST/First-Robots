@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_vision",
+  "result": {
+    "path": "research/reports/EXP-20261215-017-mug-vision.result.json",
+    "sha256": "sha256:ee8871752c085b15c334520f6a3e9dae6fe21e6b041e70cdbb209a94d3c6494c"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-017-mug-vision",
+  "schema_version": "first-robots/experiment-record/v1"
+}
