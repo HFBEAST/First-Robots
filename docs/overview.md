@@ -33,6 +33,20 @@ First-Robots 的当前目标是在现实桌面场景中，用一台 SO-101、两
 
 ## 单杯对话
 
+### 双深度找托盘 · 离线限定指令
+
+在项目根目录的 PowerShell 中激活装有仿真依赖的环境。选择一行建立场景，依次输入“把带把手的杯子放到托盘里”和“确认执行”。可输入“取消”或“退出”。
+
+```powershell
+./scripts/run.ps1 mug --tray-xy 0.355 0.120
+./scripts/run.ps1 mug --tray-xy 0.355 -0.120
+./scripts/run.ps1 mug --tray-xy 0.320 -0.120
+./scripts/run.ps1 mug --tray-xy 0.540 -0.120
+./scripts/run.ps1 mug --missing-tray
+```
+
+前 3 行是可达的三个位置，第 4 行可见但转运端点受阻，第 5 行撤盘。XY 单位为米，只决定物理场景，预演与动作目标由相机估计。托盘模式与 `--astra` 互斥，不加载本地模型。当前命令行每次启动固定一个场景。[021 的移盘与撤盘](../research/reports/20261215-mug-tray.md)通过同一会话的仿真场景接口在确认前切换位置。失效后必须重新观察和确认。
+
 ### 主线 · Astra 与双深度仿真
 
 使用有资源访问权限的 Azure CLI 登录和部署名 `gpt-6.2-astra`。在项目根目录的 PowerShell 中激活安装了 `requirements-simulation.txt` 的环境，按实际资源名设置仅当前进程的主机变量。不要把账号、令牌或实际主机写入版本库。
@@ -48,7 +62,7 @@ $env:AZURE_OPENAI_HOST = '<资源名>.openai.azure.com'
 
 ### 备用 · 离线展示
 
-不启用 `--astra` 时沿用本地模型。加 `--vision` 使用双深度，省略时用配置姿态。历史[联合实验](../research/reports/20261215-mug-camera.md)使用保存的模型输出。以下命令仅供有明确本地需求时使用。
+甲乙区任务不启用 `--astra` 时沿用本地模型。加 `--vision` 使用双深度，省略时用配置姿态。历史[联合实验](../research/reports/20261215-mug-camera.md)使用保存的模型输出。以下命令仅供有明确本地需求时使用。
 
 在项目根目录执行。仿真环境安装 `requirements-simulation.txt`。本地模型使用 CUDA 和 BF16，已测 RTX 4080、Python 3.12.13、PyTorch 2.11.0+cu128、Transformers 4.57.3。模型进程与仿真进程可用不同解释器。权重不随 Git 分发，使用 [Qwen3-4B-Instruct-2507 的固定版本](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)，默认放在 `.venv/models/Qwen3-4B-Instruct-2507`，也可用 `--weights` 指定其他独立本地目录。无需云端密钥。
 

@@ -141,7 +141,7 @@ class MugSession:
             row["completed"] = True
             self.executed_task = facts["task"]
             if self.tray is not None:
-                return reply("completed", f"已夹{current.part}把杯子放进托盘，杯底完全在盘内，已松爪并确认托盘承重。")
+                return reply("completed", f"已夹住{current.part}将杯子放进托盘，杯底完全在盘内，已松爪并确认托盘承重。")
             return reply("completed", f"已夹住{current.part}将杯底放入{current.zone}区，已松爪并确认台面支撑。")
 
         self.revision += 1

@@ -5,6 +5,8 @@
 
 近期以转职作品和面试准备为先，发表视实验结果与进度决定。
 
+**托盘换位置，杯子跟着放**　[三组仿真回放](research/reports/20261215-mug-tray.mp4) · [双相机观测与失效反馈](research/reports/20261215-mug-tray.md) · [离线运行](docs/overview.md#单杯对话)。同一句指令，观测决定目的地。确认前托盘移动或消失，旧计划立即撤回。
+
 **试用单杯对话**　用 `mug --astra` 让 Azure Astra 结合中文要求、上轮任务、两台固定虚拟深度相机的估计和仿真预演建议抓法。明确确认后才执行。当前只支持单个已知杯型的空杯。云端模式按调用计费，保留离线入口及圆柱指令。
 
 [运行与限制](docs/overview.md#单杯对话) · [改口搬到乙区的演示](research/reports/20261215-mug-session.gif) · [11 段验收对话](research/reports/20261215-mug-session.md) · [早期抓法对照](research/reports/20261215-mug-decisions.md) · [跨 Agent 交接](research/HANDOFF.md)

@@ -1,0 +1,104 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261215-004-mug-tray",
+  "title": "Observe a tray from paired simulated depth and revoke obsolete placement plans",
+  "started_at": "2026-12-15T10:52:41.586958Z",
+  "ended_at": "2026-12-15T10:56:33.355086Z",
+  "timestamp_scope": "Formal simulation checks 020 and 021, before final Chinese success message copy edit",
+  "code": {
+    "commit": "a02b19b3924dbaee99fb345eaf7efe8944d0a958",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean verification checkout for 021. Perception verified separately at 7bccc4d."
+  },
+  "scope": {
+    "summary": "Opt-in controlled tray instruction. Estimate the cup and tray from both cameras. Require renewed confirmation after movement, and verify full bottom clearance, release and measured tray load.",
+    "paths": [
+      "research/configs/EXP-20261215-020-mug-tray-vision.json",
+      "research/experiments/EXP-20261215-020-mug-tray-vision.md",
+      "research/experiments/EXP-20261215-020-mug-tray-vision.record.json",
+      "research/experiments/run_mug_tray_vision.py",
+      "research/protocols/mug_tray_vision.py",
+      "research/handoff.json",
+      "src/first_robots/tray.py",
+      "src/first_robots/mug.py",
+      "src/first_robots/mug_vision.py",
+      "src/first_robots/grasping.py",
+      "research/configs/EXP-20261215-021-mug-tray.json",
+      "research/experiments/EXP-20261215-021-mug-tray.md",
+      "research/experiments/EXP-20261215-021-mug-tray.record.json",
+      "research/experiments/run_mug_tray.py",
+      "research/protocols/mug_tray.py",
+      "src/first_robots/mug_session.py",
+      "src/first_robots/cli.py",
+      "tests/test_mug_tray.py",
+      "README.md",
+      "docs/overview.md",
+      "docs/status.md",
+      "docs/architecture.md",
+      "docs/roadmap.md",
+      "docs/技术知识库/README.md",
+      "docs/技术知识库/23-托盘视觉定位与落盘验收.md",
+      "research/README.md",
+      "research/HANDOFF.md",
+      "research/reports/20261215-mug-tray.md",
+      "research/reports/20261215-mug-tray.png",
+      "research/reports/20261215-mug-tray-depth.png",
+      "research/reports/20261215-mug-tray.mp4",
+      "research/protocols/mug_tray_figure.py"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "67 tests passed, none skipped. PowerShell CLI checked on one successful location and the missing tray case."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_tray_vision.py",
+        "--config",
+        "research/configs/EXP-20261215-020-mug-tray-vision.json"
+      ],
+      "status": "passed",
+      "detail": "Four measurements and five rejections. Verified 68 inputs and 11 artifacts."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_tray.py",
+        "--config",
+        "research/configs/EXP-20261215-021-mug-tray.json"
+      ],
+      "status": "passed",
+      "detail": "Eight independent sessions with four placements including one replan, four no-execution outcomes. Verified 68 inputs and six artifacts."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Omit --tray-xy and --missing-tray. The previous zone behavior remains available. To remove tray integration restore affected product files from 133df1b and retain run evidence."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261215-020-mug-tray-vision",
+      "EXP-20261215-021-mug-tray"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "One known empty mug, axis-aligned stationary tray during motion, no language model, no deployment, no threshold adoption and no hardware."
+    ]
+  }
+}

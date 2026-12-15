@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T10:55:59.1649085Z",
+  "updated_at": "2026-12-15T10:57:07.6945392Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_tray_planned",
+  "phase": "mug_tray_completed",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -26,17 +26,18 @@
     "EXP-20261215-017-mug-vision",
     "EXP-20261215-018-mug-joint",
     "EXP-20261215-019-mug-astra-session",
-    "EXP-20261215-020-mug-tray-vision"
+    "EXP-20261215-020-mug-tray-vision",
+    "EXP-20261215-021-mug-tray"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 EXP-20261215-021-mug-tray 预登记协议在独立检出运行。失败保留原始记录并停止依赖分支。",
+  "next": "把托盘作为 Astra 的可选目的地，先离线检查否定、部位限制和缺盘反馈，再用单独授权的小组新表达验证。保留确认前复查与落盘验收，不启动真机。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-021-mug-tray",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -177,9 +178,16 @@
       "source": "research/reports/EXP-20261215-020-mug-tray-vision.result.json",
       "confidence": "axis_aligned_tray_sim_depth",
       "fact": "双固定仿真深度在四个已知盘型位置均正确定位，五项观测缺失或不一致均拒绝，无抓取。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-021-mug-tray.result.json",
+      "confidence": "virtual_tray_controlled_instruction",
+      "fact": "限定指令、180° 空杯和单托盘，8 组会话。三处直接落盘，确认前移盘后先撤回再重新观察确认落盘。不可达、无盘、边界不全、确认前撤盘四组均无执行。"
     }
   ],
-  "report": "research/reports/EXP-20261215-020-mug-tray-vision.result.json",
+  "report": "research/reports/20261215-mug-tray.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -187,7 +195,7 @@
     "跨桌面和真实用户泛化、在线对话变更传递与异步撤销",
     "持杯取消后持续持稳、受控制动和任意中途状态重新规划",
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
-    "多物体、目标区视觉定位、真实表达泛化和多种抓法均可行时的偏好排序"
+    "多物体、旋转或被占用托盘、Astra 现场托盘指令、真实表达泛化和多种抓法均可行时的偏好排序"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。"
