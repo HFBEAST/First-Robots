@@ -8,5 +8,5 @@
     "adopted": false
   },
   "append": "判为已明确之前，逐项核对每个必要指代能否换成现场或对话中有证据的具体名称。依赖图片、手势或前文但没有对应记录时，复述指代仍然不明确，必须追问它具体指什么。可以直接用名称回答，无需用户重复整条指令。",
-  "previous_runner_sha256": "sha256:87f010975665596d6ff01dc2a17a8268438533dace5b925de85fac73c6b9ef7e"
+  "previous_runner_sha256": "sha256:2b158bd34eb3a98af8402d2222b3a4aa2958f3914bf11676d7aee110092f89a1"
 }
