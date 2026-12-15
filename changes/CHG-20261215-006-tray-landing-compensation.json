@@ -1,0 +1,78 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261215-006-tray-landing-compensation",
+  "title": "Rotate the grasp offset with the approach heading for simulated tray placement",
+  "started_at": "2026-12-15T12:05:00Z",
+  "ended_at": "2026-12-15T12:55:00Z",
+  "timestamp_scope": "026 freeze, formal run and human adoption of the tray default",
+  "code": {
+    "commit": "704218b228871a681738949707249ba2b0e9e73b",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Options added and frozen at 704218b, formal 026 in a clean worktree. Default for tray tasks adopted in the following commit after human confirmation."
+  },
+  "scope": {
+    "summary": "Tray tasks rotate the gripper-to-mug offset by the side-pose heading change and reject landings whose settled preview gap to a tile is below 10 mm. Zone tasks keep the fixed world offset until separately verified.",
+    "paths": [
+      "src/first_robots/mug.py",
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_tray.py",
+      "research/configs/EXP-20261215-026-mug-landing-compensation.json",
+      "research/experiments/EXP-20261215-026-mug-landing-compensation.md",
+      "research/experiments/EXP-20261215-026-mug-landing-compensation.record.json",
+      "research/experiments/run_mug_landing_compensation.py",
+      "research/protocols/mug_landing_compensation.py",
+      "research/protocols/landing_offset_diagnosis.py",
+      "research/reports/20261215-mug-handle-landing-offset.md",
+      "research/reports/20261215-mug-landing-compensation.md",
+      "docs/status.md",
+      "docs/roadmap.md",
+      "docs/技术知识库/25-托盘空位与全程避碰.md",
+      "research/HANDOFF.md",
+      "research/handoff.json"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "79 tests passed. Defaults cover tray tasks only; the fixed-offset option still reproduces the tile contact at the midpoint."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_landing_compensation.py",
+        "--config",
+        "research/configs/EXP-20261215-026-mug-landing-compensation.json"
+      ],
+      "status": "passed",
+      "detail": "Old arm reproduced six saved traces array for array. Handle offset 24-37 mm to 11-16 mm, body about 4 mm, tile gap 2.7 to 13.7 mm, zero tile contact frames. The 15 mm planning estimate held in 1 of 4 handle cases. Offline, injected proposals, no model."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Pass heading_compensation=False and tile_clearance_m=None to MugSession, or revert the adoption commit. Keep the 026 evidence. Historical runs 021-025 used the fixed offset and must be reviewed at their frozen commits."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261215-026-mug-landing-compensation"
+    ]
+  },
+  "review": {
+    "status": "approved",
+    "scope": [
+      "Simulated tray tasks only. Zone tasks unchanged. Release settling of about 10 mm is not compensated. No real-world accuracy claim."
+    ],
+    "decision": "Approved by the project owner in the 2026-12-15 conversation: heading compensation and the 10 mm tile gap become the tray default.",
+    "reviewed_by": "project owner"
+  }
+}

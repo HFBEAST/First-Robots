@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T12:43:03.209584Z",
+  "updated_at": "2026-12-15T12:51:21.280007Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_landing_compensation_completed",
+  "phase": "w02_autonomous_night",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -35,7 +35,7 @@
     "EXP-20261215-026-mug-landing-compensation"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "026 已完成，禁止重跑。托盘线冻结；朝向补偿与 10 mm 间隙默认关闭，是否采纳待人工决定。下一步回到 W02 主线：干净环境他人复现三条路径，未见转述、否定与冲突的 Astra 测试，录三段演示与日语讲稿，只读盘点 Orbbec 台数。每项先建新计划。",
+  "next": "按 research/HANDOFF.md《无人值守研究》节依次推进 W02 主线：干净环境复现、只读盘点相机、三段演示素材、条件满足时的 Astra 语言测试、日语讲稿。每项先建计划，失败保留并转下一项。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -235,11 +235,12 @@
     "跨桌面和真实用户泛化、在线对话变更传递与异步撤销",
     "持杯取消后持续持稳、受控制动和任意中途状态重新规划",
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
-    "朝向补偿作为默认的人工采纳、松爪滑移在真机的大小与补偿，以及真机所需的最小间隙",
+    "松爪滑移在真机的大小与补偿、真机所需的最小间隙，以及甲乙区任务的朝向补偿",
     "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序"
   ],
   "blocked_actions": [
-    "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。"
+    "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
+    "无人值守期间不采纳阈值、默认行为或能力版本；需要的决定写入 autonomy.pending_decisions。"
   ],
   "knowledge": [
     "docs/技术知识库/14-杯体杯把与偏心.md",
@@ -271,5 +272,17 @@
     ],
     "estimated_jpy": 51.78,
     "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
+  },
+  "autonomy": {
+    "authorized_by": "project owner in chat, 2026-12-15",
+    "window_local": [
+      "2026-12-15T22:00+09:00",
+      "2026-12-16T09:00+09:00"
+    ],
+    "guide": "research/HANDOFF.md《无人值守研究》节",
+    "lock": ".git/first-robots-autonomy.lock",
+    "astra_request_cap": 60,
+    "log": [],
+    "pending_decisions": []
   }
 }

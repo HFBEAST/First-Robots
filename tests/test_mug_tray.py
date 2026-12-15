@@ -83,7 +83,9 @@ class TrayTests(unittest.TestCase):
         s = MugSession(None, tray=TrayScene(self.xy, (.305, .004)))
         row = s.turn(REQUEST)
         self.assertEqual(row["status"], "ready")
-        self.assertIn("tray_tile", str(row["landing_trials"][0]["contacts"]))
+        first = row["landing_trials"][0]
+        self.assertEqual(first["reason"], "tile_clearance_below_minimum")  # 026: no contact, gap < 10 mm.
+        self.assertLess(first["tile_gap_m"], .010)
         self.assertTrue(row["landing_trials"][-1]["passed"])
         self.assertGreater(s.plan.landing_x_m, s.plan.tray_xy_m[0])
         s.tray.tile = (.305, .008)
@@ -92,6 +94,12 @@ class TrayTests(unittest.TestCase):
         self.assertEqual(changed["observation"]["tray"]["center_xy_m"], row["observation"]["tray"]["center_xy_m"])
         self.assertFalse(s.trace)
         self.assertEqual(s.turn("确认执行")["status"], "no_plan")
+
+    def test_fixed_offset_option_still_contacts_tile_at_midpoint(self):
+        s = MugSession(None, tray=TrayScene(self.xy, (.305, .004)), heading_compensation=False, tile_clearance_m=None)
+        row = s.turn(REQUEST)
+        self.assertIn("tray_tile", str(row["landing_trials"][0]["contacts"]))
+        self.assertTrue(row["landing_trials"][-1]["passed"])
 
     def test_visible_space_does_not_guarantee_transfer(self):
         s = MugSession(None, tray=TrayScene(self.xy, (.305, .008)))
@@ -130,9 +138,13 @@ class HeadingCompensationTests(unittest.TestCase):
         fixture = dict(self.fixture, source_xy_m=[.355, 0], destination_xy_m=dest, **extra)
         return mug.configure(self.base, 180, "handle", fixture, model=self.robot)
 
-    def test_default_keeps_world_offset(self):
-        self.assertEqual(MugSession(None).heading_compensation, False)
-        self.assertIsNone(MugSession(None).tile_clearance_m)
+    def test_defaults_cover_tray_tasks_only(self):
+        self.assertFalse(MugSession(None).heading_compensation)
+        self.assertTrue(MugSession(None, tray=TrayScene((.355, .12))).heading_compensation)
+        self.assertFalse(MugSession(None, tray=TrayScene((.355, .12)), heading_compensation=False).heading_compensation)
+        self.assertEqual(MugSession(None).tile_clearance_m, .010)
+
+    def test_fixture_without_option_keeps_world_offset(self):
         task = self.configure([.355, .12])
         self.assertNotIn("heading_compensation", task)
         np.testing.assert_allclose(np.subtract(task["place_site_world_m"][:2], [.355, .12]),

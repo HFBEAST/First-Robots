@@ -12,6 +12,7 @@ ZONES = {"甲": ("甲", "窗"), "乙": ("乙", "门")}
 TRAY = {"托盘": ("托盘",)}
 CONFIG = Path("config/sim_mug.json")
 MAX_TURNS = 16
+TILE_CLEARANCE_M = .010  # Human-confirmed minimum settled gap to a tray tile, simulation only.
 
 
 def tray_unreachable(previews):
@@ -82,7 +83,7 @@ class MugSession:
     """One object, one pending request and at most one synchronous execution."""
 
     def __init__(self, infer, yaw=180, *, vision=False, contextual=False, tray=None,
-                 heading_compensation=False, tile_clearance_m=None):
+                 heading_compensation=None, tile_clearance_m=TILE_CLEARANCE_M):
         if yaw not in (0, 90, 180):
             raise ValueError("仅支持 0、90、180 度仿真姿态。")
         self.infer, self.yaw = infer, yaw
@@ -90,8 +91,8 @@ class MugSession:
         if tray is not None and contextual != callable(infer):
             raise ValueError("托盘任务需要限定指令或带观测的模型接口。")
         self.tray = tray
-        # Research options, off by default until a human adopts them.
-        self.heading_compensation = heading_compensation
+        # Adopted 2026-12-15 for tray tasks only (026). Zone tasks keep the fixed offset until verified.
+        self.heading_compensation = tray is not None if heading_compensation is None else heading_compensation
         self.tile_clearance_m = tile_clearance_m
         self.vision = vision or contextual or tray is not None
         self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
