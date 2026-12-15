@@ -35,15 +35,26 @@ def run(script, config, llm_python, weights):
     files = [Path(__file__), Path(mug_decision.__file__), Path(__file__).with_name("mug_inference.py")]
     parent, previous = verified_result(exp["predecessor"], files)
     dialogue = exp["stage"] == "dialogue"
-    protocol = parent["execution"]["parameters"]["experiment"] if dialogue else exp
+    isolation = exp["stage"] == "reference"
+    prior = parent["execution"]["parameters"]
+    protocol = prior["protocol"] if dialogue else exp
+    if isolation:
+        base = prior.get("protocol", prior["experiment"])
+        protocol = dict(base, system=base["system"] + exp["append"])
     original, _ = verified_result("EXP-20261215-002-mug-language", files)
     policy = original["execution"]["parameters"]["experiment"]
-    if previous["skipped"] or not previous["golden_passed"] or protocol["stage"] != "clarify":
+    if previous["skipped"] or previous["golden_passed"] == isolation or protocol["stage"] != "clarify":
         raise ValueError("Incomplete prerequisite")
     for item in parent["inputs"]:
+        if isolation and item["path"] == "research/protocols/mug_clarify.py":
+            if item["sha256"] != exp["previous_runner_sha256"]:
+                raise ValueError("Unexpected frozen runner")
+            continue
         if item["path"].startswith("research/protocols/") and sha256_bytes((ROOT / item["path"]).read_bytes()) != item["sha256"]:
             raise ValueError("Changed predecessor code: " + item["path"])
-    params = dict(experiment=exp, task=parent["execution"]["parameters"]["task"])
+    params = dict(experiment=exp, task=prior["task"])
+    if isolation:
+        params["protocol"] = protocol
     pairs = protocol["pairs"] if dialogue else []
     extras = protocol["probes"] if dialogue else []
     controls = protocol["controls"] if dialogue else []
@@ -76,7 +87,13 @@ def run(script, config, llm_python, weights):
         passed = False
         with patch.object(mug_decision, "dispatch", side_effect=AssertionError("Unexpected dispatch")) as guard:
             try:
-                if not dialogue:
+                if isolation:
+                    targets = [previous["conditions"][k] for k in ("missing", "explicit")]
+                    messages = [r["messages"] for r in targets]
+                    result["replication"] = generate(messages, protocol["max_tokens"])
+                    if result["replication"] != [r["raw"] for r in targets]:
+                        raise ValueError("Could not reproduce the previous dialogue pair")
+                elif not dialogue:
                     old = next(r for r in previous["conditions"] if r["id"] == "T11")
                     if old["messages"][-1]["content"] != protocol["probe"] or old["intent"] != "均可":
                         raise ValueError("Check the original T11")

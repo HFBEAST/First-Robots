@@ -75,7 +75,7 @@ if ($stage -eq 'contact') {
   & $sim research/experiments/run_mug_decision.py --config $cfg --llm-python $llm --weights $weights
 } elseif ($stage -in 'intent','new_requests') {
   & $sim research/experiments/run_mug_intent.py --config $cfg --llm-python $llm --weights $weights
-} elseif ($stage -in 'clarify','dialogue') {
+} elseif ($stage -in 'clarify','reference','dialogue') {
   & $sim research/experiments/run_mug_clarify.py --config $cfg --llm-python $llm --weights $weights
 } else { throw "Read the new protocol first" }
 ```
