@@ -1,0 +1,60 @@
+{
+  "experiment_id": "EXP-20261215-014-mug-motion-revision",
+  "plan": "research/experiments/EXP-20261215-014-mug-motion-revision.md",
+  "predecessor": "EXP-20261215-013-mug-plan-revision",
+  "stage": "motion_revision",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "tests": [
+    [
+      "control",
+      "A2",
+      "end",
+      "placed_甲"
+    ],
+    [
+      "cancel_approach",
+      "R1",
+      "approach",
+      "cancelled"
+    ],
+    [
+      "cancel_loaded",
+      "R1",
+      "boundary",
+      "cancelled"
+    ],
+    [
+      "withdraw_loaded",
+      "R4",
+      "boundary",
+      "clarify"
+    ],
+    [
+      "redirect_approach",
+      "R2",
+      "approach",
+      "placed_乙"
+    ],
+    [
+      "redirect_before",
+      "R2",
+      "boundary",
+      "placed_乙"
+    ],
+    [
+      "redirect_after",
+      "R2",
+      "next",
+      "replan"
+    ],
+    [
+      "redirect_late",
+      "R2",
+      "carrying",
+      "replan"
+    ]
+  ]
+}

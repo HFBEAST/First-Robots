@@ -79,8 +79,10 @@ if ($stage -eq 'contact') {
   & $sim research/experiments/run_mug_clarify.py --config $cfg --llm-python $llm --weights $weights
 } elseif ($stage -eq 'zone') {
   & $sim research/experiments/run_mug_zone.py --config $cfg --llm-python $llm --weights $weights
-} elseif ($stage -in 'revision','motion_revision') {
+} elseif ($stage -eq 'revision') {
   & $sim research/experiments/run_mug_revision.py --config $cfg
+} elseif ($stage -eq 'motion_revision') {
+  & $sim research/experiments/run_mug_motion_revision.py --config $cfg
 } elseif ($stage -in 'azure','scenarios') {
   throw "See Azure authorization and budget below before a new paid run"
 } else { throw "Read the new protocol first" }

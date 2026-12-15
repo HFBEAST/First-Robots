@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T05:38:38.1231587Z",
+  "updated_at": "2026-12-15T05:41:33.3477081Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_revision_planned",
+  "phase": "mug_motion_revision_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -18,17 +18,18 @@
     "EXP-20261215-009-mug-dialogue",
     "EXP-20261215-010-mug-zone",
     "EXP-20261215-011-mug-azure",
-    "EXP-20261215-012-mug-scenarios"
+    "EXP-20261215-012-mug-scenarios",
+    "EXP-20261215-013-mug-plan-revision"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先用 013 离线复核 A2 控制、到达即撤销、延迟回复、最新要求的物理预演与执行。通过后再测运动中修改。禁止云端和真机。",
+  "next": "按 014 先重演甲区，再在动作途中插入已记录的更新。检查实际步数、连续状态和反馈，不连接设备或云端。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-013-mug-plan-revision",
+  "pending_id": "EXP-20261215-014-mug-motion-revision",
   "verified": [
     {
       "time": "2026-12-15",
@@ -113,6 +114,13 @@
       "source": "research/reports/EXP-20261215-012-mug-scenarios.result.json",
       "confidence": "one_synthetic_table_14_new_roots_10_followups",
       "fact": "固定 Astra P0，2 条控制通过。24 条新回复中 11 次追问、10 次确认、3 次停止，严格字段命中 24/24。26 次调用 14932 token，零派发。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-013-mug-plan-revision.result.json",
+      "confidence": "offline_single_mug_before_dispatch",
+      "fact": "013 九个分支通过。改区只执行乙，改部位预演碰撞，未知对象、取消、冲突和撤回均未启动旧计划。"
     }
   ],
   "report": "research/reports/20261215-mug-scenarios.md",
@@ -130,6 +138,7 @@
     "docs/技术知识库/14-杯体杯把与偏心.md",
     "docs/技术知识库/15-区分用户限制与动作可行性.md",
     "docs/技术知识库/16-缺失信息与澄清对话.md",
-    "docs/技术知识库/17-改口撤销与约束冲突.md"
+    "docs/技术知识库/17-改口撤销与约束冲突.md",
+    "docs/技术知识库/18-任务版本与运动中改口.md"
   ]
 }
