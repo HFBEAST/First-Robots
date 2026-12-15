@@ -136,6 +136,11 @@ def cylinder_contacts(model: mujoco.MjModel, data: mujoco.MjData) -> dict:
 def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, dict[str, np.ndarray]]:
     """Execute gated physical phases; object state is never assigned after initialization."""
     model, data = build_cylinder_scene(model_path, configuration)
+    return _simulate_scene(model, data, configuration, cylinder_contacts)
+
+
+def _simulate_scene(model, data, configuration, contact_check):
+    """Use the same motion and release gates for each supported virtual fixture."""
     limits = robot_limits(model)
     motion = configuration["motion"]
     region = configuration["placement_region"]
@@ -166,7 +171,7 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
 
     def capture(phase: str) -> str | None:
         mujoco.mj_forward(model, data)
-        contacts = cylinder_contacts(model, data)
+        contacts = contact_check(model, data)
         values = {"time_s": float(data.time), "qpos": data.qpos.copy(), "qvel": data.qvel.copy(), "ctrl": data.ctrl.copy(), "cylinder_center_m": data.xpos[body_id].copy(), "site_world_m": data.site_xpos[site_id].copy(), "phase": phase, **{name: contacts[name] for name in ("fixed_jaw_force_n", "moving_jaw_force_n", "floor_support_force_n")}}
         for name, value in values.items():
             trace[name].append(value)
@@ -191,7 +196,7 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
             scratch.qpos[:] = data.qpos
             scratch.qpos[:6] = start + fraction * (goal - start)
             mujoco.mj_forward(model, scratch)
-            blocked = cylinder_contacts(model, scratch)["forbidden_penetrations"]
+            blocked = contact_check(model, scratch)["forbidden_penetrations"]
             if blocked:
                 checkpoints.append({"phase": phase, "path_fraction": float(fraction), "blocking_contacts": blocked})
                 return "forbidden_sampled_penetration"
@@ -207,7 +212,7 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
             smooth = fraction ** 2 * (3 - 2 * fraction)
             data.ctrl[:] = start + smooth * (goal - start)
             mujoco.mj_step(model, data)
-        contacts = cylinder_contacts(model, data)
+        contacts = contact_check(model, data)
         axis = data.xmat[body_id].reshape(3, 3)[:, 2]
         cylinder = configuration["cylinder"]
         bottom_z = float(data.xpos[body_id, 2] - cylinder["half_height_m"] * abs(axis[2]) - cylinder["radius_m"] * np.sqrt(max(0, 1 - axis[2] ** 2)))
@@ -249,7 +254,7 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
     final_center = data.xpos[body_id].copy()
     radial_error = float(np.linalg.norm(final_center[:2] - region_center[:2]))
     region_contains_cylinder = bool(radial_error + configuration["cylinder"]["radius_m"] <= region["radius_m"])
-    contacts = cylinder_contacts(model, data)
+    contacts = contact_check(model, data)
     released_on_support = bool(contacts["floor_support_force_n"] > 0 and contacts["fixed_jaw_force_n"] == 0 and contacts["moving_jaw_force_n"] == 0)
     if reason == "pick_place_completed" and not (region_contains_cylinder and released_on_support):
         reason = "placement_postcondition_failed"
@@ -259,6 +264,10 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
 
 def render_pick_place_replay(model_path: Path, configuration: dict, trace: dict[str, np.ndarray], *, frame_stride: int = 20) -> list[np.ndarray]:
     model, data = build_cylinder_scene(model_path, configuration)
+    return _render_replay(model, data, configuration, trace, frame_stride)
+
+
+def _render_replay(model, data, configuration, trace, frame_stride):
     camera = mujoco.MjvCamera()
     camera.lookat[:] = [0.2, 0.04, 0.12]
     camera.distance = 0.85

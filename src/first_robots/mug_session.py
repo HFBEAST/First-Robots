@@ -1,0 +1,143 @@
+"""Single virtual mug. A language proposal never authorizes execution."""
+from dataclasses import dataclass
+import json
+from pathlib import Path
+
+from . import mug
+
+PARTS = {"杯把": "handle", "杯身": "body"}
+ZONES = {"甲": ("甲", "窗"), "乙": ("乙", "门")}
+CONFIG = Path("config/sim_mug.json")
+MAX_TURNS = 16
+
+
+@dataclass(frozen=True)
+class Plan:
+    revision: int
+    yaw: int
+    zone: str
+    part: str
+
+
+def placed(report, part):
+    if not (report["motion_started"] and report["completed"] and report["released_on_support"]
+            and report["region_b_contains_cylinder"] and report["reason"] == "pick_place_completed"):
+        return False
+    phases = {p["phase"]: p for p in report["phase_checkpoints"]}
+    for name in ("close", "lift", "transfer"):
+        phase = phases[name]
+        contacts = phase["contacts"]
+        if not (contacts["mug_contact"] and all(g.startswith(PARTS[part] + "_") for g in contacts["mug_contact"])
+                and all(contacts[k] > 0 for k in mug.JAW.values())):
+            return False
+        if name != "close" and (phase["cylinder_bottom_z_m"] <= 0 or contacts["floor_support_force_n"] != 0):
+            return False
+    return True
+
+
+class MugSession:
+    """One object, one pending request and at most one synchronous execution."""
+
+    def __init__(self, infer, yaw=180):
+        if yaw not in (0, 90, 180):
+            raise ValueError("仅支持 0、90、180 度仿真姿态。")
+        self.infer, self.yaw = infer, yaw
+        self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
+        self.task = json.loads(Path(self.config["task"]).read_text(encoding="utf-8"))
+        self.revision = self.turns = 0
+        self.closed = False
+        self.trace = {}
+        self.executed_task = None
+        self.reset()
+
+    def reset(self):
+        self.requested = False
+        self.zone = self.plan = None
+        self.restriction = "不限"
+
+    def simulate(self, plan):
+        fixture = dict(self.config["fixture"], destination_xy_m=self.config["zones"][plan.zone])
+        return mug.trial(Path(self.task["model"]), self.task, plan.yaw, PARTS[plan.part], fixture)
+
+    def turn(self, text):
+        if self.closed or self.turns >= MAX_TURNS:
+            raise ValueError("会话已结束，请重新开始。")
+        self.turns += 1
+        current, self.plan = self.plan, None
+        text = text.strip()
+        row = dict(input=text, yaw=self.yaw, scene=self.config["scene"], previews=[], motion_started=False,
+                   completed=False)
+
+        def reply(status, message):
+            return dict(row, status=status, message=message, revision=self.revision, zone=self.zone,
+                        restriction=self.restriction)
+
+        if text == "确认执行":
+            if not current or current.revision != self.revision or current.yaw != self.yaw:
+                return reply("no_plan", "没有可执行的当前计划，请重新说明任务。")
+            self.closed = True
+            facts, report, self.trace = self.simulate(current)
+            row.update(part=current.part, report=report, motion_started=report["motion_started"])
+            if not placed(report, current.part):
+                return reply("failed", "仿真未通过搬运验收，请检查当前状态。原因 " + report["reason"])
+            row["completed"] = True
+            self.executed_task = facts["task"]
+            return reply("completed", f"已夹住{current.part}将杯底放入{current.zone}区，已松爪并确认台面支撑。")
+
+        self.revision += 1
+        if not text or len(text) > 256:
+            self.reset()
+            return reply("invalid", "请用 1 到 256 个字符重新描述搬杯任务。")
+        if text in ("取消", "取消任务", "停止", "算了", "别动"):
+            self.reset()
+            return reply("cancelled", "已取消，未启动搬运。")
+
+        raw = row["model"] = self.infer(text)
+        fields = raw["text"].strip().split("|")
+        if not raw["eos"] or len(fields) != 3 or fields[0] not in ("搬杯", "补充", "取消", "未知", "冲突") or (
+                fields[1] not in (*ZONES, "未提", "撤回") or fields[2] not in (*PARTS, "未提", "不限")):
+            self.reset()
+            return reply("invalid", "模型回复不完整或格式无效，已撤回计划，请重新说明。")
+        action, zone, part = fields
+        if action == "取消":
+            self.reset()
+            return reply("cancelled", "已取消，未启动搬运。")
+        if action in ("未知", "冲突"):
+            self.reset()
+            if action == "冲突":
+                return reply("clarify", "要求有冲突，请重新指定一个目的地和允许的抓取部位。")
+            return reply("unsupported", "只支持桌上这只空杯。请重新说明要搬的物品、区域和抓法。")
+        if not self.requested and (action != "搬杯" or "杯" not in text):
+            return reply("clarify", "还没有搬运任务，请说明是否要移动桌上的杯子及放到哪里。")
+        if self.requested and zone == part == "未提":
+            self.reset()
+            return reply("clarify", "无法确认修改内容，旧计划已撤回。请重新说明搬杯要求。")
+        self.requested = True
+        if part != "未提":
+            self.restriction = part
+        mentioned = [z for z, words in ZONES.items() if any(w in text for w in words)]
+        if zone == "撤回" or ((mentioned or zone in ZONES) and mentioned != [zone]):
+            self.zone = None
+        elif zone in ZONES:
+            self.zone = zone
+        if not self.zone:
+            return reply("clarify", "请确认杯子要放到靠窗的甲区，还是靠门的乙区？")
+
+        for candidate in (PARTS if self.restriction == "不限" else [self.restriction]):
+            plan = Plan(self.revision, self.yaw, self.zone, candidate)
+            _, report, _ = self.simulate(plan)
+            ok = placed(report, candidate)
+            row["previews"].append(dict(part=candidate, passed=ok, reason=report["reason"]))
+            if ok:
+                self.plan = plan
+                row["part"] = candidate
+                prefix = "夹杯把的预演未通过。" if len(row["previews"]) == 2 else ""
+                return reply("ready", prefix + f"计划夹{candidate}，把空杯放到{self.zone}区。预演通过，尚未搬运。"
+                             "输入“确认执行”、修改要求或取消。")
+        explanations = []
+        for check in row["previews"]:
+            reason = check["reason"]
+            if reason.startswith("forbidden_sampled_penetration:descend"):
+                reason = "下探路径有碰撞"
+            explanations.append(check["part"] + "抓法" + reason)
+        return reply("blocked", "预演受阻，" + "、".join(explanations) + "。未启动搬运，请调整抓法或杯子朝向。")

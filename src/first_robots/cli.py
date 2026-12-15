@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -22,21 +23,61 @@ def current_status() -> ProjectStatus:
         name="First-Robots",
         stage="single_arm_simulation",
         research="optional_active",
-        runtime_capabilities=("project_status", "virtual_reach", "virtual_pick_place", "bounded_instruction_preview", "virtual_instruction"),
+        runtime_capabilities=("project_status", "virtual_reach", "virtual_pick_place", "bounded_instruction_preview", "virtual_instruction", "virtual_mug_session"),
     )
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="First-Robots project entrypoint")
-    parser.add_argument("command", nargs="?", choices=("status", "reach", "pick-place", "ground", "instruct"), default="status")
+    parser.add_argument("command", nargs="?", choices=("status", "reach", "pick-place", "ground", "instruct", "mug"), default="status")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--instruction")
+    parser.add_argument("--yaw", type=int, choices=(0, 90, 180), default=180, help="模拟杯把方向（度）")
+    parser.add_argument("--weights", type=Path, default=Path(".venv/models/Qwen3-4B-Instruct-2507"))
+    parser.add_argument("--llm-python", type=Path, default=Path(sys.executable))
+    parser.add_argument("--gif", type=Path, help="mug 成功后把实际仿真轨迹保存为新 GIF")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command == "mug":
+        if args.config:
+            parser.error("mug 使用固定单杯场景，不能覆盖配置。")
+        if args.gif and (args.gif.exists() or args.gif.suffix.lower() != ".gif" or not args.gif.parent.is_dir()):
+            parser.error("请指定已有目录下尚不存在的 .gif 文件。")
+        try:
+            from .mug_language import local_model
+            from .mug_session import MugSession, MAX_TURNS
+
+            print(f"单杯仿真 · 已知朝向 {args.yaw}° · 甲区靠窗，乙区靠门。准备本地 Qwen 模型…", flush=True)
+            with local_model(args.llm_python, args.weights) as (_, infer):
+                session = MugSession(infer, args.yaw)
+                for index in range(MAX_TURNS):
+                    text = args.instruction if index == 0 and args.instruction is not None else input("你 > ")
+                    if text.strip() == "退出":
+                        return 2
+                    result = session.turn(text)
+                    print("机械臂 >", result["message"], flush=True)
+                    if session.closed:
+                        if args.gif and result["completed"]:
+                            from .mug import save_replay
+                            try:
+                                save_replay(args.gif, session.executed_task, session.yaw, session.trace)
+                            except (ImportError, OSError, ValueError, RuntimeError) as error:
+                                parser.exit(1, f"仿真搬运已完成，但 GIF 导出失败。{error}\n")
+                            print(f"回放已保存到 {args.gif}（绿色为目标区域）。")
+                        return 0 if result["completed"] else 1
+                    if result["status"] == "cancelled":
+                        return 2
+                print("已达会话轮数上限，未启动搬运。")
+                return 2
+        except EOFError:
+            print("输入结束，未启动搬运。")
+            return 2
+        except (ImportError, OSError, ValueError, RuntimeError) as error:
+            parser.exit(1, f"仿真会话中断，未确认完成。{error}\n")
     if args.command == "status":
         print(json.dumps(asdict(current_status()), ensure_ascii=False, indent=2))
         return 0
