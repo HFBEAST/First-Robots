@@ -2,6 +2,10 @@
 
 不需要前一个聊天。先看根目录 AGENTS.md、project.json 和列出的三份文档，再读[共享状态](handoff.json)与[杯子计划](experiments/mug.plan.md)。人类目标是转职可展示的中文指令与机器人任务判断。当前只允许仿真。结论留待人工复核。
 
+## 给下一位 Agent 的开场指令
+
+> 请在 First-Robots 根目录按 AGENTS.md 读取 project.json 和指定文档，按 research/HANDOFF.md 只读核对工作区和 research/handoff.json。核验通过后从 next 继续，冻结新实验后再执行。保留失败记录，禁止覆盖旧 ID、连接真机或自动采纳结论。同步更新知识库与共享检查点。若发现冲突，先说明冲突和证据。
+
 ## 接手时
 
 1. 在项目根目录用 PowerShell 执行下列只读检查。对照 Git 历史、实际工作区与 JSON，确认没有另一个正在写同一轮的进程。IDE 和个人试验文件保留原状。若发现未提交的正式结果，先查它的 manifest 和原始报告，不重复派发。
@@ -12,20 +16,26 @@
 git status --short --branch
 git log -4 --oneline
 git worktree list
-Get-Content research/handoff.json -Raw | ConvertFrom-Json
+Get-Content research/handoff.json -Raw -Encoding utf8 | ConvertFrom-Json
+& ./research/.venvs/mrbtp-demo-py312/Scripts/python.exe -X utf8 -m research.protocols.check_handoff
 Get-ChildItem research/runs, research/reports, research/artifacts -Filter '*mug*'
 Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" | Where-Object CommandLine -Match 'run_mug' | Select-Object ProcessId
 ```
 
 ## 环境与验证
 
+检查点命令只需 Python 3.10+ 标准库，未安装本机虚拟环境时可改用 `python -X utf8 -m research.protocols.check_handoff`。
+它核对顺序、已登记产物哈希、结果引用和潜在重跑冲突，不检查模型权重、进程锁和所有源码。检查失败时先复查，严禁覆盖已存在的结果。
+
 使用根目录原有 `research/.venvs/mrbtp-demo-py312/Scripts/python.exe`（Python 3.12.11、mujoco 3.12.0、numpy 2.5.2、experiment-management 0.5.1）。如果是另一台机器，按相同包和版本配置。校验可在含个人文件的原目录做，正式运行需干净且可追溯的检出。Windows 源文件换行可能影响哈希。不要清空工作区。
 
 ```powershell
 $sim = (Resolve-Path ./research/.venvs/mrbtp-demo-py312/Scripts/python.exe).Path
 & $sim -m experiment_management validate-index .
+if ($LASTEXITCODE) { throw "Invalid experiment index" }
 & $sim -m unittest discover -s tests
-$state = Get-Content research/handoff.json -Raw | ConvertFrom-Json
+if ($LASTEXITCODE) { throw "Project tests failed" }
+$state = Get-Content research/handoff.json -Raw -Encoding utf8 | ConvertFrom-Json
 foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
   & $sim -m experiment_management validate "research/runs/$id.json"
   if ($LASTEXITCODE) { throw "Invalid run $id" }
@@ -40,19 +50,32 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 
 ## 执行入口
 
+`pending_id` 为空表示没有已冻结待运行的任务。此时先读 `next`、`unverified` 与 `report`，针对下一项建立新的研究计划。
+单独验证过的物理记录可以作为输入，不能用旧评分答案代替实时门禁。不可重复调用已完成的 ID。
+在其他电脑上需携带当前提交与 research 下所有已跟踪文件。忽略目录内的环境与模型须单独配置。仅本地提交不会自动同步到其他电脑。
+
 只有检查点列出待执行 ID 且现场没有同名运行或残留、前提通过时才使用。先在原项目设置绝对路径，再切换到已确认干净的验证检出。复核历史时只运行上面的校验命令。所有传入的文件必须与冻结提交一致。
 
 ```powershell
-$llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe).Path
-$weights = (Resolve-Path research/sources/Qwen3-4B-Instruct-2507).Path
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
-$cfg = "research/configs/$id.json"
-if ((Get-Content $cfg -Raw -Encoding utf8 | ConvertFrom-Json).stage -eq 'contact') {
-  & $sim research/experiments/run_mug.py --config $cfg
-} else {
-  & $sim research/experiments/run_mug_decision.py --config $cfg --llm-python $llm --weights $weights
+if ((Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage -ne 'contact') {
+  $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
+  $weights = (Resolve-Path research/sources/Qwen3-4B-Instruct-2507 -ErrorAction Stop).Path
 }
+# 到此已记录环境路径。现在切换到同一冻结提交的干净检出，然后运行余下命令。
+& $sim -X utf8 -m research.protocols.check_handoff
+if ($LASTEXITCODE -or (Get-Content research/handoff.json -Raw -Encoding utf8 | ConvertFrom-Json).pending_id -ne $id) { throw "Checkpoint mismatch" }
+if (git status --porcelain) { throw "Use a clean verification checkout" }
+$cfg = "research/configs/$id.json"
+$stage = (Get-Content $cfg -Raw -Encoding utf8 | ConvertFrom-Json).stage
+if ($stage -eq 'contact') {
+  & $sim research/experiments/run_mug.py --config $cfg
+} elseif ($stage -in 'language','replay') {
+  & $sim research/experiments/run_mug_decision.py --config $cfg --llm-python $llm --weights $weights
+} elseif ($stage -in 'intent','new_requests') {
+  & $sim research/experiments/run_mug_intent.py --config $cfg --llm-python $llm --weights $weights
+} else { throw "Read the new protocol first" }
 ```
 
 权重文件清单与 SHA-256 见 [002 配置](configs/EXP-20261215-002-mug-language.json)。模型进程只接收消息和加载参数。

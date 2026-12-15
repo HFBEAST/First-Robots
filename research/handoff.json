@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:13:59.134Z",
+  "updated_at": "2026-12-15T00:17:06.127Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "heldout_planned",
+  "phase": "mug_new_requests_completed",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -10,17 +10,18 @@
     "EXP-20261215-001-mug-contact",
     "EXP-20261215-002-mug-language",
     "EXP-20261215-003-mug-replay",
-    "EXP-20261215-004-mug-intent"
+    "EXP-20261215-004-mug-intent",
+    "EXP-20261215-005-mug-new-requests"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "用 run_mug_intent.py 执行冻结的 005，已存在时先核对现有记录。原始意图错误禁止执行，保留未查。",
+  "next": "下一项只做离线语义隔离。先复查 005/T11 缺图误判，以未提供照片和明确指定部位做最小对照，缺证据需追问且零派发。另列 T8/T9 偏好与两项皆可的反事实。先冻结新 ID、独立题目和判据，再运行。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261215-005-mug-new-requests",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -49,6 +50,27 @@
       "source": "research/reports/EXP-20261215-004-mug-intent.result.json",
       "confidence": "development_cases_only",
       "fact": "分离判断在开发集 P 中意图 10/12，决定 11/12。P4 碰巧正确，P5 误判。"
+    },
+    {
+      "time": "2026-12-15",
+      "version": 1,
+      "source": "research/reports/EXP-20261215-005-mug-new-requests.result.json",
+      "confidence": "12_designed_requests_3_known_simulated_poses",
+      "fact": "T1–T12 直接 8/12，分离后决定 11/12、意图 9/12。T8、T9 偏好丢失，T11 未追问。仅 T1/T2/T5/T7 通过预登记保护并重演完成。"
     }
+  ],
+  "report": "research/reports/20261215-mug-decisions.md",
+  "unverified": [
+    "同一真实仿真姿态两种候选都完成",
+    "在线物理预测与视觉杯把识别",
+    "无预登记标准答案时的安全派发",
+    "真机、盛液与向人交接"
+  ],
+  "blocked_actions": [
+    "未确认不得把研究判断写入默认入口或启用实际设备"
+  ],
+  "knowledge": [
+    "docs/技术知识库/14-杯体杯把与偏心.md",
+    "docs/技术知识库/15-区分用户限制与动作可行性.md"
   ]
 }
