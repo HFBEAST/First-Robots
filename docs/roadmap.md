@@ -18,7 +18,7 @@ W11 最终评价应使用另一组未参与调参和论证的场景。本轮 12 
 
 W01 [仿真、指令与新表达配对](../research/reports/20261215-mug-decisions.md)和[缺信息与多轮追问](../research/reports/20261215-mug-clarification.md)已取得首轮结果。
 先检查补充颜色后擅自选区的错误和撤销冲突，再回到偏好保留与同姿态双可行的物理前提。所有澄清对照禁止派发动作。
-[Qwen 与 Azure 配对复查](../research/reports/20261215-mug-zone-comparison.md)已完成。先离线冻结新场景与撤销判据，单列正文、程序字段与擅自确认，不把同一案例的变体当成泛化证据。
+[Qwen 与 Azure 配对复查](../research/reports/20261215-mug-zone-comparison.md)和 [Astra 四类场景](../research/reports/20261215-mug-scenarios.md)已完成。下一项先用旧版与新版请求做无运动回放，检查等待、已撤销和冲突请求是否被拦截，再回到抓法偏好与同姿态双可行性。
 
 ## 面试时展示什么
 

@@ -92,6 +92,8 @@ if ($stage -eq 'contact') {
 
 ### Azure 授权与预算
 
+012 已全部完成，26 次请求均有回复。复核请查看 [012 报告](reports/20261215-mug-scenarios.md)，禁止重复派发。以下为历史运行方法。
+
 012 使用本轮新的 Astra 授权，含控制最多 26 次。未启动且有有效授权时使用 `& $sim -X utf8 research/experiments/run_mug_azure.py --config $cfg --allow-scenario-requests`。若存在 `research/artifacts/<ID>/progress.jsonl`，先逐项核对 attempt 和 response，缺少回复的尝试也计入预算。保留现场，不复跑同一 ID。复核已完成研究只用上方只读命令。
 
 011 单次授权仅覆盖六次合成对话推理。后续接手先读 `attempts`、`skipped` 与运行状态，禁止自动重复。授权不延伸至不同部署或新任务。
