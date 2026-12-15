@@ -116,6 +116,8 @@ if ($stage -eq 'contact') {
 
 ### Azure 授权与预算
 
+019 已完成，6 次尝试均已返回，本轮预算用完。[结果与证据](reports/20261215-mug-astra-session.md)只读复查。Astra 是当前主线，不再常规重跑 Qwen。新研究先看目标区的视觉定位，可离线完成。下文仅供追溯。
+
 019 为单独的一轮 Astra 单杯仿真，最多 6 次，无重试。使用前检查当前账号、租户、部署版本和是否有同 ID 的进度。仅在尚未派发且授权有效时运行 `& $sim -X utf8 -B research/experiments/run_mug_astra_session.py --config $cfg --allow-six-requests`。出现 attempt 就计一次。已有进度或结果时只复查，不再运行。不自动改用 Qwen。
 
 012 已全部完成，26 次请求均有回复。复核请查看 [012 报告](reports/20261215-mug-scenarios.md)，禁止重复派发。以下为历史运行方法。

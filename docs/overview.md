@@ -11,7 +11,7 @@ First-Robots 的当前目标是在现实桌面场景中，用一台 SO-101、两
 
 ## 近期工作
 
-优先打通[单杯对话和接触搬运](../research/reports/20261215-mug-session.md)。原有 [Qwen 与抓法对照](../research/reports/20261215-mug-decisions.md)只用于历史比较。
+主线为 Astra 结合虚拟双深度和接触仿真的单杯搬运。历史 [Qwen 与抓法对照](../research/reports/20261215-mug-decisions.md)留档。只在需要离线展示或隔离具体问题时再启用本地模型。
 单杯入口在现场计算预演，不读取历史答案。保留圆柱指令和双深度入口。换 Agent 时读取[共享交接](../research/HANDOFF.md)。
 
 按[三个月转职研究计划](roadmap.md)优先交付可复现、可解释的单臂作品。[抓取高度和停止对照](../research/reports/20261214-height-comparison.md)
@@ -33,7 +33,22 @@ First-Robots 的当前目标是在现实桌面场景中，用一台 SO-101、两
 
 ## 单杯对话
 
-在下方命令中加 `--vision` 可用两台固定虚拟深度相机估计杯心和把手方向，确认前再观察。`--yaw` 在此模式只设置仿真里的实物朝向。省略 `--vision` 时直接使用配置姿态。[联合实验](../research/reports/20261215-mug-camera.md)使用保存的模型输出，交互命令会现场调用本地 Qwen。
+### 主线 · Astra 与双深度仿真
+
+使用有资源访问权限的 Azure CLI 登录和部署名 `gpt-6.2-astra`。在项目根目录的 PowerShell 中激活安装了 `requirements-simulation.txt` 的环境，按实际资源名设置仅当前进程的主机变量。不要把账号、令牌或实际主机写入版本库。
+
+```powershell
+$env:AZURE_OPENAI_HOST = '<资源名>.openai.azure.com'
+./scripts/run.ps1 mug --astra --yaw 180
+```
+
+`--astra` 自动启用双深度。`--yaw` 仅设置模拟杯子的朝向，程序依据两台相机估计位置与方向。每次普通输入先做两区域和两部位的临时预演，再向 Azure 发送文字、上一轮任务状态、结构化观测和预演结果。模型收不到相机原图。每个会话最多 6 次计费尝试，无重试或自动切换。只输入适合发送的内容。缺少观测、输入“确认执行”“取消”或“退出”无需调用模型。每次最多模拟搬运一单，执行开始后不能再改口。
+
+依次输入“帮我把杯子挪一下，不能碰杯身。”、“先放到窗边的甲区吧。”、“我改主意了，换成靠门的乙区。”。核对最终抓法和目标后输入“确认执行”。可加 `--gif 新文件名.gif` 保存实际执行回放。此交互命令会产生新的计费请求，复查已完成的实验请直接看报告。
+
+### 备用 · 离线展示
+
+不启用 `--astra` 时沿用本地模型。加 `--vision` 使用双深度，省略时用配置姿态。历史[联合实验](../research/reports/20261215-mug-camera.md)使用保存的模型输出。以下命令仅供有明确本地需求时使用。
 
 在项目根目录执行。仿真环境安装 `requirements-simulation.txt`。本地模型使用 CUDA 和 BF16，已测 RTX 4080、Python 3.12.13、PyTorch 2.11.0+cu128、Transformers 4.57.3。模型进程与仿真进程可用不同解释器。权重不随 Git 分发，使用 [Qwen3-4B-Instruct-2507 的固定版本](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)，默认放在 `.venv/models/Qwen3-4B-Instruct-2507`，也可用 `--weights` 指定其他独立本地目录。无需云端密钥。
 

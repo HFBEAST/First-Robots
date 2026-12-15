@@ -1,0 +1,84 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261215-003-mug-astra-session",
+  "title": "Use opt-in Astra proposals with simulated observations and physical evidence",
+  "started_at": "2026-12-15T10:36:00.834349Z",
+  "ended_at": "2026-12-15T10:36:32.563550Z",
+  "timestamp_scope": "Formal 019 bounded Azure and simulated execution verification",
+  "code": {
+    "commit": "f10475af694df2b251823fd205db8943e40dde9c",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean validation checkout"
+  },
+  "scope": {
+    "summary": "Enable explicit Azure mug sessions. Restrict cloud input to current text, task state and structured simulation evidence. Reject unverified suggestions and require fresh observation and explicit confirmation. No automatic provider fallback.",
+    "paths": [
+      "docs/roadmap.md",
+      "docs/backlog.md",
+      "research/handoff.json",
+      "src/first_robots/cli.py",
+      "src/first_robots/mug_session.py",
+      "src/first_robots/mug_astra.py",
+      "tests/test_mug_astra.py",
+      "research/configs/EXP-20261215-019-mug-astra-session.json",
+      "research/experiments/EXP-20261215-019-mug-astra-session.md",
+      "research/experiments/EXP-20261215-019-mug-astra-session.record.json",
+      "research/experiments/run_mug_astra_session.py",
+      "research/protocols/mug_astra_session.py",
+      "README.md",
+      "docs/overview.md",
+      "docs/architecture.md",
+      "docs/status.md",
+      "docs/技术知识库/README.md",
+      "docs/技术知识库/22-Astra与仿真可行性.md",
+      "research/HANDOFF.md",
+      "research/README.md",
+      "research/reports/20261215-mug-astra-session.md",
+      "research/protocols/mug_astra_figure.py",
+      "research/reports/20261215-mug-astra-session.png"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "62 tests passed without skips, including local cancellation, camera rejection, stale plans, malformed or conflicting proposals and capped attempts. Cloud responses mocked in unit tests."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_astra_session.py",
+        "--config",
+        "research/configs/EXP-20261215-019-mug-astra-session.json",
+        "--allow-six-requests"
+      ],
+      "status": "passed",
+      "detail": "Completed six requests, four virtual scenarios, three confirmed placements with ten equal arrays per reference and one blocked task. Do not repeat. Checked 69 inputs, three artifacts, attempt and response pairing and record validation."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Omit --astra to prevent Azure calls. Revert the optional model and session integration from 457d74b if needed, preserving evidence. Explicit invocation sends text and simulation summaries to Azure and may incur charges. No hardware."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261215-019-mug-astra-session"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Single synthetic empty mug and two registered zones. No deployment changes, real motion, generalization or threshold adoption."
+    ]
+  }
+}

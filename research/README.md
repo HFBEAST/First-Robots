@@ -8,6 +8,8 @@
 
 ## 近期研究安排
 
+[019 Astra 与双深度现场决策](reports/20261215-mug-astra-session.md) 已完成，六次请求均有记录。复核使用原答。旧模型对照留档，不再例行运行。
+
 [016 语言验证](reports/20261215-mug-unseen.md) · [017 双深度与 018 联合控制](reports/20261215-mug-camera.md)。先核对三字段原答与决策差异。018 只重放已核对的原答。
 
 当前主线为[带把杯的指令与部位选择](experiments/mug.plan.md)。跨 Agent 续研从[交接说明](HANDOFF.md)进入，
