@@ -1,0 +1,1353 @@
+{
+  "observations": {
+    "conditions": {
+      "body": {
+        "hypotheses": {
+          "handle_within_limit": null,
+          "lower_than_old": true
+        },
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 4.91101288005985,
+            "iterations": 3,
+            "place_heading_deg": 25.380685495549073,
+            "place_xy_m": [
+              0.34976257839222297,
+              0.13405942481555275
+            ],
+            "residual_m": 2.352720580392192e-07,
+            "shift_m": 0.005330493198577005
+          },
+          "completed": true,
+          "final_xy_m": [
+            0.3563576772441095,
+            0.12385990589259671
+          ],
+          "first_status": "ready",
+          "landing_trials": [],
+          "landing_x_m": 0.35500825148810666,
+          "motion_started": true,
+          "mug_turn_deg": 20.47077787903688,
+          "proposal": "搬杯|托盘|未提|杯身",
+          "release_mm": 1.5743345039517735,
+          "rigid_mm": 0.6762647251944625,
+          "sag_mm": 3.314003130240238,
+          "status": "completed",
+          "target_xy_m": [
+            0.35500825148810666,
+            0.1200065634068886
+          ],
+          "total_mm": 4.082792939046377,
+          "trace": "research/artifacts/EXP-20261215-026-mug-landing-compensation/body.npz",
+          "wall_margin_mm": 32.148433591071445
+        },
+        "old": {
+          "completed": true,
+          "final_xy_m": [
+            0.36154807788444165,
+            0.12477145329768881
+          ],
+          "first_status": "ready",
+          "landing_trials": [],
+          "landing_x_m": 0.35500825148810666,
+          "matches_saved_trace": "research/artifacts/EXP-20261215-022-mug-tray-dialogue/body.npz",
+          "motion_started": true,
+          "mug_turn_deg": 20.23807255171321,
+          "proposal": "搬杯|托盘|未提|杯身",
+          "release_mm": 1.5777425763931454,
+          "rigid_mm": 5.596378824694995,
+          "sag_mm": 3.310366853795454,
+          "status": "completed",
+          "target_xy_m": [
+            0.35500825148810666,
+            0.1200065634068886
+          ],
+          "total_mm": 8.091569993867068,
+          "wall_margin_mm": 31.237109936115207
+        },
+        "scene": {
+          "tile": null,
+          "tray_xy_m": [
+            0.355,
+            0.12
+          ],
+          "yaw": 0
+        }
+      },
+      "gold": {
+        "hypotheses": {
+          "handle_within_limit": false,
+          "lower_than_old": true
+        },
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 1.416507269051314,
+            "iterations": 7,
+            "place_heading_deg": 22.108932097856307,
+            "place_xy_m": [
+              0.29445776157116077,
+              0.09071909087762405
+            ],
+            "residual_m": 6.817704614771083e-06,
+            "shift_m": 0.024162132703548268
+          },
+          "completed": true,
+          "final_xy_m": [
+            0.33880016194559015,
+            0.12205111400535175
+          ],
+          "first_status": "ready",
+          "landing_trials": [],
+          "landing_x_m": 0.3550155352492574,
+          "motion_started": true,
+          "mug_turn_deg": 21.01732921842285,
+          "proposal": "搬杯|托盘|未提|杯把",
+          "release_mm": 11.25383063283191,
+          "rigid_mm": 1.9834056567321563,
+          "sag_mm": 5.620926319983806,
+          "status": "completed",
+          "target_xy_m": [
+            0.3550155352492574,
+            0.1200065634068886
+          ],
+          "total_mm": 16.343760844033422,
+          "trace": "research/artifacts/EXP-20261215-026-mug-landing-compensation/gold.npz",
+          "wall_margin_mm": 33.935701826456935
+        },
+        "old": {
+          "completed": true,
+          "final_xy_m": [
+            0.33066654656355204,
+            0.1467710052607415
+          ],
+          "first_status": "ready",
+          "landing_trials": [],
+          "landing_x_m": 0.3550155352492574,
+          "matches_saved_trace": "research/artifacts/EXP-20261215-021-mug-tray/gold.npz",
+          "motion_started": true,
+          "mug_turn_deg": 26.066338749614633,
+          "proposal": "搬杯|托盘|未提|杯把",
+          "release_mm": 10.023665746857793,
+          "rigid_mm": 31.755434975922785,
+          "sag_mm": 5.97848471458305,
+          "status": "completed",
+          "target_xy_m": [
+            0.3550155352492574,
+            0.1200065634068886
+          ],
+          "total_mm": 36.18298768433695,
+          "wall_margin_mm": 9.216393586930508
+        },
+        "scene": {
+          "tile": null,
+          "tray_xy_m": [
+            0.355,
+            0.12
+          ],
+          "yaw": 180
+        }
+      },
+      "left": {
+        "hypotheses": {
+          "handle_within_limit": false,
+          "lower_than_old": true
+        },
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 1.416507269051314,
+            "iterations": 6,
+            "place_heading_deg": 19.06260284898668,
+            "place_xy_m": [
+              0.3479848637376013,
+              0.09397872504636545
+            ],
+            "residual_m": 9.569870534896066e-06,
+            "shift_m": 0.020635619053543358
+          },
+          "completed": true,
+          "final_xy_m": [
+            0.39365677829869866,
+            0.1197005852351809
+          ],
+          "first_status": "ready",
+          "landing_trials": [
+            {
+              "contacts": [],
+              "part": "杯把",
+              "passed": false,
+              "reason": "tile_clearance_below_minimum",
+              "tile_gap_m": 0.003964600449725193,
+              "x_m": 0.40001146335953863
+            },
+            {
+              "contacts": [],
+              "part": "杯把",
+              "passed": true,
+              "reason": "pick_place_completed",
+              "tile_gap_m": 0.013884886418638283,
+              "x_m": 0.410013499304398
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.00044637892873645833
+                ],
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.0004945824318964781
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005049847479549929
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005098039426159587
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0004166930412552233
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0009538527516860445
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0010168866218151194
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.00011277849604942214
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0005643524841469265
+                ],
+                [
+                  "handle_link_1",
+                  "moving_jaw_box1",
+                  -0.000750651808346471
+                ]
+              ],
+              "part": "杯身",
+              "passed": false,
+              "reason": "forbidden_sampled_penetration:descend",
+              "x_m": 0.40001146335953863
+            }
+          ],
+          "landing_x_m": 0.410013499304398,
+          "motion_started": true,
+          "mug_turn_deg": 17.96809621281232,
+          "proposal": "搬杯|托盘|未提|杯把",
+          "release_mm": 10.754443434799684,
+          "replayed_frames": 5810,
+          "rigid_mm": 1.948253330822447,
+          "sag_mm": 6.298436832319398,
+          "status": "completed",
+          "target_xy_m": [
+            0.410013499304398,
+            0.1200065634068886
+          ],
+          "tile_contact_frames": 0,
+          "tile_gap_mm": 13.656778298698665,
+          "total_mm": 16.35958265665258,
+          "trace": "research/artifacts/EXP-20261215-026-mug-landing-compensation/left.npz",
+          "wall_margin_mm": 26.321834883139417
+        },
+        "old": {
+          "completed": true,
+          "final_xy_m": [
+            0.38266947720478517,
+            0.14529671676201453
+          ],
+          "first_status": "ready",
+          "landing_trials": [
+            {
+              "contacts": [
+                [
+                  "body_base",
+                  "tray_tile",
+                  -0.0006539177997114564
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.40001146335953863
+            },
+            {
+              "contacts": [],
+              "part": "杯把",
+              "passed": true,
+              "reason": "pick_place_completed",
+              "x_m": 0.410013499304398
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.00044637892873645833
+                ],
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.0004945824318964781
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005049847479549929
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005098039426159587
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0004166930412552233
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0009538527516860445
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0010168866218151194
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.00011277849604942214
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0005643524841469265
+                ],
+                [
+                  "handle_link_1",
+                  "moving_jaw_box1",
+                  -0.000750651808346471
+                ]
+              ],
+              "part": "杯身",
+              "passed": false,
+              "reason": "forbidden_sampled_penetration:descend",
+              "x_m": 0.40001146335953863
+            }
+          ],
+          "landing_x_m": 0.410013499304398,
+          "matches_saved_trace": "research/artifacts/EXP-20261215-025-mug-tray-placement/offset.npz",
+          "motion_started": true,
+          "mug_turn_deg": 21.65237398990464,
+          "proposal": "搬杯|托盘|未提|杯把",
+          "release_mm": 14.2361908899515,
+          "replayed_frames": 5810,
+          "rigid_mm": 26.63235660976036,
+          "sag_mm": 7.139595389056406,
+          "status": "completed",
+          "target_xy_m": [
+            0.410013499304398,
+            0.1200065634068886
+          ],
+          "tile_contact_frames": 0,
+          "tile_gap_mm": 2.6694772047851716,
+          "total_mm": 37.246307217090695,
+          "wall_margin_mm": 10.694695658975274
+        },
+        "scene": {
+          "tile": [
+            0.305,
+            0.004
+          ],
+          "tray_xy_m": [
+            0.355,
+            0.12
+          ],
+          "yaw": 180
+        }
+      },
+      "middle": {
+        "new": {
+          "completed": false,
+          "first_status": "no_space",
+          "landing_trials": [],
+          "motion_started": false,
+          "proposal": null,
+          "status": "no_plan"
+        },
+        "old": {
+          "completed": false,
+          "first_status": "no_space",
+          "landing_trials": [],
+          "motion_started": false,
+          "proposal": null,
+          "status": "no_plan"
+        },
+        "scene": {
+          "tile": [
+            0.355,
+            0.004
+          ],
+          "tray_xy_m": [
+            0.355,
+            0.12
+          ],
+          "yaw": 180
+        }
+      },
+      "opposite": {
+        "hypotheses": {
+          "handle_within_limit": false,
+          "lower_than_old": true
+        },
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 1.416507269051314,
+            "iterations": 7,
+            "place_heading_deg": -19.461961983562095,
+            "place_xy_m": [
+              0.29027653178599955,
+              -0.10173458077013561
+            ],
+            "residual_m": 6.664772676154289e-06,
+            "shift_m": 0.02437697476545589
+          },
+          "completed": true,
+          "final_xy_m": [
+            0.34300735966514667,
+            -0.11073076806012515
+          ],
+          "first_status": "ready",
+          "landing_trials": [],
+          "landing_x_m": 0.35501553038849243,
+          "motion_started": true,
+          "mug_turn_deg": 339.480077249217,
+          "proposal": "搬杯|托盘|未提|杯把",
+          "release_mm": 10.145247520501947,
+          "rigid_mm": 2.079111733594504,
+          "sag_mm": 5.878218182830149,
+          "status": "completed",
+          "target_xy_m": [
+            0.35501553038849243,
+            -0.12000647339094589
+          ],
+          "total_mm": 15.17349246235798,
+          "trace": "research/artifacts/EXP-20261215-026-mug-landing-compensation/opposite.npz",
+          "wall_margin_mm": 26.734607105062583
+        },
+        "old": {
+          "completed": true,
+          "final_xy_m": [
+            0.33972971576045985,
+            -0.1388414354958743
+          ],
+          "first_status": "ready",
+          "landing_trials": [],
+          "landing_x_m": 0.35501553038849243,
+          "matches_saved_trace": "research/artifacts/EXP-20261215-021-mug-tray/opposite.npz",
+          "motion_started": true,
+          "mug_turn_deg": 334.618244590714,
+          "proposal": "搬杯|托盘|未提|杯把",
+          "release_mm": 10.335246692892412,
+          "rigid_mm": 28.838593980511916,
+          "sag_mm": 6.09482941054433,
+          "status": "completed",
+          "target_xy_m": [
+            0.35501553038849243,
+            -0.12000647339094589
+          ],
+          "total_mm": 24.25720359680118,
+          "wall_margin_mm": 17.15233355457787
+        },
+        "scene": {
+          "tile": null,
+          "tray_xy_m": [
+            0.355,
+            -0.12
+          ],
+          "yaw": 180
+        }
+      },
+      "right": {
+        "new": {
+          "completed": false,
+          "first_status": "blocked",
+          "landing_trials": [
+            {
+              "contacts": [],
+              "part": "杯把",
+              "passed": false,
+              "reason": "endpoint_preflight_blocked:lower",
+              "x_m": 0.3100241620056984
+            },
+            {
+              "contacts": [],
+              "part": "杯把",
+              "passed": false,
+              "reason": "endpoint_preflight_blocked:lower",
+              "x_m": 0.3000198486274779
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "tray_x-1",
+                  -0.0003542952515732093
+                ],
+                [
+                  "handle_link_-1",
+                  "tray_x-1",
+                  -0.0002213848608599757
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.3200284753839188
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.00044637892873645833
+                ],
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.0004945824318964781
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005049847479549929
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005098039426159587
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0004166930412552233
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0009538527516860445
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0010168866218151194
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.00011277849604942214
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0005643524841469265
+                ],
+                [
+                  "handle_link_1",
+                  "moving_jaw_box1",
+                  -0.000750651808346471
+                ]
+              ],
+              "part": "杯身",
+              "passed": false,
+              "reason": "forbidden_sampled_penetration:descend",
+              "x_m": 0.3100241620056984
+            }
+          ],
+          "motion_started": false,
+          "proposal": "搬杯|托盘|未提|受阻",
+          "status": "no_plan"
+        },
+        "old": {
+          "completed": false,
+          "first_status": "blocked",
+          "landing_trials": [
+            {
+              "contacts": [],
+              "part": "杯把",
+              "passed": false,
+              "reason": "endpoint_preflight_blocked:lower",
+              "x_m": 0.3100241620056984
+            },
+            {
+              "contacts": [],
+              "part": "杯把",
+              "passed": false,
+              "reason": "endpoint_preflight_blocked:lower",
+              "x_m": 0.3000198486274779
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "tray_x-1",
+                  -0.000401239071687137
+                ],
+                [
+                  "handle_grip",
+                  "tray_x-1",
+                  -0.0004182594088869241
+                ],
+                [
+                  "handle_grip",
+                  "tray_x-1",
+                  -0.00037994587075576325
+                ],
+                [
+                  "handle_grip",
+                  "tray_x-1",
+                  -9.360769637920132e-05
+                ],
+                [
+                  "handle_link_-1",
+                  "tray_x-1",
+                  -0.0002188794127787062
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.3200284753839188
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.00044637892873645833
+                ],
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.0004945824318964781
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005049847479549929
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005098039426159587
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0004166930412552233
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0009538527516860445
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0010168866218151194
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.00011277849604942214
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0005643524841469265
+                ],
+                [
+                  "handle_link_1",
+                  "moving_jaw_box1",
+                  -0.000750651808346471
+                ]
+              ],
+              "part": "杯身",
+              "passed": false,
+              "reason": "forbidden_sampled_penetration:descend",
+              "x_m": 0.3100241620056984
+            }
+          ],
+          "motion_started": false,
+          "proposal": "搬杯|托盘|未提|受阻",
+          "status": "no_plan"
+        },
+        "scene": {
+          "tile": [
+            0.405,
+            0.004
+          ],
+          "tray_xy_m": [
+            0.355,
+            0.12
+          ],
+          "yaw": 180
+        }
+      },
+      "rotated": {
+        "hypotheses": {
+          "handle_within_limit": null,
+          "lower_than_old": true
+        },
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 4.91101288005985,
+            "iterations": 3,
+            "place_heading_deg": 29.11344118599094,
+            "place_xy_m": [
+              0.303871094761807,
+              0.13368810453722205
+            ],
+            "residual_m": 4.0687317473548365e-07,
+            "shift_m": 0.006289178490867962
+          },
+          "completed": true,
+          "final_xy_m": [
+            0.3113126003299782,
+            0.12411402620279827
+          ],
+          "first_status": "ready",
+          "landing_trials": [
+            {
+              "contacts": [
+                [
+                  "body_wall_15",
+                  "fixed_jaw_box1",
+                  -0.00041489040768450574
+                ],
+                [
+                  "body_wall_15",
+                  "fixed_jaw_box1",
+                  -0.00041359042855167855
+                ],
+                [
+                  "body_wall_15",
+                  "fixed_jaw_box1",
+                  -0.0003702491246194333
+                ],
+                [
+                  "body_wall_16",
+                  "fixed_jaw_box1",
+                  -0.00012274948735904647
+                ],
+                [
+                  "body_wall_16",
+                  "fixed_jaw_box1",
+                  -0.00010285990200977052
+                ],
+                [
+                  "body_wall_17",
+                  "moving_jaw_box1",
+                  -0.000984596918340499
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0011007873863961028
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0009062048818901655
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0009124895448420891
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0009385561680418881
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0011055028395706322
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.000899866783283485
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.0007914414460059445
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.0009135411303044903
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.0011007873863961154
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.0010447583604141874
+                ],
+                [
+                  "body_wall_20",
+                  "moving_jaw_box1",
+                  -0.0009110883295176657
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_sampled_penetration:descend",
+              "x_m": 0.310020520125123
+            },
+            {
+              "contacts": [],
+              "part": "杯身",
+              "passed": true,
+              "reason": "pick_place_completed",
+              "tile_gap_m": 0.018911067659895704,
+              "x_m": 0.310020520125123
+            }
+          ],
+          "landing_x_m": 0.310020520125123,
+          "motion_started": true,
+          "mug_turn_deg": 24.21167918721686,
+          "proposal": "搬杯|托盘|未提|杯身",
+          "release_mm": 1.5420158279565999,
+          "replayed_frames": 5810,
+          "rigid_mm": 0.6918426339652939,
+          "sag_mm": 3.346841110157299,
+          "status": "completed",
+          "target_xy_m": [
+            0.310020520125123,
+            0.1200065634068886
+          ],
+          "tile_contact_frames": 0,
+          "tile_gap_mm": 18.687399670021815,
+          "total_mm": 4.3058938532621465,
+          "trace": "research/artifacts/EXP-20261215-026-mug-landing-compensation/rotated.npz",
+          "wall_margin_mm": 21.293213086437017
+        },
+        "old": {
+          "completed": true,
+          "final_xy_m": [
+            0.3173821891546551,
+            0.12537084481152588
+          ],
+          "first_status": "ready",
+          "landing_trials": [
+            {
+              "contacts": [
+                [
+                  "body_wall_15",
+                  "fixed_jaw_box1",
+                  -0.00041489040768450574
+                ],
+                [
+                  "body_wall_15",
+                  "fixed_jaw_box1",
+                  -0.00041359042855167855
+                ],
+                [
+                  "body_wall_15",
+                  "fixed_jaw_box1",
+                  -0.0003702491246194333
+                ],
+                [
+                  "body_wall_16",
+                  "fixed_jaw_box1",
+                  -0.00012274948735904647
+                ],
+                [
+                  "body_wall_16",
+                  "fixed_jaw_box1",
+                  -0.00010285990200977052
+                ],
+                [
+                  "body_wall_17",
+                  "moving_jaw_box1",
+                  -0.000984596918340499
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0011007873863961028
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0009062048818901655
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0009124895448420891
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0009385561680418881
+                ],
+                [
+                  "body_wall_18",
+                  "moving_jaw_box1",
+                  -0.0011055028395706322
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.000899866783283485
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.0007914414460059445
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.0009135411303044903
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.0011007873863961154
+                ],
+                [
+                  "body_wall_19",
+                  "moving_jaw_box1",
+                  -0.0010447583604141874
+                ],
+                [
+                  "body_wall_20",
+                  "moving_jaw_box1",
+                  -0.0009110883295176657
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_sampled_penetration:descend",
+              "x_m": 0.310020520125123
+            },
+            {
+              "contacts": [],
+              "part": "杯身",
+              "passed": true,
+              "reason": "pick_place_completed",
+              "x_m": 0.310020520125123
+            }
+          ],
+          "landing_x_m": 0.310020520125123,
+          "matches_saved_trace": "research/artifacts/EXP-20261215-025-mug-tray-placement/turn.npz",
+          "motion_started": true,
+          "mug_turn_deg": 23.86342833451562,
+          "proposal": "搬杯|托盘|未提|杯身",
+          "release_mm": 1.544516522055298,
+          "replayed_frames": 5810,
+          "rigid_mm": 6.513990245786333,
+          "sag_mm": 3.345065153971642,
+          "status": "completed",
+          "target_xy_m": [
+            0.310020520125123,
+            0.1200065634068886
+          ],
+          "tile_contact_frames": 0,
+          "tile_gap_mm": 12.61781084534492,
+          "total_mm": 9.108769724200387,
+          "wall_margin_mm": 27.36266367881872
+        },
+        "scene": {
+          "tile": [
+            0.405,
+            0.004
+          ],
+          "tray_xy_m": [
+            0.355,
+            0.12
+          ],
+          "yaw": 0
+        }
+      },
+      "shift": {
+        "hypotheses": {
+          "handle_within_limit": true,
+          "lower_than_old": true
+        },
+        "new": {
+          "compensation": {
+            "applied": true,
+            "grasp_heading_deg": 1.416507269051314,
+            "iterations": 8,
+            "place_heading_deg": -21.648079120886994,
+            "place_xy_m": [
+              0.2560161603815678,
+              -0.09927891320893796
+            ],
+            "residual_m": 4.505687421295104e-06,
+            "shift_m": 0.026896513502649134
+          },
+          "completed": true,
+          "final_xy_m": [
+            0.31245542536321824,
+            -0.1124773496206434
+          ],
+          "first_status": "ready",
+          "landing_trials": [],
+          "landing_x_m": 0.3200110473384671,
+          "motion_started": true,
+          "mug_turn_deg": 337.16188960505804,
+          "proposal": "搬杯|托盘|未提|杯把",
+          "release_mm": 7.194425288586702,
+          "rigid_mm": 1.7145981894702014,
+          "sag_mm": 3.7307214533318867,
+          "status": "completed",
+          "target_xy_m": [
+            0.3200110473384671,
+            -0.12000702077749532
+          ],
+          "total_mm": 10.666928853385633,
+          "trace": "research/artifacts/EXP-20261215-026-mug-landing-compensation/shift.npz",
+          "wall_margin_mm": 28.482957959733707
+        },
+        "old": {
+          "completed": true,
+          "final_xy_m": [
+            0.30753591988132617,
+            -0.14284081259184792
+          ],
+          "first_status": "ready",
+          "landing_trials": [],
+          "landing_x_m": 0.3200110473384671,
+          "matches_saved_trace": "research/artifacts/EXP-20261215-021-mug-tray/shift.npz",
+          "motion_started": true,
+          "mug_turn_deg": 331.16933679123883,
+          "proposal": "搬杯|托盘|未提|杯把",
+          "release_mm": 8.621317122737711,
+          "rigid_mm": 32.64831516728153,
+          "sag_mm": 4.206299563066387,
+          "status": "completed",
+          "target_xy_m": [
+            0.3200110473384671,
+            -0.12000702077749532
+          ],
+          "total_mm": 26.01943223233563,
+          "wall_margin_mm": 13.151960274980418
+        },
+        "scene": {
+          "tile": null,
+          "tray_xy_m": [
+            0.32,
+            -0.12
+          ],
+          "yaw": 180
+        }
+      },
+      "thick": {
+        "new": {
+          "completed": false,
+          "first_status": "blocked",
+          "landing_trials": [
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "tray_tile",
+                  -0.00047524266238305847
+                ],
+                [
+                  "handle_link_-1",
+                  "tray_tile",
+                  -0.000236498671588562
+                ],
+                [
+                  "handle_link_-1",
+                  "tray_tile",
+                  -2.8221208371371332e-05
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.4000111903644718
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "tray_tile",
+                  -0.0002278654659131422
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.4100133628068646
+            },
+            {
+              "contacts": [
+                [
+                  "body_base",
+                  "tray_tile",
+                  -0.00039298862882870144
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.390009017922079
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.00044637892873645833
+                ],
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.0004945824318964781
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005049847479549929
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005098039426159587
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0004166930412552233
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0009538527516860445
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0010168866218151194
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.00011277849604942214
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0005643524841469265
+                ],
+                [
+                  "handle_link_1",
+                  "moving_jaw_box1",
+                  -0.000750651808346471
+                ]
+              ],
+              "part": "杯身",
+              "passed": false,
+              "reason": "forbidden_sampled_penetration:descend",
+              "x_m": 0.4000111903644718
+            }
+          ],
+          "motion_started": false,
+          "proposal": "搬杯|托盘|未提|受阻",
+          "status": "no_plan"
+        },
+        "old": {
+          "completed": false,
+          "first_status": "blocked",
+          "landing_trials": [
+            {
+              "contacts": [
+                [
+                  "body_base",
+                  "tray_tile",
+                  -1.3674275121473836e-05
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.4000111903644718
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "tray_tile",
+                  -0.00042510678880633955
+                ],
+                [
+                  "handle_grip",
+                  "tray_tile",
+                  -7.652101352184106e-05
+                ],
+                [
+                  "handle_link_-1",
+                  "tray_tile",
+                  -7.829891564893339e-05
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.4100133628068646
+            },
+            {
+              "contacts": [
+                [
+                  "body_base",
+                  "tray_tile",
+                  -8.271039357900409e-05
+                ],
+                [
+                  "body_base",
+                  "tray_tile",
+                  -8.271039357900409e-05
+                ]
+              ],
+              "part": "杯把",
+              "passed": false,
+              "reason": "forbidden_actual_penetration:release",
+              "x_m": 0.390009017922079
+            },
+            {
+              "contacts": [
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.00044637892873645833
+                ],
+                [
+                  "handle_grip",
+                  "fixed_jaw_box1",
+                  -0.0004945824318964781
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005049847479549929
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0005098039426159587
+                ],
+                [
+                  "handle_link_1",
+                  "fixed_jaw_box1",
+                  -0.0004166930412552233
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0009538527516860445
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0010168866218151194
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.00011277849604942214
+                ],
+                [
+                  "handle_grip",
+                  "moving_jaw_box1",
+                  -0.0005643524841469265
+                ],
+                [
+                  "handle_link_1",
+                  "moving_jaw_box1",
+                  -0.000750651808346471
+                ]
+              ],
+              "part": "杯身",
+              "passed": false,
+              "reason": "forbidden_sampled_penetration:descend",
+              "x_m": 0.4000111903644718
+            }
+          ],
+          "motion_started": false,
+          "proposal": "搬杯|托盘|未提|受阻",
+          "status": "no_plan"
+        },
+        "scene": {
+          "tile": [
+            0.305,
+            0.008
+          ],
+          "tray_xy_m": [
+            0.355,
+            0.12
+          ],
+          "yaw": 180
+        }
+      }
+    },
+    "hypotheses": {
+      "all_lower_than_old": true,
+      "handle_over_limit": [
+        "gold",
+        "opposite",
+        "left"
+      ],
+      "handle_within_limit": [
+        "shift"
+      ],
+      "left_gap_mm": {
+        "new": 13.656778298698665,
+        "old_025": 2.6885205863748443
+      }
+    },
+    "skipped": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-026-mug-landing-compensation",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

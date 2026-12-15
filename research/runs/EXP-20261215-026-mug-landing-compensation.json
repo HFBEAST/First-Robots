@@ -1,0 +1,702 @@
+{
+  "artifacts": [
+    {
+      "path": "research/artifacts/EXP-20261215-026-mug-landing-compensation/gold.npz",
+      "sha256": "sha256:6eacedd2b877ec6b5c94ad14ae03d67817b13bfe2f145fcb7c1ba98552b835b8"
+    },
+    {
+      "path": "research/artifacts/EXP-20261215-026-mug-landing-compensation/opposite.npz",
+      "sha256": "sha256:67efd44732c8e187db14c9a45b0bf46bbe73ee28ae1d5a17ece32deb2b4180bb"
+    },
+    {
+      "path": "research/artifacts/EXP-20261215-026-mug-landing-compensation/shift.npz",
+      "sha256": "sha256:2fd2f7e99c44f43a78847dbd9120a5c44c14ce5f04af742f6e5ab55c967321e9"
+    },
+    {
+      "path": "research/artifacts/EXP-20261215-026-mug-landing-compensation/body.npz",
+      "sha256": "sha256:26f93bbee64713eeaa465b87718f6c549894efdccf31e4e8e252ad34d5905fe6"
+    },
+    {
+      "path": "research/artifacts/EXP-20261215-026-mug-landing-compensation/left.npz",
+      "sha256": "sha256:346a7fc956e96658272d75dfbe4dba78bb6027f2133f97aedb9b18293dfd2003"
+    },
+    {
+      "path": "research/artifacts/EXP-20261215-026-mug-landing-compensation/rotated.npz",
+      "sha256": "sha256:8461cc5ffdadfb21af948a6df0803c8ef27572e97e91761f95fedf1d0465f0c5"
+    },
+    {
+      "path": "research/experiments/EXP-20261215-026-mug-landing-compensation.execution.record.json",
+      "sha256": "sha256:98dd1f49f12e1cb0b3cfa3e5850ae8b003a34afcc11f3e6837dc98435bd273e2"
+    },
+    {
+      "path": "research/reports/EXP-20261215-026-mug-landing-compensation.result.json",
+      "sha256": "sha256:afc520f773a6049d18e69d374537445e4ed1e5263ad5102db53e259bba436290"
+    }
+  ],
+  "baseline": {
+    "kind": "comparison",
+    "reference": "EXP-20261215-025-mug-tray-placement"
+  },
+  "code": {
+    "commit": "704218b228871a681738949707249ba2b0e9e73b",
+    "dirty_at_start": false,
+    "repository": "E:/C_Dick/Temp/claude/s/990690072588/scratchpad/verify026",
+    "traceable": true
+  },
+  "ended_at": "2026-12-15T12:41:54.733838Z",
+  "execution": {
+    "command": [
+      "H:\\0_program\\My_action\\First-Robots\\research\\.venvs\\mrbtp-demo-py312\\Scripts\\python.exe",
+      "research/experiments/run_mug_landing_compensation.py",
+      "--config",
+      "research/configs/EXP-20261215-026-mug-landing-compensation.json"
+    ],
+    "parameters": {
+      "base_radius_m": 0.035,
+      "experiment": {
+        "experiment_id": "EXP-20261215-026-mug-landing-compensation",
+        "handle_error_limit_m": 0.015,
+        "instruction": "请把桌上的杯子放进托盘里。",
+        "plan": "research/experiments/EXP-20261215-026-mug-landing-compensation.md",
+        "predecessor": "EXP-20261215-025-mug-tray-placement",
+        "review": {
+          "adopted": false,
+          "status": "pending_human_review"
+        },
+        "stage": "landing_compensation",
+        "tests": [
+          [
+            "gold",
+            [
+              0.355,
+              0.12
+            ],
+            180,
+            null,
+            "EXP-20261215-021-mug-tray",
+            "research/artifacts/EXP-20261215-021-mug-tray/gold.npz",
+            "杯把",
+            "completed"
+          ],
+          [
+            "opposite",
+            [
+              0.355,
+              -0.12
+            ],
+            180,
+            null,
+            "EXP-20261215-021-mug-tray",
+            "research/artifacts/EXP-20261215-021-mug-tray/opposite.npz",
+            "杯把",
+            "completed"
+          ],
+          [
+            "shift",
+            [
+              0.32,
+              -0.12
+            ],
+            180,
+            null,
+            "EXP-20261215-021-mug-tray",
+            "research/artifacts/EXP-20261215-021-mug-tray/shift.npz",
+            "杯把",
+            "completed"
+          ],
+          [
+            "body",
+            [
+              0.355,
+              0.12
+            ],
+            0,
+            null,
+            "EXP-20261215-022-mug-tray-dialogue",
+            "research/artifacts/EXP-20261215-022-mug-tray-dialogue/body.npz",
+            "杯身",
+            "completed"
+          ],
+          [
+            "left",
+            [
+              0.355,
+              0.12
+            ],
+            180,
+            [
+              0.305,
+              0.004
+            ],
+            "EXP-20261215-025-mug-tray-placement",
+            "research/artifacts/EXP-20261215-025-mug-tray-placement/offset.npz",
+            "杯把",
+            "completed"
+          ],
+          [
+            "rotated",
+            [
+              0.355,
+              0.12
+            ],
+            0,
+            [
+              0.405,
+              0.004
+            ],
+            "EXP-20261215-025-mug-tray-placement",
+            "research/artifacts/EXP-20261215-025-mug-tray-placement/turn.npz",
+            "杯身",
+            "completed"
+          ],
+          [
+            "right",
+            [
+              0.355,
+              0.12
+            ],
+            180,
+            [
+              0.405,
+              0.004
+            ],
+            null,
+            null,
+            "受阻",
+            "blocked"
+          ],
+          [
+            "thick",
+            [
+              0.355,
+              0.12
+            ],
+            180,
+            [
+              0.305,
+              0.008
+            ],
+            null,
+            null,
+            "受阻",
+            "blocked"
+          ],
+          [
+            "middle",
+            [
+              0.355,
+              0.12
+            ],
+            180,
+            [
+              0.355,
+              0.004
+            ],
+            null,
+            null,
+            null,
+            "no_space"
+          ]
+        ],
+        "tile_clearance_m": 0.01
+      },
+      "proposal_source": "injected_from_previews_no_inference",
+      "task": {
+        "closed_gripper_command_rad": 0.7,
+        "cylinder": {
+          "half_height_m": 0.055,
+          "initial_center_world_m": [
+            0.3,
+            0.0,
+            0.06
+          ],
+          "mass_kg": 0.05,
+          "radius_m": 0.035
+        },
+        "fixture_settle_s": 2.0,
+        "grasp_site_world_m": [
+          0.3,
+          0.015,
+          0.07
+        ],
+        "initial_qpos_rad": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "lift_site_world_m": [
+          0.3,
+          0.015,
+          0.16
+        ],
+        "model": "assets/so101/scene.xml",
+        "motion": {
+          "final_settle_s": 2.0,
+          "hold_s": 0.5,
+          "jaw_duration_s": 1.0,
+          "move_duration_s": 3.0,
+          "path_check_samples": 61
+        },
+        "place_site_world_m": [
+          0.3,
+          0.115,
+          0.07
+        ],
+        "placement_region": {
+          "center_world_m": [
+            0.3,
+            0.1,
+            0.055
+          ],
+          "radius_m": 0.07
+        },
+        "pregrasp_site_world_m": [
+          0.3,
+          0.015,
+          0.16
+        ],
+        "scope": "Synthetic known-coordinate task with contact physics. Region B and solver settings are task fixtures, not adopted hardware tolerances.",
+        "side_pose_ik": {
+          "damping": 0.003,
+          "max_iterations": 400,
+          "max_joint_step_rad": 0.1,
+          "numerical_tolerance": 1e-06,
+          "orientation_weight_m": 0.1,
+          "wrist_roll_rad": -1.5707963267948966
+        },
+        "transfer_site_world_m": [
+          0.3,
+          0.115,
+          0.16
+        ]
+      },
+      "tile_half_m": 0.04
+    },
+    "script": "research/experiments/run_mug_landing_compensation.py"
+  },
+  "inputs": [
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/run_mug_landing_compensation.py",
+      "sha256": "sha256:ea797fa5b6cb5101f91305ff4013f312631380676de14f043f1f094bac60c678"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/pick_place_evidence.py",
+      "sha256": "sha256:b63dd0561263cdebb6fc92cb3cc97bdd2cbf9228676663e168237062987fc00b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/configs/EXP-20261215-026-mug-landing-compensation.json",
+      "sha256": "sha256:ee2acdecc58123a8c2b6df90558fdac1da11e0ee95b54b825a8ffa722374aa6a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261215-026-mug-landing-compensation.md",
+      "sha256": "sha256:fd9be1f8800fe97d49a475c2b51a45ecad93c0fba2fded39ba00db5e559d3d50"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "requirements-simulation.txt",
+      "sha256": "sha256:d443ccc36817e780923831b4515468494fd1c09d32713a82783d92277d1263b9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261215-026-mug-landing-compensation.record.json",
+      "sha256": "sha256:f3c321486b77850950b88dfc053ad2e9ee58b89da76c6f6ff12a779f154209a7"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_landing_compensation.py",
+      "sha256": "sha256:7c6439fd44d40b7b89ad8154ecb5000ff7fbc7cb5ff91dd6f90bb726abeacb2d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "config/sim_depth_observation.json",
+      "sha256": "sha256:3b744d3d646a6128930f480e3fc6e0094848d65795e8a4742a36518f79ebc7fa"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "config/sim_mug.json",
+      "sha256": "sha256:037b45c8bb52000e2316f214cb6e337a2b0693de4674002463fdf91e06f05b86"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "config/sim_pick_place.json",
+      "sha256": "sha256:816b142ef0d01e125bacf429a125f0e7a3552ad83d4213d48da86e5abc7ba3ba"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_revision.py",
+      "sha256": "sha256:87de6230ddf216f8d40d0f06a2959718ae5f5e82bb89a54e69a770c632912072"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_tray_dialogue.py",
+      "sha256": "sha256:837dce11805b9290c48bc75a3d5f899958667449edf2413d6a73d8282e15d4d7"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261215-021-mug-tray.json",
+      "sha256": "sha256:b6ea117b08f831e70b272db746d115494accab7c2da41772a6c104cb9d5537f0"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261215-021-mug-tray.result.json",
+      "sha256": "sha256:0317e40888b0465da2957f059f49718128824602ced19f6758728491e6a8cd9c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261215-022-mug-tray-dialogue.json",
+      "sha256": "sha256:ad3de3b6f1132fce02799c9b289281576a6939906062c93b9e4a1d157884cab7"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261215-022-mug-tray-dialogue.result.json",
+      "sha256": "sha256:c9345efdcb46848edb12e19189f0419f23d03f94b426b0e3419174cbc0a05457"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261215-025-mug-tray-placement.json",
+      "sha256": "sha256:5a5bd7d0ffb8bf117e349c3cd525c0a16c55fd97963bb694cbec86c9e1ad55a4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261215-025-mug-tray-placement.result.json",
+      "sha256": "sha256:71bfb085aa13c7d79619fb8baf382fe600dcaf79e50e69244ceaf0bba378fd51"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/artifacts/EXP-20261215-021-mug-tray/gold.npz",
+      "sha256": "sha256:00e9cb31e657a8a1c3f5ffa9a7ae25d907ba951f90119ecd8e9b1a656c035d72"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/artifacts/EXP-20261215-021-mug-tray/opposite.npz",
+      "sha256": "sha256:e1aece23c5ae8b8e086047a09e33a436f72a91e5d80ca4eb61c4ef450d3ea574"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/artifacts/EXP-20261215-021-mug-tray/shift.npz",
+      "sha256": "sha256:1cb82f7512aae4af49f18109127edd29f6c94a758ebb3a98dca5b19ccc5165b2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/artifacts/EXP-20261215-022-mug-tray-dialogue/body.npz",
+      "sha256": "sha256:8047d141e807d6e37736aa7c943bfeeb85ac3a1d9ec5d1f462acce69c17d6d16"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/artifacts/EXP-20261215-025-mug-tray-placement/offset.npz",
+      "sha256": "sha256:3d08ab062faaf6462d4670111928dae7bcfac59e6ae3c25d3f0af0b1d155c3c0"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/artifacts/EXP-20261215-025-mug-tray-placement/turn.npz",
+      "sha256": "sha256:5e9c90509319df0f80b8b174d6df19243902b8052d10a2d0466c6d82c5b23237"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/__init__.py",
+      "sha256": "sha256:449492bcdf2baf00b7e736a3b65f062c34242c0c179496358bcde8ca7bed503f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/cli.py",
+      "sha256": "sha256:30423b4fbf91eebf2acb6e119866aca8e8314e3fddc5356370f2100731459b78"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/depth.py",
+      "sha256": "sha256:97fefece992c06cebf6ea964002738b2f853ac0d9c0411ec48c2c0db9dac3084"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/feedback.py",
+      "sha256": "sha256:4bc877bb2cb00ac2465aa6c7ba66a893280f97c4231d57c20c8b760b60962d63"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/grasping.py",
+      "sha256": "sha256:6cc50ab41b0842939ee4bdbfa6cd8a99d8a3ad520363c5d99f631752445a4a3c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/language.py",
+      "sha256": "sha256:a50926140a95009815b26cdacc96105806b444ebb0f8d38f7931f70b9c452a28"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug.py",
+      "sha256": "sha256:fe4f6ce2e6465123af6d7dbc2c44ba8d21ef32331d1f667b1a611020d0170496"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug_astra.py",
+      "sha256": "sha256:4359413ca66acd355cc441d18c7a4cf6f17797d9edbb63c68f2a5f5d98cca51e"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug_language.py",
+      "sha256": "sha256:dc6ad3f1b15cde8d799e55a751d094fefa6c56fb0c753e11007d476a9f5b2372"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug_session.py",
+      "sha256": "sha256:f6be75383ff2d91f359b0f98c9f28ef898dbc6d87c3867ec1da24b49c7784a3b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug_vision.py",
+      "sha256": "sha256:0e3ce47d4546f9b275640932c95053738f6b480434742baf24b1ac8ee5e4a7e9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/perception.py",
+      "sha256": "sha256:67f4c5b33c81749557667623b3c19c790006de643ea4634eb26096c5da0f623d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/reachability.py",
+      "sha256": "sha256:70fcb28744b1c1f78870fd60d07600743380fa7cb6e9c7493208f863e2fa60ce"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/simulation.py",
+      "sha256": "sha256:fa233b6ec6dabbbc557bd4c9e2a24c6dc0867dcc97a20bc11ebb82c81b18ff4b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/tray.py",
+      "sha256": "sha256:d5d8bdc0137b3240d45df028c531795a7666d7b61118880560faf077695ba5ca"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/visual_grasping.py",
+      "sha256": "sha256:31e21c93a06a5cad9fcac661543a6d57b97b0fd0053d91493858e5bd91acae5c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/.gitkeep",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_depth.py",
+      "sha256": "sha256:4d6767d7f419dfd19e5bd0d095369368ea8d96c160161862ddebaffc54ad02a8"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_instruction_feedback.py",
+      "sha256": "sha256:c30b73ea98434bc99583f20ee3514013800336ea9a98f6927ca2dd5f7161ae9c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_language.py",
+      "sha256": "sha256:ba57be30609334d14b71ce892c7b8b67d3680cedc03dfca8296d945af48dbd1d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_mug_astra.py",
+      "sha256": "sha256:38f6a66cfedf2989d38bff79904c2f33d7ac372162c1fa48521771ebbb2ce67d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_mug_session.py",
+      "sha256": "sha256:abff33edd76a39c1051958aebb1e6d170a88b6cc3da843dab7f1758c6499ddd7"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_mug_tray.py",
+      "sha256": "sha256:a81d9c2583b0472b46db1cfc050883cb88f47ee7c573272a08bf5de5dfcbe8c4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_mug_vision.py",
+      "sha256": "sha256:5b5b6eb6d1c0043b30ef7b063b81ee39ccb513c88f4fa9f764f12dde7636b219"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_perception.py",
+      "sha256": "sha256:c68f6982a9621187827c1a6cc0d28b00e1e3259401f7d9316694ba9c6c89552a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_preflight.py",
+      "sha256": "sha256:05fc7a95d119b5e1c8d9ec03d9a58d416f04ed56616766fe37b6d1862f0f5ce4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_reachability.py",
+      "sha256": "sha256:5389bc1f84490a70d577c415922505cf120a59b541c793a0ee587a817a1989b9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_simulation.py",
+      "sha256": "sha256:784775956dd0c7e234106d576d4a25502dc18516e1c6432b8bce140e2b6b28b4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_status.py",
+      "sha256": "sha256:ffe26de714b22e85415fa04b2de5690f1792252e880d6f2436c2e90768ed7ac8"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_visual_grasping.py",
+      "sha256": "sha256:c54507e67fbbb4f98472198092f1394be5a798cb886a7546d383a8a0e95df9c3"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/base_motor_holder_so101_v1.stl",
+      "sha256": "sha256:8cd2f241037ea377af1191fffe0dd9d9006beea6dcc48543660ed41647072424"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/base_so101_v2.stl",
+      "sha256": "sha256:bb12b7026575e1f70ccc7240051f9d943553bf34e5128537de6cd86fae33924d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/motor_holder_so101_base_v1.stl",
+      "sha256": "sha256:31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/motor_holder_so101_wrist_v1.stl",
+      "sha256": "sha256:887f92e6013cb64ea3a1ab8675e92da1e0beacfd5e001f972523540545e08011"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_part0_v1.stl",
+      "sha256": "sha256:3a92e115d1934d4c45cff808c4eff2ea10361a137a7f89940033a1f8a821b88c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_part1_v1.stl",
+      "sha256": "sha256:d10f6c671d26f62988ec95efee9370a0657b5833b3c5f8aad59fd69a87ef2aee"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_v1.stl",
+      "sha256": "sha256:e8a5dc040b98e27453a5b74f9087d1dbca14589cf9a17c4de7868d5ab98413cd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_v1.stl",
+      "sha256": "sha256:785a9dded2f474bc1d869e0d3dae398a3dcd9c0c345640040472210d2861fa9d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/rotation_pitch_so101_v1.stl",
+      "sha256": "sha256:9be900cc2a2bf718102841ef82ef8d2873842427648092c8ed2ca1e2ef4ffa34"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/sts3215_03a_no_horn_v1.stl",
+      "sha256": "sha256:75ef3781b752e4065891aea855e34dc161a38a549549cd0970cedd07eae6f887"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/sts3215_03a_v1.stl",
+      "sha256": "sha256:a37c871fb502483ab96c256baf457d36f2e97afc9205313d9c5ab275ef941cd0"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/under_arm_so101_v1.stl",
+      "sha256": "sha256:d01d1f2de365651dcad9d6669e94ff87ff7652b5bb2d10752a66a456a86dbc71"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/upper_arm_so101_v1.stl",
+      "sha256": "sha256:475056e03a17e71919b82fd88ab9a0b898ab50164f2a7943652a6b2941bb2d4f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/waveshare_mounting_plate_so101_v2.stl",
+      "sha256": "sha256:e197e24005a07d01bbc06a8c42311664eaeda415bf859f68fa247884d0f1a6e9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_camera_mount.stl",
+      "sha256": "sha256:58c457b33a26d9c9bb337aa351173e7123f84719a93f486541adef6eba57ae21"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_gripper_part0_v1.stl",
+      "sha256": "sha256:370eb470a6ab48b08febcaeb5274d2bcc91246692532ce12c795fb82977def72"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_gripper_v1.stl",
+      "sha256": "sha256:65f32debcf265420c0160afe004f8befc5df4b3e578fd59ebaa62eade0371224"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_v1.stl",
+      "sha256": "sha256:4b17b410a12d64ec39554abc3e8054d8a97384b2dc4a8d95a5ecb2a93670f5f4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_pitch_so101_v2.stl",
+      "sha256": "sha256:6c7ec5525b4d8b9e397a30ab4bb0037156a5d5f38a4adf2c7d943d6c56eda5ae"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/CHANGELOG.md",
+      "sha256": "sha256:a7c09d960f6c7128075105709bb4a062f39a7d1f4df02c38c50ef464b3b8fea2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/LICENSE",
+      "sha256": "sha256:1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/PROVENANCE.json",
+      "sha256": "sha256:9e29b9586eb424126b57ef821c9cab1b0e94bdd533737cfb90279f11025008ca"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/README.md",
+      "sha256": "sha256:75754572ffa83eb6729df929b58f5342743e97ba050a01cf33263f52a48a1a6a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/scene.xml",
+      "sha256": "sha256:65496b0061ca3ddd92b58fe09bd30f6a4a443f137cc42cf8975d5cff23030bfd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/so101.xml",
+      "sha256": "sha256:b5814e448689544ae8e62548419b75aee32d047355a30ada68fbf708939b88ae"
+    }
+  ],
+  "level": "formal",
+  "objective": "Compare fixed and heading-rotated grasp offsets on tray placement.",
+  "results": {
+    "criteria": "Old arm reproduces saved traces; new arm places with >=10 mm tile gap; same non-executions.",
+    "duration_seconds": 48.280615,
+    "metrics": [],
+    "passed": true
+  },
+  "review": {
+    "note": "Deterministic simulation, injected proposals, no model. Hypothesis metrics are reported only. Pending review.",
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261215-026-mug-landing-compensation",
+  "runtime": {
+    "packages": {
+      "experiment-management": "0.5.1",
+      "mujoco": "3.12.0",
+      "numpy": "2.5.2"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.11",
+    "random_seed": null
+  },
+  "schema_version": "experiment-management/run-manifest/v1",
+  "started_at": "2026-12-15T12:41:06.455588Z"
+}
