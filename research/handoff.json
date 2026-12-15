@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:17:06.127Z",
+  "updated_at": "2026-12-15T00:49:24.7449101Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "mug_new_requests_completed",
+  "phase": "mug_clarify_planned",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -21,7 +21,7 @@
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261215-006-mug-clarify",
   "verified": [
     {
       "time": "2026-12-15",
