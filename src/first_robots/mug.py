@@ -158,11 +158,11 @@ def configure(base, yaw, part, fixture, *, model=None):
     return task
 
 
-def trial(path, base, yaw, part, fixture, *, physical_pose=None, continuous_heading=False, on_step=None):
+def trial(path, base, yaw, part, fixture, *, physical_pose=None, continuous_heading=False, on_step=None, lift_only=False):
     if part not in ("handle", "body"):
         raise ValueError("Unregistered candidate")
     if continuous_heading:
-        if base.get("tray_xy_m") is None or not 0 <= yaw < 360:
+        if (base.get("tray_xy_m") is None and not lift_only) or not 0 <= yaw < 360:
             raise ValueError("Continuous heading needs a tray and a finite angle in [0, 360)")
     elif yaw not in (0, 90, 180):
         raise ValueError("Unknown mug pose")
@@ -181,7 +181,10 @@ def trial(path, base, yaw, part, fixture, *, physical_pose=None, continuous_head
         raise ValueError("Incorrect free mug fixture")
     facts = {"mass_kg": float(obj.mass[0]), "com_local_m": obj.ipos.tolist(),
              "handle_world_m": data.geom("handle_grip").xpos.tolist(), "task": task}
-    result, trace = grasping._simulate_scene(model, data, task, lambda m, d: contacts(m, d, part), on_step=on_step)
+    result, trace = grasping._simulate_scene(model, data, task, lambda m, d: contacts(m, d, part), on_step=on_step,
+                                             segment="lift" if lift_only else "full")
+    if lift_only and result["completed"]:
+        facts["state"] = data
     result["scope"] = ("Single empty simulated mug, known pose, selected region, no camera"
                        if physical_pose is None else "Paired-depth targets with separate simulated mug pose")
     return facts, result, trace

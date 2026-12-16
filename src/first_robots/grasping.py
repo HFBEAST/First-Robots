@@ -140,7 +140,7 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
     return _simulate_scene(model, data, configuration, cylinder_contacts)
 
 
-def _simulate_scene(model, data, configuration, contact_check, *, on_step=None):
+def _simulate_scene(model, data, configuration, contact_check, *, on_step=None, segment="full"):
     """Use the same motion and release gates for each supported virtual fixture."""
     limits = robot_limits(model)
     motion = configuration["motion"]
@@ -161,7 +161,11 @@ def _simulate_scene(model, data, configuration, contact_check, *, on_step=None):
     # Local import keeps the shared limits/phase definitions authoritative without a module cycle.
     from .reachability import preflight_pick_place_endpoints
 
-    preflight = preflight_pick_place_endpoints(model, configuration)
+    sequence = {"full": PICK_PLACE_PHASES, "lift": PICK_PLACE_PHASES[:4], "carry": PICK_PLACE_PHASES[4:5],
+                "place": PICK_PLACE_PHASES[4:], "return": PICK_PLACE_PHASES[4:]}[segment]
+    continuing = segment in ("carry", "place", "return")
+    holding = segment in ("lift", "carry")
+    preflight = preflight_pick_place_endpoints(model, configuration, sequence=sequence)
     if preflight["status"] != "ready":
         return {"reason": "endpoint_preflight_" + preflight["status"] + ":" + preflight["blocking_phase"], "completed": False, "motion_started": False, "preflight": preflight, "phase_checkpoints": [], "side_pose_solutions": {}, "scope": "Fixed exact-horizontal endpoint prerequisite not met; no physics or task motion started"}, {}
     body_id = model.body("task_cylinder").id
@@ -227,11 +231,13 @@ def _simulate_scene(model, data, configuration, contact_check, *, on_step=None):
         return None
 
     reason = "pick_place_completed"
-    error = execute_phase("fixture_settle", data.qpos[:6].copy(), configuration["fixture_settle_s"], motion["hold_s"])
+    error = None
+    if not continuing:
+        error = execute_phase("fixture_settle", data.qpos[:6].copy(), configuration["fixture_settle_s"], motion["hold_s"])
     if error:
         reason = error
     if not error:
-        for phase, target_name, gripping in PICK_PLACE_PHASES:
+        for phase, target_name, gripping in sequence:
             goal = data.qpos[:6].copy()
             goal[5] = closed if gripping else configuration["initial_qpos_rad"][5]
             duration = motion["jaw_duration_s"] if target_name is None else motion["move_duration_s"]
@@ -255,24 +261,31 @@ def _simulate_scene(model, data, configuration, contact_check, *, on_step=None):
                                                      and contacts.get("tray_support_force_n", 0) == 0):
                 reason = "object_not_lifted:" + phase
                 break
-        if reason == "pick_place_completed":
+        if reason == "pick_place_completed" and not holding:
             error = execute_phase("final_settle", data.qpos[:6].copy(), motion["final_settle_s"], motion["hold_s"])
             if error:
                 reason = error
     final_center = data.xpos[body_id].copy()
+    if holding:
+        report = dict(completed=reason == "pick_place_completed", motion_started=bool(trace["time_s"]),
+                      reason="held" if reason == "pick_place_completed" else reason,
+                      phase_checkpoints=checkpoints, preflight=preflight, side_pose_solutions=solutions,
+                      final_cylinder_center_world_m=final_center.tolist())
+        return report, {name: np.asarray(values) for name, values in trace.items()}
     radial_error = float(np.linalg.norm(final_center[:2] - region_center[:2]))
     region_contains_cylinder = bool(radial_error + configuration["cylinder"]["radius_m"] <= region["radius_m"])
     contacts = contact_check(model, data)
-    support = "tray_support_force_n" if "tray_xy_m" in configuration else "floor_support_force_n"
+    on_tray = "tray_xy_m" in configuration and segment != "return"
+    support = "tray_support_force_n" if on_tray else "floor_support_force_n"
     released_on_support = bool(contacts[support] > 0 and contacts["fixed_jaw_force_n"] == 0 and contacts["moving_jaw_force_n"] == 0)
-    if "tray_xy_m" in configuration:
+    if on_tray:
         margin = tray.margin_xy(model, data)
         region_contains_cylinder = bool(np.all(margin >= 0))
         released_on_support &= bool(contacts["floor_support_force_n"] == 0)
     if reason == "pick_place_completed" and not (region_contains_cylinder and released_on_support):
         reason = "placement_postcondition_failed"
     report = {"reason": reason, "completed": reason == "pick_place_completed", "motion_started": bool(data.time > 0), "preflight": preflight, "phase_checkpoints": checkpoints, "side_pose_solutions": solutions, "final_cylinder_center_world_m": final_center.tolist(), "evaluation_only_radial_error_to_b_m": radial_error, "region_b_contains_cylinder": region_contains_cylinder, "released_on_support": released_on_support, "final_cylinder_free_joint_velocity": data.qvel[6:].tolist(), "scope": "known-coordinate synthetic cylinder contact task; no camera or natural-language input"}
-    if "tray_xy_m" in configuration:
+    if on_tray:
         report["tray"] = dict(margin_xy_m=margin.tolist(), support_n=contacts[support])
     return report, {name: np.asarray(values) for name, values in trace.items()}
 

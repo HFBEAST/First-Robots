@@ -18,7 +18,7 @@ import mujoco
 from PIL import Image
 
 from . import mug
-from .mug_astra import MODEL, VERSION, astra_model
+from .mug_astra import HELD_SYSTEM, MODEL, STAGED_SYSTEM, VERSION, astra_inference
 from .mug_session import MAX_TURNS, MugSession, TrayScene
 
 WEB = Path(__file__).with_name("demo")
@@ -60,6 +60,9 @@ def image(renderer, data, cam):
 
 
 def scene_image(session, cam):
+    if session.held is not None:
+        with mujoco.Renderer(session.held.model, height=400, width=640) as renderer:
+            return image(renderer, session.held, cam)
     task = dict(session.task, tray_xy_m=session.tray.xy_m)
     xy = session.config["fixture"]["source_xy_m"]
     task["cylinder"] = dict(task["cylinder"], initial_center_world_m=[*xy, task["cylinder"]["initial_center_world_m"][2]])
@@ -92,7 +95,7 @@ def discover_host():
 
 
 def cloud(text, context):
-    with astra_model(tray=True) as (_, infer):
+    with astra_inference(HELD_SYSTEM if "holding" in context else STAGED_SYSTEM) as (_, infer):
         return infer(text, context)
 
 
@@ -116,7 +119,7 @@ class Demo:
             if use_ai and not self.infer:
                 raise ValueError("服务未启用 Astra，请以 --astra 启动。")
             self.session = MugSession(self.infer if use_ai else None, pose[1], contextual=use_ai,
-                                      tray=TrayScene(pose[2]), continuous_heading=True)
+                                      tray=TrayScene(pose[2]), continuous_heading=True, staged=True)
             self.pose = self.shown = None
         elif not self.token or self.token != req.get("token"):
             raise ValueError("页面状态已过期。请重置场景后重新发出指令。")
@@ -126,6 +129,12 @@ class Demo:
         # One response authorizes at most one follow-up, including across tabs and resets.
         self.token = secrets.token_urlsafe(18)
         edited = pose != self.pose
+        if edited and s.held is not None:
+            self.shown = s.plan = None
+            send(dict(token=self.token, status="changed", ready=False, closed=False, holding=True,
+                      restriction=s.restriction, previews={}, turns_left=MAX_TURNS-s.turns,
+                      message="持杯时布景已锁定，已撤回待执行动作。请放回原位或重置。"))
+            return
         withdrawn = edited and self.shown is not None
         if edited:
             self.pose = pose
@@ -154,7 +163,7 @@ class Demo:
                     nonlocal renderer, start, last
                     if renderer is None:
                         renderer = stack.enter_context(mujoco.Renderer(model, height=400, width=640))
-                        start = time.monotonic()
+                        start = time.monotonic() - data.time / speed
                     if last is not None and data.time - last < speed / 18:
                         return
                     last = data.time
@@ -177,15 +186,18 @@ class Demo:
         if self.shown and s.turns >= MAX_TURNS:
             self.shown = s.plan = None
             row.update(status="expired", message="会话已到轮数上限，已撤回计划。请重置后重新说明。")
-        previews = row.get("context", {}).get("previews", {}).get("托盘")
+        previews = row.get("context", {}).get("previews", {}).get(row.get("zone"))
         if previews is None:
             previews = {p["part"]: p for p in row.get("previews", [])}
         result = {k: row[k] for k in ("status", "message", "observation", "part", "proposal") if k in row}
         result.update(token=self.token, revision=s.revision, ready=self.shown is not None,
+                      holding=s.held is not None and not s.closed, goal=self.shown.zone if self.shown else row.get("goal", row.get("zone")),
                       closed=s.closed or s.turns >= MAX_TURNS, restriction=s.restriction,
                       turns_left=MAX_TURNS - s.turns, previews=previews, model=row.get("model", {}).get("text"),
                       usage=row.get("model", {}).get("usage"))
         report = row.get("report")
+        if s.held is not None and not s.closed:
+            result.update(held_part=s.pick.part, height_mm=float(s.held.body("task_cylinder").xpos[2]*1000))
         if report and "tray" in report:
             result.update(error_mm=report["evaluation_only_radial_error_to_b_m"] * 1000,
                           support_n=report["tray"]["support_n"], released=report["released_on_support"])

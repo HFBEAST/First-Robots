@@ -1,10 +1,11 @@
 """Single virtual mug. A language proposal never authorizes execution."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import re
 from pathlib import Path
 
 from . import mug
+from . import mug_hold
 from .mug_vision import capture_mug_depth, estimate_handle_heading, estimate_mug
 
 PARTS = {"杯把": "handle", "杯身": "body"}
@@ -48,6 +49,7 @@ class Plan:
     tray_xy_m: tuple[float, float] | None = None
     tile: tuple[float, float] | None = None
     landing_x_m: float | None = None
+    displacement: tuple[float, float, float] | None = None
 
 
 @dataclass
@@ -57,12 +59,12 @@ class TrayScene:
     tile: tuple[float, float] | None = None
 
 
-def placed(report, part):
+def placed(report, part, *, continuing=False):
     if not (report["motion_started"] and report["completed"] and report["released_on_support"]
             and report["region_b_contains_cylinder"] and report["reason"] == "pick_place_completed"):
         return False
     phases = {p["phase"]: p for p in report["phase_checkpoints"]}
-    for name in ("close", "lift", "transfer"):
+    for name in (("transfer",) if continuing else ("close", "lift", "transfer")):
         phase = phases[name]
         contacts = phase["contacts"]
         if not (contacts["mug_contact"] and all(g.startswith(PARTS[part] + "_") for g in contacts["mug_contact"])
@@ -83,7 +85,11 @@ class MugSession:
     """One object, one pending request and at most one synchronous execution."""
 
     def __init__(self, infer, yaw=180, *, vision=False, contextual=False, tray=None,
-                 heading_compensation=None, tile_clearance_m=TILE_CLEARANCE_M, continuous_heading=False):
+                 heading_compensation=None, tile_clearance_m=TILE_CLEARANCE_M, continuous_heading=False, staged=False):
+        if staged and (tray is None or not continuous_heading or tray.tile is not None):
+            raise ValueError("分步操作仅用于连续朝向、无盘内障碍物的单杯场景。")
+        self.staged = staged
+        self.held = self.pick = None
         if continuous_heading:
             if tray is None or not 0 <= yaw < 360:
                 raise ValueError("连续朝向仅用于托盘仿真，布景角度须在 [0, 360) 度内。")
@@ -117,6 +123,10 @@ class MugSession:
     def observe(self):
         xy = self.config["fixture"]["source_xy_m"]
         if self.tray is not None:
+            if self.staged and self.tray.xy_m is None:
+                observation = estimate_handle_heading(capture_mug_depth(self.task, xy, self.yaw))
+                observation["yaw"] = observation.pop("heading_deg")
+                return observation
             scene = dict(self.task, tray_xy_m=self.tray.xy_m, tile=self.tray.tile)
             pairs = capture_mug_depth(scene, xy, self.yaw)
             if self.continuous_heading:
@@ -130,7 +140,12 @@ class MugSession:
 
     def simulate(self, plan, *, execute=False):
         task = self.task
-        if self.tray is not None:
+        lift = self.staged and plan.zone == "拿起"
+        if lift:
+            destination = plan.center_xy_m
+            if plan.tray_xy_m is not None:
+                task = dict(task, tray_xy_m=self.tray.xy_m if execute else plan.tray_xy_m)
+        elif self.tray is not None:
             if plan.zone != "托盘" or plan.tray_xy_m is None:
                 raise ValueError("缺少托盘观测")
             if plan.landing_x_m is None:
@@ -141,11 +156,11 @@ class MugSession:
         else:
             destination = self.config["zones"][plan.zone]
         fixture = dict(self.config["fixture"], source_xy_m=plan.center_xy_m, destination_xy_m=destination,
-                       heading_compensation=self.heading_compensation)
+                       heading_compensation=self.heading_compensation and not lift)
         physical_pose = (self.config["fixture"]["source_xy_m"], self.yaw) if self.vision and execute else None
         return mug.trial(Path(task["model"]), task, plan.yaw, PARTS[plan.part], fixture,
                          physical_pose=physical_pose, continuous_heading=self.continuous_heading,
-                         on_step=self.on_step if execute else None)
+                         on_step=self.on_step if execute else None, lift_only=lift)
 
     def _locate(self, row):
         observation = self.observe()
@@ -156,13 +171,15 @@ class MugSession:
 
     def _candidate(self, row, yaw, center, area, part):
         target = row.get("observation", {}).get("tray")
+        if area == "托盘" and not target:
+            return None, dict(passed=False, reason="missing_tray")
         xy = tuple(target["center_xy_m"]) if target else None
         tile = tuple(target["tile"]) if target and target.get("tile") else None
-        slots = target["landing_x_m"] if target else [None]
+        slots = target["landing_x_m"] if target and area != "拿起" else [None]
         for x in slots:
             plan = Plan(self.revision, yaw, area, part, center, xy, tile, x)
             _, report, _ = self.simulate(plan)
-            ok = placed(report, part)
+            ok = mug_hold.gripped(report, PARTS[part]) if area == "拿起" else placed(report, part)
             reason = report["reason"]
             if tile:
                 phases = report["phase_checkpoints"]
@@ -182,12 +199,14 @@ class MugSession:
         return None, dict(passed=False, reason=reason if slots else "no_space")
 
     def _space_feedback(self, row, reply):
-        if self.tray is not None and not row["observation"]["tray"]["landing_x_m"]:
+        if self.tray is not None and not self.staged and not row["observation"]["tray"]["landing_x_m"]:
             if self.contextual:
                 self.reset()
             return reply("no_space", "盘内剩余空间放不下整个杯底。请挪开盘中物品后重新说明要求。未启动搬运。")
 
     def _destination(self, plan):
+        if plan.zone == "拿起":
+            return "只提起并保持夹持，等待下一条指令"
         if not plan.tile:
             return "托盘里" if plan.tray_xy_m else f"{plan.zone}区"
         side = "正" if plan.landing_x_m > plan.tray_xy_m[0] else "负"
@@ -214,6 +233,9 @@ class MugSession:
             return dict(row, status=status, message=message, revision=self.revision, zone=self.zone,
                         restriction=self.restriction)
 
+        if self.held is not None:
+            return self._continue(text, current, row, reply)
+
         if text == "确认执行":
             if not current or current.revision != self.revision:
                 return reply("no_plan", "没有可执行的当前计划，请重新说明任务。")
@@ -223,26 +245,33 @@ class MugSession:
                 retry = "调整好后请说“重新观察”。" if self.tray is not None else ""
                 return reply("unobserved", f"复查失败，原计划已撤回。{error}。未启动搬运。" + retry)
             if self.tray is not None:
-                target = row["observation"]["tray"]
+                target = row["observation"].get("tray")
                 differences = []
                 if pose[0] != current.yaw:
                     differences.append("杯把朝向")
                 if pose[1] != current.center_xy_m:
                     differences.append("杯子位置")
-                if tuple(target["center_xy_m"]) != current.tray_xy_m:
+                if (tuple(target["center_xy_m"]) if target else None) != current.tray_xy_m:
                     differences.append("托盘位置")
                 if differences:
                     fields = "、".join(differences)
                     return reply("changed", f"{fields}的估计值与原计划不符。已撤回计划，未启动搬运。"
                                  "请重新说明要求，再确认新计划。")
-                tile = tuple(target["tile"]) if target.get("tile") else None
-                if tile != current.tile or current.landing_x_m not in target["landing_x_m"]:
+                tile = tuple(target["tile"]) if target and target.get("tile") else None
+                if current.zone != "拿起" and (tile != current.tile or current.landing_x_m not in target["landing_x_m"]):
                     return reply("changed", "托盘内的物品或空位已改变，原计划已撤回。请重新观察并确认。未启动搬运。")
             elif pose != (current.yaw, current.center_xy_m):
                 return reply("changed", "复查时杯子位置或把手方向发生变化，已撤回计划。请重新说明要求。")
             self.closed = True
             facts, report, self.trace = self.simulate(current, execute=True)
             row.update(part=current.part, report=report, motion_started=report["motion_started"])
+            if current.zone == "拿起":
+                if not mug_hold.gripped(report, PARTS[current.part]):
+                    return reply("failed", "未核实离桌及夹持接触。原因 " + report["reason"])
+                self.held, self.pick = facts["state"], current
+                self.closed = False
+                row["completed"] = True
+                return reply("holding", f"已夹住{current.part}并提起，仿真暂停在持杯状态。可继续移动、放回原位或放入托盘。")
             if not placed(report, current.part):
                 return reply("failed", "仿真未通过搬运验收，请检查当前状态。原因 " + report["reason"])
             row["completed"] = True
@@ -260,14 +289,16 @@ class MugSession:
             return reply("cancelled", "已取消，未启动搬运。")
 
         if self.tray is not None and not self.contextual:
-            if re.fullmatch(r"(?:请)?把(?:带把手的)?杯子放(?:到|进)托盘里[。！!]?", text):
+            if self.staged and re.fullmatch(r"(?:我只需要你|请)?(?:把(?:它|他|杯子))?(?:拿起来|拿起杯子|提起来|举起来)[。！!]?", text):
+                self.requested, self.zone = True, "拿起"
+            elif re.fullmatch(r"(?:请)?把(?:带把手的)?杯子放(?:到|进)托盘里[。！!]?", text):
                 self.requested, self.zone = True, "托盘"
             elif text != "重新观察" or not self.requested:
                 self.reset()
                 return reply("clarify", "请明确说“把带把手的杯子放到托盘里”。当前仅支持这一项离线任务。")
             return self._preview(row, reply)
 
-        zones = TRAY if self.tray is not None else ZONES
+        zones = {**TRAY, "拿起": ()} if self.staged else TRAY if self.tray is not None else ZONES
         recheck = self.tray is not None and text == "重新观察"
         if recheck:
             if not (self.requested and self.zone):
@@ -282,6 +313,8 @@ class MugSession:
                     self.reset()
                     return reply("unobserved", f"观测失败。{error}。未启动搬运。调整后请重新说明要求。")
                 return reply("unobserved", f"观测失败。{error}。未启动搬运。")
+            if self.staged and "tray" not in row["observation"] and "托盘" in text and "拿" not in text:
+                return reply("unobserved", "未看到托盘。可只拿起杯子，或先放回托盘。")
             space = self._space_feedback(row, reply)
             if space:
                 return space
@@ -316,8 +349,10 @@ class MugSession:
             self.reset()
             if action == "冲突":
                 return reply("clarify", "要求有冲突，请重新指定一个目的地和允许的抓取部位。")
+            if self.staged:
+                return reply("clarify", "请说明要只拿起杯子，还是把它放到托盘里。")
             return reply("unsupported", "只支持桌上这只空杯。请重新说明要搬的物品、区域和抓法。")
-        if not self.requested and (action != "搬杯" or "杯" not in text):
+        if not self.requested and (action != "搬杯" or ("杯" not in text and not self.staged)):
             return reply("clarify", "还没有搬运任务，请说明是否要移动桌上的杯子及放到哪里。")
         if self.requested and zone == part == "未提":
             self.reset()
@@ -330,7 +365,12 @@ class MugSession:
         if part != "未提":
             self.restriction = part
         mentioned = [z for z, words in zones.items() if any(w in text for w in words)]
-        if self.tray is not None and (tray_contradiction(text, self.restriction)
+        if self.staged and zone == "拿起":
+            if re.search(r"(?:别|不要|不许|禁止|不用|不能|先不)(?:把.{1,10}?)?(?:拿|抓起|提|举|抬|夹起)", text):
+                self.reset()
+                return reply("clarify", "已撤回。请明确是否要提起杯子。")
+            mentioned = ["拿起"]
+        if self.tray is not None and (tray_contradiction(text if zone != "拿起" else text.replace("托盘", ""), self.restriction)
                                       or any(w in text for words in ZONES.values() for w in words)):
             self.zone = None
             return reply("clarify", "目的地或抓法需要重新确认，旧计划已撤回。请说明是否要放入托盘及允许的抓法。")
@@ -342,7 +382,7 @@ class MugSession:
             self.zone = zone
         if not self.zone:
             if self.tray is not None:
-                return reply("clarify", "已看到托盘。请确认是否要把杯子放入托盘？")
+                return reply("clarify", "只拿起杯子，还是放到托盘里？" if self.staged else "已看到托盘。请确认是否要把杯子放入托盘？")
             return reply("clarify", "请确认杯子要放到靠窗的甲区，还是靠门的乙区？")
 
         if self.contextual:
@@ -358,7 +398,8 @@ class MugSession:
                     other = next(k for k in allowed if k not in feasible)
                     basis = f"夹{other}的预演未通过，" + basis
                 destination = self._destination(self.plan)
-                return reply("ready", f"{basis}，放到{destination}。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。")
+                verb = "" if self.zone == "拿起" else "放到"
+                return reply("ready", f"{basis}，{verb}{destination}。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。")
             if proposal == "受阻" and not feasible:
                 if self.tray is not None and tray_unreachable(row["previews"]):
                     return reply("blocked", "已看到托盘，但当前抓法无法到达放置位置。请把托盘移近后说“重新观察”。未启动搬运。")
@@ -373,12 +414,68 @@ class MugSession:
 
         return self._preview(row, reply)
 
+    def _continue(self, text, current, row, reply):
+        """The simulator is paused at a verified hold. Only confirmation advances it."""
+        execute = text == "确认执行"
+        part = self.pick.part
+        if execute:
+            if not current or current.revision != self.revision:
+                return reply("no_plan", "没有待执行动作，仍在持杯。")
+            plan = current
+        else:
+            self.revision += 1
+            if not text or len(text) > 256:
+                return reply("invalid", "请用 1 到 256 个字符说明下一步。")
+            if text in ("取消", "取消任务", "停止", "算了", "别动"):
+                return reply("cancelled", "已取消下一步，保持夹持，未松爪。")
+            goal, delta = mug_hold.instruction(text, self.infer, row, part, self.pick.tray_xy_m is not None)
+            if goal == "取消":
+                return reply("cancelled", "已取消下一步，保持夹持，未松爪。")
+            if goal == "追问":
+                return reply("clarify", "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。")
+            if goal == "托盘" and self.pick.tray_xy_m is None:
+                return reply("unobserved", "没有托盘，仍在持杯。可以放回原位。")
+            plan = replace(self.pick, revision=self.revision, zone=goal, displacement=delta)
+        state, report, trace = mug_hold.resume(self.held, self.task, self.config["fixture"], plan, PARTS[part],
+                                               self.on_step if execute else None)
+        moving = plan.zone == "移动"
+        ok = mug_hold.gripped(report, PARTS[part]) if moving else placed(report, part, continuing=True)
+        row.update(part=part, goal=plan.zone)
+        row["previews"].append(dict(part=part, passed=ok, reason=report["reason"]))
+        if not execute:
+            if not ok:
+                return reply("blocked", f"这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 {report['reason']}")
+            self.plan = plan
+            if moving:
+                axis = next(i for i, v in enumerate(plan.displacement) if v)
+                value = plan.displacement[axis]
+                expected = abs(report["measured_delta_mm"][axis])
+                goal = (f"向{('前后','左右','上下')[axis][int(value < 0)]}移动夹爪 {abs(value)*1000:g} mm，"
+                        f"预计杯心沿该方向移动 {expected:.1f} mm，继续夹持")
+            else:
+                goal = "放入托盘并松爪" if plan.zone == "托盘" else "放回原位并松爪"
+            return reply("ready", f"从当前持杯位置{goal}。预演通过，请确认。")
+        self.trace = trace
+        row.update(report=report, motion_started=report["motion_started"], completed=ok)
+        if not ok:
+            self.closed = True
+            return reply("failed", "执行未通过验收，请重置。原因 " + report["reason"])
+        if moving:
+            self.held = state
+            delta = "、".join(f"{v:+.1f}" for v in report["measured_delta_mm"])
+            return reply("holding", f"仍在夹持。杯心实际位移 X、Y、Z 分别为 {delta} mm。请说明下一步。")
+        self.held = None
+        self.closed = True
+        return reply("completed", "已放入托盘并确认托盘承重。" if plan.zone == "托盘" else "已放回原位，松爪并确认桌面承重。")
+
     def _preview(self, row, reply):
         try:
             yaw, center = self._locate(row)
         except ValueError as error:
             retry = "调整好后请说“重新观察”。" if self.tray is not None else ""
             return reply("unobserved", f"观测失败。{error}。未启动搬运。" + retry)
+        if self.zone == "托盘" and "tray" not in row["observation"]:
+            return reply("unobserved", "未看到托盘，请调整布景或改为只拿起杯子。")
         space = self._space_feedback(row, reply)
         if space:
             return space
@@ -390,7 +487,8 @@ class MugSession:
                 row["part"] = candidate
                 prefix = "夹杯把的预演未通过。" if len(row["previews"]) == 2 else ""
                 destination = self._destination(plan)
-                return reply("ready", prefix + f"计划夹{candidate}，把空杯放到{destination}。预演通过，尚未搬运。"
+                verb = "" if self.zone == "拿起" else "把空杯放到"
+                return reply("ready", prefix + f"计划夹{candidate}，{verb}{destination}。预演通过，尚未搬运。"
                              "输入“确认执行”、修改要求或取消。")
         if row.get("landing_trials"):
             return reply("blocked", "盘内有空位，但允许的抓法在所试位置均未通过预演。请调整盘中物品或杯子朝向。未启动搬运。")

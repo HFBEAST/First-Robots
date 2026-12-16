@@ -127,9 +127,9 @@ def analyze_horizontal_side_pose(model: mujoco.MjModel, target_world_m: list[flo
     return report
 
 
-def preflight_pick_place_endpoints(model: mujoco.MjModel, configuration: dict) -> dict:
+def preflight_pick_place_endpoints(model: mujoco.MjModel, configuration: dict, *, sequence=PICK_PLACE_PHASES) -> dict:
     """Conservative exact-horizontal prerequisites only; never a whole-task safety approval."""
-    phases = [(phase, target, gripping) for phase, target, gripping in PICK_PLACE_PHASES if target is not None]
+    phases = [(phase, target, gripping) for phase, target, gripping in sequence if target is not None]
     queries = []
     for index, (phase, target, gripping) in enumerate(phases):
         jaw = configuration["closed_gripper_command_rad"] if gripping else configuration["initial_qpos_rad"][5]
