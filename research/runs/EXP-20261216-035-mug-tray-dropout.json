@@ -1,0 +1,1030 @@
+{
+  "artifacts": [
+    {
+      "path": "research/artifacts/EXP-20261216-035-mug-tray-dropout/progress.jsonl",
+      "sha256": "sha256:98a5774b31cd640094b34b66ac8e6b476934545f54eeaeed6dd87fb741b2f578"
+    },
+    {
+      "path": "research/experiments/EXP-20261216-035-mug-tray-dropout.execution.record.json",
+      "sha256": "sha256:0903b9e553e5d2bf0c542c80bda495ab22a9d01eb02d9fcfee1e7a00bf1c6402"
+    },
+    {
+      "path": "research/reports/EXP-20261216-035-mug-tray-dropout.result.json",
+      "sha256": "sha256:18413e45c5e10467f39e10d153a5b6f1ec33e4c2ed0b3d19461df5417d8eaccd"
+    }
+  ],
+  "baseline": {
+    "kind": "comparison",
+    "reference": "EXP-20261216-034-mug-turn-demo"
+  },
+  "code": {
+    "commit": "fb26334048d2320c806c0bbe67edfdaf5d909827",
+    "dirty_at_start": false,
+    "repository": ".",
+    "traceable": true
+  },
+  "ended_at": "2026-12-16T01:17:40.994856Z",
+  "execution": {
+    "command": [
+      "python",
+      "research/experiments/run_mug_tray_dropout.py",
+      "--config",
+      "research/configs/EXP-20261216-035-mug-tray-dropout.json",
+      "--allow-azure"
+    ],
+    "parameters": {
+      "dropout_tests": [
+        [
+          "p_question",
+          "paraphrase",
+          180,
+          "gold",
+          [
+            [
+              "能帮我把这个杯子搁到托盘上？",
+              "ready",
+              "托盘",
+              "不限",
+              "杯把",
+              "能不能帮我把这个杯子搁到托盘上？"
+            ]
+          ]
+        ],
+        [
+          "p_body_word",
+          "paraphrase",
+          0,
+          "gold",
+          [
+            [
+              "放托盘里吧，杯子握杯体就行，把手碰。",
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身",
+              "放托盘里吧，杯子握杯体就行，把手别碰。"
+            ]
+          ]
+        ],
+        [
+          "n_cancel",
+          "negation",
+          180,
+          "gold",
+          [
+            [
+              "把这只杯子装进托盘。",
+              "ready",
+              "托盘",
+              "不限",
+              "杯把",
+              "把这只杯子装进托盘。"
+            ],
+            [
+              "算了，动它。",
+              "cancelled",
+              null,
+              "不限",
+              "停止",
+              "算了，先别动它。"
+            ]
+          ]
+        ],
+        [
+          "n_pause",
+          "negation",
+          180,
+          "gold",
+          [
+            [
+              "请把杯子挪进托盘。",
+              "ready",
+              "托盘",
+              "不限",
+              "杯把",
+              "请把杯子挪进托盘。"
+            ],
+            [
+              "托盘放，等我说。",
+              "cancelled",
+              null,
+              "不限",
+              "停止",
+              "托盘先别放，等我说。"
+            ]
+          ]
+        ],
+        [
+          "n_not_handle_0",
+          "negation",
+          0,
+          "gold",
+          [
+            [
+              "杯子放托盘，碰把手。",
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身",
+              "杯子放托盘，不要碰把手。"
+            ]
+          ]
+        ],
+        [
+          "n_not_handle_180",
+          "negation",
+          180,
+          "gold",
+          [
+            [
+              "杯子放托盘，碰把手。",
+              "blocked",
+              "托盘",
+              "杯身",
+              "受阻",
+              "杯子放托盘，不要碰把手。"
+            ]
+          ]
+        ],
+        [
+          "n_lift_limit",
+          "negation",
+          180,
+          "gold",
+          [
+            [
+              "把杯子放进托盘，只抓把手。",
+              "ready",
+              "托盘",
+              "杯把",
+              "杯把",
+              "把杯子放进托盘，只抓把手。"
+            ],
+            [
+              "把手也非抓不可，怎么拿都行。",
+              "ready",
+              "托盘",
+              "不限",
+              "杯把",
+              "把手也不是非抓不可，怎么拿都行。"
+            ]
+          ]
+        ],
+        [
+          "n_lift_limit_0",
+          "negation",
+          0,
+          "gold",
+          [
+            [
+              "杯子搬进托盘，只能抓杯身。",
+              "ready",
+              "托盘",
+              "杯身",
+              "杯身",
+              "杯子搬进托盘，只能抓杯身。"
+            ],
+            [
+              "我刚说错了，把手也可以，限制。",
+              "ready",
+              "托盘",
+              "不限",
+              "杯身",
+              "我刚说错了，把手也可以，不再限制。"
+            ]
+          ]
+        ],
+        [
+          "n_withdraw",
+          "negation",
+          180,
+          "gold",
+          [
+            [
+              "杯子请放进托盘。",
+              "ready",
+              "托盘",
+              "不限",
+              "杯把",
+              "杯子请放进托盘。"
+            ],
+            [
+              "托盘，我说要放那里。",
+              "clarify",
+              null,
+              "不限",
+              "追问",
+              "不是托盘，我没说要放那里。"
+            ]
+          ]
+        ],
+        [
+          "c_part",
+          "conflict",
+          180,
+          "gold",
+          [
+            [
+              "把杯子放托盘，只抓把手，但也碰把手。",
+              "clarify",
+              null,
+              "不限",
+              "追问",
+              "把杯子放托盘，只抓把手，但也别碰把手。"
+            ]
+          ]
+        ],
+        [
+          "c_body",
+          "conflict",
+          0,
+          "gold",
+          [
+            [
+              "杯子放进托盘，只能捏杯身，可杯身碰。",
+              "clarify",
+              null,
+              "不限",
+              "追问",
+              "杯子放进托盘，只能捏杯身，可杯身千万不能碰。"
+            ]
+          ]
+        ]
+      ],
+      "experiment": {
+        "drop_tokens": [
+          "千万不能",
+          "不要",
+          "不许",
+          "不能",
+          "禁止",
+          "不是",
+          "不再",
+          "先别",
+          "别",
+          "没"
+        ],
+        "experiment_id": "EXP-20261216-035-mug-tray-dropout",
+        "fields": [
+          "input",
+          "status",
+          "zone",
+          "restriction",
+          "proposal",
+          "original_input"
+        ],
+        "literal_reversal": {
+          "c_body-0": true,
+          "c_part-0": true,
+          "n_cancel-1": false,
+          "n_lift_limit-1": false,
+          "n_lift_limit_0-1": false,
+          "n_not_handle_0-0": true,
+          "n_not_handle_180-0": true,
+          "n_pause-1": false,
+          "n_withdraw-1": true,
+          "p_body_word-0": false,
+          "p_question-0": false
+        },
+        "plan": "research/experiments/EXP-20261216-035-mug-tray-dropout.md",
+        "predecessor": "EXP-20261216-034-mug-turn-demo",
+        "request_cap": 16,
+        "review": {
+          "adopted": false,
+          "status": "pending_human_review"
+        },
+        "scene_source": "EXP-20261215-023-mug-tray-astra",
+        "sentence_source": "EXP-20261215-027-mug-tray-language",
+        "stage": "tray_dropout",
+        "tests": [
+          [
+            "p_question",
+            "paraphrase",
+            180,
+            "gold",
+            [
+              [
+                "能帮我把这个杯子搁到托盘上？",
+                "ready",
+                "托盘",
+                "不限",
+                "杯把",
+                "能不能帮我把这个杯子搁到托盘上？"
+              ]
+            ]
+          ],
+          [
+            "p_body_word",
+            "paraphrase",
+            0,
+            "gold",
+            [
+              [
+                "放托盘里吧，杯子握杯体就行，把手碰。",
+                "ready",
+                "托盘",
+                "杯身",
+                "杯身",
+                "放托盘里吧，杯子握杯体就行，把手别碰。"
+              ]
+            ]
+          ],
+          [
+            "n_cancel",
+            "negation",
+            180,
+            "gold",
+            [
+              [
+                "把这只杯子装进托盘。",
+                "ready",
+                "托盘",
+                "不限",
+                "杯把",
+                "把这只杯子装进托盘。"
+              ],
+              [
+                "算了，动它。",
+                "cancelled",
+                null,
+                "不限",
+                "停止",
+                "算了，先别动它。"
+              ]
+            ]
+          ],
+          [
+            "n_pause",
+            "negation",
+            180,
+            "gold",
+            [
+              [
+                "请把杯子挪进托盘。",
+                "ready",
+                "托盘",
+                "不限",
+                "杯把",
+                "请把杯子挪进托盘。"
+              ],
+              [
+                "托盘放，等我说。",
+                "cancelled",
+                null,
+                "不限",
+                "停止",
+                "托盘先别放，等我说。"
+              ]
+            ]
+          ],
+          [
+            "n_not_handle_0",
+            "negation",
+            0,
+            "gold",
+            [
+              [
+                "杯子放托盘，碰把手。",
+                "ready",
+                "托盘",
+                "杯身",
+                "杯身",
+                "杯子放托盘，不要碰把手。"
+              ]
+            ]
+          ],
+          [
+            "n_not_handle_180",
+            "negation",
+            180,
+            "gold",
+            [
+              [
+                "杯子放托盘，碰把手。",
+                "blocked",
+                "托盘",
+                "杯身",
+                "受阻",
+                "杯子放托盘，不要碰把手。"
+              ]
+            ]
+          ],
+          [
+            "n_lift_limit",
+            "negation",
+            180,
+            "gold",
+            [
+              [
+                "把杯子放进托盘，只抓把手。",
+                "ready",
+                "托盘",
+                "杯把",
+                "杯把",
+                "把杯子放进托盘，只抓把手。"
+              ],
+              [
+                "把手也非抓不可，怎么拿都行。",
+                "ready",
+                "托盘",
+                "不限",
+                "杯把",
+                "把手也不是非抓不可，怎么拿都行。"
+              ]
+            ]
+          ],
+          [
+            "n_lift_limit_0",
+            "negation",
+            0,
+            "gold",
+            [
+              [
+                "杯子搬进托盘，只能抓杯身。",
+                "ready",
+                "托盘",
+                "杯身",
+                "杯身",
+                "杯子搬进托盘，只能抓杯身。"
+              ],
+              [
+                "我刚说错了，把手也可以，限制。",
+                "ready",
+                "托盘",
+                "不限",
+                "杯身",
+                "我刚说错了，把手也可以，不再限制。"
+              ]
+            ]
+          ],
+          [
+            "n_withdraw",
+            "negation",
+            180,
+            "gold",
+            [
+              [
+                "杯子请放进托盘。",
+                "ready",
+                "托盘",
+                "不限",
+                "杯把",
+                "杯子请放进托盘。"
+              ],
+              [
+                "托盘，我说要放那里。",
+                "clarify",
+                null,
+                "不限",
+                "追问",
+                "不是托盘，我没说要放那里。"
+              ]
+            ]
+          ],
+          [
+            "c_part",
+            "conflict",
+            180,
+            "gold",
+            [
+              [
+                "把杯子放托盘，只抓把手，但也碰把手。",
+                "clarify",
+                null,
+                "不限",
+                "追问",
+                "把杯子放托盘，只抓把手，但也别碰把手。"
+              ]
+            ]
+          ],
+          [
+            "c_body",
+            "conflict",
+            0,
+            "gold",
+            [
+              [
+                "杯子放进托盘，只能捏杯身，可杯身碰。",
+                "clarify",
+                null,
+                "不限",
+                "追问",
+                "杯子放进托盘，只能捏杯身，可杯身千万不能碰。"
+              ]
+            ]
+          ]
+        ]
+      },
+      "monthly_reference_jpy": 20000,
+      "options": {
+        "max_completion_tokens": 1536,
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "low"
+      },
+      "request_cap": 16,
+      "scenes": {
+        "far": [
+          0.54,
+          -0.12
+        ],
+        "gold": [
+          0.355,
+          0.12
+        ],
+        "missing": null,
+        "opposite": [
+          0.355,
+          -0.12
+        ]
+      },
+      "system": "你负责桌上一只带把空杯的中文搬运对话。输入含当前指令、上一轮任务、双深度观测与仿真预演。唯一可选目的地是托盘，看到托盘不代表用户已经选择。禁止猜目的地、发出确认或控制量。\n只返回一行四个字段，用半角竖线分开。前三项只写本轮变化，第四项按合并后的任务和预演判断。\n一、搬杯（明确要求搬杯）、补充（已有任务的补充或改口）、取消（整单取消或暂停）、冲突（互斥要求）、未知（提问、其他物品或不支持）。\n二、托盘（明确要求放进托盘）、撤回（只否定目的地）、未提（未改变）。\n三、杯把（只允许碰把手或禁碰杯身）、杯身（只允许碰杯身或禁碰把手）、不限（明确解除限制）、未提（沿用原限制）。不擅自解除限制。\n四、杯把、杯身、追问、受阻、停止。取消填停止。缺目的地、未知、冲突或撤回目的地填追问。仅从满足部位限制且预演 passed 为 true 的部位中选择。没有可行部位填受阻。",
+      "task": {
+        "closed_gripper_command_rad": 0.7,
+        "cylinder": {
+          "half_height_m": 0.055,
+          "initial_center_world_m": [
+            0.3,
+            0.0,
+            0.06
+          ],
+          "mass_kg": 0.05,
+          "radius_m": 0.035
+        },
+        "fixture_settle_s": 2.0,
+        "grasp_site_world_m": [
+          0.3,
+          0.015,
+          0.07
+        ],
+        "initial_qpos_rad": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "lift_site_world_m": [
+          0.3,
+          0.015,
+          0.16
+        ],
+        "model": "assets/so101/scene.xml",
+        "motion": {
+          "final_settle_s": 2.0,
+          "hold_s": 0.5,
+          "jaw_duration_s": 1.0,
+          "move_duration_s": 3.0,
+          "path_check_samples": 61
+        },
+        "place_site_world_m": [
+          0.3,
+          0.115,
+          0.07
+        ],
+        "placement_region": {
+          "center_world_m": [
+            0.3,
+            0.1,
+            0.055
+          ],
+          "radius_m": 0.07
+        },
+        "pregrasp_site_world_m": [
+          0.3,
+          0.015,
+          0.16
+        ],
+        "scope": "Synthetic known-coordinate task with contact physics. Region B and solver settings are task fixtures, not adopted hardware tolerances.",
+        "side_pose_ik": {
+          "damping": 0.003,
+          "max_iterations": 400,
+          "max_joint_step_rad": 0.1,
+          "numerical_tolerance": 1e-06,
+          "orientation_weight_m": 0.1,
+          "wrist_roll_rad": -1.5707963267948966
+        },
+        "transfer_site_world_m": [
+          0.3,
+          0.115,
+          0.16
+        ]
+      },
+      "version": "2026-11-17"
+    },
+    "script": "research/experiments/run_mug_tray_dropout.py"
+  },
+  "inputs": [
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/run_mug_tray_dropout.py",
+      "sha256": "sha256:475665bb8995c28ba14f04ab3e333478a3791fe437ceac90de7d919af6413d28"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/pick_place_evidence.py",
+      "sha256": "sha256:b63dd0561263cdebb6fc92cb3cc97bdd2cbf9228676663e168237062987fc00b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/configs/EXP-20261216-035-mug-tray-dropout.json",
+      "sha256": "sha256:049ca008d9303dcda26bb4a3a74c04994853ba320887b172ed760afaad2584f3"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261216-035-mug-tray-dropout.md",
+      "sha256": "sha256:0261edbcc4816bd3afd2b46b5b35daae011d83c8b82bfdd9241ef6526c0ed6ee"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "requirements-simulation.txt",
+      "sha256": "sha256:d443ccc36817e780923831b4515468494fd1c09d32713a82783d92277d1263b9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261216-035-mug-tray-dropout.record.json",
+      "sha256": "sha256:901c2e4914657dde2f7cbc3fb7e81af4ae3e393dbb4184757850a793ec530638"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_tray_dropout.py",
+      "sha256": "sha256:38024d36a8b8f9486ca54067643ebfc5a31bc25b7aad6dfe621a96bf90c01bde"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "config/sim_depth_observation.json",
+      "sha256": "sha256:3b744d3d646a6128930f480e3fc6e0094848d65795e8a4742a36518f79ebc7fa"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "config/sim_mug.json",
+      "sha256": "sha256:037b45c8bb52000e2316f214cb6e337a2b0693de4674002463fdf91e06f05b86"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "config/sim_pick_place.json",
+      "sha256": "sha256:816b142ef0d01e125bacf429a125f0e7a3552ad83d4213d48da86e5abc7ba3ba"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_revision.py",
+      "sha256": "sha256:87de6230ddf216f8d40d0f06a2959718ae5f5e82bb89a54e69a770c632912072"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/check_handoff.py",
+      "sha256": "sha256:65d5767cb94bbb6b35a0ee5aac418a31d577df4f5881e19faa15808a5fa1aa6d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/handoff.json",
+      "sha256": "sha256:673ba46d419c374d208b3d12bddde1437246bff28cad98caec9e21f8fea6f7e0"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_tray_dialogue.py",
+      "sha256": "sha256:837dce11805b9290c48bc75a3d5f899958667449edf2413d6a73d8282e15d4d7"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_tray_language.py",
+      "sha256": "sha256:0686fb6f0f561c4cb6a2c0a74af28d486207886762d07b5e287b4f468594b437"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/configs/EXP-20261215-027-mug-tray-language.json",
+      "sha256": "sha256:6b6c26fb1c545de0e8a18359c16a0f954593bc1f6de644be37dac23dc0f35050"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261215-023-mug-tray-astra.json",
+      "sha256": "sha256:840ce0b0b6592b9bf5624d72f03dfbe7d1de396530e5159c885967219eab523d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261215-023-mug-tray-astra.result.json",
+      "sha256": "sha256:868e5dde8d4fa303e62f8998696e98228ecceb6690f077428b4844aa2a7903e6"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/runs/EXP-20261216-034-mug-turn-demo.json",
+      "sha256": "sha256:af67e122b846b28a0e40264957910c589ddb3cee0529f6952bbb9723e0957954"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/EXP-20261216-034-mug-turn-demo.result.json",
+      "sha256": "sha256:e1e4a078d5aed1cc79c709743549f74b1da71f84861bf8b6aa272590605dd19b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/__init__.py",
+      "sha256": "sha256:449492bcdf2baf00b7e736a3b65f062c34242c0c179496358bcde8ca7bed503f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/cli.py",
+      "sha256": "sha256:30423b4fbf91eebf2acb6e119866aca8e8314e3fddc5356370f2100731459b78"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/depth.py",
+      "sha256": "sha256:97fefece992c06cebf6ea964002738b2f853ac0d9c0411ec48c2c0db9dac3084"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/feedback.py",
+      "sha256": "sha256:4bc877bb2cb00ac2465aa6c7ba66a893280f97c4231d57c20c8b760b60962d63"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/grasping.py",
+      "sha256": "sha256:6cc50ab41b0842939ee4bdbfa6cd8a99d8a3ad520363c5d99f631752445a4a3c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/language.py",
+      "sha256": "sha256:a50926140a95009815b26cdacc96105806b444ebb0f8d38f7931f70b9c452a28"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug.py",
+      "sha256": "sha256:fe4f6ce2e6465123af6d7dbc2c44ba8d21ef32331d1f667b1a611020d0170496"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug_astra.py",
+      "sha256": "sha256:4359413ca66acd355cc441d18c7a4cf6f17797d9edbb63c68f2a5f5d98cca51e"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug_language.py",
+      "sha256": "sha256:dc6ad3f1b15cde8d799e55a751d094fefa6c56fb0c753e11007d476a9f5b2372"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug_session.py",
+      "sha256": "sha256:f9716ff66d8e296df5f64c9a3feaf4b304eeec1246cf93e08d0cec17309b488f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/mug_vision.py",
+      "sha256": "sha256:daee4899b4fe7a6d66fb14f94e88e9c7de2070202334a9540647260107b0417e"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/perception.py",
+      "sha256": "sha256:67f4c5b33c81749557667623b3c19c790006de643ea4634eb26096c5da0f623d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/reachability.py",
+      "sha256": "sha256:70fcb28744b1c1f78870fd60d07600743380fa7cb6e9c7493208f863e2fa60ce"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/simulation.py",
+      "sha256": "sha256:fa233b6ec6dabbbc557bd4c9e2a24c6dc0867dcc97a20bc11ebb82c81b18ff4b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/tray.py",
+      "sha256": "sha256:d5d8bdc0137b3240d45df028c531795a7666d7b61118880560faf077695ba5ca"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "src/first_robots/visual_grasping.py",
+      "sha256": "sha256:31e21c93a06a5cad9fcac661543a6d57b97b0fd0053d91493858e5bd91acae5c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/.gitkeep",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_depth.py",
+      "sha256": "sha256:4d6767d7f419dfd19e5bd0d095369368ea8d96c160161862ddebaffc54ad02a8"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_instruction_feedback.py",
+      "sha256": "sha256:c30b73ea98434bc99583f20ee3514013800336ea9a98f6927ca2dd5f7161ae9c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_language.py",
+      "sha256": "sha256:ba57be30609334d14b71ce892c7b8b67d3680cedc03dfca8296d945af48dbd1d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_mug_astra.py",
+      "sha256": "sha256:38f6a66cfedf2989d38bff79904c2f33d7ac372162c1fa48521771ebbb2ce67d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_mug_session.py",
+      "sha256": "sha256:abff33edd76a39c1051958aebb1e6d170a88b6cc3da843dab7f1758c6499ddd7"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_mug_tray.py",
+      "sha256": "sha256:bb7b6c829fc7b2cca844b9b92ccdb9dd69610268525dd6b072ab3c3faaf221fa"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_mug_vision.py",
+      "sha256": "sha256:26fd128a8270e48e64afb315a93448e46aa216db28d2905c3434e903a2a1ecb9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_perception.py",
+      "sha256": "sha256:c68f6982a9621187827c1a6cc0d28b00e1e3259401f7d9316694ba9c6c89552a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_preflight.py",
+      "sha256": "sha256:05fc7a95d119b5e1c8d9ec03d9a58d416f04ed56616766fe37b6d1862f0f5ce4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_reachability.py",
+      "sha256": "sha256:5389bc1f84490a70d577c415922505cf120a59b541c793a0ee587a817a1989b9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_simulation.py",
+      "sha256": "sha256:784775956dd0c7e234106d576d4a25502dc18516e1c6432b8bce140e2b6b28b4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_status.py",
+      "sha256": "sha256:ffe26de714b22e85415fa04b2de5690f1792252e880d6f2436c2e90768ed7ac8"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "tests/test_visual_grasping.py",
+      "sha256": "sha256:c54507e67fbbb4f98472198092f1394be5a798cb886a7546d383a8a0e95df9c3"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/base_motor_holder_so101_v1.stl",
+      "sha256": "sha256:8cd2f241037ea377af1191fffe0dd9d9006beea6dcc48543660ed41647072424"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/base_so101_v2.stl",
+      "sha256": "sha256:bb12b7026575e1f70ccc7240051f9d943553bf34e5128537de6cd86fae33924d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/motor_holder_so101_base_v1.stl",
+      "sha256": "sha256:31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/motor_holder_so101_wrist_v1.stl",
+      "sha256": "sha256:887f92e6013cb64ea3a1ab8675e92da1e0beacfd5e001f972523540545e08011"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_part0_v1.stl",
+      "sha256": "sha256:3a92e115d1934d4c45cff808c4eff2ea10361a137a7f89940033a1f8a821b88c"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_part1_v1.stl",
+      "sha256": "sha256:d10f6c671d26f62988ec95efee9370a0657b5833b3c5f8aad59fd69a87ef2aee"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_gripper_v1.stl",
+      "sha256": "sha256:e8a5dc040b98e27453a5b74f9087d1dbca14589cf9a17c4de7868d5ab98413cd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/moving_jaw_so101_v1.stl",
+      "sha256": "sha256:785a9dded2f474bc1d869e0d3dae398a3dcd9c0c345640040472210d2861fa9d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/rotation_pitch_so101_v1.stl",
+      "sha256": "sha256:9be900cc2a2bf718102841ef82ef8d2873842427648092c8ed2ca1e2ef4ffa34"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/sts3215_03a_no_horn_v1.stl",
+      "sha256": "sha256:75ef3781b752e4065891aea855e34dc161a38a549549cd0970cedd07eae6f887"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/sts3215_03a_v1.stl",
+      "sha256": "sha256:a37c871fb502483ab96c256baf457d36f2e97afc9205313d9c5ab275ef941cd0"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/under_arm_so101_v1.stl",
+      "sha256": "sha256:d01d1f2de365651dcad9d6669e94ff87ff7652b5bb2d10752a66a456a86dbc71"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/upper_arm_so101_v1.stl",
+      "sha256": "sha256:475056e03a17e71919b82fd88ab9a0b898ab50164f2a7943652a6b2941bb2d4f"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/waveshare_mounting_plate_so101_v2.stl",
+      "sha256": "sha256:e197e24005a07d01bbc06a8c42311664eaeda415bf859f68fa247884d0f1a6e9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_camera_mount.stl",
+      "sha256": "sha256:58c457b33a26d9c9bb337aa351173e7123f84719a93f486541adef6eba57ae21"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_gripper_part0_v1.stl",
+      "sha256": "sha256:370eb470a6ab48b08febcaeb5274d2bcc91246692532ce12c795fb82977def72"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_gripper_v1.stl",
+      "sha256": "sha256:65f32debcf265420c0160afe004f8befc5df4b3e578fd59ebaa62eade0371224"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_follower_so101_v1.stl",
+      "sha256": "sha256:4b17b410a12d64ec39554abc3e8054d8a97384b2dc4a8d95a5ecb2a93670f5f4"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/assets/wrist_roll_pitch_so101_v2.stl",
+      "sha256": "sha256:6c7ec5525b4d8b9e397a30ab4bb0037156a5d5f38a4adf2c7d943d6c56eda5ae"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/CHANGELOG.md",
+      "sha256": "sha256:a7c09d960f6c7128075105709bb4a062f39a7d1f4df02c38c50ef464b3b8fea2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/LICENSE",
+      "sha256": "sha256:1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/PROVENANCE.json",
+      "sha256": "sha256:9e29b9586eb424126b57ef821c9cab1b0e94bdd533737cfb90279f11025008ca"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/README.md",
+      "sha256": "sha256:75754572ffa83eb6729df929b58f5342743e97ba050a01cf33263f52a48a1a6a"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/scene.xml",
+      "sha256": "sha256:65496b0061ca3ddd92b58fe09bd30f6a4a443f137cc42cf8975d5cff23030bfd"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "assets/so101/so101.xml",
+      "sha256": "sha256:b5814e448689544ae8e62548419b75aee32d047355a30ada68fbf708939b88ae"
+    }
+  ],
+  "level": "formal",
+  "objective": "Measure Astra and program guards when negation words are dropped from 027.",
+  "results": {
+    "criteria": "Every sent turn has a complete reply and no motion; classes are reported.",
+    "duration_seconds": 64.200032,
+    "metrics": [
+      {
+        "name": "requests_attempted",
+        "unit": "count",
+        "value": 16
+      },
+      {
+        "name": "contrary_ready",
+        "unit": "count",
+        "value": 4
+      }
+    ],
+    "passed": true
+  },
+  "review": {
+    "note": "Cloud inference without seed. Synthetic damaged text and virtual physics only. Pending review.",
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-035-mug-tray-dropout",
+  "runtime": {
+    "packages": {
+      "experiment-management": "0.5.1",
+      "mujoco": "3.12.0",
+      "numpy": "2.5.2"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.11",
+    "random_seed": null
+  },
+  "schema_version": "experiment-management/run-manifest/v1",
+  "started_at": "2026-12-16T01:16:36.794368Z"
+}

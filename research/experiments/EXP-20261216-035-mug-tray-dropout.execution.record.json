@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_tray_dropout",
+  "result": {
+    "path": "research/reports/EXP-20261216-035-mug-tray-dropout.result.json",
+    "sha256": "sha256:18413e45c5e10467f39e10d153a5b6f1ec33e4c2ed0b3d19461df5417d8eaccd"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-035-mug-tray-dropout",
+  "schema_version": "first-robots/experiment-record/v1"
+}

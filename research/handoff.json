@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T01:13:18Z",
+  "updated_at": "2026-12-16T01:19:13Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_dropout_preflight",
+  "phase": "w02_dropout_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -38,17 +38,18 @@
     "EXP-20261215-030-mug-zone-compensation",
     "EXP-20261215-031-mug-heading-recheck",
     "EXP-20261215-032-mug-heading-grasp-map",
-    "EXP-20261216-034-mug-turn-demo"
+    "EXP-20261216-034-mug-turn-demo",
+    "EXP-20261216-035-mug-tray-dropout"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "仅在冻结提交的干净验证工作树核验 035，按计划执行。033 前序已过时，保留原件，禁止派发。若有部分产物，先复核，禁止重试。",
+  "next": "先离线复用 035 四个违背原意的待确认案例，核对用户取消或改口后旧确认能否误派发，按新 ID 冻结。随后将 031–032 连续朝向接入可选仿真会话，保留默认与显式确认。033 原件不运行，035 已完成禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-035-mug-tray-dropout",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -273,9 +274,16 @@
       "source": "research/reports/EXP-20261216-034-mug-turn-demo.result.json",
       "confidence": "deterministic_rerun_of_032_demo_only",
       "fact": "034 用 032 函数重算 30°、90°、180°，感知、选侧、两种抓法预演与执行结果均与 032 逐字段相同：30° 托盘 −Y 夹杯身落盘，90° 两种抓法预演均不通过、不执行，180° 托盘 +Y 夹杯把落盘。保存两条执行轨迹供派生视频；不产生新结论。"
+    },
+    {
+      "time": "2026-12-16T01:19:13Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261216-035-mug-tray-dropout.result.json",
+      "confidence": "single_cloud_run_synthetic_text_no_execution",
+      "fact": "035 共 16 轮。5 轮原文上下文，11 轮否定词删改。字面反转或冲突消失组 4/5 违背原意却就绪，残留线索组 0/6，其中 2 轮一致、4 轮追问。未启动搬运。"
     }
   ],
-  "report": "research/reports/20261216-mug-turn-demo.md",
+  "report": "research/reports/20261216-mug-tray-dropout.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -284,7 +292,8 @@
     "持杯取消后持续持稳、受控制动和任意中途状态重新规划",
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
     "松爪滑移在真机的大小与补偿、真机所需的最小间隙，以及甲乙区任务的朝向补偿",
-    "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序"
+    "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序",
+    "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、旧确认在 035 误解后会否误派发"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -306,9 +315,9 @@
     "docs/技术知识库/26-否定词漏失与测试覆盖.md"
   ],
   "azure_budget": {
-    "time": "2026-12-16T01:13:18Z",
-    "version": 2,
-    "source": "research/reports/20261215-mug-tray-noise.md",
+    "time": "2026-12-16T01:19:13Z",
+    "version": 3,
+    "source": "research/reports/20261216-mug-tray-dropout.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -319,9 +328,10 @@
       "EXP-20261215-023-mug-tray-astra",
       "EXP-20261215-025-mug-tray-placement",
       "EXP-20261215-027-mug-tray-language",
-      "EXP-20261215-029-mug-tray-noise"
+      "EXP-20261215-029-mug-tray-noise",
+      "EXP-20261216-035-mug-tray-dropout"
     ],
-    "estimated_jpy": 130.7,
+    "estimated_jpy": 147.9,
     "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
   },
   "autonomy": {
@@ -733,6 +743,18 @@
           "research/protocols/check_handoff.py"
         ],
         "open": "035 尚未发送。待检查漏测评分、原件哈希及调用前序。"
+      },
+      {
+        "local_time": "2026-12-16T10:19+09:00",
+        "item": "W02 035 否定词漏失",
+        "status": "completed_pending_human_review",
+        "done": "从 fb26334 运行，16 次 Astra 全部完成，零重试，无运动。H1 出现 4 个反例，H2 完整覆盖且未出现反例。与 027 的 16 条上下文一致。用户本人已完成微软验证，035 计入 12 月估算。",
+        "evidence": [
+          "research/reports/20261216-mug-tray-dropout.md",
+          "research/reports/EXP-20261216-035-mug-tray-dropout.result.json",
+          "docs/技术知识库/26-否定词漏失与测试覆盖.md"
+        ],
+        "open": "不采纳默认变更。保留 033 原件，后续按 next 只读复用 035。"
       }
     ],
     "pending_decisions": [
