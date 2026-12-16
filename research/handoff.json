@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T10:47:11Z",
+  "updated_at": "2026-12-16T11:14:49Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_change_feedback_review",
+  "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -47,7 +47,7 @@
     "EXP-20261216-040-mug-change-feedback"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "039 和 040 已完成，不重跑或扩展角度。回到面试复现，优先在同一可选仿真入口演练选角度、确认前转杯、重述与绑定确认，明确区分现场推理和离线演示。",
+  "next": "操作台已交付。下一步优先用统一入口做独立试用和面试讲解计时。产品检查点见 CHG-009，正式研究前序仍为 040，不重跑。仅仿真，不自动开启云端任务。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -323,7 +323,7 @@
       "fact": "040 仅提示发生变化的估计值，修正 039 固定托盘误报。其余事件和 11 组轨迹数组与 039 一致，无新增推理。"
     }
   ],
-  "report": "research/reports/20261216-mug-change-feedback.md",
+  "report": "research/reports/20261216-mug-console.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -355,12 +355,13 @@
     "docs/技术知识库/25-托盘空位与全程避碰.md",
     "docs/技术知识库/26-否定词漏失与测试覆盖.md",
     "docs/技术知识库/27-情境判断与主动澄清.md",
-    "docs/技术知识库/28-连续朝向与抓取决策.md"
+    "docs/技术知识库/28-连续朝向与抓取决策.md",
+    "docs/技术知识库/29-交互仿真与计划确认.md"
   ],
   "azure_budget": {
-    "time": "2026-12-16T10:40:41Z",
-    "version": 6,
-    "source": "research/reports/20261216-mug-heading-replan.md",
+    "time": "2026-12-16T11:14:49Z",
+    "version": 7,
+    "source": "research/reports/20261216-mug-console.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -377,8 +378,18 @@
       "EXP-20261216-038-mug-heading-session",
       "EXP-20261216-039-mug-heading-replan"
     ],
-    "estimated_jpy": 176.5,
-    "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
+    "estimated_jpy": 178.68,
+    "scope": "已登记合成实验与操作台验收的估算。实际账单、未登记的手动调用未知。按月估算，不设统一请求次数。",
+    "product_checks": [
+      {
+        "change_id": "CHG-20261216-009-mug-demo",
+        "source": "research/reports/20261216-mug-console.md",
+        "requests": 2,
+        "prompt_tokens": 1582,
+        "completion_tokens": 26,
+        "estimated_jpy": 2.18
+      }
+    ]
   },
   "autonomy": {
     "authorized_by": "project owner in chat, 2026-12-15",
@@ -920,6 +931,18 @@
           "research/reports/20261216-mug-change-feedback.html"
         ],
         "open": "保持严格撤回，尚未验证真实传感器容差、异步传输和真机。"
+      },
+      {
+        "local_time": "2026-12-16T20:14+09:00",
+        "item": "本地单臂操作台",
+        "status": "completed_pending_human_review",
+        "done": "6346978 产品检查点。91 项测试通过。Edge 两次合成 Astra 请求验证转杯重述，1 倍速确认后夹把落盘。独立离线调位后 3 倍速夹身落盘。四项界面回归在干净检出再通过。",
+        "evidence": [
+          "research/reports/20261216-mug-console.md",
+          "changes/CHG-20261216-009-mug-demo.json",
+          "docs/技术知识库/29-交互仿真与计划确认.md"
+        ],
+        "open": "单用户，执行中不可中断。未验证真机与独立操作者复现。"
       }
     ],
     "pending_decisions": [

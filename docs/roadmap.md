@@ -8,7 +8,9 @@
 
 ## 12 月 16 日进展 · 连续朝向接入托盘会话
 
-[038](../research/reports/20261216-mug-heading-session.md) 已贯通双深度观测、两种抓法预演、Astra 建议、确认复查和落盘验收。[039](../research/reports/20261216-mug-heading-replan.md) 已补三个非整数角度与确认前转杯。[040](../research/reports/20261216-mug-change-feedback.md) 保留并修复托盘误报，提供五步回放。暂停扩角、真机和抓法偏好优化。下一步用统一入口演练面试场景，能现场选角度、重述和确认，分清离线回放与现场推理。
+[单臂操作台](overview.md#单臂操作台)已完成首轮[浏览器验收](../research/reports/20261216-mug-console.md)。接下来让未参与调试的人照启动说明独立试用，记录第一次需要帮助的环节。仍缺现场讲解计时与陌生用户复现。
+
+[038](../research/reports/20261216-mug-heading-session.md) 已贯通双深度观测、两种抓法预演、Astra 建议、确认复查和落盘验收。[039](../research/reports/20261216-mug-heading-replan.md) 已补三个非整数角度与确认前转杯。[040](../research/reports/20261216-mug-change-feedback.md) 保留并修复托盘误报，提供五步回放。暂停扩角、真机和抓法偏好优化。
 
 ## 12 月 16 日调整 · W02 情境判断与主动追问
 

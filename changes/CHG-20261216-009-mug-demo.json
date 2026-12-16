@@ -1,0 +1,97 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261216-009-mug-demo",
+  "title": "Interactive SO-101 tabletop simulation and Astra console",
+  "started_at": "2026-12-16T10:58:13Z",
+  "ended_at": "2026-12-16T11:12:40Z",
+  "timestamp_scope": "Product integration through clean-checkout launcher verification",
+  "code": {
+    "commit": "6346978f794f69a7852fb918da23be862432c0cd",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached checkout for four integration tests and launcher verification. Main working directory used for browser acceptance before commit. Unrelated local files excluded."
+  },
+  "scope": {
+    "summary": "Local single-operator UI. Existing mug session, plan-bound confirmation, optional step callback for rendering, Azure opt-in.",
+    "paths": [
+      "scripts/demo.ps1",
+      "research/start-demo.cmd",
+      "tests/test_mug_demo.py",
+      "src/first_robots/mug_demo.py",
+      "src/first_robots/mug_session.py",
+      "src/first_robots/mug.py",
+      "src/first_robots/grasping.py",
+      "src/first_robots/demo/app.js",
+      "src/first_robots/demo/style.css",
+      "src/first_robots/demo/index.html",
+      "README.md",
+      "docs/architecture.md",
+      "docs/overview.md",
+      "docs/roadmap.md",
+      "docs/status.md",
+      "docs/技术知识库/README.md",
+      "docs/技术知识库/29-交互仿真与计划确认.md",
+      "research/HANDOFF.md",
+      "research/handoff.json",
+      "research/reports/20261216-mug-console.md",
+      "research/reports/20261216-mug-console-astra.png",
+      "research/reports/20261216-mug-console-movedLive.png",
+      "research/reports/20261216-mug-console-moving.png"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "91 product tests. Four demo checks repeated at 6346978 including equality of all trajectory arrays with and without streamed rendering."
+    },
+    {
+      "kind": "browser-integration",
+      "command": [
+        "python",
+        "-m",
+        "first_robots.mug_demo",
+        "--astra",
+        "--no-browser"
+      ],
+      "status": "passed",
+      "detail": "Two synthetic Astra requests. Edge received 484 image updates at 1x. Moved cup and tray completed offline at 3x. Tested withdrawal, blocked pose, removal, view change and cancellation. Different origins rejected. See report for UI details."
+    },
+    {
+      "kind": "offline-startup",
+      "command": [
+        "./scripts/demo.ps1",
+        "-NoBrowser",
+        "-Port",
+        "18765"
+      ],
+      "status": "passed",
+      "detail": "Clean checkout, specified simulation interpreter. Verified offline configuration without model calls."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Stop the loopback server. Continue using the CLI without an on_step callback. No device, persistent configuration, login data or model deployment changed."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261216-038-mug-heading-session",
+      "EXP-20261216-039-mug-heading-replan",
+      "EXP-20261216-040-mug-change-feedback"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Single local operator. One simulated empty mug, one tray. No asynchronous abort, hardware validation, or new threshold. Azure billed when enabled."
+    ]
+  }
+}

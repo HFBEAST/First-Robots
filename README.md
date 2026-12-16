@@ -5,6 +5,12 @@
 
 近期以转职作品和面试准备为先，发表视实验结果与进度决定。
 
+## 现场操作
+
+运行 [单臂操作台](docs/overview.md#单臂操作台)。已配好项目仿真环境的 Windows 电脑可双击 [start-demo.cmd](research/start-demo.cmd)。打开后，尝试输入“麻烦把桌上这只带把的杯子放进托盘里，怎么抓你来判断。”先看 30° 时的两种预演，再改成 180°，重新分析并确认。可选用 Azure Astra 自由输入，或用离线示例体验。仅限本机仿真。
+
+[![在网页中移动杯子和托盘后，仿真机械臂正在夹杯身转运](research/reports/20261216-mug-console-movedLive.png)](research/reports/20261216-mug-console.md)
+
 ## 面试演示入口（全部为仿真，结论待人工复核）
 
 | 演示 | 素材 | 已验证到什么程度 | 边界 |

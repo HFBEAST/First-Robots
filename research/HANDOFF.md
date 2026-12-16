@@ -4,6 +4,8 @@
 
 ## 给下一位 Agent 的开场指令
 
+当前可直接从[操作台说明](../docs/overview.md#单臂操作台)恢复交互演示。网页进程不占用研究写入锁。开始交互前先确认是否有人正在演示，刷新页面会替换会话。工程验收记在 [CHG-009](../changes/CHG-20261216-009-mug-demo.json)，正式运行链仍到 040。
+
 > 请在 First-Robots 根目录按 AGENTS.md 读取 project.json 和指定文档，按 research/HANDOFF.md 只读核对工作区和 research/handoff.json。核验通过后从 next 继续，冻结新实验后再执行。保留失败记录，禁止覆盖旧 ID、连接真机或自动采纳结论。同步更新知识库与共享检查点。若发现冲突，先说明冲突和证据。
 
 ## Claude 与 Codex 互相接替
