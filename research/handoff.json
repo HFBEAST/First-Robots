@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T10:37:42Z",
+  "updated_at": "2026-12-16T10:40:41Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_heading_replan_preflight",
+  "phase": "w02_heading_replan_feedback_gap",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -42,17 +42,18 @@
     "EXP-20261216-035-mug-tray-dropout",
     "EXP-20261216-036-mug-context",
     "EXP-20261216-037-mug-recovery",
-    "EXP-20261216-038-mug-heading-session"
+    "EXP-20261216-038-mug-heading-session",
+    "EXP-20261216-039-mug-heading-replan"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先核对 038 旧角度，按 039 冻结配置离线验证非整数角度和确认前转杯，再逐项配对 Astra。遇残留先复核，禁止重复派发。",
+  "next": "039 已完成，禁止重复派发。仅隔离确认时的观测变化提示误报，保持严格撤回。用新 ID 离线对照 039 原答与轨迹，不扩展角度。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-039-mug-heading-replan",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -305,9 +306,16 @@
       "source": "research/reports/EXP-20261216-038-mug-heading-session.result.json",
       "confidence": "single_live_model_paired_simulation_only",
       "fact": "同一负 Y 托盘，30° 夹身、180° 夹把，经模拟确认分别落盘偏差 3.70 和 15.17 mm。90° 两种下探碰撞，180° 禁把后夹身受阻，两组试发确认也无动作。4 条 Astra 原答符合预登记，执行轨迹与离线配对一致。"
+    },
+    {
+      "time": "2026-12-16T10:40:41Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261216-039-mug-heading-replan.result.json",
+      "confidence": "paired_simulation_with_feedback_defect",
+      "fact": "33.625° 夹身，96.375° 受阻，183.125° 夹把。确认前转杯撤回，重述后拒绝旧确认，新确认落盘。程序误报固定托盘移动，盘心 X 估计差 0.00729 mm，原门禁只检查撤回与重述提示。"
     }
   ],
-  "report": "research/reports/20261216-mug-heading-session.md",
+  "report": "research/reports/20261216-mug-heading-replan.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -342,9 +350,9 @@
     "docs/技术知识库/28-连续朝向与抓取决策.md"
   ],
   "azure_budget": {
-    "time": "2026-12-16T09:39:35Z",
-    "version": 5,
-    "source": "research/reports/20261216-mug-heading-session.md",
+    "time": "2026-12-16T10:40:41Z",
+    "version": 6,
+    "source": "research/reports/20261216-mug-heading-replan.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -358,9 +366,10 @@
       "EXP-20261215-029-mug-tray-noise",
       "EXP-20261216-035-mug-tray-dropout",
       "EXP-20261216-036-mug-context",
-      "EXP-20261216-038-mug-heading-session"
+      "EXP-20261216-038-mug-heading-session",
+      "EXP-20261216-039-mug-heading-replan"
     ],
-    "estimated_jpy": 172.17,
+    "estimated_jpy": 176.5,
     "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
   },
   "autonomy": {
@@ -867,6 +876,18 @@
           "research/configs/EXP-20261216-039-mug-heading-replan.json"
         ],
         "open": "新角度仅用于正式配对。保留失效、漏项与原答。"
+      },
+      {
+        "local_time": "2026-12-16T19:40+09:00",
+        "item": "039 非整数角与转杯",
+        "status": "completed_pending_human_review",
+        "done": "98c0ead 的 80 项输入、轨迹、回执与 4 次请求已复核。无漏项，估算 4.33 日元。",
+        "evidence": [
+          "research/reports/20261216-mug-heading-replan.md",
+          "research/reports/EXP-20261216-039-mug-heading-replan.result.json",
+          "docs/技术知识库/28-连续朝向与抓取决策.md"
+        ],
+        "open": "原预登记通过，提示把估计差异误报为真实托盘移动，待隔离。"
       }
     ],
     "pending_decisions": [

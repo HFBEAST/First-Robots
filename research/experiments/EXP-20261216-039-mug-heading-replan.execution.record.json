@@ -1,0 +1,13 @@
+{
+  "kind": "formal_heading_session",
+  "result": {
+    "path": "research/reports/EXP-20261216-039-mug-heading-replan.result.json",
+    "sha256": "sha256:e3d6c8a09128be9fed1a8ac2011f2a0a041a5f9fa2d6308c0b32bfcbdf1d4170"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-039-mug-heading-replan",
+  "schema_version": "first-robots/experiment-record/v1"
+}
