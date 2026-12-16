@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T10:43:45Z",
+  "updated_at": "2026-12-16T10:47:11Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_change_feedback_preflight",
+  "phase": "w02_change_feedback_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -43,17 +43,18 @@
     "EXP-20261216-036-mug-context",
     "EXP-20261216-037-mug-recovery",
     "EXP-20261216-038-mug-heading-session",
-    "EXP-20261216-039-mug-heading-replan"
+    "EXP-20261216-039-mug-heading-replan",
+    "EXP-20261216-040-mug-change-feedback"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "冻结 040 仅离线重放 039 转杯条件。不调用模型。不接受除撤回提示外的事件或轨迹差异。",
+  "next": "039 和 040 已完成，不重跑或扩展角度。回到面试复现，优先在同一可选仿真入口演练选角度、确认前转杯、重述与绑定确认，明确区分现场推理和离线演示。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-040-mug-change-feedback",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -313,9 +314,16 @@
       "source": "research/reports/EXP-20261216-039-mug-heading-replan.result.json",
       "confidence": "paired_simulation_with_feedback_defect",
       "fact": "33.625° 夹身，96.375° 受阻，183.125° 夹把。确认前转杯撤回，重述后拒绝旧确认，新确认落盘。程序误报固定托盘移动，盘心 X 估计差 0.00729 mm，原门禁只检查撤回与重述提示。"
+    },
+    {
+      "time": "2026-12-16T10:47:11Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261216-040-mug-change-feedback.result.json",
+      "confidence": "offline_archived_response_replay_only",
+      "fact": "040 仅提示发生变化的估计值，修正 039 固定托盘误报。其余事件和 11 组轨迹数组与 039 一致，无新增推理。"
     }
   ],
-  "report": "research/reports/20261216-mug-heading-replan.md",
+  "report": "research/reports/20261216-mug-change-feedback.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -899,6 +907,19 @@
           "tests/test_mug_tray.py"
         ],
         "open": "须对照 039 原答与全部轨迹数组。"
+      },
+      {
+        "local_time": "2026-12-16T19:47+09:00",
+        "item": "040 反馈复核与五步演示",
+        "status": "completed_pending_human_review",
+        "done": "9765b24 的 74 项输入和证据哈希核对完成。三种差异隔离测试、87 项产品测试通过，5 个演示视图已检查。",
+        "evidence": [
+          "research/reports/20261216-mug-change-feedback.md",
+          "research/reports/EXP-20261216-040-mug-change-feedback.result.json",
+          "docs/技术知识库/28-连续朝向与抓取决策.md",
+          "research/reports/20261216-mug-change-feedback.html"
+        ],
+        "open": "保持严格撤回，尚未验证真实传感器容差、异步传输和真机。"
       }
     ],
     "pending_decisions": [

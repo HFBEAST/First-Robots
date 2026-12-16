@@ -9,6 +9,7 @@
 
 | 演示 | 素材 | 已验证到什么程度 | 边界 |
 |---|---|---|---|
+| 确认前转杯 | [下载后打开五步回放](research/reports/20261216-mug-change-feedback.html) · [039 新角度](research/reports/20261216-mug-heading-replan.md) · [040 提示修复](research/reports/20261216-mug-change-feedback.md) | 夹身计划撤回，重述后建议夹把。迟到的旧确认被拒，确认新计划后落盘 | 单进程绑定计划，039 使用 Astra，040 重放原答。页面为离线演示 |
 | 同杯换指令 | [三栏视频](research/reports/20261215-mug-revision.mp4) | 013–014：举起后改乙区、取消都按新指令处理，旧计划不再执行 | 复用 012 保存的 Astra 原答离线回放；路线已偏向甲区后再改乙区会被拒绝；取消后杯子仍在夹爪中，能否持稳未验证 |
 | 同指令换姿态 | [两种抓法视频](research/reports/20261215-mug-tray-astra.mp4) | 023：同一句话，杯把 180° 夹把、0° 夹身，两次都落盘 | 只有 0°/180° 两个朝向 |
 | 应停而停 | [四格图](research/reports/20261215-demo-should-stop.png) | 023：限制冲突、托盘不可达、无托盘、确认前取消，均未启动机械臂 | 画面为初始场景 |

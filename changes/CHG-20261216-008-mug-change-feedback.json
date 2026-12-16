@@ -1,0 +1,77 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261216-008-mug-change-feedback",
+  "title": "Describe differing mug and tray estimates without asserting physical movement",
+  "started_at": "2026-12-16T10:44:02.577835Z",
+  "ended_at": "2026-12-16T10:44:08.217989Z",
+  "timestamp_scope": "Formal 040 replay window",
+  "code": {
+    "commit": "9765b24e3a88f7cd2170fb3b76520a916ad3876d",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached checkout for 040. Derived demo and report added afterward."
+  },
+  "scope": {
+    "summary": "Report changes observed at confirmation. Preserve exact comparisons and plan invalidation.",
+    "paths": [
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_tray.py",
+      "README.md",
+      "docs/status.md",
+      "docs/roadmap.md",
+      "docs/技术知识库/28-连续朝向与抓取决策.md",
+      "research/HANDOFF.md",
+      "research/handoff.json",
+      "research/protocols/mug_change_feedback.py",
+      "research/protocols/mug_change_demo.py",
+      "research/experiments/run_mug_change_feedback.py",
+      "research/configs/EXP-20261216-040-mug-change-feedback.json",
+      "research/experiments/EXP-20261216-040-mug-change-feedback.md",
+      "research/experiments/EXP-20261216-040-mug-change-feedback.record.json",
+      "research/reports/20261216-mug-change-feedback.md",
+      "research/reports/20261216-mug-change-feedback.html"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "87 product tests. Three isolated feedback subcases failed against the earlier version and passed after the fix."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_change_feedback.py",
+        "--config",
+        "research/configs/EXP-20261216-040-mug-change-feedback.json"
+      ],
+      "status": "passed",
+      "detail": "Archived responses. Only revocation message changed. Identical 11 trajectory arrays. No cloud requests or skips. Do not rerun."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Restore the previous tray prompt branch from 91710aa if needed. Preserve the recorded false attribution and both formal runs."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261216-039-mug-heading-replan",
+      "EXP-20261216-040-mug-change-feedback"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "One simulated rotation and bound confirmations. No physical cause or tolerance established."
+    ]
+  }
+}
