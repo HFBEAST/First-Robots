@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T14:06:00Z",
+  "updated_at": "2026-12-16T14:20:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
@@ -47,7 +47,7 @@
     "EXP-20261216-040-mug-change-feedback"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "操作台已交付，分步持杯（CHG-010）已进主线，所有者确认保留为操作台默认。下一步优先：面试讲解计时；所有者授权后用 Astra 实测分步与持杯提示词；决定命令行 mug 是否改为绑定确认。正式研究前序仍为 040，不重跑。仅仿真，不自动开启云端任务。",
+  "next": "操作台已交付，分步持杯（CHG-010）已进主线，所有者确认保留为操作台默认。下一步优先：面试讲解计时；用 Astra 实测分步与持杯提示词（常设授权，登记费用）；决定命令行 mug 是否改为绑定确认。正式研究前序仍为 040，不重跑。仅仿真，不自动开启云端任务。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -400,7 +400,7 @@
     ],
     "guide": "research/HANDOFF.md《无人值守研究》节",
     "lock": ".git/first-robots-autonomy.lock",
-    "astra_request_cap": 100,
+    "astra_request_cap": null,
     "log": [
       {
         "local_time": "2026-12-15T21:59+09:00",
@@ -976,6 +976,17 @@
           "changes/CHG-20261216-010-mug-staged-hold.json"
         ],
         "open": "两段新 Astra 提示词仍未实测，需所有者另行授权。"
+      },
+      {
+        "local_time": "2026-12-16T23:20+09:00",
+        "item": "常设规则：Astra 授权与只问一次（PD-20261216-09、10）",
+        "status": "completed",
+        "done": "HANDOFF《Claude 与 Codex 互相接替》节新增两条规则，Azure 授权节指向常设授权，astra_authorized 与 next 同步，取消按夜的 100 次上限。",
+        "evidence": [
+          "research/HANDOFF.md",
+          "research/handoff.json"
+        ],
+        "open": "无。"
       }
     ],
     "pending_decisions": [
@@ -1043,10 +1054,28 @@
         "default_if_no_answer": "保持已提交状态，并在记录中标为待复核。",
         "decision": "所有者 2026-12-16 23:05 在对话中确认：“Keep as default”。保留为默认。仅覆盖操作台默认行为，不涵盖 Astra 提示词实测或真机。",
         "decided_at": "2026-12-16T23:05+09:00"
+      },
+      {
+        "id": "PD-20261216-09",
+        "topic": "Astra 使用授权",
+        "evidence": "research/HANDOFF.md《Claude 与 Codex 互相接替》节",
+        "question": "Astra 是否每次都需所有者授权？",
+        "default_if_no_answer": "按 2026-12-16 09:00 以后恢复逐次人工确认。",
+        "decision": "2026-12-16 23:15 所有者在对话中说：“一直都可以使用Astra 记录好废用就行”。常设授权，条件是每次登记请求数、token 和估算日元；仍只发合成文字与结构化仿真状态。",
+        "decided_at": "2026-12-16T23:15+09:00"
+      },
+      {
+        "id": "PD-20261216-10",
+        "topic": "Claude 与 Codex 之间不重复请示",
+        "evidence": "research/HANDOFF.md《Claude 与 Codex 互相接替》节",
+        "question": "两个 agent 是否各自就同一事项向所有者确认？",
+        "default_if_no_answer": "各自按自己的对话确认。",
+        "decision": "2026-12-16 23:15 所有者在对话中说：“同样的话说和要求我不希望在两个agent间总是重复提起确认”。听到决定的一方当场写入本列表或 HANDOFF 并推送，另一方以记录为准，不再就同一事项提问。只有记录未覆盖的新情况才提问，并说明差别。",
+        "decided_at": "2026-12-16T23:15+09:00"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
-    "astra_authorized": "2026-12-15 所有者授权本夜按预登记场景使用 Astra，主机名运行时发现，不落盘。",
+    "astra_authorized": "2026-12-16 所有者常设授权：任何时段可用 Astra 做仿真研究和操作台验收，不再逐次请示。每次调用登记请求数、token 和估算日元到结果和 azure_budget。主机名运行时发现，不落盘。2026-12-15 的夜间授权仅供追溯。",
     "shared_environment": "research/HANDOFF.md《Claude 与 Codex 互相接替》节",
     "round2": {
       "requested": "2026-12-15 22:25 所有者：只用 Claude，成果优先于消耗，继续到 9:00",
