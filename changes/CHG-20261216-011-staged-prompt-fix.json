@@ -1,0 +1,45 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261216-011-staged-prompt-fix",
+  "title": "Separate the advisory word from the staged prompt's fourth-field options",
+  "started_at": "2026-12-16T14:45:00Z",
+  "ended_at": "2026-12-16T15:10:00Z",
+  "timestamp_scope": "Defect found by 041, prompt edit and frozen retest 042",
+  "code": {
+    "commit": "pending: set by the 042 freeze commit",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "One-line edit to STAGED_SYSTEM in the main checkout after 8a555d7. Parser, held prompt and model options unchanged."
+  },
+  "scope": {
+    "summary": "STAGED_SYSTEM listed its fourth field as 建议杯身、杯把…, and Astra answered 建议杯身, which the strict parser rejects. The field now reads 杯身（建议夹身）、杯把（建议夹把）、受阻、追问、停止, the same option-plus-note pattern as fields two and three.",
+    "paths": [
+      "src/first_robots/mug_astra.py"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": ["python", "-m", "unittest", "discover", "-s", "tests"],
+      "status": "passed",
+      "detail": "Project tests before the 042 freeze."
+    },
+    {
+      "kind": "live-model-retest",
+      "command": ["python", "research/experiments/run_mug_staged_prompt_fix.py", "--config", "research/configs/EXP-20261216-042-mug-staged-prompt-fix.json", "--allow-azure"],
+      "status": "pending",
+      "detail": "Six 041 staged sentences, one Astra call each."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Restore the previous fourth-field wording. The parser still rejects any symbol outside its table."
+  },
+  "links": {
+    "run_ids": ["EXP-20261216-041-mug-staged-astra", "EXP-20261216-042-mug-staged-prompt-fix"]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": ["Prompt wording only; no threshold, parser or default-behaviour change."]
+  }
+}

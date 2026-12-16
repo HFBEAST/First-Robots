@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T14:45:00Z",
+  "updated_at": "2026-12-16T15:10:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
@@ -48,14 +48,14 @@
     "EXP-20261216-041-mug-staged-astra"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "041 发现分步提示词第四项写成“建议杯身…”，模型照抄导致拿起和放盘被判无效。下一步：修正 STAGED_SYSTEM 写法，用新 ID 重测失败两句与同组对照（常设授权，登记费用）；程序继续严格匹配。之后：复合句截短的程序兜底；面试讲解计时；命令行 mug 是否改为绑定确认。正式研究前序为 041。仅仿真。",
+  "next": "042 已冻结待运行：修正分步提示词第四项后重测 041 的 6 句分步句（常设授权，登记费用），在共享工作树检出冻结提交运行，不重试。之后：复合句截短的程序兜底；面试讲解计时；命令行 mug 是否改为绑定确认。正式研究前序为 041。仅仿真。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261216-042-mug-staged-prompt-fix",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1029,6 +1029,17 @@
           "research/reports/EXP-20261216-041-mug-staged-astra.result.json"
         ],
         "open": "修正 STAGED_SYSTEM 第四项并以新 ID 重测；复合句截短缺口未修。"
+      },
+      {
+        "local_time": "2026-12-17T00:10+09:00",
+        "item": "冻结 042 分步提示词修正重测",
+        "status": "planned_not_executed",
+        "done": "STAGED_SYSTEM 第四项改为“杯身（建议夹身）、杯把（建议夹把）、受阻、追问、停止”，解析器不变（CHG-011）。重测 041 的 6 句分步句，拿起与放盘就绪时确认执行并与离线轨迹对照。",
+        "evidence": [
+          "research/experiments/EXP-20261216-042-mug-staged-prompt-fix.md",
+          "changes/CHG-20261216-011-staged-prompt-fix.json"
+        ],
+        "open": "尚未运行。"
       }
     ],
     "pending_decisions": [
