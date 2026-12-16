@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T03:39:57Z",
+  "updated_at": "2026-12-16T03:44:45Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_preflight",
+  "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -40,17 +40,18 @@
     "EXP-20261215-032-mug-heading-grasp-map",
     "EXP-20261216-034-mug-turn-demo",
     "EXP-20261216-035-mug-tray-dropout",
-    "EXP-20261216-036-mug-context"
+    "EXP-20261216-036-mug-context",
+    "EXP-20261216-037-mug-recovery"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "仅从干净冻结提交按 037 计划回放。保留 035 四个误建议，检查更正、取消、036 追问后的完整回答和迟到确认。无云端、无设备。若有部分记录则复核，禁止重跑。",
+  "next": "本轮四例纠正、取消、完整回答与迟到确认对照已收束。保留文字确认负结果，勿将延迟事件直送文字入口。按计划回到 031–032 连续朝向接入可选仿真会话，先离线复核 30°、90°、180° 的建议、阻塞与确认后落盘。真实短答、并发与跨进程授权留在待验证项。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-037-mug-recovery",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -289,9 +290,16 @@
       "source": "research/reports/EXP-20261216-036-mug-context.result.json",
       "confidence": "single_cloud_run_synthetic_context_replayed_simulation_no_dispatch",
       "fact": "036 单次研究提示下标签与部位 16/18。应建议 9/9，应追问 3/5，多问 0/13。单说“托盘放”时建议夹身，旧限制与惯用抓法冲突时说明受阻但未追问。合成偏好，未创建动作计划。"
+    },
+    {
+      "time": "2026-12-16T03:44:45Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261216-037-mug-recovery.result.json",
+      "confidence": "offline_archived_proposals_serial_simulation_only",
+      "fact": "037 的 8 个取消与纠正分支均未运动。重新提出完整任务后，旧授权只传文字会启动计划 3。绑定计划 1 的确认被拒绝且保留计划 3，新的确认可完成。三个执行分支的 11 个轨迹数组内容相同。"
     }
   ],
-  "report": "research/reports/20261216-mug-context.md",
+  "report": "research/reports/20261216-mug-recovery.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -301,8 +309,8 @@
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
     "松爪滑移在真机的大小与补偿、真机所需的最小间隙，以及甲乙区任务的朝向补偿",
     "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序",
-    "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、旧确认在 035 误解后会否误派发",
-    "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及 036 追问后的任务恢复"
+    "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、真实异步与跨进程确认关联",
+    "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及依赖 036 前文的短答理解"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -801,6 +809,19 @@
           "src/first_robots/mug_session.py"
         ],
         "open": "先核对原答、观测与预演。未验证跨线程、语音及单独短答。"
+      },
+      {
+        "local_time": "2026-12-16T12:44+09:00",
+        "item": "W02 037 授权与恢复",
+        "status": "completed_pending_human_review",
+        "done": "2fefae3 冻结，12 条分支全部完成。纯文字确认的假设失败。新增可选的同进程计划绑定和四分支离线演示，未改变原命令行。无云调用、无真机。",
+        "evidence": [
+          "research/reports/20261216-mug-recovery.md",
+          "research/reports/EXP-20261216-037-mug-recovery.result.json",
+          "research/reports/20261216-mug-recovery.html",
+          "docs/技术知识库/18-任务版本与运动中改口.md"
+        ],
+        "open": "仅用原答与完整重述，未验证短答理解。保留默认同步命令行的适用边界。"
       }
     ],
     "pending_decisions": [
