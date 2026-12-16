@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T13:58:00Z",
+  "updated_at": "2026-12-16T14:06:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
@@ -47,7 +47,7 @@
     "EXP-20261216-040-mug-change-feedback"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "操作台已交付，分步持杯（CHG-010）已进主线、待所有者复核是否保留为默认。下一步优先：面试讲解计时；所有者授权后用 Astra 实测分步与持杯提示词；决定命令行 mug 是否改为绑定确认。正式研究前序仍为 040，不重跑。仅仿真，不自动开启云端任务。",
+  "next": "操作台已交付，分步持杯（CHG-010）已进主线，所有者确认保留为操作台默认。下一步优先：面试讲解计时；所有者授权后用 Astra 实测分步与持杯提示词；决定命令行 mug 是否改为绑定确认。正式研究前序仍为 040，不重跑。仅仿真，不自动开启云端任务。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -966,6 +966,16 @@
           "research/reports/20261216-console-independent-trial.md"
         ],
         "open": "分步模式作为操作台默认待所有者复核；两段新提示词未见发给 Astra 的记录；Codex 20:08 启动的 8765 服务仍跑旧代码，未动。"
+      },
+      {
+        "local_time": "2026-12-16T23:06+09:00",
+        "item": "分步持杯默认（PD-20261216-08）",
+        "status": "completed",
+        "done": "所有者确认操作台保留 staged=True 为默认。更新 CHG-010 复核说明与试用报告。代码未改。",
+        "evidence": [
+          "changes/CHG-20261216-010-mug-staged-hold.json"
+        ],
+        "open": "两段新 Astra 提示词仍未实测，需所有者另行授权。"
       }
     ],
     "pending_decisions": [
@@ -1024,6 +1034,15 @@
         "question": "Azure CLI 刷新令牌已超过条件访问的登录频率上限（AADSTS70043）。是否由所有者重新 az login，使已冻结的 033（R8）和 R6 能运行？",
         "default_if_no_answer": "033 保持冻结未运行，R6 不做；不改用 Qwen。",
         "resolution": "2026-12-16 所有者完成登录，已核对 Astra 部署。035 接替未启动的 033。"
+      },
+      {
+        "id": "PD-20261216-08",
+        "topic": "分步持杯是否作为操作台默认",
+        "evidence": "changes/CHG-20261216-010-mug-staged-hold.json",
+        "question": "操作台会话固定为 staged=True（可只提起、持杯后移动、放回或放进托盘）。保留为默认，还是改为可选？",
+        "default_if_no_answer": "保持已提交状态，并在记录中标为待复核。",
+        "decision": "所有者 2026-12-16 23:05 在对话中确认：“Keep as default”。保留为默认。仅覆盖操作台默认行为，不涵盖 Astra 提示词实测或真机。",
+        "decided_at": "2026-12-16T23:05+09:00"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",

@@ -75,7 +75,7 @@
   "review": {
     "status": "pending_human_review",
     "scope": [
-      "Not a formal run. No record shows the staged and held Astra prompts being sent to the model; the Codex console process predates them. Single empty mug, simulation only; holding is a frozen simulator state, not a real grasp-stability guarantee. Making staged the console default is a product behaviour change the owner has not yet reviewed."
+      "Not a formal run. No record shows the staged and held Astra prompts being sent to the model; the Codex console process predates them. Single empty mug, simulation only; holding is a frozen simulator state, not a real grasp-stability guarantee. The owner confirmed keeping staged mode as the console default on 2026-12-16 (PD-20261216-08)."
     ]
   }
 }
