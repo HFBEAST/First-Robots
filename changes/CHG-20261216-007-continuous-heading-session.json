@@ -1,0 +1,83 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261216-007-continuous-heading-session",
+  "title": "Optional continuous heading in simulated mug-to-tray sessions",
+  "started_at": "2026-12-16T09:33:26.581219Z",
+  "ended_at": "2026-12-16T09:33:53.497527Z",
+  "timestamp_scope": "Formal 038 execution window",
+  "code": {
+    "commit": "e2f5843e444b8397eef11e5dbe048a5e80982dcc",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached verification checkout for 038. Report and replay generated afterward."
+  },
+  "scope": {
+    "summary": "Use continuous depth estimates for both grasp previews, model proposals, confirmation and simulated tray placement. Preserve default three-way voting.",
+    "paths": [
+      "src/first_robots/cli.py",
+      "src/first_robots/mug.py",
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_tray.py",
+      "README.md",
+      "docs/overview.md",
+      "docs/status.md",
+      "docs/architecture.md",
+      "docs/roadmap.md",
+      "docs/技术知识库/README.md",
+      "docs/技术知识库/28-连续朝向与抓取决策.md",
+      "research/HANDOFF.md",
+      "research/handoff.json",
+      "research/protocols/mug_heading_session.py",
+      "research/protocols/mug_turn_demo_figure.py",
+      "research/experiments/run_mug_heading_session.py",
+      "research/configs/EXP-20261216-038-mug-heading-session.json",
+      "research/experiments/EXP-20261216-038-mug-heading-session.md",
+      "research/experiments/EXP-20261216-038-mug-heading-session.record.json",
+      "research/reports/20261216-mug-heading-session.md",
+      "research/reports/20261216-mug-heading-session.mp4",
+      "research/reports/20261216-mug-heading-session.png"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "86 tests passed. Changed camera evidence invalidated a pending plan. A missing view or infeasible proposal produced no plan."
+    },
+    {
+      "kind": "formal-session",
+      "command": [
+        "python",
+        "research/experiments/run_mug_heading_session.py",
+        "--config",
+        "research/configs/EXP-20261216-038-mug-heading-session.json",
+        "--allow-azure"
+      ],
+      "status": "passed",
+      "detail": "Four offline and four live cases. Two matching placements and two blocked decisions per branch. No retries or skipped requests. Do not rerun."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Omit --continuous-heading to use the default three-way vote. Omit --astra to avoid cloud calls. Keep the experimental evidence."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261216-038-mug-heading-session"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "One simulated empty mug, three known angles, one fixed tray and one negative constraint. No hardware or general accuracy claim."
+    ]
+  }
+}
