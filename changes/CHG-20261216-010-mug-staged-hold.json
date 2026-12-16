@@ -1,0 +1,81 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261216-010-mug-staged-hold",
+  "title": "Staged lift-and-hold continuation in the single-mug console",
+  "started_at": "2026-12-16T11:22:42Z",
+  "ended_at": "2026-12-16T13:50:00Z",
+  "timestamp_scope": "Codex implementation (lock 11:22Z, last edit 11:27Z), then Claude takeover, verification and follow-up from 13:42Z",
+  "code": {
+    "commit": "14b2670701e38d00d5bd04a88aabc854882b7428",
+    "traceable": true,
+    "dirty_at_start": true,
+    "capture_context": "Codex left the implementation uncommitted in the main working directory and stopped. Claude committed it unchanged as 14b2670 on the owner's instruction, then added wording fixes, examples, tests and this record in the next commit. Unrelated local IDE and personal files excluded."
+  },
+  "scope": {
+    "summary": "The console session runs with staged=True. Lift only, then from the frozen MuJoCo state move by one direction and one distance, put back, or place in the tray. Each step has its own preview and plan-bound confirmation. Scene edits are refused while holding. Astra mode uses two new symbol prompts; the language model never supplies coordinates.",
+    "paths": [
+      "src/first_robots/mug_hold.py",
+      "src/first_robots/mug_session.py",
+      "src/first_robots/mug_demo.py",
+      "src/first_robots/mug_astra.py",
+      "src/first_robots/mug.py",
+      "src/first_robots/grasping.py",
+      "src/first_robots/reachability.py",
+      "src/first_robots/demo/app.js",
+      "tests/test_mug_hold.py",
+      "docs/overview.md",
+      "research/reports/20261216-console-independent-trial.md",
+      "research/handoff.json"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "91 existing tests passed on the uncommitted Codex change before 14b2670. Four new tests cover hold-instruction parsing, lift-move-put-back, the scene lock and the offline prompt."
+    },
+    {
+      "kind": "offline-console-smoke",
+      "command": [
+        "python",
+        "staged_smoke.py"
+      ],
+      "status": "passed",
+      "detail": "Six offline cases through Demo.handle at 3x. Default 30-degree tray task still lands 3.695 mm off centre with 0.491 N support, matching 038. Lift then tray gives the same landing. Lift, up 2 cm (measured +19.5 mm), put back completed. No-tray lift refuses the tray and puts back. Bare put-down, vague and compound moves ask again."
+    },
+    {
+      "kind": "browser-integration",
+      "command": [
+        "./scripts/demo.ps1",
+        "-Port",
+        "8766",
+        "-NoBrowser"
+      ],
+      "status": "passed",
+      "detail": "Offline mode in the built-in browser before the follow-up fixes: lift, up 2 cm and put back each confirmed by the plan button. Found a raw 'holding' status label, an outdated offline prompt and no lift example; fixed in the follow-up commit. After restart the browser showed the new offline prompt, the lift examples and the '持杯中' label. The reworded scene-lock message is covered by tests only."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Construct MugSession without staged=True in mug_demo.py. The tray-only path and CLI are unchanged. No device, persistent configuration, login data or model deployment changed."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261216-040-mug-change-feedback"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Not a formal run. No record shows the staged and held Astra prompts being sent to the model; the Codex console process predates them. Single empty mug, simulation only; holding is a frozen simulator state, not a real grasp-stability guarantee. Making staged the console default is a product behaviour change the owner has not yet reviewed."
+    ]
+  }
+}

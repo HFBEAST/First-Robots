@@ -133,7 +133,7 @@ class Demo:
             self.shown = s.plan = None
             send(dict(token=self.token, status="changed", ready=False, closed=False, holding=True,
                       restriction=s.restriction, previews={}, turns_left=MAX_TURNS-s.turns,
-                      message="持杯时布景已锁定，已撤回待执行动作。请放回原位或重置。"))
+                      message="持杯时不能改布景，已撤回待执行动作。请把布景数值改回原值后继续，或重置场景。"))
             return
         withdrawn = edited and self.shown is not None
         if edited:

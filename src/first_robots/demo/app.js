@@ -6,7 +6,7 @@ const labels = {cupX:'X', cupY:'Y', yaw:'朝向', trayX:'X', trayY:'Y'};
 const statuses = {idle:'等待指令', ready:'等待确认', changed:'场景已变', unobserved:'观测不足',
   no_space:'空间不足', clarify:'需要补充', blocked:'预演受阻', cancelled:'已取消', completed:'搬运完成',
   failed:'验收失败', unsupported:'任务超出范围', invalid:'请重新说明', stale_confirmation:'确认已过期',
-  no_plan:'没有可执行计划', expired:'会话已结束', error:'操作中断'};
+  no_plan:'没有可执行计划', expired:'会话已结束', error:'操作中断', holding:'持杯中'};
 const phases = {fixture_settle:['初始稳定',-1],pregrasp:['接近杯子',0],descend:['下探',0],close:['夹紧',1],
   lift:['抬升',2],transfer:['移向托盘',3],lower:['放下',4],release:['松爪',4],retreat:['退回',5],final_settle:['检查承重',5]};
 let token, busy=false, ready=false, closed=false, view='wide', dirty=false, sceneState, lastPrompt;
@@ -63,8 +63,8 @@ function setup(fields){
   }
 }
 function examples(){
-  const opts = ai() ? [['放进托盘','请把桌上的杯子放进托盘里。'],['把手留给我','请把杯子放进托盘，把手留给我，不要碰杯把。'],['改抓杯把','改一下，只能抓杯把。']] :
-    [['搬杯到托盘','把带把手的杯子放到托盘里'],['重新观察','重新观察']];
+  const opts = ai() ? [['放进托盘','请把桌上的杯子放进托盘里。'],['把手留给我','请把杯子放进托盘，把手留给我，不要碰杯把。'],['改抓杯把','改一下，只能抓杯把。'],['只拿起','把杯子拿起来，先别放下。']] :
+    [['搬杯到托盘','把带把手的杯子放到托盘里'],['只拿起','把杯子拿起来'],['上移 2 cm','向上移 2 厘米'],['放回原位','放回原位'],['重新观察','重新观察']];
   $('examples').replaceChildren();
   for(const [label,text] of opts){
     const btn=document.createElement('button');

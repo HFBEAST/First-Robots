@@ -295,6 +295,8 @@ class MugSession:
                 self.requested, self.zone = True, "托盘"
             elif text != "重新观察" or not self.requested:
                 self.reset()
+                if self.staged:
+                    return reply("clarify", "离线只认示例句：“把带把手的杯子放到托盘里”或“把杯子拿起来”。")
                 return reply("clarify", "请明确说“把带把手的杯子放到托盘里”。当前仅支持这一项离线任务。")
             return self._preview(row, reply)
 
