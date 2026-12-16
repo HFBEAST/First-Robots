@@ -1,0 +1,13 @@
+{
+  "kind": "formal_compound_guard",
+  "result": {
+    "path": "research/reports/EXP-20261216-043-mug-compound-guard.result.json",
+    "sha256": "sha256:893f8059d7a896c3d952fc17564330cb67e28e0051bd1b432fdae746af272811"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-043-mug-compound-guard",
+  "schema_version": "first-robots/experiment-record/v1"
+}

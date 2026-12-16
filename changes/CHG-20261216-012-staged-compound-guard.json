@@ -3,10 +3,10 @@
   "change_id": "CHG-20261216-012-staged-compound-guard",
   "title": "Refuse multi-step requests in staged mode instead of planning only the first step",
   "started_at": "2026-12-16T15:30:00Z",
-  "ended_at": "2026-12-16T16:00:00Z",
+  "ended_at": "2026-12-16T16:15:00Z",
   "timestamp_scope": "Gap found while preparing 041, guard added and checked offline by 043",
   "code": {
-    "commit": "pending: set by the 043 freeze commit",
+    "commit": "080c33c24ef0f40c4d33c69feaf13c0ff405915c",
     "traceable": true,
     "dirty_at_start": false,
     "capture_context": "Edit to src/first_robots/mug_session.py and tests/test_mug_hold.py in the main checkout after 5b2ab1e."
@@ -28,8 +28,8 @@
     {
       "kind": "offline-replay",
       "command": ["python", "research/experiments/run_mug_compound_guard.py", "--config", "research/configs/EXP-20261216-043-mug-compound-guard.json"],
-      "status": "pending",
-      "detail": "043: gap reproduced without the guard and refused with it; archived 041/042 Astra answers replay unchanged."
+      "status": "passed",
+      "detail": "043: all 5 compound requests became first-step plans without the guard and were refused with it; archived 041/042 Astra answers replay with unchanged statuses, plans and trajectories."
     }
   ],
   "risk": {

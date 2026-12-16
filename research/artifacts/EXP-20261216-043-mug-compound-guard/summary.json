@@ -1,0 +1,144 @@
+{
+  "guard": {
+    "raise_after_lift": {
+      "input": "把杯子拿起来，再往上举高五厘米。",
+      "injected": "搬杯|拿起|未提|杯身",
+      "unguarded": {
+        "status": "ready",
+        "zone": "拿起",
+        "goal": null,
+        "part": "杯身",
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "plan": true,
+        "motion_started": false,
+        "trace": false
+      },
+      "guarded": {
+        "status": "clarify",
+        "zone": null,
+        "goal": null,
+        "part": null,
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+        "plan": false,
+        "motion_started": false,
+        "trace": false
+      }
+    },
+    "move_after_lift": {
+      "input": "先把杯子拿起来，然后往左移 3 厘米",
+      "injected": "搬杯|拿起|未提|杯身",
+      "unguarded": {
+        "status": "ready",
+        "zone": "拿起",
+        "goal": null,
+        "part": "杯身",
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "plan": true,
+        "motion_started": false,
+        "trace": false
+      },
+      "guarded": {
+        "status": "clarify",
+        "zone": null,
+        "goal": null,
+        "part": null,
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+        "plan": false,
+        "motion_started": false,
+        "trace": false
+      }
+    },
+    "tray_after_lift": {
+      "input": "拿起杯子之后放进托盘",
+      "injected": "搬杯|托盘|未提|杯身",
+      "unguarded": {
+        "status": "ready",
+        "zone": "托盘",
+        "goal": null,
+        "part": "杯身",
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "plan": true,
+        "motion_started": false,
+        "trace": false
+      },
+      "guarded": {
+        "status": "clarify",
+        "zone": null,
+        "goal": null,
+        "part": null,
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+        "plan": false,
+        "motion_started": false,
+        "trace": false
+      }
+    },
+    "lift_height": {
+      "input": "把杯子提起来两厘米",
+      "injected": "搬杯|拿起|未提|杯身",
+      "unguarded": {
+        "status": "ready",
+        "zone": "拿起",
+        "goal": null,
+        "part": "杯身",
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "plan": true,
+        "motion_started": false,
+        "trace": false
+      },
+      "guarded": {
+        "status": "clarify",
+        "zone": null,
+        "goal": null,
+        "part": null,
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+        "plan": false,
+        "motion_started": false,
+        "trace": false
+      }
+    },
+    "lift_after_tray": {
+      "input": "把杯子放进托盘，接着再拿起来",
+      "injected": "搬杯|托盘|未提|杯身",
+      "unguarded": {
+        "status": "ready",
+        "zone": "托盘",
+        "goal": null,
+        "part": "杯身",
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "plan": true,
+        "motion_started": false,
+        "trace": false
+      },
+      "guarded": {
+        "status": "clarify",
+        "zone": null,
+        "goal": null,
+        "part": null,
+        "proposal": "杯身",
+        "restriction": "不限",
+        "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+        "plan": false,
+        "motion_started": false,
+        "trace": false
+      }
+    }
+  }
+}

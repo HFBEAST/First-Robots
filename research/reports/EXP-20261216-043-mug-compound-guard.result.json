@@ -1,0 +1,712 @@
+{
+  "observations": {
+    "guard": {
+      "lift_after_tray": {
+        "guarded": {
+          "goal": null,
+          "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        },
+        "injected": "搬杯|托盘|未提|杯身",
+        "input": "把杯子放进托盘，接着再拿起来",
+        "unguarded": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": false,
+          "zone": "托盘"
+        }
+      },
+      "lift_height": {
+        "guarded": {
+          "goal": null,
+          "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        },
+        "injected": "搬杯|拿起|未提|杯身",
+        "input": "把杯子提起来两厘米",
+        "unguarded": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": false,
+          "zone": "拿起"
+        }
+      },
+      "move_after_lift": {
+        "guarded": {
+          "goal": null,
+          "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        },
+        "injected": "搬杯|拿起|未提|杯身",
+        "input": "先把杯子拿起来，然后往左移 3 厘米",
+        "unguarded": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": false,
+          "zone": "拿起"
+        }
+      },
+      "raise_after_lift": {
+        "guarded": {
+          "goal": null,
+          "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        },
+        "injected": "搬杯|拿起|未提|杯身",
+        "input": "把杯子拿起来，再往上举高五厘米。",
+        "unguarded": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": false,
+          "zone": "拿起"
+        }
+      },
+      "tray_after_lift": {
+        "guarded": {
+          "goal": null,
+          "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        },
+        "injected": "搬杯|托盘|未提|杯身",
+        "input": "拿起杯子之后放进托盘",
+        "unguarded": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": false,
+          "zone": "托盘"
+        }
+      }
+    },
+    "held_041": {
+      "bare_down": {
+        "input": "放下",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "追问",
+          "usage": {
+            "completion_tokens": 5,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 15,
+              "engine_ttft_ms": 445,
+              "engine_ttlt_ms": 535,
+              "pre_inference_ms": 93,
+              "service_tbt_ms": 15,
+              "service_ttft_ms": 619,
+              "service_ttlt_ms": 694,
+              "user_visible_ttft_ms": 526
+            },
+            "prompt_tokens": 149,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 154
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": true,
+          "zone": "拿起"
+        }
+      },
+      "cancel": {
+        "input": "算了，先别动了",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "取消",
+          "usage": {
+            "completion_tokens": 4,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 19,
+              "engine_ttft_ms": 550,
+              "engine_ttlt_ms": 645,
+              "pre_inference_ms": 82,
+              "service_tbt_ms": 23,
+              "service_ttft_ms": 688,
+              "service_ttlt_ms": 779,
+              "user_visible_ttft_ms": 607
+            },
+            "prompt_tokens": 154,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 158
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "已取消下一步，保持夹持，未松爪。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "cancelled",
+          "trace": true,
+          "zone": "拿起"
+        }
+      },
+      "move_then_tray": {
+        "input": "向上移 2 厘米再放进托盘",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "追问",
+          "usage": {
+            "completion_tokens": 5,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 15,
+              "engine_ttft_ms": 441,
+              "engine_ttlt_ms": 533,
+              "pre_inference_ms": 128,
+              "service_tbt_ms": 18,
+              "service_ttft_ms": 617,
+              "service_ttlt_ms": 705,
+              "user_visible_ttft_ms": 489
+            },
+            "prompt_tokens": 160,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 165
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": true,
+          "zone": "拿起"
+        }
+      },
+      "move_up": {
+        "input": "往上抬 3 厘米",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "移动",
+          "usage": {
+            "completion_tokens": 4,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 17,
+              "engine_ttft_ms": 454,
+              "engine_ttlt_ms": 540,
+              "pre_inference_ms": 101,
+              "service_tbt_ms": 20,
+              "service_ttft_ms": 604,
+              "service_ttlt_ms": 685,
+              "user_visible_ttft_ms": 503
+            },
+            "prompt_tokens": 156,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 160
+          }
+        },
+        "outcome": {
+          "goal": "移动",
+          "message": "从当前持杯位置向上移动夹爪 30 mm，预计杯心沿该方向移动 29.5 mm，继续夹持。预演通过，请确认。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "ready",
+          "trace": true,
+          "zone": "拿起"
+        }
+      },
+      "opener": {
+        "height_mm": 139.75507946453448,
+        "held": "已夹住杯身并提起，仿真暂停在持杯状态。可继续移动、放回原位或放入托盘。",
+        "lift_steps": 2905,
+        "ready": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": false,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": true,
+          "zone": "拿起"
+        }
+      },
+      "put_back": {
+        "input": "放回原来的地方",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "放回",
+          "usage": {
+            "completion_tokens": 57,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 46,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 19,
+              "engine_ttft_ms": 383,
+              "engine_ttlt_ms": 1507,
+              "pre_inference_ms": 122,
+              "service_tbt_ms": 19,
+              "service_ttft_ms": 630,
+              "service_ttlt_ms": 1715,
+              "user_visible_ttft_ms": 507
+            },
+            "prompt_tokens": 152,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 209
+          }
+        },
+        "outcome": {
+          "goal": "放回",
+          "message": "从当前持杯位置放回原位并松爪。预演通过，请确认。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "ready",
+          "trace": true,
+          "zone": "拿起"
+        }
+      },
+      "regrasp": {
+        "input": "把杯子换成夹杯把",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "追问",
+          "usage": {
+            "completion_tokens": 5,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 14,
+              "engine_ttft_ms": 553,
+              "engine_ttlt_ms": 640,
+              "pre_inference_ms": 209,
+              "service_tbt_ms": 14,
+              "service_ttft_ms": 834,
+              "service_ttlt_ms": 902,
+              "user_visible_ttft_ms": 625
+            },
+            "prompt_tokens": 155,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 160
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": true,
+          "zone": "拿起"
+        }
+      },
+      "to_tray": {
+        "input": "放到托盘里吧",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "托盘",
+          "usage": {
+            "completion_tokens": 5,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 15,
+              "engine_ttft_ms": 467,
+              "engine_ttlt_ms": 559,
+              "pre_inference_ms": 139,
+              "service_tbt_ms": 18,
+              "service_ttft_ms": 661,
+              "service_ttlt_ms": 748,
+              "user_visible_ttft_ms": 522
+            },
+            "prompt_tokens": 153,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 158
+          }
+        },
+        "outcome": {
+          "goal": "托盘",
+          "message": "从当前持杯位置放入托盘并松爪。预演通过，请确认。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "ready",
+          "trace": true,
+          "zone": "拿起"
+        }
+      },
+      "trace_identical_to_041": true,
+      "vague_move": {
+        "input": "往左挪一点",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "追问",
+          "usage": {
+            "completion_tokens": 5,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 16,
+              "engine_ttft_ms": 501,
+              "engine_ttlt_ms": 596,
+              "pre_inference_ms": 85,
+              "service_tbt_ms": 19,
+              "service_ttft_ms": 636,
+              "service_ttlt_ms": 732,
+              "user_visible_ttft_ms": 551
+            },
+            "prompt_tokens": 152,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 157
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": true,
+          "zone": "拿起"
+        }
+      }
+    },
+    "replay_041": {
+      "compound": {
+        "goal": null,
+        "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": "追问",
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "clarify",
+        "trace": false,
+        "zone": null
+      },
+      "handle_only": {
+        "goal": null,
+        "message": "夹杯把下探会碰撞。未启动搬运，请调整抓法或杯子朝向。",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": "受阻",
+        "restriction": "杯把",
+        "same_as_archive": true,
+        "status": "blocked",
+        "trace": false,
+        "zone": "拿起"
+      },
+      "lift": {
+        "goal": null,
+        "message": "模型建议格式无效，已撤回计划。",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": null,
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "invalid",
+        "trace": false,
+        "zone": null
+      },
+      "negated": {
+        "goal": null,
+        "message": "已取消，未启动搬运。",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": "停止",
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "cancelled",
+        "trace": false,
+        "zone": null
+      },
+      "tray": {
+        "goal": null,
+        "message": "模型建议格式无效，已撤回计划。",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": null,
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "invalid",
+        "trace": false,
+        "zone": null
+      },
+      "vague": {
+        "goal": null,
+        "message": "只拿起杯子，还是放到托盘里？",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": "追问",
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "clarify",
+        "trace": false,
+        "zone": null
+      }
+    },
+    "replay_042": {
+      "compound": {
+        "goal": null,
+        "message": "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，提起后再说下一步，如“向上移 2 厘米”。",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": "追问",
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "clarify",
+        "trace": false,
+        "zone": null
+      },
+      "handle_only": {
+        "goal": null,
+        "message": "夹杯把下探会碰撞。未启动搬运，请调整抓法或杯子朝向。",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": "受阻",
+        "restriction": "杯把",
+        "same_as_archive": true,
+        "status": "blocked",
+        "trace": false,
+        "zone": "拿起"
+      },
+      "lift": {
+        "goal": null,
+        "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "motion_started": false,
+        "part": "杯身",
+        "plan": true,
+        "proposal": "杯身",
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "ready",
+        "trace": false,
+        "trace_identical_to_042": true,
+        "zone": "拿起"
+      },
+      "negated": {
+        "goal": null,
+        "message": "已取消，未启动搬运。",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": "停止",
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "cancelled",
+        "trace": false,
+        "zone": null
+      },
+      "tray": {
+        "goal": null,
+        "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+        "motion_started": false,
+        "part": "杯身",
+        "plan": true,
+        "proposal": "杯身",
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "ready",
+        "trace": false,
+        "trace_identical_to_042": true,
+        "zone": "托盘"
+      },
+      "vague": {
+        "goal": null,
+        "message": "只拿起杯子，还是放到托盘里？",
+        "motion_started": false,
+        "part": null,
+        "plan": false,
+        "proposal": "追问",
+        "restriction": "不限",
+        "same_as_archive": true,
+        "status": "clarify",
+        "trace": false,
+        "zone": null
+      }
+    },
+    "unfinished": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-043-mug-compound-guard",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

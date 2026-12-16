@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T16:00:00Z",
+  "updated_at": "2026-12-16T16:15:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
@@ -46,17 +46,18 @@
     "EXP-20261216-039-mug-heading-replan",
     "EXP-20261216-040-mug-change-feedback",
     "EXP-20261216-041-mug-staged-astra",
-    "EXP-20261216-042-mug-staged-prompt-fix"
+    "EXP-20261216-042-mug-staged-prompt-fix",
+    "EXP-20261216-043-mug-compound-guard"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "043 已冻结待运行：分步模式复合句程序兜底的离线验证（不调用模型），在共享工作树检出冻结提交运行。之后：面试讲解计时；命令行 mug 是否改为绑定确认。正式研究前序为 042。仅仿真。",
+  "next": "分步持杯主路径（041–043）已完成：提示词修正、复合句兜底。下一步：面试讲解计时与演示脚本；命令行 mug 是否改为绑定确认。正式研究前序为 043。仅仿真，Astra 常设授权，登记费用。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-043-mug-compound-guard",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -337,9 +338,16 @@
       "source": "research/reports/EXP-20261216-042-mug-staged-prompt-fix.result.json",
       "confidence": "single_live_model_paired_simulation_only",
       "fact": "分步提示词第四项改为“杯身（建议夹身）…”后，041 失败的拿起与放盘均答杯身并就绪，确认后持杯 139.76 mm、落盘 3.695 mm，轨迹与离线相同。其余 4 句原答与 041 逐字相同，仍正确拒绝。6/6，无违背原意就绪。"
+    },
+    {
+      "time": "2026-12-16T16:08:00Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261216-043-mug-compound-guard.result.json",
+      "confidence": "offline_archived_response_replay_only",
+      "fact": "分步复合句兜底：5 句注入截短答复，无兜底时均就绪（3 只提起、2 只放盘），有兜底时均追问无计划。041/042 存档原答回放状态与计划不变，042 拿起放盘与 041 持杯放盘轨迹逐数组相同。"
     }
   ],
-  "report": "research/reports/20261216-mug-staged-prompt-fix.md",
+  "report": "research/reports/20261216-mug-compound-guard.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -351,7 +359,7 @@
     "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序",
     "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、真实异步与跨进程确认关联",
     "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及依赖 036 前文的短答理解",
-    "分步与持杯提示词对未见说法的泛化、复合句被答成拿起时的程序兜底；持杯状态在真机上的夹持稳定性"
+    "分步与持杯提示词对未见说法的泛化；无数字无衔接词的复合说法（如“拿起来举高一点”）；持杯状态在真机上的夹持稳定性"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -1071,6 +1079,17 @@
           "changes/CHG-20261216-012-staged-compound-guard.json"
         ],
         "open": "尚未运行。"
+      },
+      {
+        "local_time": "2026-12-17T01:15+09:00",
+        "item": "043 复合句兜底离线验证",
+        "status": "completed_pending_human_review",
+        "done": "共享工作树原样运行 080c33c，83 项输入与 3 个产物哈希一致。缺口复现 5/5、拦截 5/5；041/042 存档原答与轨迹回放不变。无模型调用。",
+        "evidence": [
+          "research/reports/20261216-mug-compound-guard.md",
+          "research/reports/EXP-20261216-043-mug-compound-guard.result.json"
+        ],
+        "open": "字面规则可能误拦含“再把”的说法，拦不住无数字无衔接词的复合说法。"
       }
     ],
     "pending_decisions": [
