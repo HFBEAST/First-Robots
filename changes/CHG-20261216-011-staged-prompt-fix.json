@@ -3,10 +3,10 @@
   "change_id": "CHG-20261216-011-staged-prompt-fix",
   "title": "Separate the advisory word from the staged prompt's fourth-field options",
   "started_at": "2026-12-16T14:45:00Z",
-  "ended_at": "2026-12-16T15:10:00Z",
+  "ended_at": "2026-12-16T15:25:00Z",
   "timestamp_scope": "Defect found by 041, prompt edit and frozen retest 042",
   "code": {
-    "commit": "pending: set by the 042 freeze commit",
+    "commit": "272263c2337193287eee3867141e4c9439fbd3d1",
     "traceable": true,
     "dirty_at_start": false,
     "capture_context": "One-line edit to STAGED_SYSTEM in the main checkout after 8a555d7. Parser, held prompt and model options unchanged."
@@ -27,8 +27,8 @@
     {
       "kind": "live-model-retest",
       "command": ["python", "research/experiments/run_mug_staged_prompt_fix.py", "--config", "research/configs/EXP-20261216-042-mug-staged-prompt-fix.json", "--allow-azure"],
-      "status": "pending",
-      "detail": "Six 041 staged sentences, one Astra call each."
+      "status": "passed",
+      "detail": "042: six 041 staged sentences, one Astra call each. Lift and tray now answer 杯身, become ready and execute with trajectories identical to offline; the other four refuse with the same answers as 041."
     }
   ],
   "risk": {

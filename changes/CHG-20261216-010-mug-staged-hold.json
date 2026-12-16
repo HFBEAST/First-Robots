@@ -75,7 +75,7 @@
   "review": {
     "status": "pending_human_review",
     "scope": [
-      "Not a formal run. 041 sent both prompts to Astra once per registered sentence: held prompt 8/8; the staged prompt lists its fourth field as 建议杯身…, so the model answered 建议杯身 and the strict parser rejected lift and tray as invalid (safe, no motion). Prompt fix pending a new ID. Single empty mug, simulation only; holding is a frozen simulator state, not a real grasp-stability guarantee. The owner confirmed keeping staged mode as the console default on 2026-12-16 (PD-20261216-08)."
+      "Not a formal run. 041 sent both prompts to Astra once per registered sentence: held prompt 8/8; the staged prompt lists its fourth field as 建议杯身…, so the model answered 建议杯身 and the strict parser rejected lift and tray as invalid (safe, no motion). Fixed by CHG-011 and verified by 042. Single empty mug, simulation only; holding is a frozen simulator state, not a real grasp-stability guarantee. The owner confirmed keeping staged mode as the console default on 2026-12-16 (PD-20261216-08)."
     ]
   }
 }

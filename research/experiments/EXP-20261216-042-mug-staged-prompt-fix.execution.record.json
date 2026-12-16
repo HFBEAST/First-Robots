@@ -1,0 +1,13 @@
+{
+  "kind": "formal_staged_prompt_fix",
+  "result": {
+    "path": "research/reports/EXP-20261216-042-mug-staged-prompt-fix.result.json",
+    "sha256": "sha256:1a229bbfcbfe94b340d1fb53df2a58fb54e3f71bf8620a55099edf5f6f356aac"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-042-mug-staged-prompt-fix",
+  "schema_version": "first-robots/experiment-record/v1"
+}
