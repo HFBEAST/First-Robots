@@ -70,6 +70,29 @@ class TrayTests(unittest.TestCase):
         self.assertFalse(s.trace or s.plan)
         self.assertFalse(s.trace)
 
+    def test_changed_feedback_names_only_differing_estimates(self):
+        for angle, tray in ((True, False), (False, True), (True, True)):
+            with self.subTest(angle=angle, tray=tray):
+                s = MugSession(None, 30, tray=TrayScene((.355, -.12)), continuous_heading=True)
+                obs = s.turn(REQUEST)["observation"]
+                changed = dict(obs, tray=dict(obs["tray"]))
+                if angle:
+                    changed["yaw"] += 150
+                if tray:
+                    x, y = obs["tray"]["center_xy_m"]
+                    changed["tray"]["center_xy_m"] = [x + .00000729, y]
+                with patch.object(s, "observe", return_value=changed):
+                    result = s.confirm(s.plan)
+                self.assertEqual(result["status"], "changed")
+                self.assertFalse(result["motion_started"] or s.plan or s.trace or s.closed)
+                msg = result["message"]
+                self.assertEqual("杯把朝向" in msg, angle)
+                self.assertEqual("托盘位置" in msg, tray)
+                self.assertNotIn("杯子位置", msg)
+                self.assertNotIn("已改变", msg)
+                for word in ("估计", "撤回", "未启动", "重新"):
+                    self.assertIn(word, msg)
+
     def test_no_persistence_when_evidence_is_lost(self):
         s = MugSession(None, tray=TrayScene(self.xy))
         with patch("first_robots.mug_session.capture_mug_depth", side_effect=[self.pairs, self.pairs[:1]]):

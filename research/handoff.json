@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T10:40:41Z",
+  "updated_at": "2026-12-16T10:43:45Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_heading_replan_feedback_gap",
+  "phase": "w02_change_feedback_preflight",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -46,14 +46,14 @@
     "EXP-20261216-039-mug-heading-replan"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "039 已完成，禁止重复派发。仅隔离确认时的观测变化提示误报，保持严格撤回。用新 ID 离线对照 039 原答与轨迹，不扩展角度。",
+  "next": "冻结 040 仅离线重放 039 转杯条件。不调用模型。不接受除撤回提示外的事件或轨迹差异。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261216-040-mug-change-feedback",
   "verified": [
     {
       "time": "2026-12-15",
@@ -888,6 +888,17 @@
           "docs/技术知识库/28-连续朝向与抓取决策.md"
         ],
         "open": "原预登记通过，提示把估计差异误报为真实托盘移动，待隔离。"
+      },
+      {
+        "local_time": "2026-12-16T19:43+09:00",
+        "item": "040 撤回反馈隔离",
+        "status": "planned_not_executed",
+        "done": "旧版角度、盘心和两者共变 3 个隔离子例均未通过。修改后 3 个子例及 87 项产品测试通过，严格撤回不变。",
+        "evidence": [
+          "research/experiments/EXP-20261216-040-mug-change-feedback.md",
+          "tests/test_mug_tray.py"
+        ],
+        "open": "须对照 039 原答与全部轨迹数组。"
       }
     ],
     "pending_decisions": [

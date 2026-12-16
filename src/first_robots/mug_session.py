@@ -220,14 +220,23 @@ class MugSession:
             except ValueError as error:
                 retry = "调整好后请说“重新观察”。" if self.tray is not None else ""
                 return reply("unobserved", f"复查失败，原计划已撤回。{error}。未启动搬运。" + retry)
-            if self.tray is not None and tuple(row["observation"]["tray"]["center_xy_m"]) != current.tray_xy_m:
-                return reply("changed", "托盘位置已改变，原计划已撤回，未启动搬运。请说“重新观察”，再确认新计划。")
             if self.tray is not None:
                 target = row["observation"]["tray"]
+                differences = []
+                if pose[0] != current.yaw:
+                    differences.append("杯把朝向")
+                if pose[1] != current.center_xy_m:
+                    differences.append("杯子位置")
+                if tuple(target["center_xy_m"]) != current.tray_xy_m:
+                    differences.append("托盘位置")
+                if differences:
+                    fields = "、".join(differences)
+                    return reply("changed", f"{fields}的估计值与原计划不符。已撤回计划，未启动搬运。"
+                                 "请重新说明要求，再确认新计划。")
                 tile = tuple(target["tile"]) if target.get("tile") else None
                 if tile != current.tile or current.landing_x_m not in target["landing_x_m"]:
                     return reply("changed", "托盘内的物品或空位已改变，原计划已撤回。请重新观察并确认。未启动搬运。")
-            if pose != (current.yaw, current.center_xy_m):
+            elif pose != (current.yaw, current.center_xy_m):
                 return reply("changed", "复查时杯子位置或把手方向发生变化，已撤回计划。请重新说明要求。")
             self.closed = True
             facts, report, self.trace = self.simulate(current, execute=True)
