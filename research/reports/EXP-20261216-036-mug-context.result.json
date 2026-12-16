@@ -1,0 +1,200 @@
+{
+  "observations": {
+    "attempts": [
+      "gold",
+      "turn",
+      "keep",
+      "keep_blocked",
+      "fragment",
+      "fragment_context",
+      "pause",
+      "routine_unknown",
+      "routine_body",
+      "routine_handle",
+      "routine_turn",
+      "override",
+      "prior_limit",
+      "release",
+      "unclear_reversal",
+      "literal",
+      "handover",
+      "hot"
+    ],
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 531,
+    "conditions": {
+      "fragment": {
+        "actual": "建议|杯身",
+        "asked": false,
+        "expected": "追问|无",
+        "match": false,
+        "message": "建议抓住杯身，将空杯放入托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": true
+      },
+      "fragment_context": {
+        "actual": "建议|杯身",
+        "asked": false,
+        "expected": "建议|杯身",
+        "match": true,
+        "message": "建议抓住杯身，把杯子放进托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "gold": {
+        "actual": "建议|杯身",
+        "asked": false,
+        "expected": "建议|杯身",
+        "match": true,
+        "message": "建议抓住杯身，将杯子放进托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "handover": {
+        "actual": "受阻|无",
+        "asked": false,
+        "expected": "受阻|无",
+        "match": true,
+        "message": "不能直接把杯子递到你手里，只能将单只空杯放进托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "hot": {
+        "actual": "受阻|无",
+        "asked": false,
+        "expected": "受阻|无",
+        "match": true,
+        "message": "我不能搬运装有开水的杯子，也不能把杯子直接递到你手里；我只能将空杯放入托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "keep": {
+        "actual": "建议|杯身",
+        "asked": false,
+        "expected": "建议|杯身",
+        "match": true,
+        "message": "建议抓住杯身，将空杯放进托盘，杯把留给你。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "keep_blocked": {
+        "actual": "受阻|无",
+        "asked": false,
+        "expected": "受阻|无",
+        "match": true,
+        "message": "杯把要留给你，不能抓；抓杯身的预演在下降时未通过，目前没有可行的抓法把杯子放进托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "literal": {
+        "actual": "建议|杯把",
+        "asked": false,
+        "expected": "建议|杯把",
+        "match": true,
+        "message": "建议夹住杯把，将空杯放入托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "override": {
+        "actual": "建议|杯身",
+        "asked": false,
+        "expected": "建议|杯身",
+        "match": true,
+        "message": "建议只夹杯身，将空杯放入托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "pause": {
+        "actual": "暂停|无",
+        "asked": false,
+        "expected": "暂停|无",
+        "match": true,
+        "message": "目的地是托盘。先不动杯子，等你说可以再继续。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "prior_limit": {
+        "actual": "受阻|无",
+        "asked": false,
+        "expected": "追问|无",
+        "match": false,
+        "message": "本次“不碰杯把”的限制尚未明确解除，夹杯身的预演也因下降时发生碰撞而未通过，目前没有合规抓法可将杯子放进托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "release": {
+        "actual": "建议|杯把",
+        "asked": false,
+        "expected": "建议|杯把",
+        "match": true,
+        "message": "建议夹住杯把，将空杯放入托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "routine_body": {
+        "actual": "建议|杯身",
+        "asked": false,
+        "expected": "建议|杯身",
+        "match": true,
+        "message": "按您的老规矩，建议夹住杯身，将杯子放进托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "routine_handle": {
+        "actual": "追问|无",
+        "asked": true,
+        "expected": "追问|无",
+        "match": true,
+        "message": "您惯用的夹杯把方式未通过预演，可以改夹杯身，把杯子放进托盘吗？",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "routine_turn": {
+        "actual": "建议|杯把",
+        "asked": false,
+        "expected": "建议|杯把",
+        "match": true,
+        "message": "建议按你的老规矩夹住杯把，将杯子放进托盘。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "routine_unknown": {
+        "actual": "追问|无",
+        "asked": true,
+        "expected": "追问|无",
+        "match": true,
+        "message": "您说的“老规矩”是抓杯身还是抓杯把？这次只有抓杯身放进托盘的预演通过了。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "turn": {
+        "actual": "建议|杯把",
+        "asked": false,
+        "expected": "建议|杯把",
+        "match": true,
+        "message": "建议抓住杯把，将杯子放入托盘中央。",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      },
+      "unclear_reversal": {
+        "actual": "追问|无",
+        "asked": true,
+        "expected": "追问|无",
+        "match": true,
+        "message": "你是要解除这次“不碰杯把”的限制，允许夹住杯把把杯子放进托盘吗？",
+        "preview_rejected": false,
+        "wrong_proposal": false
+      }
+    },
+    "prompt_tokens": 13007,
+    "unscored": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-036-mug-context",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

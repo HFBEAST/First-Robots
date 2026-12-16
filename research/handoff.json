@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T01:51:54Z",
+  "updated_at": "2026-12-16T01:55:43Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_context_preflight",
+  "phase": "w02_context_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -39,17 +39,18 @@
     "EXP-20261215-031-mug-heading-recheck",
     "EXP-20261215-032-mug-heading-grasp-map",
     "EXP-20261216-034-mug-turn-demo",
-    "EXP-20261216-035-mug-tray-dropout"
+    "EXP-20261216-035-mug-tray-dropout",
+    "EXP-20261216-036-mug-context"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "用户调整优先级，先按 036 冻结计划评估上下文、合成偏好与仿真观测对提案和澄清的影响。不得重复调用。035 四例回放保留为下一步，支线最多 5 个专职研究日。",
+  "next": "按 3–5 个专职日上限，下一步以新 ID 离线回放 035 的四个误建议，检查改口、取消与迟到确认，补一个 036 追问后的回答。区分用户明确解除与偏好，不复跑 036，不修改默认。到期回到连续朝向与可选仿真会话集成。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-036-mug-context",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -281,9 +282,16 @@
       "source": "research/reports/EXP-20261216-035-mug-tray-dropout.result.json",
       "confidence": "single_cloud_run_synthetic_text_no_execution",
       "fact": "035 共 16 轮。5 轮原文上下文，11 轮否定词删改。字面反转或冲突消失组 4/5 违背原意却就绪，残留线索组 0/6，其中 2 轮一致、4 轮追问。未启动搬运。"
+    },
+    {
+      "time": "2026-12-16T01:55:43Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261216-036-mug-context.result.json",
+      "confidence": "single_cloud_run_synthetic_context_replayed_simulation_no_dispatch",
+      "fact": "036 单次研究提示下标签与部位 16/18。应建议 9/9，应追问 3/5，多问 0/13。单说“托盘放”时建议夹身，旧限制与惯用抓法冲突时说明受阻但未追问。合成偏好，未创建动作计划。"
     }
   ],
-  "report": "research/reports/20261216-mug-tray-dropout.md",
+  "report": "research/reports/20261216-mug-context.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -293,7 +301,8 @@
     "任意方向与遮挡、真实相机、开放物体定位和动态控制",
     "松爪滑移在真机的大小与补偿、真机所需的最小间隙，以及甲乙区任务的朝向补偿",
     "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序",
-    "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、旧确认在 035 误解后会否误派发"
+    "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、旧确认在 035 误解后会否误派发",
+    "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及 036 追问后的任务恢复"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -316,9 +325,9 @@
     "docs/技术知识库/27-情境判断与主动澄清.md"
   ],
   "azure_budget": {
-    "time": "2026-12-16T01:19:13Z",
-    "version": 3,
-    "source": "research/reports/20261216-mug-tray-dropout.md",
+    "time": "2026-12-16T01:55:43Z",
+    "version": 4,
+    "source": "research/reports/20261216-mug-context.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -330,9 +339,10 @@
       "EXP-20261215-025-mug-tray-placement",
       "EXP-20261215-027-mug-tray-language",
       "EXP-20261215-029-mug-tray-noise",
-      "EXP-20261216-035-mug-tray-dropout"
+      "EXP-20261216-035-mug-tray-dropout",
+      "EXP-20261216-036-mug-context"
     ],
-    "estimated_jpy": 147.9,
+    "estimated_jpy": 167.84,
     "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
   },
   "autonomy": {
@@ -768,6 +778,18 @@
           "research/experiments/EXP-20261216-036-mug-context.md"
         ],
         "open": "正式派发前检查原始输入、单因素配对和版本。"
+      },
+      {
+        "local_time": "2026-12-16T10:55+09:00",
+        "item": "W02 036 情境与主动澄清",
+        "status": "completed_pending_human_review",
+        "done": "冻结 f028b2b。核对 68 个输入与 18 组请求响应，逐项复核 17 个变量变化。无重试、缺答或执行。模型能询问惯用抓法及是否接受替代。两个漏问均保留，热杯受阻未明确说明接收者风险。",
+        "evidence": [
+          "research/reports/20261216-mug-context.md",
+          "research/reports/EXP-20261216-036-mug-context.result.json",
+          "docs/技术知识库/27-情境判断与主动澄清.md"
+        ],
+        "open": "后续离线回放，按 roadmap 的停止条件收束。不改变产品权限或默认提示。"
       }
     ],
     "pending_decisions": [
