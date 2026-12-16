@@ -32,6 +32,42 @@ class TrayTests(unittest.TestCase):
         self.assertGreater(s.plan.tray_xy_m[1], 0)
         self.assertEqual(s.turn("确认执行")["status"], "changed")
         self.assertEqual(s.turn("确认执行")["status"], "no_plan")
+
+    def test_continuous_heading_requires_opt_in_and_tray(self):
+        with self.assertRaises(ValueError):
+            MugSession(None, 30, tray=TrayScene(self.xy))
+        with self.assertRaises(ValueError):
+            MugSession(None, 30, continuous_heading=True)
+        for yaw in (-1, 360, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                MugSession(None, yaw, tray=TrayScene(self.xy), continuous_heading=True)
+
+    def test_observed_heading_controls_plan_and_rotation_revokes_it(self):
+        xy = (.355, -.12)
+        observed = capture_mug_depth(dict(self.task, tray_xy_m=xy), [.355, 0], 30)
+        s = MugSession(None, 180, tray=TrayScene(xy), continuous_heading=True)
+        with patch("first_robots.mug_session.capture_mug_depth", return_value=observed):
+            ready = s.turn(REQUEST)
+        self.assertEqual(ready["status"], "ready")
+        self.assertEqual(s.plan.part, "杯身")
+        self.assertEqual(s.plan.yaw, ready["observation"]["yaw"])
+        self.assertAlmostEqual(s.plan.yaw, 30, delta=1)
+        self.assertNotEqual(s.plan.yaw, round(s.plan.yaw))
+        self.assertEqual(s.confirm(s.plan)["status"], "changed")
+        self.assertFalse(s.plan or s.trace or s.closed)
+
+    def test_continuous_heading_rejects_one_view_and_wrong_proposal(self):
+        def propose(text, context):
+            self.assertFalse(context["previews"]["托盘"]["杯把"]["passed"])
+            self.assertTrue(context["previews"]["托盘"]["杯身"]["passed"])
+            return dict(text="搬杯|托盘|未提|杯把", eos=True)
+
+        s = MugSession(propose, 30, contextual=True, tray=TrayScene((.355, -.12)), continuous_heading=True)
+        self.assertEqual(s.turn(REQUEST)["status"], "clarify")
+        self.assertEqual(s.turn("确认执行")["status"], "no_plan")
+        with patch("first_robots.mug_session.capture_mug_depth", return_value=self.pairs[:1]):
+            self.assertEqual(s.turn(REQUEST)["status"], "unobserved")
+        self.assertFalse(s.trace or s.plan)
         self.assertFalse(s.trace)
 
     def test_no_persistence_when_evidence_is_lost(self):

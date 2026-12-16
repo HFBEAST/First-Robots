@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from . import mug
-from .mug_vision import capture_mug_depth, estimate_mug
+from .mug_vision import capture_mug_depth, estimate_handle_heading, estimate_mug
 
 PARTS = {"杯把": "handle", "杯身": "body"}
 ZONES = {"甲": ("甲", "窗"), "乙": ("乙", "门")}
@@ -41,7 +41,7 @@ def explicit_redirect(text, previous, proposed):
 @dataclass(frozen=True)
 class Plan:
     revision: int
-    yaw: int
+    yaw: float
     zone: str
     part: str
     center_xy_m: tuple[float, float]
@@ -83,9 +83,13 @@ class MugSession:
     """One object, one pending request and at most one synchronous execution."""
 
     def __init__(self, infer, yaw=180, *, vision=False, contextual=False, tray=None,
-                 heading_compensation=None, tile_clearance_m=TILE_CLEARANCE_M):
-        if yaw not in (0, 90, 180):
+                 heading_compensation=None, tile_clearance_m=TILE_CLEARANCE_M, continuous_heading=False):
+        if continuous_heading:
+            if tray is None or not 0 <= yaw < 360:
+                raise ValueError("连续朝向仅用于托盘仿真，布景角度须在 [0, 360) 度内。")
+        elif yaw not in (0, 90, 180):
             raise ValueError("仅支持 0、90、180 度仿真姿态。")
+        self.continuous_heading = continuous_heading
         self.infer, self.yaw = infer, yaw
         self.contextual = contextual
         if tray is not None and contextual != callable(infer):
@@ -113,7 +117,12 @@ class MugSession:
         xy = self.config["fixture"]["source_xy_m"]
         if self.tray is not None:
             scene = dict(self.task, tray_xy_m=self.tray.xy_m, tile=self.tray.tile)
-            return estimate_mug(capture_mug_depth(scene, xy, self.yaw), with_tray=True)
+            pairs = capture_mug_depth(scene, xy, self.yaw)
+            if self.continuous_heading:
+                observation = estimate_handle_heading(pairs, with_tray=True)
+                observation["yaw"] = observation.pop("heading_deg")
+                return observation
+            return estimate_mug(pairs, with_tray=True)
         if self.vision:
             return estimate_mug(capture_mug_depth(self.task, xy, self.yaw))
         return dict(source="configured", center_xy_m=xy, yaw=self.yaw)
@@ -134,7 +143,7 @@ class MugSession:
                        heading_compensation=self.heading_compensation)
         physical_pose = (self.config["fixture"]["source_xy_m"], self.yaw) if self.vision and execute else None
         return mug.trial(Path(task["model"]), task, plan.yaw, PARTS[plan.part], fixture,
-                         physical_pose=physical_pose)
+                         physical_pose=physical_pose, continuous_heading=self.continuous_heading)
 
     def _locate(self, row):
         observation = self.observe()

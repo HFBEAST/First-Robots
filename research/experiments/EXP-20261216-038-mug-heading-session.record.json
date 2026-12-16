@@ -1,0 +1,8 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261216-038-mug-heading-session",
+  "kind": "formal_heading_session",
+  "plan": "research/experiments/EXP-20261216-038-mug-heading-session.md",
+  "state": "planned_not_executed",
+  "review": {"status": "pending_human_review", "adopted": false}
+}

@@ -33,7 +33,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("command", nargs="?", choices=("status", "reach", "pick-place", "ground", "instruct", "mug"), default="status")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--instruction")
-    parser.add_argument("--yaw", type=int, choices=(0, 90, 180), default=180, help="模拟杯把方向（度）")
+    parser.add_argument("--yaw", type=float, default=180, help="仿真杯把方向，默认仅 0、90、180 度")
+    parser.add_argument("--continuous-heading", action="store_true", help="托盘仿真从双深度估计连续杯把朝向")
     parser.add_argument("--vision", action="store_true", help="mug 使用双固定深度观测，--yaw 仅设置仿真场景")
     tray = parser.add_mutually_exclusive_group()
     tray.add_argument("--tray-xy", type=float, nargs=2, metavar=("X", "Y"), help="托盘任务，米制坐标仅用于仿真布景")
@@ -50,6 +51,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     tray_mode = args.tray_xy is not None or args.missing_tray
+    if args.continuous_heading:
+        if not tray_mode or not 0 <= args.yaw < 360:
+            parser.error("--continuous-heading 需要托盘场景，--yaw 须在 [0, 360) 度内。")
+    elif args.yaw not in (0, 90, 180):
+        parser.error("默认仅支持 0、90、180 度。其他角度请在托盘仿真中启用 --continuous-heading。")
+    else:
+        args.yaw = int(args.yaw)
     if args.tile and not args.tray_xy:
         parser.error("--tile 需要 --tray-xy。")
     if tray_mode and args.command != "mug":
@@ -81,7 +89,8 @@ def main(argv: list[str] | None = None) -> int:
             hint = "把带把手的杯子放到托盘里。" if tray_mode else "甲区靠窗，乙区靠门。"
             print(f"单杯仿真 · {mode} · {hint}", flush=True)
             with model as (_, infer):
-                session = MugSession(infer, args.yaw, vision=args.vision, contextual=args.astra, tray=tray)
+                session = MugSession(infer, args.yaw, vision=args.vision, contextual=args.astra, tray=tray,
+                                     continuous_heading=args.continuous_heading)
                 for index in range(MAX_TURNS):
                     text = args.instruction if index == 0 and args.instruction is not None else input("你 > ")
                     if text.strip() == "退出":
@@ -90,7 +99,8 @@ def main(argv: list[str] | None = None) -> int:
                     if "observation" in result:
                         obs = result["observation"]
                         x, y = obs["center_xy_m"]
-                        print(f"双深度 > 杯心 ({1000*x:.1f}, {1000*y:.1f}) mm，杯把方向 {obs['yaw']}°。")
+                        direction = f"{obs['yaw']:.2f}" if args.continuous_heading else str(obs["yaw"])
+                        print(f"双深度 > 杯心 ({1000*x:.1f}, {1000*y:.1f}) mm，杯把方向 {direction}°。")
                         if "tray" in obs:
                             x, y = obs["tray"]["center_xy_m"]
                             print(f"双深度 > 托盘中心 ({1000*x:.1f}, {1000*y:.1f}) mm。")

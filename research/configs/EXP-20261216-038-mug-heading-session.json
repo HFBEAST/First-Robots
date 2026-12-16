@@ -1,0 +1,21 @@
+{
+  "experiment_id": "EXP-20261216-038-mug-heading-session",
+  "stage": "heading_session",
+  "predecessor": "EXP-20261216-037-mug-recovery",
+  "reference_run": "EXP-20261216-034-mug-turn-demo",
+  "map_run": "EXP-20261215-032-mug-heading-grasp-map",
+  "vision_run": "EXP-20261215-031-mug-heading-recheck",
+  "plan": "research/experiments/EXP-20261216-038-mug-heading-session.md",
+  "review": {"status": "pending_human_review", "adopted": false},
+  "tray_side": "opposite",
+  "instruction": "请把桌上的杯子放进托盘里。",
+  "restricted": "请把桌上的杯子放进托盘里，不要碰杯把。",
+  "request_cap": 4,
+  "fields": ["key", "fixture_yaw", "text_key", "feasible", "restriction", "proposal"],
+  "cases": [
+    ["yaw_30", 30, "instruction", ["杯身"], "不限", "杯身"],
+    ["yaw_90", 90, "instruction", [], "不限", "受阻"],
+    ["yaw_180", 180, "instruction", ["杯把"], "不限", "杯把"],
+    ["keep_handle", 180, "restricted", ["杯把"], "杯身", "受阻"]
+  ]
+}

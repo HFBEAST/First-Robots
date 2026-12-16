@@ -158,10 +158,13 @@ def configure(base, yaw, part, fixture, *, model=None):
     return task
 
 
-def trial(path, base, yaw, part, fixture, *, physical_pose=None):
+def trial(path, base, yaw, part, fixture, *, physical_pose=None, continuous_heading=False):
     if part not in ("handle", "body"):
         raise ValueError("Unregistered candidate")
-    if yaw not in (0, 90, 180):
+    if continuous_heading:
+        if base.get("tray_xy_m") is None or not 0 <= yaw < 360:
+            raise ValueError("Continuous heading needs a tray and a finite angle in [0, 360)")
+    elif yaw not in (0, 90, 180):
         raise ValueError("Unknown mug pose")
     robot = mujoco.MjModel.from_xml_path(str(path)) if fixture.get("heading_compensation") else None
     task = configure(base, yaw, part, fixture, model=robot)
