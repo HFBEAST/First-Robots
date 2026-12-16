@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T09:39:35Z",
+  "updated_at": "2026-12-16T10:37:42Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_heading_session_review",
+  "phase": "w02_heading_replan_preflight",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -45,14 +45,14 @@
     "EXP-20261216-038-mug-heading-session"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "038 已完成，不重发。下一步固定同一托盘，用少量未参与调试的非整角度检查完整会话，加一例确认前转杯以验证旧计划失效。新 ID 预登记，不扩大全角度扫描。随后回到面试演示复现。",
+  "next": "先核对 038 旧角度，按 039 冻结配置离线验证非整数角度和确认前转杯，再逐项配对 Astra。遇残留先复核，禁止重复派发。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261216-039-mug-heading-replan",
   "verified": [
     {
       "time": "2026-12-15",
@@ -856,6 +856,17 @@
           "research/reports/20261216-mug-heading-session.mp4"
         ],
         "open": "单一空杯、已见场景、固定托盘、无噪声仿真。未验证抓法择优、未见角度和真机，未改默认。"
+      },
+      {
+        "local_time": "2026-12-16T19:37+09:00",
+        "item": "039 非整数朝向与确认前转杯",
+        "status": "planned_not_executed",
+        "done": "前序 38 份清单、交接与 86 项产品测试通过。产品代码未改，新增研究对照。",
+        "evidence": [
+          "research/experiments/EXP-20261216-039-mug-heading-replan.md",
+          "research/configs/EXP-20261216-039-mug-heading-replan.json"
+        ],
+        "open": "新角度仅用于正式配对。保留失效、漏项与原答。"
       }
     ],
     "pending_decisions": [
