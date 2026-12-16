@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T01:55:43Z",
+  "updated_at": "2026-12-16T03:39:57Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_context_review",
+  "phase": "w02_recovery_preflight",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -43,14 +43,14 @@
     "EXP-20261216-036-mug-context"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "按 3–5 个专职日上限，下一步以新 ID 离线回放 035 的四个误建议，检查改口、取消与迟到确认，补一个 036 追问后的回答。区分用户明确解除与偏好，不复跑 036，不修改默认。到期回到连续朝向与可选仿真会话集成。",
+  "next": "仅从干净冻结提交按 037 计划回放。保留 035 四个误建议，检查更正、取消、036 追问后的完整回答和迟到确认。无云端、无设备。若有部分记录则复核，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261216-037-mug-recovery",
   "verified": [
     {
       "time": "2026-12-15",
@@ -790,6 +790,17 @@
           "docs/技术知识库/27-情境判断与主动澄清.md"
         ],
         "open": "后续离线回放，按 roadmap 的停止条件收束。不改变产品权限或默认提示。"
+      },
+      {
+        "local_time": "2026-12-16T12:39+09:00",
+        "item": "W02 037 计划冻结",
+        "status": "planned",
+        "done": "现有文字确认不携带计划身份。保留串行输入，加入可选的同进程计划绑定确认。冻结 8 个撤回与 4 个恢复条件。",
+        "evidence": [
+          "research/experiments/EXP-20261216-037-mug-recovery.md",
+          "src/first_robots/mug_session.py"
+        ],
+        "open": "先核对原答、观测与预演。未验证跨线程、语音及单独短答。"
       }
     ],
     "pending_decisions": [

@@ -1,3 +1,4 @@
+from dataclasses import replace
 import importlib.util
 import sys
 import unittest
@@ -16,6 +17,31 @@ def session(*answers, yaw=180):
 
 @unittest.skipUnless(AVAILABLE, "Requires simulation dependencies")
 class MugSessionTests(unittest.TestCase):
+    def test_delayed_confirmation_does_not_consume_replacement(self):
+        s = session("搬杯|甲|杯把", "补充|乙|未提")
+        s.turn("杯子只抓杯把放甲区")
+        old = s.plan
+        s.turn("改放乙区")
+        new = s.plan
+        self.assertGreater(new.revision, old.revision)
+        for invalid in (old, replace(new), None):
+            reply = s.confirm(invalid)
+            self.assertEqual(reply["status"], "stale_confirmation")
+            self.assertIs(s.plan, new)
+            self.assertFalse(reply["motion_started"] or s.trace or s.closed)
+        self.assertTrue(s.confirm(new)["completed"])
+        self.assertLess(s.trace["cylinder_center_m"][-1, 1], 0)
+        self.assertEqual(s.confirm(new)["status"], "stale_confirmation")
+        self.assertEqual(s.infer.call_count, 2)
+
+    def test_cancelled_plan_has_no_authority(self):
+        s = session("搬杯|甲|杯把")
+        self.assertEqual(s.turn("杯子送到甲区")["status"], "ready")
+        old = s.plan
+        self.assertEqual(s.turn("取消")["status"], "cancelled")
+        self.assertEqual(s.confirm(old)["status"], "stale_confirmation")
+        self.assertFalse(s.trace or s.closed or s.plan)
+
     def test_two_names_need_explicit_replacement_and_matching_intent(self):
         s = session("搬杯|甲|杯把", "补充|乙|未提", "补充|甲|未提")
         s.turn("杯子送到甲区，只碰杯把")

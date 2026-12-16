@@ -182,6 +182,13 @@ class MugSession:
         side = "正" if plan.landing_x_m > plan.tray_xy_m[0] else "负"
         return f"托盘内避开方块的空位（X 轴{side}向一侧）"
 
+    def confirm(self, plan: Plan):
+        """For a serial event loop, pass the exact plan shown when confirmation was requested."""
+        if not isinstance(plan, Plan) or plan is not self.plan or plan.revision != self.revision:
+            return dict(status="stale_confirmation", revision=self.revision, motion_started=False,
+                        completed=False, message="确认与当前计划不符，未启动搬运。请核对最新要求。")
+        return self.turn("确认执行")
+
     def turn(self, text):
         if self.closed or self.turns >= MAX_TURNS:
             raise ValueError("会话已结束，请重新开始。")

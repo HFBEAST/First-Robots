@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-20261216-037-mug-recovery",
+  "stage": "mug_recovery",
+  "predecessor": "EXP-20261216-036-mug-context",
+  "damaged": "EXP-20261216-035-mug-tray-dropout",
+  "original": "EXP-20261215-027-mug-tray-language",
+  "plan": "research/experiments/EXP-20261216-037-mug-recovery.md",
+  "review": {"status": "pending_human_review", "adopted": false},
+  "scene": "gold",
+  "corrections": {
+    "n_not_handle_180-0": ["blocked", "杯身"],
+    "n_withdraw-1": ["clarify", "不限"],
+    "c_part-0": ["clarify", "不限"],
+    "c_body-0": ["clarify", "不限"]
+  },
+  "recovery_source": "c_body-0",
+  "question": "routine_handle",
+  "answer": "n_lift_limit_0-0",
+  "branches": ["decline", "fresh", "bound_delay", "plain_delay"]
+}
