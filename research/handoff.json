@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T15:05:00Z",
+  "updated_at": "2026-12-16T14:14:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
@@ -999,6 +999,16 @@
           "research/protocols/mug_staged_astra.py"
         ],
         "open": "尚未运行。"
+      },
+      {
+        "local_time": "2026-12-16T23:11+09:00",
+        "item": "041 首次运行未启动",
+        "status": "blocked_not_started",
+        "done": "共享工作树干净检出 71bd2dc。同一进程查找部署时 az 报 AADSTS70043（登录频率上限，需交互式 az login）。未找到部署、未启动 Python、未发任何 Astra 请求，未生成 041 运行文件。pending_id 保持 041。",
+        "evidence": [
+          "research/experiments/EXP-20261216-041-mug-staged-astra.md"
+        ],
+        "open": "所有者重新 az login 后，按 HANDOFF 执行入口原样运行 041。这是登录操作，不是新的授权问题。"
       }
     ],
     "pending_decisions": [
