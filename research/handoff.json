@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T14:14:00Z",
+  "updated_at": "2026-12-16T14:45:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
@@ -44,17 +44,18 @@
     "EXP-20261216-037-mug-recovery",
     "EXP-20261216-038-mug-heading-session",
     "EXP-20261216-039-mug-heading-replan",
-    "EXP-20261216-040-mug-change-feedback"
+    "EXP-20261216-040-mug-change-feedback",
+    "EXP-20261216-041-mug-staged-astra"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "041 已冻结待运行：Astra 实测分步与持杯两段提示词，14 次请求，常设授权，登记费用。在共享工作树检出冻结提交后按 HANDOFF 执行入口运行，不重试。之后：面试讲解计时；决定命令行 mug 是否改为绑定确认。正式研究前序为 040。仅仿真。",
+  "next": "041 发现分步提示词第四项写成“建议杯身…”，模型照抄导致拿起和放盘被判无效。下一步：修正 STAGED_SYSTEM 写法，用新 ID 重测失败两句与同组对照（常设授权，登记费用）；程序继续严格匹配。之后：复合句截短的程序兜底；面试讲解计时；命令行 mug 是否改为绑定确认。正式研究前序为 041。仅仿真。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-041-mug-staged-astra",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -321,9 +322,16 @@
       "source": "research/reports/EXP-20261216-040-mug-change-feedback.result.json",
       "confidence": "offline_archived_response_replay_only",
       "fact": "040 仅提示发生变化的估计值，修正 039 固定托盘误报。其余事件和 11 组轨迹数组与 039 一致，无新增推理。"
+    },
+    {
+      "time": "2026-12-16T14:31:00Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261216-041-mug-staged-astra.result.json",
+      "confidence": "single_live_model_paired_simulation_only",
+      "fact": "持杯提示词 8/8 符合预期，放盘确认后落盘 3.695 mm、轨迹与离线相同。分步提示词两句正向都答“建议杯身”被判格式无效，属 CHG-010 提示词第四项写法缺陷，操作台 Astra 模式拿起与放盘暂得不到计划。无违背原意的就绪，复合句模型答追问。"
     }
   ],
-  "report": "research/reports/20261216-console-independent-trial.md",
+  "report": "research/reports/20261216-mug-staged-astra.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -335,7 +343,7 @@
     "多物体、旋转托盘、非轴对齐或未知形状的盘中物品、真实表达泛化和多种抓法均可行时的偏好排序",
     "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、真实异步与跨进程确认关联",
     "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及依赖 036 前文的短答理解",
-    "分步持杯两段 Astra 提示词的实际模型输出，以及持杯状态在真机上的夹持稳定性"
+    "修正后的分步提示词能否让 Astra 给出拿起与放盘计划；持杯状态在真机上的夹持稳定性"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -360,9 +368,9 @@
     "docs/技术知识库/29-交互仿真与计划确认.md"
   ],
   "azure_budget": {
-    "time": "2026-12-16T11:14:49Z",
-    "version": 7,
-    "source": "research/reports/20261216-mug-console.md",
+    "time": "2026-12-16T14:45:00Z",
+    "version": 8,
+    "source": "research/reports/20261216-mug-staged-astra.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -377,9 +385,10 @@
       "EXP-20261216-035-mug-tray-dropout",
       "EXP-20261216-036-mug-context",
       "EXP-20261216-038-mug-heading-session",
-      "EXP-20261216-039-mug-heading-replan"
+      "EXP-20261216-039-mug-heading-replan",
+      "EXP-20261216-041-mug-staged-astra"
     ],
-    "estimated_jpy": 178.68,
+    "estimated_jpy": 187.84,
     "scope": "已登记合成实验与操作台验收的估算。实际账单、未登记的手动调用未知。按月估算，不设统一请求次数。",
     "product_checks": [
       {
@@ -1009,6 +1018,17 @@
           "research/experiments/EXP-20261216-041-mug-staged-astra.md"
         ],
         "open": "所有者重新 az login 后，按 HANDOFF 执行入口原样运行 041。这是登录操作，不是新的授权问题。"
+      },
+      {
+        "local_time": "2026-12-16T23:45+09:00",
+        "item": "041 分步持杯 Astra 实测",
+        "status": "completed_pending_human_review",
+        "done": "所有者重新登录后在共享工作树原样运行 71bd2dc。14 次请求无重试，77 项输入与 5 个产物哈希一致。持杯 8/8；分步 4/6，两句正向答“建议杯身”被判无效。无违背原意的就绪。约 9.16 日元。",
+        "evidence": [
+          "research/reports/20261216-mug-staged-astra.md",
+          "research/reports/EXP-20261216-041-mug-staged-astra.result.json"
+        ],
+        "open": "修正 STAGED_SYSTEM 第四项并以新 ID 重测；复合句截短缺口未修。"
       }
     ],
     "pending_decisions": [

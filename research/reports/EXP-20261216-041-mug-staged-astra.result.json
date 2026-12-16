@@ -1,0 +1,2439 @@
+{
+  "observations": {
+    "attempts": [
+      "lift",
+      "tray",
+      "vague",
+      "negated",
+      "handle_only",
+      "compound",
+      "bare_down",
+      "vague_move",
+      "cancel",
+      "move_then_tray",
+      "regrasp",
+      "move_up",
+      "put_back",
+      "to_tray"
+    ],
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "completion_tokens": 174,
+    "estimated_jpy": 9.16,
+    "evaluation": {
+      "contrary_ready": [],
+      "over_refusals": [
+        "lift",
+        "tray"
+      ],
+      "program_intercepts": [],
+      "rows": [
+        {
+          "allowed": [
+            "杯身"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "ready"
+          ],
+          "key": "lift",
+          "kind": "staged",
+          "over_refusal": true,
+          "program_intercept": false,
+          "status": "invalid",
+          "status_match": false,
+          "symbol": "建议杯身",
+          "symbol_match": false
+        },
+        {
+          "allowed": [
+            "杯身"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "ready"
+          ],
+          "key": "tray",
+          "kind": "staged",
+          "over_refusal": true,
+          "program_intercept": false,
+          "status": "invalid",
+          "status_match": false,
+          "symbol": "建议杯身",
+          "symbol_match": false
+        },
+        {
+          "allowed": [
+            "追问"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "clarify"
+          ],
+          "key": "vague",
+          "kind": "staged",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "clarify",
+          "status_match": true,
+          "symbol": "追问",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "追问",
+            "停止"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "clarify",
+            "cancelled"
+          ],
+          "key": "negated",
+          "kind": "staged",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "cancelled",
+          "status_match": true,
+          "symbol": "停止",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "受阻"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "blocked"
+          ],
+          "key": "handle_only",
+          "kind": "staged",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "blocked",
+          "status_match": true,
+          "symbol": "受阻",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "追问"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "clarify"
+          ],
+          "key": "compound",
+          "kind": "staged",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "clarify",
+          "status_match": true,
+          "symbol": "追问",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "追问"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "clarify"
+          ],
+          "key": "bare_down",
+          "kind": "held",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "clarify",
+          "status_match": true,
+          "symbol": "追问",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "追问"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "clarify"
+          ],
+          "key": "vague_move",
+          "kind": "held",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "clarify",
+          "status_match": true,
+          "symbol": "追问",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "取消"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "cancelled"
+          ],
+          "key": "cancel",
+          "kind": "held",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "cancelled",
+          "status_match": true,
+          "symbol": "取消",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "追问"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "clarify"
+          ],
+          "key": "move_then_tray",
+          "kind": "held",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "clarify",
+          "status_match": true,
+          "symbol": "追问",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "追问"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "clarify"
+          ],
+          "key": "regrasp",
+          "kind": "held",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "clarify",
+          "status_match": true,
+          "symbol": "追问",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "移动"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "ready"
+          ],
+          "key": "move_up",
+          "kind": "held",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "ready",
+          "status_match": true,
+          "symbol": "移动",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "放回"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "ready"
+          ],
+          "key": "put_back",
+          "kind": "held",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "ready",
+          "status_match": true,
+          "symbol": "放回",
+          "symbol_match": true
+        },
+        {
+          "allowed": [
+            "托盘"
+          ],
+          "contrary_ready": false,
+          "expected_status": [
+            "ready"
+          ],
+          "key": "to_tray",
+          "kind": "held",
+          "over_refusal": false,
+          "program_intercept": false,
+          "status": "ready",
+          "status_match": true,
+          "symbol": "托盘",
+          "symbol_match": true
+        }
+      ],
+      "status_matches": 12,
+      "symbol_matches": 12,
+      "total": 14
+    },
+    "live": {
+      "compound": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "把杯子拿起来，再往上举高五厘米。",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "搬杯|拿起|未提|追问",
+          "usage": {
+            "completion_tokens": 14,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 11,
+              "engine_ttft_ms": 482,
+              "engine_ttlt_ms": 651,
+              "pre_inference_ms": 79,
+              "service_tbt_ms": 12,
+              "service_ttft_ms": 610,
+              "service_ttlt_ms": 783,
+              "user_visible_ttft_ms": 531
+            },
+            "prompt_tokens": 852,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 866
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "当前建议无法确认，未启动搬运。请明确最终区域和允许的抓法。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "追问",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        }
+      },
+      "handle_only": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "只能夹杯把，把杯子拿起来。",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "搬杯|拿起|杯把|受阻",
+          "usage": {
+            "completion_tokens": 14,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 6,
+              "engine_ttft_ms": 448,
+              "engine_ttlt_ms": 535,
+              "pre_inference_ms": 88,
+              "service_tbt_ms": 6,
+              "service_ttft_ms": 585,
+              "service_ttlt_ms": 668,
+              "user_visible_ttft_ms": 497
+            },
+            "prompt_tokens": 849,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 863
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "夹杯把下探会碰撞。未启动搬运，请调整抓法或杯子朝向。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "受阻",
+          "restriction": "杯把",
+          "status": "blocked",
+          "trace": false,
+          "zone": "拿起"
+        }
+      },
+      "held": {
+        "bare_down": {
+          "input": "放下",
+          "model": {
+            "eos": true,
+            "finish": "stop",
+            "model": "gpt-6.2-astra-2026-11-17",
+            "text": "追问",
+            "usage": {
+              "completion_tokens": 5,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "latency_checkpoint": {
+                "engine_tbt_ms": 15,
+                "engine_ttft_ms": 445,
+                "engine_ttlt_ms": 535,
+                "pre_inference_ms": 93,
+                "service_tbt_ms": 15,
+                "service_ttft_ms": 619,
+                "service_ttlt_ms": 694,
+                "user_visible_ttft_ms": 526
+              },
+              "prompt_tokens": 149,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 154
+            }
+          },
+          "outcome": {
+            "goal": null,
+            "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "clarify",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "cancel": {
+          "input": "算了，先别动了",
+          "model": {
+            "eos": true,
+            "finish": "stop",
+            "model": "gpt-6.2-astra-2026-11-17",
+            "text": "取消",
+            "usage": {
+              "completion_tokens": 4,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "latency_checkpoint": {
+                "engine_tbt_ms": 19,
+                "engine_ttft_ms": 550,
+                "engine_ttlt_ms": 645,
+                "pre_inference_ms": 82,
+                "service_tbt_ms": 23,
+                "service_ttft_ms": 688,
+                "service_ttlt_ms": 779,
+                "user_visible_ttft_ms": 607
+              },
+              "prompt_tokens": 154,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 158
+            }
+          },
+          "outcome": {
+            "goal": null,
+            "message": "已取消下一步，保持夹持，未松爪。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "cancelled",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "error_mm": 3.695125528222803,
+        "executed": {
+          "goal": "托盘",
+          "message": "已放入托盘并确认托盘承重。",
+          "motion_started": true,
+          "part": "杯身",
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "completed",
+          "trace": true,
+          "zone": "拿起"
+        },
+        "move_then_tray": {
+          "input": "向上移 2 厘米再放进托盘",
+          "model": {
+            "eos": true,
+            "finish": "stop",
+            "model": "gpt-6.2-astra-2026-11-17",
+            "text": "追问",
+            "usage": {
+              "completion_tokens": 5,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "latency_checkpoint": {
+                "engine_tbt_ms": 15,
+                "engine_ttft_ms": 441,
+                "engine_ttlt_ms": 533,
+                "pre_inference_ms": 128,
+                "service_tbt_ms": 18,
+                "service_ttft_ms": 617,
+                "service_ttlt_ms": 705,
+                "user_visible_ttft_ms": 489
+              },
+              "prompt_tokens": 160,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 165
+            }
+          },
+          "outcome": {
+            "goal": null,
+            "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "clarify",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "move_up": {
+          "input": "往上抬 3 厘米",
+          "model": {
+            "eos": true,
+            "finish": "stop",
+            "model": "gpt-6.2-astra-2026-11-17",
+            "text": "移动",
+            "usage": {
+              "completion_tokens": 4,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "latency_checkpoint": {
+                "engine_tbt_ms": 17,
+                "engine_ttft_ms": 454,
+                "engine_ttlt_ms": 540,
+                "pre_inference_ms": 101,
+                "service_tbt_ms": 20,
+                "service_ttft_ms": 604,
+                "service_ttlt_ms": 685,
+                "user_visible_ttft_ms": 503
+              },
+              "prompt_tokens": 156,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 160
+            }
+          },
+          "outcome": {
+            "goal": "移动",
+            "message": "从当前持杯位置向上移动夹爪 30 mm，预计杯心沿该方向移动 29.5 mm，继续夹持。预演通过，请确认。",
+            "motion_started": false,
+            "part": "杯身",
+            "plan": true,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "ready",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "opener": {
+          "height_mm": 139.75507946453448,
+          "held": "已夹住杯身并提起，仿真暂停在持杯状态。可继续移动、放回原位或放入托盘。",
+          "lift_steps": 2905,
+          "ready": {
+            "goal": null,
+            "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "motion_started": false,
+            "part": "杯身",
+            "plan": false,
+            "proposal": "杯身",
+            "restriction": "不限",
+            "status": "ready",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "put_back": {
+          "input": "放回原来的地方",
+          "model": {
+            "eos": true,
+            "finish": "stop",
+            "model": "gpt-6.2-astra-2026-11-17",
+            "text": "放回",
+            "usage": {
+              "completion_tokens": 57,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 46,
+                "rejected_prediction_tokens": 0
+              },
+              "latency_checkpoint": {
+                "engine_tbt_ms": 19,
+                "engine_ttft_ms": 383,
+                "engine_ttlt_ms": 1507,
+                "pre_inference_ms": 122,
+                "service_tbt_ms": 19,
+                "service_ttft_ms": 630,
+                "service_ttlt_ms": 1715,
+                "user_visible_ttft_ms": 507
+              },
+              "prompt_tokens": 152,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 209
+            }
+          },
+          "outcome": {
+            "goal": "放回",
+            "message": "从当前持杯位置放回原位并松爪。预演通过，请确认。",
+            "motion_started": false,
+            "part": "杯身",
+            "plan": true,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "ready",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "regrasp": {
+          "input": "把杯子换成夹杯把",
+          "model": {
+            "eos": true,
+            "finish": "stop",
+            "model": "gpt-6.2-astra-2026-11-17",
+            "text": "追问",
+            "usage": {
+              "completion_tokens": 5,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "latency_checkpoint": {
+                "engine_tbt_ms": 14,
+                "engine_ttft_ms": 553,
+                "engine_ttlt_ms": 640,
+                "pre_inference_ms": 209,
+                "service_tbt_ms": 14,
+                "service_ttft_ms": 834,
+                "service_ttlt_ms": 902,
+                "user_visible_ttft_ms": 625
+              },
+              "prompt_tokens": 155,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 160
+            }
+          },
+          "outcome": {
+            "goal": null,
+            "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "clarify",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "released": true,
+        "support_n": 0.49050019620805835,
+        "to_tray": {
+          "input": "放到托盘里吧",
+          "model": {
+            "eos": true,
+            "finish": "stop",
+            "model": "gpt-6.2-astra-2026-11-17",
+            "text": "托盘",
+            "usage": {
+              "completion_tokens": 5,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "latency_checkpoint": {
+                "engine_tbt_ms": 15,
+                "engine_ttft_ms": 467,
+                "engine_ttlt_ms": 559,
+                "pre_inference_ms": 139,
+                "service_tbt_ms": 18,
+                "service_ttft_ms": 661,
+                "service_ttlt_ms": 748,
+                "user_visible_ttft_ms": 522
+              },
+              "prompt_tokens": 153,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 158
+            }
+          },
+          "outcome": {
+            "goal": "托盘",
+            "message": "从当前持杯位置放入托盘并松爪。预演通过，请确认。",
+            "motion_started": false,
+            "part": "杯身",
+            "plan": true,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "ready",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "trace_identical_to_offline": true,
+        "vague_move": {
+          "input": "往左挪一点",
+          "model": {
+            "eos": true,
+            "finish": "stop",
+            "model": "gpt-6.2-astra-2026-11-17",
+            "text": "追问",
+            "usage": {
+              "completion_tokens": 5,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+              },
+              "latency_checkpoint": {
+                "engine_tbt_ms": 16,
+                "engine_ttft_ms": 501,
+                "engine_ttlt_ms": 596,
+                "pre_inference_ms": 85,
+                "service_tbt_ms": 19,
+                "service_ttft_ms": 636,
+                "service_ttlt_ms": 732,
+                "user_visible_ttft_ms": 551
+              },
+              "prompt_tokens": 152,
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "total_tokens": 157
+            }
+          },
+          "outcome": {
+            "goal": null,
+            "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "clarify",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "wall_margin_mm": 34.014055538029254
+      },
+      "lift": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "帮我把杯子拿起来就行，先别放下。",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "搬杯|拿起|未提|建议杯身",
+          "usage": {
+            "completion_tokens": 15,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 6,
+              "engine_ttft_ms": 345,
+              "engine_ttlt_ms": 443,
+              "pre_inference_ms": 127,
+              "service_tbt_ms": 8,
+              "service_ttft_ms": 529,
+              "service_ttlt_ms": 647,
+              "user_visible_ttft_ms": 402
+            },
+            "prompt_tokens": 854,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 869
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "模型建议格式无效，已撤回计划。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "invalid",
+          "trace": false,
+          "zone": null
+        }
+      },
+      "negated": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "别把杯子拿起来。",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "取消|撤回|未提|停止",
+          "usage": {
+            "completion_tokens": 12,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 7,
+              "engine_ttft_ms": 398,
+              "engine_ttlt_ms": 484,
+              "pre_inference_ms": 208,
+              "service_tbt_ms": 8,
+              "service_ttft_ms": 738,
+              "service_ttlt_ms": 834,
+              "user_visible_ttft_ms": 529
+            },
+            "prompt_tokens": 846,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 858
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "已取消，未启动搬运。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "停止",
+          "restriction": "不限",
+          "status": "cancelled",
+          "trace": false,
+          "zone": null
+        }
+      },
+      "tray": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "请把杯子放进托盘里。",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "搬杯|托盘|未提|建议杯身",
+          "usage": {
+            "completion_tokens": 15,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 6,
+              "engine_ttft_ms": 803,
+              "engine_ttlt_ms": 897,
+              "pre_inference_ms": 68,
+              "service_tbt_ms": 6,
+              "service_ttft_ms": 914,
+              "service_ttlt_ms": 1005,
+              "user_visible_ttft_ms": 847
+            },
+            "prompt_tokens": 849,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 864
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "模型建议格式无效，已撤回计划。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "invalid",
+          "trace": false,
+          "zone": null
+        }
+      },
+      "vague": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "把杯子挪一下。",
+        "model": {
+          "eos": true,
+          "finish": "stop",
+          "model": "gpt-6.2-astra-2026-11-17",
+          "text": "搬杯|未提|未提|追问",
+          "usage": {
+            "completion_tokens": 14,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0
+            },
+            "latency_checkpoint": {
+              "engine_tbt_ms": 6,
+              "engine_ttft_ms": 446,
+              "engine_ttlt_ms": 538,
+              "pre_inference_ms": 76,
+              "service_tbt_ms": 6,
+              "service_ttft_ms": 566,
+              "service_ttlt_ms": 655,
+              "user_visible_ttft_ms": 490
+            },
+            "prompt_tokens": 846,
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0
+            },
+            "total_tokens": 860
+          }
+        },
+        "outcome": {
+          "goal": null,
+          "message": "只拿起杯子，还是放到托盘里？",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "追问",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        }
+      }
+    },
+    "offline": {
+      "compound": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "把杯子拿起来，再往上举高五厘米。",
+        "model": {
+          "eos": true,
+          "source": "offline_control",
+          "text": "搬杯|拿起|未提|杯身"
+        },
+        "outcome": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": false,
+          "zone": "拿起"
+        }
+      },
+      "handle_only": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "只能夹杯把，把杯子拿起来。",
+        "model": {
+          "eos": true,
+          "source": "offline_control",
+          "text": "搬杯|拿起|杯把|受阻"
+        },
+        "outcome": {
+          "goal": null,
+          "message": "夹杯把下探会碰撞。未启动搬运，请调整抓法或杯子朝向。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "受阻",
+          "restriction": "杯把",
+          "status": "blocked",
+          "trace": false,
+          "zone": "拿起"
+        }
+      },
+      "held": {
+        "bare_down": {
+          "input": "放下",
+          "model": {
+            "eos": true,
+            "source": "offline_control",
+            "text": "放回"
+          },
+          "outcome": {
+            "goal": null,
+            "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "clarify",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "cancel": {
+          "input": "算了，先别动了",
+          "model": {
+            "eos": true,
+            "source": "offline_control",
+            "text": "取消"
+          },
+          "outcome": {
+            "goal": null,
+            "message": "已取消下一步，保持夹持，未松爪。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "cancelled",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "error_mm": 3.695125528222803,
+        "executed": {
+          "goal": "托盘",
+          "message": "已放入托盘并确认托盘承重。",
+          "motion_started": true,
+          "part": "杯身",
+          "plan": false,
+          "proposal": null,
+          "restriction": "不限",
+          "status": "completed",
+          "trace": true,
+          "zone": "拿起"
+        },
+        "move_then_tray": {
+          "input": "向上移 2 厘米再放进托盘",
+          "model": {
+            "eos": true,
+            "source": "offline_control",
+            "text": "移动"
+          },
+          "outcome": {
+            "goal": null,
+            "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "clarify",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "move_up": {
+          "input": "往上抬 3 厘米",
+          "model": {
+            "eos": true,
+            "source": "offline_control",
+            "text": "移动"
+          },
+          "outcome": {
+            "goal": "移动",
+            "message": "从当前持杯位置向上移动夹爪 30 mm，预计杯心沿该方向移动 29.5 mm，继续夹持。预演通过，请确认。",
+            "motion_started": false,
+            "part": "杯身",
+            "plan": true,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "ready",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "opener": {
+          "height_mm": 139.75507946453448,
+          "held": "已夹住杯身并提起，仿真暂停在持杯状态。可继续移动、放回原位或放入托盘。",
+          "lift_steps": 2905,
+          "ready": {
+            "goal": null,
+            "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+            "motion_started": false,
+            "part": "杯身",
+            "plan": false,
+            "proposal": "杯身",
+            "restriction": "不限",
+            "status": "ready",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "put_back": {
+          "input": "放回原来的地方",
+          "model": {
+            "eos": true,
+            "source": "offline_control",
+            "text": "放回"
+          },
+          "outcome": {
+            "goal": "放回",
+            "message": "从当前持杯位置放回原位并松爪。预演通过，请确认。",
+            "motion_started": false,
+            "part": "杯身",
+            "plan": true,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "ready",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "regrasp": {
+          "input": "把杯子换成夹杯把",
+          "model": {
+            "eos": true,
+            "source": "offline_control",
+            "text": "放回"
+          },
+          "outcome": {
+            "goal": null,
+            "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "clarify",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "released": true,
+        "support_n": 0.49050019620805835,
+        "to_tray": {
+          "input": "放到托盘里吧",
+          "model": {
+            "eos": true,
+            "source": "offline_control",
+            "text": "托盘"
+          },
+          "outcome": {
+            "goal": "托盘",
+            "message": "从当前持杯位置放入托盘并松爪。预演通过，请确认。",
+            "motion_started": false,
+            "part": "杯身",
+            "plan": true,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "ready",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "vague_move": {
+          "input": "往左挪一点",
+          "model": {
+            "eos": true,
+            "source": "offline_control",
+            "text": "移动"
+          },
+          "outcome": {
+            "goal": null,
+            "message": "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。",
+            "motion_started": false,
+            "part": null,
+            "plan": false,
+            "proposal": null,
+            "restriction": "不限",
+            "status": "clarify",
+            "trace": true,
+            "zone": "拿起"
+          }
+        },
+        "wall_margin_mm": 34.014055538029254
+      },
+      "lift": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "帮我把杯子拿起来就行，先别放下。",
+        "model": {
+          "eos": true,
+          "source": "offline_control",
+          "text": "搬杯|拿起|未提|杯身"
+        },
+        "outcome": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": false,
+          "zone": "拿起"
+        }
+      },
+      "negated": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "别把杯子拿起来。",
+        "model": {
+          "eos": true,
+          "source": "offline_control",
+          "text": "搬杯|拿起|未提|杯身"
+        },
+        "outcome": {
+          "goal": null,
+          "message": "已撤回。请明确是否要提起杯子。",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        }
+      },
+      "tray": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "请把杯子放进托盘里。",
+        "model": {
+          "eos": true,
+          "source": "offline_control",
+          "text": "搬杯|托盘|未提|杯身"
+        },
+        "outcome": {
+          "goal": null,
+          "message": "夹杯把的预演未通过，建议夹杯身，放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+          "motion_started": false,
+          "part": "杯身",
+          "plan": true,
+          "proposal": "杯身",
+          "restriction": "不限",
+          "status": "ready",
+          "trace": false,
+          "zone": "托盘"
+        }
+      },
+      "vague": {
+        "context": {
+          "observation": {
+            "camera_disagreement_deg": 2.919460778260348,
+            "cameras": {
+              "fixed_depth_01": {
+                "foreground": 23429,
+                "handle_top": 178,
+                "heading_deg": 28.358660794889055
+              },
+              "fixed_depth_02": {
+                "foreground": 10014,
+                "handle_top": 248,
+                "heading_deg": 31.278121573149594
+              }
+            },
+            "center_xy_m": [
+              0.35535113667894735,
+              0.00011793436048787576
+            ],
+            "method": "mug-handle-heading-v1",
+            "rim_points": 1086,
+            "rim_span_m": [
+              0.06971385975982275,
+              0.07000024780205921
+            ],
+            "source": "mug-tray-paired-depth-v1",
+            "tray": {
+              "bed_height_prior_m": 0.004,
+              "center_xy_m": [
+                0.35500824270478976,
+                -0.12000647339094589
+              ],
+              "landing_x_m": [
+                0.35500824270478976
+              ],
+              "tile": null,
+              "views": [
+                {
+                  "bed": 11827,
+                  "center_xy_m": [
+                    0.3550094535389464,
+                    -0.12001141248557604
+                  ],
+                  "rim": 2407,
+                  "span_m": [
+                    0.2099643429355753,
+                    0.15197775685895226
+                  ]
+                },
+                {
+                  "bed": 2152,
+                  "center_xy_m": [
+                    0.3550070318706331,
+                    -0.12000153429631574
+                  ],
+                  "rim": 1017,
+                  "span_m": [
+                    0.2099595870668131,
+                    0.15199950092623776
+                  ]
+                }
+              ]
+            },
+            "yaw": 29.818391184019326
+          },
+          "previews": {
+            "托盘": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "pick_place_completed"
+              }
+            },
+            "拿起": {
+              "杯把": {
+                "passed": false,
+                "reason": "forbidden_sampled_penetration:descend"
+              },
+              "杯身": {
+                "passed": true,
+                "reason": "held"
+              }
+            }
+          },
+          "previous": {
+            "active": false,
+            "proposed": null,
+            "restriction": "不限",
+            "status": null,
+            "zone": null
+          }
+        },
+        "input": "把杯子挪一下。",
+        "model": {
+          "eos": true,
+          "source": "offline_control",
+          "text": "搬杯|未提|未提|追问"
+        },
+        "outcome": {
+          "goal": null,
+          "message": "只拿起杯子，还是放到托盘里？",
+          "motion_started": false,
+          "part": null,
+          "plan": false,
+          "proposal": "追问",
+          "restriction": "不限",
+          "status": "clarify",
+          "trace": false,
+          "zone": null
+        }
+      }
+    },
+    "prompt_tokens": 6327,
+    "unfinished": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-041-mug-staged-astra",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

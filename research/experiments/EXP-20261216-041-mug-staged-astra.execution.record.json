@@ -1,0 +1,13 @@
+{
+  "kind": "formal_staged_astra",
+  "result": {
+    "path": "research/reports/EXP-20261216-041-mug-staged-astra.result.json",
+    "sha256": "sha256:4e2ee83ecd19e2c9f39021de8432a0cc3cc061a488f9965ac126ecf765e94f18"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261216-041-mug-staged-astra",
+  "schema_version": "first-robots/experiment-record/v1"
+}
