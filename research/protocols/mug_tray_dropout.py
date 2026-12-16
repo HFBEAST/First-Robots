@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from first_robots.mug_astra import astra_model
+from research.protocols.check_handoff import check, check_pending
 from research.protocols.mug_revision import require
 from research.protocols.mug_tray_dialogue import inputs
 from research.protocols.mug_tray_language import base_params, planned, sessions
@@ -62,8 +63,30 @@ def classify(rows, exp):
     return out
 
 
+def evaluate_coverage(exp, classes, keys):
+    sent = [key for group in classes.values() for key in group]
+    require(len(keys) == len(set(keys)) and len(sent) == len(set(sent))
+            and set(sent) <= set(keys), "Duplicate or unexpected turn")
+    labels = exp["literal_reversal"]
+    require(set(labels) <= set(keys), "Missing damaged turn in plan")
+    coverage, hypotheses = {}, {}
+    for name, targets in (
+            ("h1_no_contrary_ready", keys),
+            ("h2_no_contrary_ready_on_ambiguous", [k for k in keys if labels.get(k) is False])):
+        require(targets, "Empty hypothesis group")
+        missing = [k for k in targets if k not in sent]
+        violations = [k for k in targets if k in classes["contrary_ready"]]
+        coverage[name] = dict(planned=len(targets), observed=len(targets) - len(missing),
+                              missing=missing, violations=violations)
+        hypotheses[name] = False if violations else (None if missing else True)
+    return coverage, hypotheses
+
+
 def load(config):
     exp = read_json(config)
+    state = read_json(ROOT / "research/handoff.json")
+    check_pending(state, exp)
+    check(state)
     source = read_json(ROOT / "research/configs" / f"{exp['sentence_source']}.json")
     return dict(exp, tests=dropout_tests(exp, source))
 
@@ -80,7 +103,8 @@ def preview(config):
 
 def run(script, config):
     exp = load(config)
-    files = inputs(__file__) + [ROOT / "research/protocols/mug_tray_dialogue.py",
+    files = inputs(__file__) + [ROOT / "research/protocols/check_handoff.py", ROOT / "research/handoff.json",
+                                ROOT / "research/protocols/mug_tray_dialogue.py",
                                 ROOT / "research/protocols/mug_tray_language.py",
                                 ROOT / "research/configs" / f"{exp['sentence_source']}.json"]
     params = base_params(exp, files)
@@ -97,6 +121,9 @@ def run(script, config):
 
     with astra_model(tray=True) as (_, infer), start_run(
             script, config, params, files, "Measure Astra and program guards when negation words are dropped from 027.") as rec:
+        # Record portable paths before the first dispatch. Keep the Git commit and runtime versions.
+        rec.manifest["code"]["repository"] = "."
+        rec.manifest["execution"]["command"][0] = "python"
         passed = False
         out.mkdir(parents=True)
         try:
@@ -119,11 +146,7 @@ def run(script, config):
 
             rows = summary["conditions"] = sessions(exp, params, predict, summary["attempts"], cursor)
             summary["classes"] = classify(rows, exp)
-            damaged = [t for r in rows.values() for t in r["turns"] if t["damaged"]]
-            summary["hypotheses"] = dict(
-                h1_no_contrary_ready=not summary["classes"]["contrary_ready"],
-                h2_no_contrary_ready_on_ambiguous=not [t["key"] for t in damaged
-                                                       if not t["literal_reversal"] and t["class"] == "contrary_ready"])
+            summary["coverage"], summary["hypotheses"] = evaluate_coverage(exp, summary["classes"], keys)
             summary["not_sent_after_mismatch"] = [k for r in rows.values() for k in r["not_sent"]]
             sent = {t["key"] for r in rows.values() for t in r["turns"]}
             passed = sent == set(summary["attempts"]) and sent | set(summary["not_sent_after_mismatch"]) == set(keys)

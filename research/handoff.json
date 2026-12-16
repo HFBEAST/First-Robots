@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T08:18+09:00",
+  "updated_at": "2026-12-16T01:13:18Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_autonomous_night_round3",
+  "phase": "w02_dropout_preflight",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -41,14 +41,14 @@
     "EXP-20261216-034-mug-turn-demo"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "夜间研究窗口已结束，总结见 research/reports/20261216-night-summary.md。R8（033 已冻结未运行，pending_id）与 R6 等所有者重新 az login（PD-20261216-07）并重新授权 Astra 用量（本夜授权与 100 次上限已随窗口失效）；PD-03、PD-05、PD-06 待所有者决定。",
+  "next": "仅在冻结提交的干净验证工作树核验 035，按计划执行。033 前序已过时，保留原件，禁止派发。若有部分产物，先复核，禁止重试。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261216-033-mug-tray-dropout",
+  "pending_id": "EXP-20261216-035-mug-tray-dropout",
   "verified": [
     {
       "time": "2026-12-15",
@@ -302,12 +302,13 @@
     "docs/技术知识库/22-Astra与仿真可行性.md",
     "docs/技术知识库/23-托盘视觉定位与落盘验收.md",
     "docs/技术知识库/24-托盘对话与模型建议复核.md",
-    "docs/技术知识库/25-托盘空位与全程避碰.md"
+    "docs/技术知识库/25-托盘空位与全程避碰.md",
+    "docs/技术知识库/26-否定词漏失与测试覆盖.md"
   ],
   "azure_budget": {
-    "time": "2026-12-15",
-    "version": 1,
-    "source": "research/reports/20261215-mug-tray-placement.md",
+    "time": "2026-12-16T01:13:18Z",
+    "version": 2,
+    "source": "research/reports/20261215-mug-tray-noise.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -317,9 +318,10 @@
       "EXP-20261215-019-mug-astra-session",
       "EXP-20261215-023-mug-tray-astra",
       "EXP-20261215-025-mug-tray-placement",
-      "EXP-20261215-027-mug-tray-language"
+      "EXP-20261215-027-mug-tray-language",
+      "EXP-20261215-029-mug-tray-noise"
     ],
-    "estimated_jpy": 80.78,
+    "estimated_jpy": 130.7,
     "scope": "仅限已登记用量的合成 Astra 实验，不代表账单或账户余额。按月估算，不设统一请求次数。"
   },
   "autonomy": {
@@ -720,6 +722,17 @@
         "open": "033（R8）冻结未运行、R6 未做，需所有者 az login 并重新授权 Astra；azure_budget 尚未计入 029（12 月合计应约 130.7 日元），留给更新预算记录的会话。",
         "adjustment": "08:00 后按任务第 9 条只写总结，不开新工作。",
         "review": "独立只读子代理核对：16 个链接全部存在、各数字与报告/JSON 一致、无主机名或密钥。必须修改：027 为 27 句 28 轮；定时检查为 04:17–07:16 共 4 次；第一轮 1–5 项无 review 记录，不能说每份都复核过；028 状态为 blocked_pending_human_review。建议：033 运行需重新授权（窗口已过）、027/029 为云端模型调用、WSL 已按 PD-02 默认不做、PD 简写注明、028 写明“归为 0°”。均已修正。"
+      },
+      {
+        "local_time": "2026-12-16T10:13+09:00",
+        "item": "W02 035 派发前复核",
+        "status": "planned",
+        "done": "033 在 029 后冻结，当前链尾为 034。保留 033 原件，用 035 接替。核对 029 用量，补登记 49 次。026 原运行目录已失效，改在当前检出验证副本。",
+        "evidence": [
+          "research/experiments/EXP-20261216-035-mug-tray-dropout.md",
+          "research/protocols/check_handoff.py"
+        ],
+        "open": "035 尚未发送。待检查漏测评分、原件哈希及调用前序。"
       }
     ],
     "pending_decisions": [
@@ -776,7 +789,8 @@
         "topic": "Azure CLI 登录过期",
         "evidence": "research/handoff.json autonomy.log 2026-12-16 R8 条目",
         "question": "Azure CLI 刷新令牌已超过条件访问的登录频率上限（AADSTS70043）。是否由所有者重新 az login，使已冻结的 033（R8）和 R6 能运行？",
-        "default_if_no_answer": "033 保持冻结未运行，R6 不做；不改用 Qwen。"
+        "default_if_no_answer": "033 保持冻结未运行，R6 不做；不改用 Qwen。",
+        "resolution": "2026-12-16 所有者完成登录，已核对 Astra 部署。035 接替未启动的 033。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",

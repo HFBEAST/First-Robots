@@ -1,13 +1,21 @@
 """Read-only handoff check. Uses only the standard library, no simulator or model."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def read(path):
     return path.read_text(encoding="utf-8")
+
+
+def check_pending(state, config):
+    previous = (state["active_runs"] or [state["known_baseline"]])[-1]
+    if config["experiment_id"] != state["pending_id"] or config["predecessor"] != previous:
+        raise ValueError(f"Expected pending run {state['pending_id']} after {previous}")
 
 
 def check(state, root=ROOT):
@@ -27,6 +35,7 @@ def check(state, root=ROOT):
     if pending:
         if not (research / f"configs/{pending}.json").is_file():
             raise ValueError("Missing pending configuration")
+        check_pending(state, json.loads(read(research / f"configs/{pending}.json")))
         for key in ("runs/{}.json", "reports/{}.result.json", "artifacts/{}", "experiments/{}.execution.record.json"):
             if (research / key.format(pending)).exists():
                 raise ValueError(f"Do not repeat {pending}, inspect existing evidence")
@@ -73,8 +82,38 @@ def check(state, root=ROOT):
     return count
 
 
+def validate_checkout(state, root=ROOT):
+    """Validate against this checkout while preserving the original recording paths."""
+    from experiment_management import validate_manifest, validate_pair
+
+    runs = [state["known_baseline"], *state["active_runs"], *state.get("failed_runs", [])]
+    warnings = set()
+    with TemporaryDirectory(dir=root / "research") as temp:
+        for rid in runs:
+            manifest = json.loads(read(root / f"research/runs/{rid}.json"))
+            if not manifest["code"].get("repository"):
+                raise ValueError(f"Missing original repository: {rid}")
+            manifest["code"]["repository"] = str(root.resolve())
+            local = Path(temp) / f"{rid}.json"
+            local.write_text(json.dumps(manifest, allow_nan=False), encoding="utf-8")
+            errors, notes = validate_manifest(local)
+            pair_errors, pair_notes = validate_pair(
+                repo_root=root, record_path=root / f"research/experiments/{rid}.execution.record.json")
+            if errors or pair_errors:
+                raise ValueError(f"{rid}: {errors + pair_errors}")
+            warnings.update(notes + pair_notes)
+    for warning in sorted(warnings):
+        print("WARNING:", warning)
+    print(f"Validated {len(runs)} manifests and pairs in current checkout")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--validate-checkout", action="store_true")
+    args = parser.parse_args()
     state = json.loads(read(ROOT / "research/handoff.json"))
     checks = check(state)
+    if args.validate_checkout:
+        validate_checkout(state)
     print(f"Checkpoint {state['phase']} | {len(state['active_runs'])} mug runs | {checks} artifact and result references OK")
     print(state["next"])

@@ -64,6 +64,8 @@
 
 ## 接手时
 
+2026-12-16 补充。夜间总结中的 033 续跑建议已由 [035 计划](experiments/EXP-20261216-035-mug-tray-dropout.md) 取代。033 保留未执行，禁止派发。新配置的 predecessor 必须指向 active_runs 末项，语料和场景来源另列。当前任务以 handoff.json 为准。
+
 1. 在项目根目录用 PowerShell 执行下列只读检查。对照 Git 历史、实际工作区与 JSON，确认没有另一个正在写同一轮的进程。IDE 和个人试验文件保留原状。若发现未提交的正式结果，先查它的 manifest 和原始报告，不重复派发。
 2. 以记录与内容哈希为证据。若检查点落后，以最近已验证的结果重建。检查点领先则先找缺少的文件。新计划用了旧 run_id，或者前次中断留下同名产物，都不得覆盖。保留中断现场，查明原因，分配新 ID，先做最小复核。
 3. 新 Agent 先用自己的话写下续接的单一问题、可用证据、未验证项及本轮停止条件。每阶段完成或中断后更新同一个 JSON，写 UTC 时间、阶段、证据路径、置信范围、未查项、下一步，补知识笔记，保存本地检查点。禁止各写一份独立状态。不要上传模型、私人路径或密钥。
@@ -91,14 +93,11 @@ $sim = (Resolve-Path ./research/.venvs/mrbtp-demo-py312/Scripts/python.exe).Path
 if ($LASTEXITCODE) { throw "Invalid experiment index" }
 & $sim -m unittest discover -s tests
 if ($LASTEXITCODE) { throw "Project tests failed" }
-$state = Get-Content research/handoff.json -Raw -Encoding utf8 | ConvertFrom-Json
-foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
-  & $sim -m experiment_management validate "research/runs/$id.json"
-  if ($LASTEXITCODE) { throw "Invalid run $id" }
-  & $sim -m experiment_management validate-pair . "research/experiments/$id.execution.record.json"
-  if ($LASTEXITCODE) { throw "Invalid pair $id" }
-}
+& $sim -B -X utf8 -m research.protocols.check_handoff --validate-checkout
+if ($LASTEXITCODE) { throw "Invalid handoff, run or result pair" }
 ```
+
+原校验器按运行时绝对路径查找文件，026 的临时目录已不存在。上面的命令先按当前检出核对哈希，再在 research 临时目录中仅替换清单副本的仓库路径，调用同一校验器并检查结果引用。保留原件和失败记录，临时副本自动清除。任一文件缺失或哈希变化均停止。云端无固定种子及确定性仿真的空种子警告仍须对照计划阅读。
 
 推理可复用同级目录 `../Qwen3-TTS/.venv/Scripts/python.exe` 的 PyTorch 2.11.0+cu128、Transformers 4.57.3 与 CUDA。只借用解释器。
 模型为 [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554)，固定修订 cdbee75f17c01a7cc42f958dc650907174af0554，
@@ -113,6 +112,8 @@ foreach ($id in @($state.known_baseline) + @($state.active_runs)) {
 只有检查点列出待执行 ID 且现场没有同名运行或残留、前提通过时才使用。先在原项目设置绝对路径，再切换到已确认干净的验证检出。复核历史时只运行上面的校验命令。所有传入的文件必须与冻结提交一致。
 
 ```powershell
+$sim = (Resolve-Path ./research/.venvs/mrbtp-demo-py312/Scripts/python.exe).Path
+$state = Get-Content research/handoff.json -Raw -Encoding utf8 | ConvertFrom-Json
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
 $stage = (Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage
