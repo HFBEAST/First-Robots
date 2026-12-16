@@ -121,7 +121,7 @@ $state = Get-Content research/handoff.json -Raw -Encoding utf8 | ConvertFrom-Jso
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
 $stage = (Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage
-if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session','tray_vision','tray','tray_dialogue','tray_astra','tray_space','tray_placement','landing_compensation','tray_language','heading','heading_recheck','heading_grasp_map','tray_noise','heading_session','change_feedback','mug_recovery','mug_context','tray_dropout','turn_demo','zone_compensation','staged_astra','staged_prompt_fix') {
+if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session','tray_vision','tray','tray_dialogue','tray_astra','tray_space','tray_placement','landing_compensation','tray_language','heading','heading_recheck','heading_grasp_map','tray_noise','heading_session','change_feedback','mug_recovery','mug_context','tray_dropout','turn_demo','zone_compensation','staged_astra','staged_prompt_fix','compound_guard') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
   $weightRoot = if ($stage -in 'session','unseen') { '.venv/models' } else { 'research/sources' }
   $weights = (Resolve-Path "$weightRoot/Qwen3-4B-Instruct-2507" -ErrorAction Stop).Path
@@ -182,6 +182,8 @@ if ($stage -eq 'contact') {
   & $sim -X utf8 -B research/experiments/run_mug_staged_astra.py --config $cfg --allow-azure  # 同一进程先发现主机名，常设授权
 } elseif ($stage -eq 'staged_prompt_fix') {
   & $sim -X utf8 -B research/experiments/run_mug_staged_prompt_fix.py --config $cfg --allow-azure  # 同一进程先发现主机名，常设授权
+} elseif ($stage -eq 'compound_guard') {
+  & $sim -X utf8 -B research/experiments/run_mug_compound_guard.py --config $cfg  # 离线回放，不调用模型
 } elseif ($stage -eq 'tray_dropout') {
   & $sim -X utf8 -B research/experiments/run_mug_tray_dropout.py --config $cfg --allow-azure  # 同一进程先发现主机名
 } elseif ($stage -eq 'tray_language') {

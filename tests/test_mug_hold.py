@@ -9,6 +9,7 @@ AVAILABLE = all(importlib.util.find_spec(pkg) for pkg in ("mujoco", "numpy", "PI
 if AVAILABLE:
     from first_robots import mug_hold
     from first_robots.mug_demo import Demo
+    from first_robots.mug_session import STEP, MugSession, TrayScene
 
 POSE = dict(cupX=355, cupY=0, yaw=30, trayX=355, trayY=-120, missing=False)
 
@@ -87,6 +88,30 @@ class StagedConsoleTests(unittest.TestCase):
         self.assertFalse(changed["ready"] or self.demo.session.plan)
         self.assertEqual(self.call("ask", scene=dict(POSE, trayX=340), text="放回原位")["status"], "changed")
         self.assertTrue(self.call("ask", text="放回原位")["ready"])
+
+
+@unittest.skipUnless(AVAILABLE, "Requires simulation dependencies")
+class CompoundRequestTests(unittest.TestCase):
+    COMPOUND = ("把杯子拿起来，再往上举高五厘米。", "先把杯子拿起来，然后往左移 3 厘米", "拿起杯子之后放进托盘",
+                "把杯子提起来两厘米", "把杯子放进托盘，接着再拿起来")
+    SINGLE = ("帮我把杯子拿起来就行，先别放下。", "请把杯子放进托盘里。", "把杯子挪一下。", "别把杯子拿起来。",
+              "只能夹杯把，把杯子拿起来。", "请把杯子放进托盘，把手留给我，不要碰杯把。", "把杯子拿起来，先别放下。")
+
+    def test_step_pattern(self):
+        for text in self.COMPOUND:
+            self.assertTrue(STEP.search(text), text)
+        for text in self.SINGLE:
+            self.assertFalse(STEP.search(text), text)
+
+    def test_truncated_lift_answer_is_not_planned(self):
+        # 041 found no program guard here: a plain 拿起 answer to a compound request became a lift-only plan.
+        session = MugSession(lambda *_: dict(text="搬杯|拿起|未提|杯身", eos=True), 30, tray=TrayScene((.355, -.12)),
+                             contextual=True, continuous_heading=True, staged=True)
+        reply = session.turn(self.COMPOUND[0])
+        self.assertEqual(reply["status"], "clarify")
+        self.assertIn("一次只做一步", reply["message"])
+        self.assertIsNone(session.plan)
+        self.assertFalse(reply["motion_started"] or session.trace)
 
 
 if __name__ == "__main__":

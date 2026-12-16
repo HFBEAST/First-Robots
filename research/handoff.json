@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T15:25:00Z",
+  "updated_at": "2026-12-16T16:00:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
@@ -49,14 +49,14 @@
     "EXP-20261216-042-mug-staged-prompt-fix"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "操作台 Astra 分步主路径已由 042 修复验证。下一步：给复合句截短加程序兜底（新 ID，离线即可）；面试讲解计时；命令行 mug 是否改为绑定确认。正式研究前序为 042。仅仿真，Astra 常设授权，登记费用。",
+  "next": "043 已冻结待运行：分步模式复合句程序兜底的离线验证（不调用模型），在共享工作树检出冻结提交运行。之后：面试讲解计时；命令行 mug 是否改为绑定确认。正式研究前序为 042。仅仿真。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261216-043-mug-compound-guard",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1060,6 +1060,17 @@
           "research/reports/EXP-20261216-042-mug-staged-prompt-fix.result.json"
         ],
         "open": "复合句截短的程序兜底未做。"
+      },
+      {
+        "local_time": "2026-12-17T01:00+09:00",
+        "item": "冻结 043 复合句兜底离线验证",
+        "status": "planned_not_executed",
+        "done": "mug_session 分步模式遇“数字＋长度单位”或先后衔接词即追问撤回（CHG-012），新增 2 项测试。043 复现缺口、验证拦截，并回放 041/042 存档原答确认结果不变。",
+        "evidence": [
+          "research/experiments/EXP-20261216-043-mug-compound-guard.md",
+          "changes/CHG-20261216-012-staged-compound-guard.json"
+        ],
+        "open": "尚未运行。"
       }
     ],
     "pending_decisions": [

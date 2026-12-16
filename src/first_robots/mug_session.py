@@ -14,6 +14,9 @@ TRAY = {"托盘": ("托盘",)}
 CONFIG = Path("config/sim_mug.json")
 MAX_TURNS = 16
 TILE_CLEARANCE_M = .010  # Human-confirmed minimum settled gap to a tray tile, simulation only.
+# Staged requests carry one step: a distance or a sequencing word means a second step follows.
+STEP = re.compile(r"(?:[0-9]+(?:\.[0-9]+)?|[一二三四五六七八九十两半])\s*(?:毫米|厘米|公分|米|mm|cm|m)"
+                  r"|然后|接着|之后|随后|再(?:往|向|把|放|移|抬|举|挪|拿|提)", re.IGNORECASE)
 
 
 def tray_unreachable(previews):
@@ -359,6 +362,11 @@ class MugSession:
         if self.requested and zone == part == "未提":
             self.reset()
             return reply("clarify", "无法确认修改内容，旧计划已撤回。请重新说明搬杯要求。")
+        if self.staged and STEP.search(text):
+            # A plan for the first step alone would silently drop the rest (041). One step per request.
+            self.reset()
+            return reply("clarify", "分步模式一次只做一步，未启动搬运。请先说“把杯子拿起来”或“放进托盘”，"
+                                    "提起后再说下一步，如“向上移 2 厘米”。")
         self.requested = True
         if self.tray is not None and part == "不限" and self.restriction != "不限" and not re.search(
                 r"不限|都行|都可以|解除|不再限制|随便|怎么.*都", text):

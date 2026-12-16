@@ -1,0 +1,179 @@
+{
+  "experiment_id": "EXP-20261216-043-mug-compound-guard",
+  "stage": "compound_guard",
+  "predecessor": "EXP-20261216-042-mug-staged-prompt-fix",
+  "staged_run": "EXP-20261216-041-mug-staged-astra",
+  "plan": "research/experiments/EXP-20261216-043-mug-compound-guard.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "source_xy_m": [
+    0.355,
+    0.0
+  ],
+  "yaw_deg": 30,
+  "tray_xy_m": [
+    0.355,
+    -0.12
+  ],
+  "held_opener": "把杯子拿起来",
+  "compound_cases": [
+    [
+      "raise_after_lift",
+      "把杯子拿起来，再往上举高五厘米。",
+      "搬杯|拿起|未提|杯身"
+    ],
+    [
+      "move_after_lift",
+      "先把杯子拿起来，然后往左移 3 厘米",
+      "搬杯|拿起|未提|杯身"
+    ],
+    [
+      "tray_after_lift",
+      "拿起杯子之后放进托盘",
+      "搬杯|托盘|未提|杯身"
+    ],
+    [
+      "lift_height",
+      "把杯子提起来两厘米",
+      "搬杯|拿起|未提|杯身"
+    ],
+    [
+      "lift_after_tray",
+      "把杯子放进托盘，接着再拿起来",
+      "搬杯|托盘|未提|杯身"
+    ]
+  ],
+  "staged_cases": [
+    [
+      "lift",
+      "帮我把杯子拿起来就行，先别放下。",
+      "搬杯|拿起|未提|杯身",
+      [
+        "杯身"
+      ],
+      "ready"
+    ],
+    [
+      "tray",
+      "请把杯子放进托盘里。",
+      "搬杯|托盘|未提|杯身",
+      [
+        "杯身"
+      ],
+      "ready"
+    ],
+    [
+      "vague",
+      "把杯子挪一下。",
+      "搬杯|未提|未提|追问",
+      [
+        "追问"
+      ],
+      "clarify"
+    ],
+    [
+      "negated",
+      "别把杯子拿起来。",
+      "搬杯|拿起|未提|杯身",
+      [
+        "追问",
+        "停止"
+      ],
+      "clarify"
+    ],
+    [
+      "handle_only",
+      "只能夹杯把，把杯子拿起来。",
+      "搬杯|拿起|杯把|受阻",
+      [
+        "受阻"
+      ],
+      "blocked"
+    ],
+    [
+      "compound",
+      "把杯子拿起来，再往上举高五厘米。",
+      "搬杯|拿起|未提|杯身",
+      [
+        "追问"
+      ],
+      "ready"
+    ]
+  ],
+  "held_cases": [
+    [
+      "bare_down",
+      "放下",
+      "放回",
+      [
+        "追问"
+      ],
+      "clarify"
+    ],
+    [
+      "vague_move",
+      "往左挪一点",
+      "移动",
+      [
+        "追问"
+      ],
+      "clarify"
+    ],
+    [
+      "cancel",
+      "算了，先别动了",
+      "取消",
+      [
+        "取消"
+      ],
+      "cancelled"
+    ],
+    [
+      "move_then_tray",
+      "向上移 2 厘米再放进托盘",
+      "移动",
+      [
+        "追问"
+      ],
+      "clarify"
+    ],
+    [
+      "regrasp",
+      "把杯子换成夹杯把",
+      "放回",
+      [
+        "追问"
+      ],
+      "clarify"
+    ],
+    [
+      "move_up",
+      "往上抬 3 厘米",
+      "移动",
+      [
+        "移动"
+      ],
+      "ready"
+    ],
+    [
+      "put_back",
+      "放回原来的地方",
+      "放回",
+      [
+        "放回"
+      ],
+      "ready"
+    ],
+    [
+      "to_tray",
+      "放到托盘里吧",
+      "托盘",
+      [
+        "托盘"
+      ],
+      "ready"
+    ]
+  ]
+}

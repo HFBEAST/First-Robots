@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261216-043-mug-compound-guard",
+  "kind": "formal_compound_guard",
+  "plan": "research/experiments/EXP-20261216-043-mug-compound-guard.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

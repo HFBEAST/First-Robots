@@ -1,0 +1,46 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261216-012-staged-compound-guard",
+  "title": "Refuse multi-step requests in staged mode instead of planning only the first step",
+  "started_at": "2026-12-16T15:30:00Z",
+  "ended_at": "2026-12-16T16:00:00Z",
+  "timestamp_scope": "Gap found while preparing 041, guard added and checked offline by 043",
+  "code": {
+    "commit": "pending: set by the 043 freeze commit",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Edit to src/first_robots/mug_session.py and tests/test_mug_hold.py in the main checkout after 5b2ab1e."
+  },
+  "scope": {
+    "summary": "In staged sessions a request with a number plus length unit or a sequencing word (然后、接着、之后、随后、再往/再把/再放…) is withdrawn with a one-step-at-a-time prompt. Previously a model answer of 拿起 or 托盘 to such a request produced a plan for the first step only. Held-state parsing is unchanged.",
+    "paths": [
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_hold.py"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": ["python", "-m", "unittest", "discover", "-s", "tests"],
+      "status": "passed",
+      "detail": "Two new tests: the step pattern on 5 compound and 7 single-step sentences, and a truncated lift answer refused without a plan."
+    },
+    {
+      "kind": "offline-replay",
+      "command": ["python", "research/experiments/run_mug_compound_guard.py", "--config", "research/configs/EXP-20261216-043-mug-compound-guard.json"],
+      "status": "pending",
+      "detail": "043: gap reproduced without the guard and refused with it; archived 041/042 Astra answers replay unchanged."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Remove the STEP check in MugSession.turn. Only adds refusals; no motion path changes."
+  },
+  "links": {
+    "run_ids": ["EXP-20261216-041-mug-staged-astra", "EXP-20261216-042-mug-staged-prompt-fix", "EXP-20261216-043-mug-compound-guard"]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": ["Literal rule: may over-refuse phrases such as 不要再把…; does not catch compound requests without numbers or sequencing words. No threshold adopted."]
+  }
+}
