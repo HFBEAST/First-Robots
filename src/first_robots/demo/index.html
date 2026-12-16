@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Robots · 单臂操作台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 31h17M8 31v-5l-2-3 8-14M14 26l-1-3 7-11M18 5l11 5-2 6-10-4M26 16l-4 4 2 3m4-6 3 4-2 3"/><circle cx="16" cy="8" r="4" fill="#fff"/></svg>First Robots</div>
+<span class="crumb">单臂操作台</span><span class="stretch"></span>
+<span class="device"><i></i> SO-101 <span> / </span> 仿真</span>
+<button id="reset" title="清空当前对话和计划，恢复初始布景">↺　重置</button>
+</div></header>
+<main>
+<div class="left">
+<div id="stage">
+<img id="frame" alt="MuJoCo 机械臂、带把杯与托盘">
+<div class="overlay"><b><i></i> <span id="phase">载入场景</span></b><span id="clock">00.00 s</span></div>
+<div class="controls">
+<div class="seg" aria-label="观察视角"><button data-view="wide" aria-pressed="true">全景</button><button data-view="close">近景</button><button data-view="top">俯视</button></div>
+<span id="height"></span><span class="stretch"></span>
+<select id="speed" aria-label="仿真速度"><option value="1">1× 实时</option><option value="2">2× 加速</option><option value="3">3× 加速</option></select>
+</div></div>
+<div class="timeline" id="timeline"><span>接近</span><span>夹紧</span><span>抬升</span><span>转运</span><span>放下</span><span>验收</span></div>
+<section class="edit">
+<div class="row"><h2>场景设置</h2><span class="stretch"></span><span class="muted">坐标单位 mm</span></div>
+<div class="fields">
+<div><h3><i class="blue"></i> 带把杯</h3><div id="cupFields"></div></div>
+<div><div class="row"><h3><i class="green"></i> 托盘</h3><span class="stretch"></span><label class="small"><input id="missing" type="checkbox"> 移除托盘</label></div><div id="trayFields"></div></div>
+</div>
+<div class="row presets"><span>快速布景</span><button data-yaw="30">30°</button><button data-yaw="90">90°</button><button data-yaw="180">180°</button><button id="flip">托盘换侧</button></div>
+</section>
+</div>
+<div class="right">
+<section>
+<div class="row"><h2>任务指令</h2><span class="stretch"></span><select id="mode" aria-label="判断方式"><option value="astra">Azure · Astra</option><option value="local">离线限定指令</option></select></div>
+<form id="command"><textarea maxlength="256" id="text" aria-label="输入中文指令" rows="2" placeholder="例如，把桌上的杯子放到托盘里。"></textarea>
+<div class="row"><span class="muted" id="privacy"></span><button class="primary" id="ask">分析指令　↑</button></div></form>
+<div class="row examples" id="examples"></div>
+<p id="last" hidden></p>
+</section>
+<section class="decision">
+<div class="row"><h2>判断依据</h2><span class="stretch"></span><span class="badge" id="badge">等待观测</span></div>
+<div id="evidence">
+<div class="row"><h3 id="sensorTitle">双深度观测</h3><span class="stretch"></span><span id="views" class="muted"></span></div>
+<dl><div><dt>杯把朝向</dt><dd id="angle">—</dd></div><div><dt>杯心 XY</dt><dd id="cup">—</dd></div><div><dt>盘心 XY</dt><dd id="tray">—</dd></div></dl>
+</div>
+<div class="row"><h3>物理预演</h3><span class="stretch"></span><span id="limit" class="muted">抓法不限</span></div>
+<div class="previews"><div>夹杯身<span id="body">待预演</span></div><div>夹杯把<span id="handle">待预演</span></div></div>
+<div class="answer" id="answer" aria-live="polite"><b id="status">正在连接仿真</b><p id="message"></p><div id="metrics"></div></div>
+<div class="actions"><button id="cancel">取消任务</button><button id="confirm" class="primary" disabled>确认执行</button></div>
+<details><summary>对话与原始判断 <span id="count"></span></summary><ol id="history"></ol></details>
+</section>
+</div>
+</main>
+<footer>MuJoCo · 单只空杯与托盘　 /　仅仿真，无真机连接。修改布景会撤回待执行计划，执行期间不能中断。</footer>
+</body></html>

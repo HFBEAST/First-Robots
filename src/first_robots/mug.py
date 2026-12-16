@@ -158,7 +158,7 @@ def configure(base, yaw, part, fixture, *, model=None):
     return task
 
 
-def trial(path, base, yaw, part, fixture, *, physical_pose=None, continuous_heading=False):
+def trial(path, base, yaw, part, fixture, *, physical_pose=None, continuous_heading=False, on_step=None):
     if part not in ("handle", "body"):
         raise ValueError("Unregistered candidate")
     if continuous_heading:
@@ -181,7 +181,7 @@ def trial(path, base, yaw, part, fixture, *, physical_pose=None, continuous_head
         raise ValueError("Incorrect free mug fixture")
     facts = {"mass_kg": float(obj.mass[0]), "com_local_m": obj.ipos.tolist(),
              "handle_world_m": data.geom("handle_grip").xpos.tolist(), "task": task}
-    result, trace = grasping._simulate_scene(model, data, task, lambda m, d: contacts(m, d, part))
+    result, trace = grasping._simulate_scene(model, data, task, lambda m, d: contacts(m, d, part), on_step=on_step)
     result["scope"] = ("Single empty simulated mug, known pose, selected region, no camera"
                        if physical_pose is None else "Paired-depth targets with separate simulated mug pose")
     return facts, result, trace

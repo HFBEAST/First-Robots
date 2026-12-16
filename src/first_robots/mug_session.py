@@ -104,6 +104,7 @@ class MugSession:
         self.revision = self.turns = 0
         self.closed = False
         self.trace = {}
+        self.on_step = None
         self.executed_task = None
         self.last_status = None
         self.reset()
@@ -143,7 +144,8 @@ class MugSession:
                        heading_compensation=self.heading_compensation)
         physical_pose = (self.config["fixture"]["source_xy_m"], self.yaw) if self.vision and execute else None
         return mug.trial(Path(task["model"]), task, plan.yaw, PARTS[plan.part], fixture,
-                         physical_pose=physical_pose, continuous_heading=self.continuous_heading)
+                         physical_pose=physical_pose, continuous_heading=self.continuous_heading,
+                         on_step=self.on_step if execute else None)
 
     def _locate(self, row):
         observation = self.observe()

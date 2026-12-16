@@ -140,7 +140,7 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
     return _simulate_scene(model, data, configuration, cylinder_contacts)
 
 
-def _simulate_scene(model, data, configuration, contact_check):
+def _simulate_scene(model, data, configuration, contact_check, *, on_step=None):
     """Use the same motion and release gates for each supported virtual fixture."""
     limits = robot_limits(model)
     motion = configuration["motion"]
@@ -189,6 +189,8 @@ def _simulate_scene(model, data, configuration, contact_check):
         if contacts["forbidden_penetrations"]:
             checkpoints.append({"phase": phase, "blocking_contacts": contacts["forbidden_penetrations"]})
             return "forbidden_actual_penetration"
+        if on_step is not None:
+            on_step(model, data, phase)
         return None
 
     def execute_phase(phase: str, goal: np.ndarray, duration: float, hold: float) -> str | None:
