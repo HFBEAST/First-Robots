@@ -47,8 +47,13 @@ def request(host, token, messages):
         connection.close()
 
 
-@contextmanager
 def astra_model(*, tray=False):
+    return astra_inference(TRAY_SYSTEM if tray else SYSTEM)
+
+
+@contextmanager
+def astra_inference(system):
+    """Use a fixed system instruction for the lifetime of a text-only session."""
     host = os.environ.get("AZURE_OPENAI_HOST", "")
     if not re.fullmatch(r"[a-z0-9-]+\.openai\.azure\.com", host):
         raise ValueError("请设置 AZURE_OPENAI_HOST，仅填写 Azure OpenAI 主机名。")
@@ -58,7 +63,6 @@ def astra_model(*, tray=False):
     if auth.returncode or not auth.stdout.strip():
         raise RuntimeError("请检查 Azure CLI 登录状态和资源访问权限。")
     token = auth.stdout.decode("ascii").strip()
-    system = TRAY_SYSTEM if tray else SYSTEM
 
     def infer(text, context):
         payload = json.dumps(dict(instruction=text, **context), ensure_ascii=False, allow_nan=False)
