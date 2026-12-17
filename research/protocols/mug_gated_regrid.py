@@ -1,4 +1,7 @@
-"""048. Re-evaluate the 24-heading tray grid with the 047-selected precheck in gripping phases.
+"""048–049. Re-evaluate the 24-heading tray grid with the 047-selected precheck in gripping phases.
+
+048 stopped on a code defect (an endpoint refusal has no final pose). 049 reruns the same design with the
+fix and must reproduce every row 048 had already written, timing aside.
 
 Research replica of grasping._simulate_scene (segment "full" only). With gate=None it must reproduce the
 product controller bit for bit. With a gate, only the pre-phase check of close, lift, transfer and lower
@@ -19,7 +22,7 @@ from research.protocols.check_handoff import check, check_pending
 from research.protocols.mug_held_prediction import GRIPPING, TARGETED, fixture_for, perturbed, rollout
 from research.protocols.mug_heading_grasp_map import PARTS, accepted, landed, side_for
 from research.protocols.mug_revision import require
-from research.protocols.pick_place_evidence import ROOT, finish_run, read_json, start_run, verified_result
+from research.protocols.pick_place_evidence import ROOT, finish_run, read_json, sha256_bytes, start_run, verified_result
 
 STOP = ("nonfinite_simulation_state", "simulator_warning")
 
@@ -214,16 +217,42 @@ def same_run(a, b):
 
 
 def outcome(task, report, trace, part):
-    final = report["final_cylinder_center_world_m"][:2]
+    """An endpoint refusal never moves and has no final pose (048 stopped on this)."""
+    final = report.get("final_cylinder_center_world_m")
     target = task["placement_region"]["center_world_m"][:2]
     last = report["phase_checkpoints"][-1] if report["phase_checkpoints"] else {}
     return dict(reason=report["reason"], accepted=accepted(report, part),
                 landed=bool(trace and landed(report, trace, part)), site_m=task["grasp_site_world_m"],
-                error_mm=float(1000 * np.linalg.norm(np.subtract(final, target))),
+                error_mm=None if final is None else float(1000 * np.linalg.norm(np.subtract(final[:2], target))),
                 margin_xy_m=report.get("tray", {}).get("margin_xy_m"),
                 stepped_contact=report["reason"].startswith("forbidden_actual_penetration"),
                 blocking=last.get("gate") or last.get("blocking_contacts", [])[:3],
                 final_forces_n={k: float(v[-1]) for k, v in trace.items() if k.endswith("_force_n")} if trace else {})
+
+
+def untimed(value):
+    """Drop wall-clock fields so deterministic rows from two runs can be compared."""
+    if isinstance(value, dict):
+        return {k: untimed(v) for k, v in value.items() if k not in ("s", "seconds")}
+    if isinstance(value, list):
+        return [untimed(v) for v in value]
+    return value
+
+
+def failed_progress(run_id, inputs):
+    """Rows a stopped formal run already wrote. Its manifest must say failed and its hashes must hold."""
+    manifest_path = ROOT / "research/runs" / f"{run_id}.json"
+    manifest = read_json(manifest_path)
+    expected = {item["path"]: item["sha256"] for item in manifest["artifacts"]}
+    progress = ROOT / "research/artifacts" / run_id / "progress.jsonl"
+    require(manifest["run_id"] == run_id and manifest["level"] == "formal" and manifest["results"]["passed"] is False
+            and expected[progress.relative_to(ROOT).as_posix()] == sha256_bytes(progress.read_bytes()), f"Unverified {run_id}")
+    inputs.extend([manifest_path, progress])
+    rows = {}
+    for line in progress.read_text(encoding="utf8").splitlines():
+        record = json.loads(line)
+        rows[(record["kind"], record["key"])] = untimed(record["row"])
+    return rows
 
 
 def search(base, styles, est, offsets, axis, gate_for, attempts):
@@ -241,6 +270,31 @@ def search(base, styles, est, offsets, axis, gate_for, attempts):
     return None
 
 
+def landed_by(row):
+    found = [f"default:{p}" for p in row["default_landed"]]
+    found += [f"search_{n}:{e['execution']['part']}{e['execution']['offset_mm']}" for n, e in row.get("search", {}).items()
+              if e.get("execution", {}).get("landed")]
+    return found
+
+
+def statistics(conditions, yaws, product_outcomes):
+    """Cells with at least one landed independent execution, against the product grid (045 outcomes)."""
+    executions = [c["execution"] for r in conditions.values() for c in r["default"].values() if "execution" in c]
+    executions += [e["execution"] for r in conditions.values() for e in r.get("search", {}).values() if "execution" in e]
+    product_cells = sorted(y for y in yaws if product_outcomes[y] in ("retained", "recovered"))
+    gated_cells = sorted(y for y in yaws if landed_by(conditions[f"yaw_{y}"]))
+    times = [g["s"] for e in executions for g in e["gate_log"]]
+    return dict(
+        product_cells=product_cells, gated_cells=gated_cells,
+        gained=sorted(set(gated_cells) - set(product_cells)), lost=sorted(set(product_cells) - set(gated_cells)),
+        landed_by={f"yaw_{y}": landed_by(conditions[f"yaw_{y}"]) for y in gated_cells},
+        both_parts_landed=sorted(y for y in yaws if len(conditions[f"yaw_{y}"]["default_landed"]) == 2),
+        executions=len(executions), execution_landed=sum(e["landed"] for e in executions),
+        stepped_contacts=[e["reason"] for e in executions if e["stepped_contact"]],
+        gate_blocks_in_execution=[e["reason"] for e in executions if e["reason"].startswith("gate_predicted_contact")],
+        gate_seconds=dict(median=float(np.median(times)), max=float(max(times))) if times else None)
+
+
 def run(script, config):
     exp = read_json(config)
     state = read_json(ROOT / "research/handoff.json")
@@ -254,6 +308,8 @@ def run(script, config):
     m045, r045 = verified_result(exp["lateral"], files)
     m044, r044 = verified_result(exp["axial"], files)
     m032, _ = verified_result(exp["benchmark"], files)
+    earlier = failed_progress(exp["failed_attempt"], files)
+    matched = []
     require(d047["decision"]["selected"] == exp["gate"] == "ensemble"
             and m047["execution"]["parameters"]["experiment"]["ensemble"] == exp["ensemble"], "047 decision or ensemble differs")
     grid = m032["execution"]["parameters"]["experiment"]
@@ -281,8 +337,12 @@ def run(script, config):
         passed = False
 
         def save(kind, key, payload):
+            text = json.dumps(dict(kind=kind, key=key, row=payload), allow_nan=False)
+            if (kind, key) in earlier:
+                require(untimed(json.loads(text)["row"]) == earlier[(kind, key)], f"{kind} {key} differs from 048")
+                matched.append(f"{kind}:{key}")
             with progress.open("a", encoding="utf8", newline="\n") as stream:
-                print(json.dumps(dict(kind=kind, key=key, row=payload), allow_nan=False), file=stream)
+                print(text, file=stream)
 
         try:
             estimates, trays = {}, {}
@@ -357,26 +417,11 @@ def run(script, config):
                     print(key, name, len(attempts), choice, entry.get("execution", {}).get("reason"), flush=True)
             summary["unfinished"].remove("search")
 
-            def landed_by(row):
-                found = [f"default:{p}" for p in row["default_landed"]]
-                found += [f"search_{n}:{e['execution']['part']}{e['execution']['offset_mm']}" for n, e in row.get("search", {}).items()
-                          if e.get("execution", {}).get("landed")]
-                return found
-
-            executions = [c["execution"] for r in summary["conditions"].values() for c in r["default"].values() if "execution" in c]
-            executions += [e["execution"] for r in summary["conditions"].values() for e in r.get("search", {}).values() if "execution" in e]
-            product_cells = sorted(y for y in yaws if r045["conditions"][f"yaw_{y}"]["outcome"] in ("retained", "recovered"))
-            gated_cells = sorted(y for y in yaws if landed_by(summary["conditions"][f"yaw_{y}"]))
-            summary["statistics"] = dict(
-                product_cells=product_cells, gated_cells=gated_cells,
-                gained=sorted(set(gated_cells) - set(product_cells)), lost=sorted(set(product_cells) - set(gated_cells)),
-                landed_by={f"yaw_{y}": landed_by(summary["conditions"][f"yaw_{y}"]) for y in gated_cells},
-                both_parts_landed=sorted(y for y in yaws if len(summary["conditions"][f"yaw_{y}"]["default_landed"]) == 2),
-                executions=len(executions), execution_landed=sum(e["landed"] for e in executions),
-                stepped_contacts=[e["reason"] for e in executions if e["stepped_contact"]],
-                gate_blocks_in_execution=[e["reason"] for e in executions if e["reason"].startswith("gate_predicted_contact")],
-                gate_seconds=dict(median=float(np.median([g["s"] for e in executions for g in e["gate_log"]])),
-                                  max=float(max(g["s"] for e in executions for g in e["gate_log"]))))
+            summary["statistics"] = statistics(summary["conditions"], yaws,
+                                               {y: r045["conditions"][f"yaw_{y}"]["outcome"] for y in yaws})
+            gated_cells = summary["statistics"]["gated_cells"]
+            require(len(matched) == len(earlier), "Not every 048 row was reproduced")
+            summary["reproduced_048_rows"] = matched
             summary["unfinished"].remove("tables")
             rec.add_metric("gated_cells", len(gated_cells), "count")
             rec.add_metric("stepped_contacts_in_execution", len(summary["statistics"]["stepped_contacts"]), "count")

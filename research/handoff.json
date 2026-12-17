@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T12:54:00Z",
+  "updated_at": "2026-12-17T13:01:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_gated_regrid",
   "source": "docs/roadmap.md",
@@ -54,14 +54,14 @@
     "EXP-20261217-047-mug-held-prediction"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 048。复刻须先与产品逐位一致，再以扰动集成作夹持阶段预检重评 24 个朝向与偏移搜索。已有产物先检查，禁止重跑。",
+  "next": "在干净冻结检出运行 049（048 修正重做）。048 已写出的 34 行须逐项复现，再完成 150° 起的搜索与汇总。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261217-048-mug-gated-regrid",
+  "pending_id": "EXP-20261217-049-mug-gated-regrid",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1246,6 +1246,27 @@
           "research/experiments/EXP-20261217-048-mug-gated-regrid.md"
         ],
         "open": "在干净冻结检出运行 048，统计新增、丢失、执行中接触与门禁分歧。"
+      },
+      {
+        "local_time": "2026-12-17T21:58:00+09:00",
+        "item": "EXP-20261217-048-mug-gated-regrid",
+        "status": "failed_preserved",
+        "done": "复刻 60 对逐位一致、24 个朝向默认重评完成；150° 前后偏移搜索遇端点拒绝候选，研究代码读取不存在的终点而 KeyError 停止。代码缺陷，非门禁或仿真问题。87 项输入、3 项产物复核，未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261217-048-mug-gated-regrid.review.md",
+          "research/reports/EXP-20261217-048-mug-gated-regrid.result.json"
+        ],
+        "open": "修正 outcome() 后以 049 重做，048 已写行须逐项复现。"
+      },
+      {
+        "local_time": "2026-12-17T22:01:00+09:00",
+        "item": "049 计划",
+        "status": "planned_not_executed",
+        "done": "沿用 048 设计与参数，修正端点拒绝处理并加单元测试，增加 048 已写 34 行的逐项复现门禁。",
+        "evidence": [
+          "research/experiments/EXP-20261217-049-mug-gated-regrid.md"
+        ],
+        "open": "在干净冻结检出运行 049。"
       }
     ],
     "pending_decisions": [
@@ -1368,7 +1389,8 @@
     }
   },
   "failed_runs": [
-    "EXP-20261215-028-mug-heading"
+    "EXP-20261215-028-mug-heading",
+    "EXP-20261217-048-mug-gated-regrid"
   ],
   "continuity": {
     "version": 2,

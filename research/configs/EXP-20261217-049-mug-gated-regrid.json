@@ -1,0 +1,25 @@
+{
+  "experiment_id": "EXP-20261217-049-mug-gated-regrid",
+  "stage": "gated_regrid",
+  "predecessor": "EXP-20261217-047-mug-held-prediction",
+  "lateral": "EXP-20261217-045-mug-lateral-search",
+  "axial": "EXP-20261217-044-mug-grasp-search",
+  "benchmark": "EXP-20261215-032-mug-heading-grasp-map",
+  "plan": "research/experiments/EXP-20261217-049-mug-gated-regrid.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "gate": "ensemble",
+  "ensemble": {
+    "friction_scale": [
+      0.5,
+      1.5
+    ],
+    "mass_scale": [
+      0.5,
+      2.0
+    ]
+  },
+  "failed_attempt": "EXP-20261217-048-mug-gated-regrid"
+}

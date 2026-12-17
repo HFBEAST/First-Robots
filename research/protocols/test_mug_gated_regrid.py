@@ -27,5 +27,42 @@ class GateTests(unittest.TestCase):
         self.assertFalse(gate.log[0]["blocked"])
 
 
+class OutcomeTests(unittest.TestCase):
+    def test_endpoint_refusal_has_no_pose(self):
+        """048 stopped here: a refusal before motion has no final pose or trace."""
+        report = dict(reason="endpoint_preflight_unreachable:descend", completed=False, motion_started=False,
+                      phase_checkpoints=[], side_pose_solutions={})
+        task = dict(placement_region=dict(center_world_m=[.355, .12, .059]), grasp_site_world_m=[.35, 0, .075])
+        row = regrid.outcome(task, report, {}, "handle")
+        self.assertEqual((row["accepted"], row["landed"], row["error_mm"], row["blocking"]), (False, False, None, []))
+        self.assertFalse(row["stepped_contact"])
+
+    def test_timing_fields_are_ignored_in_comparison(self):
+        a = dict(row=dict(gate_log=[dict(s=.1, blocked=False)], seconds=2., reason="x"))
+        b = dict(row=dict(gate_log=[dict(s=.3, blocked=False)], seconds=5., reason="x"))
+        self.assertEqual(regrid.untimed(a), regrid.untimed(b))
+        self.assertNotEqual(regrid.untimed(a), regrid.untimed(dict(row=dict(gate_log=[], seconds=2., reason="x"))))
+
+
+class StatisticsTests(unittest.TestCase):
+    def test_gained_lost_and_execution_contacts(self):
+        ex = lambda landed, reason="pick_place_completed": dict(landed=landed, reason=reason, part="body", offset_mm=[0, 2],
+                                                                stepped_contact=reason.startswith("forbidden_actual"),
+                                                                gate_log=[dict(s=.2)])
+        conditions = {
+            "yaw_0": dict(default=dict(body=dict(execution=ex(True))), default_landed=["body"]),
+            "yaw_15": dict(default=dict(body=dict(execution=ex(False, "forbidden_actual_penetration:lower"))), default_landed=[]),
+            "yaw_30": dict(default=dict(), default_landed=[], search=dict(y=dict(attempts=[], execution=ex(True)))),
+            "yaw_45": dict(default=dict(), default_landed=[], search=dict(x=dict(attempts=[]))),
+        }
+        product = {0: "retained", 15: "retained", 30: "no_plan", 45: "no_plan"}
+        stats = regrid.statistics(conditions, [0, 15, 30, 45], product)
+        self.assertEqual((stats["gated_cells"], stats["gained"], stats["lost"]), ([0, 30], [30], [15]))
+        self.assertEqual(stats["landed_by"]["yaw_30"], ["search_y:body[0, 2]"])
+        self.assertEqual(stats["stepped_contacts"], ["forbidden_actual_penetration:lower"])
+        self.assertEqual((stats["executions"], stats["execution_landed"]), (3, 2))
+        self.assertAlmostEqual(stats["gate_seconds"]["median"], .2)
+
+
 if __name__ == "__main__":
     unittest.main()
