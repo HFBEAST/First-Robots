@@ -1,5 +1,6 @@
 """Product integration checks. No network inference or hardware."""
 import importlib.util
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -9,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 AVAILABLE = all(importlib.util.find_spec(pkg) for pkg in ("mujoco", "numpy", "PIL"))
 if AVAILABLE:
     import numpy as np
-    from first_robots.mug_demo import Demo, fixture
+    from first_robots.mug_demo import Demo, build_id, console_port, fixture
     from first_robots.mug_session import MugSession, TrayScene
 
 POSE = dict(cupX=355, cupY=0, yaw=30, trayX=355, trayY=-120, missing=False)
@@ -23,6 +24,20 @@ class DemoTests(unittest.TestCase):
         req = dict(action=action, scene=POSE, token=self.demo.token, text=TEXT)
         self.demo.handle({**req, **values}, events.append)
         return events[-1]
+
+    @patch("first_robots.mug_demo.socket.socket")
+    @patch("first_robots.mug_demo.HTTPConnection")
+    def test_skip_legacy_wrong_build_and_wrong_mode(self, connect, sock):
+        probe = sock.return_value.__enter__.return_value
+        probe.bind.side_effect = OSError
+        response = connect.return_value.getresponse.return_value
+        response.status = 200
+        response.read.side_effect = [json.dumps(cfg) for cfg in (
+            dict(astra=True), dict(build="old", astra=True),
+            dict(build=build_id(), astra=False), dict(build=build_id(), astra=True))]
+        self.assertEqual(console_port(8765, True), (8768, True))
+        probe.bind.side_effect = None
+        self.assertEqual(console_port(8765, True), (8765, False))
 
     def test_input_bounds_and_missing_tray(self):
         self.assertEqual(fixture(dict(POSE, missing=True)), ([.355, 0.], 30, None))

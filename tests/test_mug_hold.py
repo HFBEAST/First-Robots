@@ -80,6 +80,21 @@ class StagedConsoleTests(unittest.TestCase):
         self.assertTrue(done["closed"])
         self.assertFalse(done["holding"])
 
+    def test_lift_without_tray_only_offers_observed_destinations(self):
+        session = MugSession(None, 30, tray=TrayScene(None), continuous_heading=True, staged=True)
+        ready = session.turn("我只需要你把他拿起来")
+        self.assertEqual(ready["status"], "ready")
+        held = session.confirm(session.plan)
+        self.assertEqual(held["status"], "holding")
+        vague = session.turn("向左一点")
+        self.assertEqual(vague["status"], "clarify")
+        for row in (held, vague):
+            self.assertIn("放回原位", row["message"])
+            self.assertNotIn("托盘", row["message"])
+        self.assertEqual(session.turn("放进托盘")["status"], "unobserved")
+        self.assertIsNone(session.plan)
+        self.assertIsNotNone(session.held)
+
     def test_scene_is_locked_while_holding(self):
         self.lift()
         changed = self.call("scene", scene=dict(POSE, trayX=340))

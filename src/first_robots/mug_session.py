@@ -274,7 +274,8 @@ class MugSession:
                 self.held, self.pick = facts["state"], current
                 self.closed = False
                 row["completed"] = True
-                return reply("holding", f"已夹住{current.part}并提起，仿真暂停在持杯状态。可继续移动、放回原位或放入托盘。")
+                options = "移动或放回原位" if current.tray_xy_m is None else "移动、放回原位或放入托盘"
+                return reply("holding", f"已夹住{current.part}并提起，仿真暂停在持杯状态。可继续{options}。")
             if not placed(report, current.part):
                 return reply("failed", "仿真未通过搬运验收，请检查当前状态。原因 " + report["reason"])
             row["completed"] = True
@@ -442,7 +443,8 @@ class MugSession:
             if goal == "取消":
                 return reply("cancelled", "已取消下一步，保持夹持，未松爪。")
             if goal == "追问":
-                return reply("clarify", "还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说“放回原位”“放进托盘”。")
+                options = "“放回原位”" if self.pick.tray_xy_m is None else "“放回原位”“放进托盘”"
+                return reply("clarify", f"还夹着杯子。请给一个方向和距离，如“向上移 2 厘米”，或说{options}。")
             if goal == "托盘" and self.pick.tray_xy_m is None:
                 return reply("unobserved", "没有托盘，仍在持杯。可以放回原位。")
             plan = replace(self.pick, revision=self.revision, zone=goal, displacement=delta)

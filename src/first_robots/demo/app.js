@@ -8,8 +8,8 @@ const statuses = {idle:'等待指令', ready:'等待确认', changed:'场景已�
   failed:'验收失败', unsupported:'任务超出范围', invalid:'请重新说明', stale_confirmation:'确认已过期',
   no_plan:'没有可执行计划', expired:'会话已结束', error:'操作中断', holding:'持杯中'};
 const phases = {fixture_settle:['初始稳定',-1],pregrasp:['接近杯子',0],descend:['下探',0],close:['夹紧',1],
-  lift:['抬升',2],transfer:['移向托盘',3],lower:['放下',4],release:['松爪',4],retreat:['退回',5],final_settle:['检查承重',5]};
-let token, busy=false, ready=false, closed=false, view='wide', dirty=false, sceneState, lastPrompt;
+  lift:['抬升',2],transfer:['移动杯子',3],lower:['放下',4],release:['松爪',4],retreat:['退回',5],final_settle:['检查承重',5]};
+let token, holding=false, busy=false, ready=false, closed=false, view='wide', dirty=false, sceneState, lastPrompt;
 const ai = () => $('mode').value === 'astra';
 const show = (id, text) => $(id).textContent=text;
 function scene(){
@@ -20,7 +20,8 @@ function scene(){
 function lock(){
   all('button,select,input,textarea').forEach(el=>el.disabled=busy || closed);
   $('reset').disabled=busy;
-  $('mode').disabled=busy;
+  $('mode').disabled=busy || holding;
+  if(holding) all('.edit button,.edit input').forEach(el=>el.disabled=true);
   const draft=ready && Boolean($('text').value.trim());
   $('confirm').disabled=busy || closed || !ready || dirty || draft;
   if(ready) show('confirm',draft?'请先分析修改或清空输入':$('confirm').dataset.label);
@@ -62,9 +63,11 @@ function setup(fields){
     $(group+'Fields').append(field);
   }
 }
-function examples(){
-  const opts = ai() ? [['放进托盘','请把桌上的杯子放进托盘里。'],['把手留给我','请把杯子放进托盘，把手留给我，不要碰杯把。'],['改抓杯把','改一下，只能抓杯把。'],['只拿起','把杯子拿起来，先别放下。']] :
-    [['搬杯到托盘','把带把手的杯子放到托盘里'],['只拿起','把杯子拿起来'],['上移 2 cm','向上移 2 厘米'],['放回原位','放回原位'],['重新观察','重新观察']];
+function examples(prefill=true){
+  const moves=[['左移 2 cm','向左移 2 厘米'],['上移 2 cm','向上移 2 厘米'],['放回原位','放回原位']];
+  if(!$('missing').checked) moves.push(['放进托盘','放进托盘']);
+  const opts = holding ? moves : ai() ? [['放进托盘','请把桌上的杯子放进托盘里。'],['把手留给我','请把杯子放进托盘，把手留给我，不要碰杯把。'],['改抓杯把','改一下，只能抓杯把。'],['只拿起','把杯子拿起来，先别放下。']] :
+    [['搬杯到托盘','把带把手的杯子放到托盘里'],['只拿起','把杯子拿起来'],['重新观察','重新观察']];
   $('examples').replaceChildren();
   for(const [label,text] of opts){
     const btn=document.createElement('button');
@@ -73,7 +76,7 @@ function examples(){
     btn.onclick=()=>{$('text').value=text;lock();$('text').focus();};
     $('examples').append(btn);
   }
-  $('text').value=opts[0][1];
+  if(prefill) $('text').value=opts[0][1];
   show('privacy',ai()?'发送文字与仿真状态至 Azure，按量计费':'仅支持示例句，不调用模型');
 }
 function progress(i){
@@ -88,7 +91,7 @@ function observe(obs){
   const xy=v=>v.map(n=>(n*1000).toFixed(1)).join(', ');
   show('cup',obs?xy(obs.center_xy_m):'—');
   show('angle',obs?obs.yaw.toFixed(2)+'°':'—');
-  show('tray',obs?xy(obs.tray.center_xy_m):'—');
+  show('tray',obs?.tray?xy(obs.tray.center_xy_m):'—');
   show('views',obs?'两路角差 '+obs.camera_disagreement_deg.toFixed(2)+'° · 坐标 mm':'未取得成对观测');
   $('angle').title=obs?Object.values(obs.cameras).map(v=>v.heading_deg.toFixed(3)+'°').join(' / '):'';
 }
@@ -131,6 +134,16 @@ function update(event,action,text){
   token=event.token;ready=event.ready;closed=event.closed;dirty=false;
   show('count','· 剩余 '+event.turns_left+' 轮');
   if(event.status==='view') return;
+  if(holding!==event.holding){
+    holding=Boolean(event.holding);
+    examples(false);
+  }
+  $('held').hidden=!holding;
+  if(holding && event.held_part){
+    show('held','正夹住'+event.held_part+' · 杯心高度 '+event.height_mm.toFixed(1)+' mm · 布景已锁定');
+    show('sensorTitle','抓取前双深度观测');
+    $('text').placeholder=$('missing').checked?'继续移动或放回原位':'继续移动、放回原位或放入托盘';
+  }
   const title=statuses[event.status]||event.status;
   const warn=['changed','blocked','failed','unobserved','clarify','no_space','invalid','unsupported','stale_confirmation'].includes(event.status);
   show('badge',title);
@@ -139,14 +152,15 @@ function update(event,action,text){
   if(action!=='confirm' || event.status==='changed') preview(event.previews);
   show('limit','抓法'+(event.restriction==='不限'?'不限':'仅限'+event.restriction));
   const model=event.proposal && !['invalid','expired'].includes(event.status)?'Astra 建议 · '+event.proposal:event.ready?'本地预演 · '+event.part:title;
-  notice(model,event.message+(closed?' 开始新任务请重置。':''),warn);
-  $('confirm').dataset.label=ready?'确认执行 · '+event.part+'  #'+event.revision:'确认执行';
+  const message=event.message.replace('输入“确认执行”','点击下方确认按钮');
+  notice(model,message+(closed?' 开始新任务请重置。':''),warn);
+  $('confirm').dataset.label=ready?'确认'+(event.goal||'执行')+' · '+event.part+'  #'+event.revision:'确认执行';
   show('confirm',$('confirm').dataset.label);
   if(event.status==='completed') progress(6);
   if(event.error_mm!==undefined) show('metrics','落点偏差 '+event.error_mm.toFixed(2)+' mm　托盘承重 '+event.support_n.toFixed(3)+' N');
   if(action!=='scene' && action!=='reset' || event.status==='changed'){
     const item=document.createElement('li');
-    item.textContent=(text||({confirm:'确认执行',cancel:'取消任务',scene:'调整布景'})[action])+'\n'+event.message+
+    item.textContent=(text||({confirm:'确认执行',cancel:'取消任务',scene:'调整布景'})[action])+'\n'+message+
       (event.model?'\nAstra 原答　'+event.model:'')+
       (event.usage?'\n用量　输入 '+event.usage.prompt_tokens+' / 输出 '+event.usage.completion_tokens+' token':'');
     $('history').prepend(item);
@@ -154,7 +168,7 @@ function update(event,action,text){
   if(action==='ask'){
     lastPrompt=text;$('text').value='';
     show('last','上次输入　'+text);$('last').hidden=false;
-    $('text').placeholder='继续补充、修改要求，或点击下方确认执行';
+    if(!holding) $('text').placeholder='继续补充、修改要求，或点击下方确认执行';
   }
   if(event.status==='changed' && lastPrompt && !$('text').value.trim()) $('text').value=lastPrompt;
 }
@@ -213,13 +227,15 @@ async function send(action){
 function reset(){
   for(const [k,v] of Object.entries(initial))change(k,v);
   $('missing').checked=false;
-  $('history').replaceChildren();lastPrompt=null;ready=false;closed=false;
+  $('history').replaceChildren();lastPrompt=null;ready=false;closed=false;holding=false;
   $('last').hidden=true;
+  $('text').placeholder='例如，把桌上的杯子放到托盘里。';
   examples();send('reset');
 }
 async function init(){
   busy=true;lock();
   const config=await (await fetch('/config')).json();
+  if(!config.build){notice('服务版本过旧','请重新运行 start-demo.cmd 打开新版操作台。',true);return;}
   setup(config.fields);
   if(!config.astra){$('mode').value='local';$('mode').options[0].disabled=true;}
   $('command').onsubmit=e=>{e.preventDefault();send('ask');};

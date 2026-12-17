@@ -8,7 +8,7 @@ $previous = $env:PYTHONPATH
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {
     $env:PYTHONPATH = (Join-Path (Get-Location) 'src')
-    $options = @('-B', '-X', 'utf8', '-m', 'first_robots.mug_demo', '--port', $Port)
+    $options = @('-B', '-X', 'utf8', '-m', 'first_robots.mug_demo', '--reuse', '--port', $Port)
     if ($Astra) { $options += '--astra' }
     if ($NoBrowser) { $options += '--no-browser' }
     & $Python @options

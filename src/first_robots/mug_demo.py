@@ -2,12 +2,15 @@
 import argparse
 from base64 import b64encode
 from contextlib import ExitStack
+import hashlib
+from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 import json
 import os
 from pathlib import Path
 import secrets
+import socket
 import subprocess
 import threading
 import time
@@ -221,7 +224,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if self.path == "/config":
             self.headers_for("application/json")
-            self.wfile.write(json.dumps(dict(astra=bool(self.server.demo.infer), fields=FIELDS)).encode())
+            self.wfile.write(json.dumps(dict(astra=bool(self.server.demo.infer), fields=FIELDS, build=self.server.build)).encode())
             return
         files = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                  "/style.css": ("style.css", "text/css")}
@@ -268,8 +271,45 @@ class Handler(BaseHTTPRequestHandler):
             self.server.guard.release()
 
 
+def build_id():
+    digest = hashlib.sha256()
+    for folder, pattern in [(WEB.parent, "*.py"), (WEB, "*.*"), (WEB.parents[2] / "config", "*.json")]:
+        for path in sorted(folder.glob(pattern)):
+            if path.is_file():
+                digest.update(path.name.encode())
+                digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
+    return digest.hexdigest()
+
+
+def console_port(first, astra):
+    current = build_id()
+    for port in range(first, min(first + 8, 65536)):
+        # On Windows a refused connection can take longer than the HTTP timeout.
+        with socket.socket() as probe:
+            try:
+                probe.bind(("127.0.0.1", port))
+            except OSError:
+                pass
+            else:
+                return port, False
+        conn = HTTPConnection("127.0.0.1", port, timeout=1)
+        try:
+            conn.request("GET", "/config")
+            response = conn.getresponse()
+            if response.status == 200:
+                config = json.loads(response.read(8192))
+                if isinstance(config, dict) and config.get("build") == current and config.get("astra") is astra:
+                    return port, True
+        except (HTTPException, OSError, ValueError):
+            continue
+        finally:
+            conn.close()
+    raise RuntimeError("未找到可用端口，请指定其他 --port。")
+
+
 def serve(port, *, astra, launch):
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
+        server.build = build_id()
         server.demo = Demo(cloud if astra else None)
         server.guard = threading.Lock()
         server.host = f"127.0.0.1:{server.server_port}"
@@ -285,7 +325,16 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--astra", action="store_true")
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--reuse", action="store_true")
     args = parser.parse_args()
+    if args.reuse:
+        args.port, running = console_port(args.port, args.astra)
+        if running:
+            url = f"http://127.0.0.1:{args.port}/"
+            print(url, flush=True)
+            if not args.no_browser:
+                webbrowser.open(url)
+            raise SystemExit(0)
     if args.astra and not os.environ.get("AZURE_OPENAI_HOST"):
         os.environ["AZURE_OPENAI_HOST"] = discover_host()
     serve(args.port, astra=args.astra, launch=not args.no_browser)
