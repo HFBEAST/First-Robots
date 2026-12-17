@@ -9,6 +9,8 @@
 和真机能力尚未验证。
 所有研究结论仍为 `pending_human_review`。
 
+**2026-12-17 抓取候选**　[044](../research/reports/20261217-mug-grasp-search.md) 复现原 11/24。另 13 格新增 208 次前后抓点偏移均未完成预演。保留无解记录，不扩大或缩小能力边界。
+
 **2026-12-17 分步持杯与接续**　[041](../research/reports/20261216-mug-staged-astra.md) 暴露两次符号格式失败。[042](../research/reports/20261216-mug-staged-prompt-fix.md) 修正后重测，[043](../research/reports/20261216-mug-compound-guard.md) 离线拦截五条遗漏后半句的计划。当前网页默认可只拿起，再单步移动或放下。[新版网页验收](../research/reports/20261217-console-continuation.md)使用离线限定指令，未增加线上推理证据。跨 Agent 启动运行 `python -B -X utf8 -m research.protocols.check_handoff`，读取当前路线和已答决定。
 
 **2026-12-16 单臂操作台**　[启动与操作](overview.md#单臂操作台) · [产品验收](../research/reports/20261216-mug-console.md)。已通过实际网页操作验证 Azure Astra 文字输入、杯子与托盘调位、撤回、切换抓法、物理预演、确认执行和落盘反馈。91 项产品测试通过。已验证执行画面实时传输，感知仍是计划与确认时采集的双深度快照。
