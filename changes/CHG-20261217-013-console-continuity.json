@@ -1,0 +1,98 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261217-013-console-continuity",
+  "title": "Shared handoff and version-aware staged simulation console",
+  "started_at": "2026-12-17T11:01:20Z",
+  "ended_at": "2026-12-17T11:03:14Z",
+  "timestamp_scope": "Independent verification of committed code in a clean detached checkout. Implementation and local trials preceded this window.",
+  "code": {
+    "commit": "d76d530e76ab516e2ff5723d6eca86d1cac7c121",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached d76d530 for this verification, including handoff 1ecb887. The development checkout contained unrelated untracked IDE and personal files and was ineligible as the verification start. Its trials are documented separately. No files were cleaned from the development checkout."
+  },
+  "scope": {
+    "summary": "Version and mode dependent service reuse, missing tray feedback and held UI controls. Shared project decisions and recoverable local worktree lease.",
+    "paths": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "research/HANDOFF.md",
+      "research/protocols/check_handoff.py",
+      "research/protocols/work_session.py",
+      "research/protocols/test_work_session.py",
+      "research/start-demo.cmd",
+      "scripts/demo.ps1",
+      "src/first_robots/demo/app.js",
+      "src/first_robots/demo/index.html",
+      "src/first_robots/mug_demo.py",
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_demo.py",
+      "tests/test_mug_hold.py",
+      "README.md",
+      "docs/overview.md",
+      "docs/roadmap.md",
+      "docs/status.md",
+      "docs/技术知识库/README.md",
+      "docs/技术知识库/30-版本与中断恢复.md",
+      "docs/日语讲稿-单杯托盘.md",
+      "research/handoff.json",
+      "research/reports/20261217-console-hold.png",
+      "research/reports/20261217-console-continuation.md"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "99 tests. Edge offline UI acceptance recorded in research/reports/20261217-console-continuation.md"
+    },
+    {
+      "kind": "handoff",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "research.protocols.test_work_session"
+      ],
+      "status": "passed",
+      "detail": "Three tests cover recovery, ownership, legacy locks and shared decisions."
+    },
+    {
+      "kind": "offline-console-smoke",
+      "command": [
+        "./scripts/demo.ps1",
+        "-Python",
+        "<simulation-python>",
+        "-NoBrowser",
+        "-Port",
+        "8783"
+      ],
+      "status": "passed",
+      "detail": "Clean checkout, existing simulation environment. Headless Edge repeated both branches in the report at 3x speed. 27.385 s from navigation to placement."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Revert staged UI and launcher changes together. Coordinate writers before restoring the old lease protocol. Preserve evidence and decisions."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261216-042-mug-staged-prompt-fix",
+      "EXP-20261216-043-mug-compound-guard"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Simulation and local workflow only. No new inference, real hardware, capability or threshold adoption."
+    ]
+  }
+}

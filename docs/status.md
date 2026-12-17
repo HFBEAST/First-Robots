@@ -9,6 +9,8 @@
 和真机能力尚未验证。
 所有研究结论仍为 `pending_human_review`。
 
+**2026-12-17 分步持杯与接续**　[041](../research/reports/20261216-mug-staged-astra.md) 暴露两次符号格式失败。[042](../research/reports/20261216-mug-staged-prompt-fix.md) 修正后重测，[043](../research/reports/20261216-mug-compound-guard.md) 离线拦截五条遗漏后半句的计划。当前网页默认可只拿起，再单步移动或放下。[新版网页验收](../research/reports/20261217-console-continuation.md)使用离线限定指令，未增加线上推理证据。跨 Agent 启动运行 `python -B -X utf8 -m research.protocols.check_handoff`，读取当前路线和已答决定。
+
 **2026-12-16 单臂操作台**　[启动与操作](overview.md#单臂操作台) · [产品验收](../research/reports/20261216-mug-console.md)。已通过实际网页操作验证 Azure Astra 文字输入、杯子与托盘调位、撤回、切换抓法、物理预演、确认执行和落盘反馈。91 项产品测试通过。已验证执行画面实时传输，感知仍是计划与确认时采集的双深度快照。
 
 **2026-12-16 非整数朝向与确认前转杯**　[039](../research/reports/20261216-mug-heading-replan.md) 中 33.625° 夹身、96.375° 受阻、183.125° 夹把。确认前从第一种转到第三种，撤回并在重述后重新判断，拒绝绑定旧计划的迟到确认。固定托盘曾被误报移动。[040 离线对照](../research/reports/20261216-mug-change-feedback.md) 修正估计差异提示，其余事件和 11 组轨迹数组一致。87 项产品测试通过。见[五步回放](../research/reports/20261216-mug-change-feedback.html)。

@@ -6,6 +6,10 @@
 
 [已验证到哪一步](status.md) · [首项对照实验草案](../research/experiments/grasp-selection-comparison.plan.md) · [技术知识库](技术知识库/README.md) · [保留方向与恢复条件](backlog.md)
 
+## 12 月 17 日进展 · 分步持杯
+
+[操作台复现步骤](../research/reports/20261217-console-continuation.md)与[日语 90 秒分镜](日语讲稿-单杯托盘.md)已整理。先验收首次使用者能否独立完成拿起、补充距离和落盘，并能说清离线和 Astra 的区别。保留命令行绑定确认议题，暂不扩展命令行或抓法参数。历史阶段说明按日期保留。
+
 ## 12 月 16 日进展 · 连续朝向接入托盘会话
 
 [单臂操作台](overview.md#单臂操作台)已完成首轮[浏览器验收](../research/reports/20261216-mug-console.md)。接下来让未参与调试的人照启动说明独立试用，记录第一次需要帮助的环节。仍缺现场讲解计时与陌生用户复现。

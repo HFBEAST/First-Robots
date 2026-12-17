@@ -90,8 +90,8 @@ Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" | Where-Object Comma
 
 ## 环境与验证
 
-检查点命令只需 Python 3.10+ 标准库，未安装本机虚拟环境时可改用 `python -X utf8 -m research.protocols.check_handoff`。
-未通过的正式运行登记在 `failed_runs`，只核对 ID、`passed=false` 与产物哈希，不进入前序链。它核对顺序、已登记产物哈希、结果引用和潜在重跑冲突，不检查模型权重、进程锁和所有源码。检查失败时先复查，严禁覆盖已存在的结果。
+检查点命令需要 Git 检出及 Python 3.10+ 标准库，未安装本机虚拟环境时可改用 `python -X utf8 -m research.protocols.check_handoff`。
+未通过的正式运行登记在 `failed_runs`，只核对 ID、`passed=false` 与产物哈希，不进入前序链。它核对顺序、已登记产物哈希、结果引用和潜在重跑冲突，显示本机写入锁，不检查后台进程、模型权重和所有源码。检查失败时先复查，严禁覆盖已存在的结果。
 
 使用根目录原有 `research/.venvs/mrbtp-demo-py312/Scripts/python.exe`（Python 3.12.11、mujoco 3.12.0、numpy 2.5.2、experiment-management 0.5.1）。如果是另一台机器，按相同包和版本配置。校验可在含个人文件的原目录做，正式运行需干净且可追溯的检出。Windows 源文件换行可能影响哈希。不要清空工作区。
 
