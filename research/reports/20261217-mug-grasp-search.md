@@ -1,6 +1,6 @@
 # 044 · 沿前后方向改变抓取点，未救回受阻场景
 
-2026-12-17 · [预登记](../experiments/EXP-20261217-044-mug-grasp-search.md) · [逐候选结果](format) · [逐格进度](../artifacts/EXP-20261217-044-mug-grasp-search/progress.jsonl) · [基准 032](20261215-mug-heading-grasp-map.md) · 待人工复核
+2026-12-17 · [预登记](../experiments/EXP-20261217-044-mug-grasp-search.md) · [逐候选结果](EXP-20261217-044-mug-grasp-search.result.json) · [逐格进度](../artifacts/EXP-20261217-044-mug-grasp-search/progress.jsonl) · [基准 032](20261215-mug-heading-grasp-map.md) · 待人工复核
 
 冻结 a186e60。真实初始位置只用于仿真布景和验收，控制目标来自双深度。24 个朝向共 48 组默认预演，成败和终止原因与 032 一致。11 个原成功场景重新独立执行成功，13 个双受阻场景各新增 16 个候选，均无计划。覆盖仍为 **11/24**。208 次搜索预演合计约 45.17 秒，每受阻场景中位数 3.41 秒。无模型调用，无实物实验。技术通过仅指协议完成。
 

@@ -9,6 +9,8 @@
 和真机能力尚未验证。
 所有研究结论仍为 `pending_human_review`。
 
+**2026-12-17 受阻后的横向搜索**　[045](../research/reports/20261217-mug-lateral-search.md) 共 386 个新增候选，285° 夹身 −2 mm 预演通过，独立执行在抬升前被路径预检拦截。原 11 个仍完成，受阻 13 个没有新增完成。先隔离该处分歧，暂缓扩大抓法与接入操作台。
+
 **2026-12-17 抓取候选**　[044](../research/reports/20261217-mug-grasp-search.md) 复现原 11/24。另 13 格新增 208 次前后抓点偏移均未完成预演。保留无解记录，不扩大或缩小能力边界。
 
 **2026-12-17 分步持杯与接续**　[041](../research/reports/20261216-mug-staged-astra.md) 暴露两次符号格式失败。[042](../research/reports/20261216-mug-staged-prompt-fix.md) 修正后重测，[043](../research/reports/20261216-mug-compound-guard.md) 离线拦截五条遗漏后半句的计划。当前网页默认可只拿起，再单步移动或放下。[新版网页验收](../research/reports/20261217-console-continuation.md)使用离线限定指令，未增加线上推理证据。跨 Agent 启动运行 `python -B -X utf8 -m research.protocols.check_handoff`，读取当前路线和已答决定。
