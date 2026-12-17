@@ -1,0 +1,28 @@
+{
+  "experiment_id": "EXP-20261217-050-mug-layout-holdout",
+  "stage": "layout_holdout",
+  "predecessor": "EXP-20261217-049-mug-gated-regrid",
+  "gate_source": "EXP-20261217-047-mug-held-prediction",
+  "lateral": "EXP-20261217-045-mug-lateral-search",
+  "axial": "EXP-20261217-044-mug-grasp-search",
+  "benchmark": "EXP-20261215-032-mug-heading-grasp-map",
+  "plan": "research/experiments/EXP-20261217-050-mug-layout-holdout.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "ensemble": {
+    "friction_scale": [0.5, 1.5],
+    "mass_scale": [0.5, 2.0]
+  },
+  "shifts_m": [
+    [-0.02, 0.0],
+    [0.02, 0.0],
+    [0.0, -0.02],
+    [0.0, 0.02]
+  ],
+  "seen_in_dev": [
+    "layout_1/yaw_0",
+    "layout_1/yaw_90"
+  ]
+}

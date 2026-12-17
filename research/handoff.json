@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T13:09:00Z",
+  "updated_at": "2026-12-17T13:16:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_gated_regrid_review",
+  "phase": "w02_layout_holdout",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -55,14 +55,14 @@
     "EXP-20261217-049-mug-gated-regrid"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在研究侧对未见杯位做成对留出：原门禁与扰动集成门禁比较完成数、执行中接触和门禁分歧。不扩大偏移，不改产品。下探的接近方向与腕姿另立问题。",
+  "next": "在干净冻结检出运行 050（约 30 分钟，后台）。4 个平移布景成对比较原门禁与扰动集成门禁。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261217-050-mug-layout-holdout",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1288,6 +1288,16 @@
           "docs/技术知识库/33-持物碰撞预测的漏放与误拒.md"
         ],
         "open": "未见杯位留出、下探接近方向与腕姿、扰动范围扩展；是否接入产品待所有者决定。"
+      },
+      {
+        "local_time": "2026-12-17T22:16:00+09:00",
+        "item": "050 计划",
+        "status": "planned_not_executed",
+        "done": "所有者 2026-12-17 同意继续未见杯位留出。按固定规则平移整个 032 布景 ±20 mm（x、y），每格同一观测送入原门禁与新门禁两条流水线并独立执行。草稿区开发核对 (+20,0) 的 0°、90°，配置中标为已见。",
+        "evidence": [
+          "research/experiments/EXP-20261217-050-mug-layout-holdout.md"
+        ],
+        "open": "在干净冻结检出运行 050。"
       }
     ],
     "pending_decisions": [
