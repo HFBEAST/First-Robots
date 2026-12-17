@@ -19,6 +19,29 @@ STEP = re.compile(r"(?:[0-9]+(?:\.[0-9]+)?|[一二三四五六七八九十两半
                   r"|然后|接着|之后|随后|再(?:往|向|把|放|移|抬|举|挪|拿|提)", re.IGNORECASE)
 
 
+STAGES = {"pregrasp": "接近", "descend": "下探", "close": "夹紧", "lift": "抬升", "transfer": "移动杯子",
+          "lower": "放下", "release": "松爪", "retreat": "退回"}  # Same words as the console timeline.
+
+
+def held_explanation(reason):
+    """Chinese wording for a stop by the opt-in held-object check, else None."""
+    code, _, phase = reason.partition(":")
+    if code != "held_contact_predicted":
+        return None
+    return f"持物预测显示{STAGES.get(phase, phase)}时可能碰撞"
+
+
+def preview_explanation(reason):
+    """Chinese wording for a failed preview; unknown codes stay visible as they are."""
+    code, _, phase = reason.partition(":")
+    stage = STAGES.get(phase, phase)
+    if code == "forbidden_sampled_penetration":
+        return "下探路径有碰撞" if phase == "descend" else f"{stage}路径预检有碰撞"
+    if code == "forbidden_actual_penetration":
+        return f"{stage}时仿真发生碰撞"
+    return held_explanation(reason) or reason
+
+
 def tray_unreachable(previews):
     return bool(previews) and all(p["reason"] in ("endpoint_preflight_blocked:transfer",
                                                    "endpoint_preflight_blocked:lower") for p in previews)
@@ -88,7 +111,8 @@ class MugSession:
     """One object, one pending request and at most one synchronous execution."""
 
     def __init__(self, infer, yaw=180, *, vision=False, contextual=False, tray=None,
-                 heading_compensation=None, tile_clearance_m=TILE_CLEARANCE_M, continuous_heading=False, staged=False):
+                 heading_compensation=None, tile_clearance_m=TILE_CLEARANCE_M, continuous_heading=False, staged=False,
+                 held_check=False):
         if staged and (tray is None or not continuous_heading or tray.tile is not None):
             raise ValueError("分步操作仅用于连续朝向、无盘内障碍物的单杯场景。")
         self.staged = staged
@@ -110,6 +134,10 @@ class MugSession:
         self.vision = vision or contextual or tray is not None
         self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
         self.task = json.loads(Path(self.config["task"]).read_text(encoding="utf-8"))
+        # Owner opt-in PD-20261217-12: perturbed-dynamics precheck in gripping phases. Off by default.
+        self.held_check = bool(held_check)
+        if self.held_check:
+            self.task["held_check"] = True
         self.revision = self.turns = 0
         self.closed = False
         self.trace = {}
@@ -270,14 +298,14 @@ class MugSession:
             row.update(part=current.part, report=report, motion_started=report["motion_started"])
             if current.zone == "拿起":
                 if not mug_hold.gripped(report, PARTS[current.part]):
-                    return reply("failed", "未核实离桌及夹持接触。原因 " + report["reason"])
+                    return reply("failed", "未核实离桌及夹持接触。原因 " + (held_explanation(report["reason"]) or report["reason"]))
                 self.held, self.pick = facts["state"], current
                 self.closed = False
                 row["completed"] = True
                 options = "移动或放回原位" if current.tray_xy_m is None else "移动、放回原位或放入托盘"
                 return reply("holding", f"已夹住{current.part}并提起，仿真暂停在持杯状态。可继续{options}。")
             if not placed(report, current.part):
-                return reply("failed", "仿真未通过搬运验收，请检查当前状态。原因 " + report["reason"])
+                return reply("failed", "仿真未通过搬运验收，请检查当前状态。原因 " + (held_explanation(report["reason"]) or report["reason"]))
             row["completed"] = True
             self.executed_task = facts["task"]
             if self.tray is not None:
@@ -418,6 +446,9 @@ class MugSession:
                     return reply("blocked", "盘内有空位，但允许的抓法在所试位置均未通过预演。请调整盘中物品或杯子朝向。未启动搬运。")
                 detail = "下探会碰撞" if all(c["reason"].endswith(":descend") and
                         "penetration" in c["reason"] for c in row["previews"]) else "未通过预演"
+                held = [held_explanation(c["reason"]) for c in row["previews"] if held_explanation(c["reason"])]
+                if held and detail == "未通过预演":
+                    detail = "未通过预演（" + "；".join(held) + "）"
                 return reply("blocked", f"夹{'或'.join(allowed)}{detail}。未启动搬运，请调整抓法或杯子朝向。")
             if self.tray is not None:
                 self.zone = None
@@ -456,7 +487,7 @@ class MugSession:
         row["previews"].append(dict(part=part, passed=ok, reason=report["reason"]))
         if not execute:
             if not ok:
-                return reply("blocked", f"这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 {report['reason']}")
+                return reply("blocked", f"这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 {held_explanation(report['reason']) or report['reason']}")
             self.plan = plan
             if moving:
                 axis = next(i for i, v in enumerate(plan.displacement) if v)
@@ -471,7 +502,7 @@ class MugSession:
         row.update(report=report, motion_started=report["motion_started"], completed=ok)
         if not ok:
             self.closed = True
-            return reply("failed", "执行未通过验收，请重置。原因 " + report["reason"])
+            return reply("failed", "执行未通过验收，请重置。原因 " + (held_explanation(report["reason"]) or report["reason"]))
         if moving:
             self.held = state
             delta = "、".join(f"{v:+.1f}" for v in report["measured_delta_mm"])
@@ -508,8 +539,5 @@ class MugSession:
             return reply("blocked", "已看到托盘，但当前抓法无法到达放置位置。请把托盘移近后说“重新观察”。未启动搬运。")
         explanations = []
         for check in row["previews"]:
-            reason = check["reason"]
-            if reason.startswith("forbidden_sampled_penetration:descend"):
-                reason = "下探路径有碰撞"
-            explanations.append(check["part"] + "抓法" + reason)
+            explanations.append(check["part"] + "抓法" + preview_explanation(check["reason"]))
         return reply("blocked", "预演受阻，" + "、".join(explanations) + "。未启动搬运，请调整抓法或杯子朝向。")

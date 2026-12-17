@@ -21,6 +21,7 @@ _FAILURES = {
     "object_not_lifted": "未确认圆柱离开支撑面",
     "forbidden_sampled_penetration": "预检路径存在不允许的碰撞",
     "forbidden_actual_penetration": "仿真检测到不允许的碰撞",
+    "held_contact_predicted": "持物预测发现可能碰撞，已在动作前停止",
     "actual_joint_limit_violation": "仿真检测到关节越界",
     "nonfinite_simulation_state": "仿真状态数值异常",
     "simulator_warning": "仿真器发出警告",

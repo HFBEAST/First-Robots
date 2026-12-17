@@ -85,5 +85,6 @@ li{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0}
 footer{padding:16px 0 22px}
 @media(min-width:1500px){#stage{aspect-ratio:1.85}}
 @media(max-width:1080px){main{gap:12px;grid-template-columns:minmax(0,1.22fr) minmax(370px,1fr)}section{padding:15px}.fields{gap:10px}.fields>div+div{padding-left:10px}.field{grid-template-columns:27px 1fr 66px;gap:4px}.bar{height:58px}#height{display:none}}
+#check{margin-left:8px;padding:3px 8px;font-size:13px}
 @media(max-width:850px){main{display:flex;flex-direction:column;padding-top:12px}.left,.right{width:100%}.crumb{display:none}.bar{gap:10px}.brand{font-size:17px}.bar button{padding:5px 9px}.device{gap:5px;font-size:11px}.edit{margin-top:12px}.timeline{padding:10px 12px}#stage{aspect-ratio:1.55}.overlay,.controls{left:8px;right:8px}.overlay{top:8px}.controls{bottom:8px}.seg button,.controls select{padding:3px 8px}.fields{gap:14px}.field{grid-template-columns:27px 1fr 74px}}
 @media(max-width:550px){.fields{grid-template-columns:1fr}.fields>div+div{padding:0;border:0}.field{margin-top:4px}.bar{gap:5px}.brand{gap:4px}.device span{display:none}.presets{gap:4px}.presets button,.examples button{padding:4px 7px}dd{font-size:12px}.small,.muted{font-size:11px}.actions button{padding:10px 12px}}

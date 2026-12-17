@@ -11,6 +11,7 @@ const phases = {fixture_settle:['初始稳定',-1],pregrasp:['接近杯子',0],d
   lift:['抬升',2],transfer:['移动杯子',3],lower:['放下',4],release:['松爪',4],retreat:['退回',5],final_settle:['检查承重',5]};
 let token, holding=false, busy=false, ready=false, closed=false, view='wide', dirty=false, sceneState, lastPrompt;
 const ai = () => $('mode').value === 'astra';
+const heldCheck = () => $('check').value === 'held';
 const show = (id, text) => $(id).textContent=text;
 function scene(){
   const s = {missing:$('missing').checked};
@@ -21,6 +22,7 @@ function lock(){
   all('button,select,input,textarea').forEach(el=>el.disabled=busy || closed);
   $('reset').disabled=busy;
   $('mode').disabled=busy || holding;
+  $('check').disabled=busy || holding;
   if(holding) all('.edit button,.edit input').forEach(el=>el.disabled=true);
   const draft=ready && Boolean($('text').value.trim());
   $('confirm').disabled=busy || closed || !ready || dirty || draft;
@@ -100,6 +102,7 @@ function reason(p){
   if(p.passed) return '✓  物理预演通过';
   const [why,phase]=p.reason.split(':');
   const stage=phases[phase]?.[0]||'';
+  if(why==='held_contact_predicted') return stage+'持物预测会碰撞';
   if(why.includes('penetration')) return stage+'会碰撞';
   if(why.startsWith('endpoint_preflight')) return stage+'端点不可达';
   if(why.includes('jaw_contact')) return stage+'夹持不稳';
@@ -151,6 +154,7 @@ function update(event,action,text){
   if(event.observation || ['reset','scene'].includes(action) || event.status==='unobserved') observe(event.observation);
   if(action!=='confirm' || event.status==='changed') preview(event.previews);
   show('limit','抓法'+(event.restriction==='不限'?'不限':'仅限'+event.restriction));
+  if(event.held_check!==undefined) $('check').value=event.held_check?'held':'frozen';
   const model=event.proposal && !['invalid','expired'].includes(event.status)?'Astra 建议 · '+event.proposal:event.ready?'本地预演 · '+event.part:title;
   const message=event.message.replace('输入“确认执行”','点击下方确认按钮');
   notice(model,message+(closed?' 开始新任务请重置。':''),warn);
@@ -202,7 +206,7 @@ async function send(action){
   }
   try{
     const response=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action,text,token,scene:pose,astra:ai(),view,speed:+$('speed').value})});
+      body:JSON.stringify({action,text,token,scene:pose,astra:ai(),held_check:heldCheck(),view,speed:+$('speed').value})});
     if(!response.ok) throw new Error(response.status===409?'另一个页面正在操作仿真。':'本地服务拒绝了请求。');
     const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
     let buf='',done=false,finished=false;
@@ -242,6 +246,7 @@ async function init(){
   $('text').oninput=lock;
   $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send('ask');}};
   $('mode').onchange=reset;
+  $('check').onchange=reset;
   $('reset').onclick=reset;
   $('missing').onchange=()=>{dirty=true;send('scene');};
   $('flip').onclick=()=>{change('trayY',-$('trayY').valueAsNumber);$('missing').checked=false;send('scene');};

@@ -10,6 +10,7 @@ from .simulation import ALL_JOINTS
 from . import tray
 
 PICK_PLACE_PHASES = (("pregrasp", "pregrasp_site_world_m", False), ("descend", "grasp_site_world_m", False), ("close", None, True), ("lift", "lift_site_world_m", True), ("transfer", "transfer_site_world_m", True), ("lower", "place_site_world_m", True), ("release", None, False), ("retreat", "transfer_site_world_m", False))
+GRIPPING_PHASES = frozenset(phase for phase, _, gripping in PICK_PLACE_PHASES if gripping)
 
 
 def build_cylinder_scene(model_path: Path, configuration: dict, *, scene_spec: mujoco.MjSpec | None = None) -> tuple[mujoco.MjModel, mujoco.MjData]:
@@ -141,7 +142,11 @@ def simulate_pick_place(model_path: Path, configuration: dict) -> tuple[dict, di
 
 
 def _simulate_scene(model, data, configuration, contact_check, *, on_step=None, segment="full"):
-    """Use the same motion and release gates for each supported virtual fixture."""
+    """Use the same motion and release gates for each supported virtual fixture.
+
+    With ``configuration["held_check"]`` true (opt-in, simulation only), the precheck of the gripping
+    phases steps perturbed copies instead of interpolating with the object frozen; see held_prediction.
+    """
     limits = robot_limits(model)
     motion = configuration["motion"]
     region = configuration["placement_region"]
@@ -158,6 +163,9 @@ def _simulate_scene(model, data, configuration, contact_check, *, on_step=None, 
     closed = configuration["closed_gripper_command_rad"]
     if not limits[5, 0] <= closed <= limits[5, 1]:
         raise ValueError("Closed gripper command violates model/actuator limits")
+    held_check = configuration.get("held_check", False)
+    if held_check not in (True, False):
+        raise ValueError("held_check must be true or false")
     # Local import keeps the shared limits/phase definitions authoritative without a module cycle.
     from .reachability import preflight_pick_place_endpoints
 
@@ -202,15 +210,23 @@ def _simulate_scene(model, data, configuration, contact_check, *, on_step=None, 
         if error:
             return error
         start = data.qpos[:6].copy()
-        scratch = mujoco.MjData(model)
-        for fraction in np.linspace(0, 1, motion["path_check_samples"]):
-            scratch.qpos[:] = data.qpos
-            scratch.qpos[:6] = start + fraction * (goal - start)
-            mujoco.mj_forward(model, scratch)
-            blocked = contact_check(model, scratch)["forbidden_penetrations"]
-            if blocked:
-                checkpoints.append({"phase": phase, "path_fraction": float(fraction), "blocking_contacts": blocked})
-                return "forbidden_sampled_penetration"
+        if held_check and phase in GRIPPING_PHASES:
+            from .held_prediction import predict  # Local import avoids a module cycle.
+
+            predicted = predict(model, data, goal, duration, hold, contact_check)
+            if predicted:
+                checkpoints.append({"phase": phase, "held_prediction": predicted})
+                return "held_contact_predicted"
+        else:
+            scratch = mujoco.MjData(model)
+            for fraction in np.linspace(0, 1, motion["path_check_samples"]):
+                scratch.qpos[:] = data.qpos
+                scratch.qpos[:6] = start + fraction * (goal - start)
+                mujoco.mj_forward(model, scratch)
+                blocked = contact_check(model, scratch)["forbidden_penetrations"]
+                if blocked:
+                    checkpoints.append({"phase": phase, "path_fraction": float(fraction), "blocking_contacts": blocked})
+                    return "forbidden_sampled_penetration"
         steps = int(np.ceil((duration + hold) / model.opt.timestep))
         for step in range(steps + 1):
             if step > 0:

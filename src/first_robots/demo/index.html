@@ -47,7 +47,7 @@
 <div class="row"><h3 id="sensorTitle">双深度观测</h3><span class="stretch"></span><span id="views" class="muted"></span></div>
 <dl><div><dt>杯把朝向</dt><dd id="angle">—</dd></div><div><dt>杯心 XY</dt><dd id="cup">—</dd></div><div><dt>盘心 XY</dt><dd id="tray">—</dd></div></dl>
 </div>
-<div class="row"><h3>物理预演</h3><span class="stretch"></span><span id="limit" class="muted">抓法不限</span></div>
+<div class="row"><h3>物理预演</h3><span class="stretch"></span><span id="limit" class="muted">抓法不限</span><select id="check" aria-label="夹持阶段预检" title="夹持阶段（夹紧、抬升、移动、放下）的碰撞预检。切换会重置会话。"><option value="frozen">原预检</option><option value="held">持物预测（可选）</option></select></div>
 <div class="previews"><div>夹杯身<span id="body">待预演</span></div><div>夹杯把<span id="handle">待预演</span></div></div>
 <div class="answer" id="answer" aria-live="polite"><b id="status">正在连接仿真</b><p id="message"></p><div id="metrics"></div></div>
 <div class="actions"><button id="cancel">取消任务</button><button id="confirm" class="primary" disabled>确认执行</button></div>
