@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T12:03:17Z",
+  "updated_at": "2026-12-17T12:46:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_lift_diagnosis_review",
+  "phase": "w02_held_prediction",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -53,14 +53,14 @@
     "EXP-20261217-046-mug-lift-diagnosis"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在研究旁车对照原预检与持物动力学预测，保留已通过、285° 保守拦截和实际步进禁止接触三类样本。先看误放与误拒，勿移除现有门禁。",
+  "next": "在干净冻结检出运行 047。比较冻结、刚性、参数扰动三种夹持阶段预检的漏放与误拒，复刻须与产品记录一致。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261217-047-mug-held-prediction",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1207,6 +1207,16 @@
           "research/reports/20261217-mug-lift-diagnosis.md"
         ],
         "open": "在研究旁车对照原预检与持物动力学预测，保留已通过、285° 保守拦截和实际步进禁止接触三类样本。先看误放与误拒，勿移除现有门禁。"
+      },
+      {
+        "local_time": "2026-12-17T21:46:00+09:00",
+        "item": "047 计划",
+        "status": "planned_not_executed",
+        "done": "所有者 2026-12-17 要求先验证持物动态碰撞预测能否减少误判并保持拦截真碰撞，再重评 24 个朝向。冻结三种预检对照与登记判据，草稿区开发核对 3 个朝向，不计证据。",
+        "evidence": [
+          "research/experiments/EXP-20261217-047-mug-held-prediction.md"
+        ],
+        "open": "在干净冻结检出运行 047，再按登记判据决定 048 重评 24 个朝向时的夹持阶段预检。"
       }
     ],
     "pending_decisions": [

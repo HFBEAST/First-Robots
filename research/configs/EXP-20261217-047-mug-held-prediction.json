@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-20261217-047-mug-held-prediction",
+  "stage": "held_prediction",
+  "predecessor": "EXP-20261217-046-mug-lift-diagnosis",
+  "lateral": "EXP-20261217-045-mug-lateral-search",
+  "axial": "EXP-20261217-044-mug-grasp-search",
+  "benchmark": "EXP-20261215-032-mug-heading-grasp-map",
+  "plan": "research/experiments/EXP-20261217-047-mug-held-prediction.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "ensemble": {
+    "friction_scale": [0.5, 1.5],
+    "mass_scale": [0.5, 2.0]
+  },
+  "probe": {
+    "half_size_m": 0.01,
+    "top_offsets_m": {
+      "hit": 0.015,
+      "miss": -0.015
+    }
+  },
+  "expected_default_executions": 11,
+  "decision_rule": "零漏放，且漏放加误拒少于冻结预检；同时满足时取误判少者，相同取扰动集成。选中者只用于 048 研究侧重评，不改产品。",
+  "draft_rule": "开发核对前的草案：零漏放，且误拒少于冻结预检。仅作对照报告。"
+}
