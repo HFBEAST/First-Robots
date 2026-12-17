@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T13:01:00Z",
+  "updated_at": "2026-12-17T13:09:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_gated_regrid",
+  "phase": "w02_gated_regrid_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -51,17 +51,18 @@
     "EXP-20261217-044-mug-grasp-search",
     "EXP-20261217-045-mug-lateral-search",
     "EXP-20261217-046-mug-lift-diagnosis",
-    "EXP-20261217-047-mug-held-prediction"
+    "EXP-20261217-047-mug-held-prediction",
+    "EXP-20261217-049-mug-gated-regrid"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 049（048 修正重做）。048 已写出的 34 行须逐项复现，再完成 150° 起的搜索与汇总。已有产物先检查，禁止重跑。",
+  "next": "在研究侧对未见杯位做成对留出：原门禁与扰动集成门禁比较完成数、执行中接触和门禁分歧。不扩大偏移，不改产品。下探的接近方向与腕姿另立问题。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261217-049-mug-gated-regrid",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -377,9 +378,16 @@
       "source": "research/reports/EXP-20261217-047-mug-held-prediction.result.json",
       "confidence": "nominal_simulation_truth_282_gripping_phase_samples",
       "fact": "282 个夹持阶段起点中 48 个名义步进会接触。原预检提前拦下 10 个、漏放 38、误拒 9；刚性随爪漏放 25、误拒 6；四个摩擦与杯重扰动副本零漏放、误拒 11。按登记判据选扰动集成，仅供 048 研究侧重评。"
+    },
+    {
+      "time": "2026-12-17T13:09:00Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261217-049-mug-gated-regrid.result.json",
+      "confidence": "paired_simulation_fixed_mug_and_grid_research_gate",
+      "fact": "研究侧复刻控制器无门禁时与产品 60 次运行逐位相同；夹持阶段换扰动集成后 24 个朝向完成 13 个（原 11 全保留，新增 285° 默认夹身、270° 横向 +2 mm 夹身），13 次执行全部落盘、步进零接触。048 已写 34 行逐项复现。"
     }
   ],
-  "report": "research/reports/20261217-mug-held-prediction.md",
+  "report": "research/reports/20261217-mug-gated-regrid.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -392,7 +400,7 @@
     "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、真实异步与跨进程确认关联",
     "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及依赖 036 前文的短答理解",
     "分步与持杯提示词对未见说法的泛化；无数字无衔接词的复合说法（如“拿起来举高一点”）；持杯状态在真机上的夹持稳定性",
-    "285° 原受阻抓点在随动抬升后的完整转运与放置、真实碰撞负例误放行、其他腕姿及未见杯位。"
+    "持物预测在几何、刚度、时间步、控制增益与观测误差下的漏放；松爪与撤离阶段的预见；13/24 在未见杯位与盘位的保持；下探阶段的接近方向与腕姿；新门禁接入操作台的延迟与采纳。"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -417,7 +425,8 @@
     "docs/技术知识库/29-交互仿真与计划确认.md",
     "docs/技术知识库/30-版本与中断恢复.md",
     "docs/技术知识库/31-受阻后的抓取候选搜索.md",
-    "docs/技术知识库/32-持物碰撞与估计误差.md"
+    "docs/技术知识库/32-持物碰撞与估计误差.md",
+    "docs/技术知识库/33-持物碰撞预测的漏放与误拒.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -1267,6 +1276,18 @@
           "research/experiments/EXP-20261217-049-mug-gated-regrid.md"
         ],
         "open": "在干净冻结检出运行 049。"
+      },
+      {
+        "local_time": "2026-12-17T22:09:00+09:00",
+        "item": "EXP-20261217-049-mug-gated-regrid",
+        "status": "completed_pending_human_review",
+        "done": "研究侧复刻控制器无门禁时与产品 60 次运行逐位相同；夹持阶段换扰动集成后 24 个朝向完成 13 个（原 11 全保留，新增 285° 默认夹身、270° 横向 +2 mm 夹身），13 次执行全部落盘、步进零接触。048 已写 34 行逐项复现。 未调用模型，0 日元。89 项输入、3 项产物复核。",
+        "evidence": [
+          "research/reports/EXP-20261217-049-mug-gated-regrid.result.json",
+          "research/reports/20261217-mug-gated-regrid.md",
+          "docs/技术知识库/33-持物碰撞预测的漏放与误拒.md"
+        ],
+        "open": "未见杯位留出、下探接近方向与腕姿、扰动范围扩展；是否接入产品待所有者决定。"
       }
     ],
     "pending_decisions": [

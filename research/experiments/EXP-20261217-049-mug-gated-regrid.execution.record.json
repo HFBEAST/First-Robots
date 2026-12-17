@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_gated_regrid",
+  "result": {
+    "path": "research/reports/EXP-20261217-049-mug-gated-regrid.result.json",
+    "sha256": "sha256:1b80def8085e26c47c959439dcc72e0519ac34b09e70289ae91df9a343b44700"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261217-049-mug-gated-regrid",
+  "schema_version": "first-robots/experiment-record/v1"
+}
