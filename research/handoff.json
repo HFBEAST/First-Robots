@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T13:50:00Z",
+  "updated_at": "2026-12-17T14:06:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_layout_holdout_review",
   "source": "docs/roadmap.md",
@@ -56,7 +56,7 @@
     "EXP-20261217-050-mug-layout-holdout"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "新问题：下探阶段的接近方向与腕姿。先只读统计 049/050 中下探受阻的接触部位与朝向分布，再冻结最小验证；不放宽下探检查，不改产品。新门禁是否接入操作台见 PD-20261217-12。",
+  "next": "实现 PD-20261217-12：产品侧加入可选持物预测门禁（默认关闭），操作台用启动参数开启并显示当前模式，测试默认行为不变、与研究侧门禁一致。之后再回到下探接近方向与腕姿。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -1418,7 +1418,8 @@
         "evidence": "research/reports/20261217-mug-held-prediction.md; research/reports/20261217-mug-gated-regrid.md; research/reports/20261217-mug-layout-holdout.md",
         "question": "是否把夹持阶段的扰动集成门禁作为操作台可选模式接入（默认仍为原门禁）？代价：每次执行约 2.3 s，偶有误拒可行方案。",
         "default_if_no_answer": "不接入，产品与操作台保持原门禁，研究侧继续。",
-        "decision": null
+        "decision": "所有者 2026-12-17 23:05 在对话中选择“Yes, opt-in mode”。把夹持阶段扰动集成门禁作为操作台可选模式接入，默认仍为原门禁。仅限仿真操作台，不涉及真机或改默认。",
+        "decided_at": "2026-12-17T23:05+09:00"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
@@ -1465,7 +1466,8 @@
       "PD-20261216-08",
       "PD-20261216-09",
       "PD-20261216-10",
-      "PD-20261217-11"
+      "PD-20261217-11",
+      "PD-20261217-12"
     ]
   }
 }
