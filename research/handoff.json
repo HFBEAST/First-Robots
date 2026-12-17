@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T12:46:00Z",
+  "updated_at": "2026-12-17T12:53:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_held_prediction",
+  "phase": "w02_held_prediction_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -50,17 +50,18 @@
     "EXP-20261216-043-mug-compound-guard",
     "EXP-20261217-044-mug-grasp-search",
     "EXP-20261217-045-mug-lateral-search",
-    "EXP-20261217-046-mug-lift-diagnosis"
+    "EXP-20261217-046-mug-lift-diagnosis",
+    "EXP-20261217-047-mug-held-prediction"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 047。比较冻结、刚性、参数扰动三种夹持阶段预检的漏放与误拒，复刻须与产品记录一致。已有产物先检查，禁止重跑。",
+  "next": "冻结 048：研究侧复刻控制器，无门禁时须与产品逐帧一致；夹持阶段换成 047 选中的扰动集成，重评 24 个朝向及 044/045 偏移搜索，独立执行并统计新增、丢失和执行中接触。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261217-047-mug-held-prediction",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -369,9 +370,16 @@
       "source": "research/reports/EXP-20261217-046-mug-lift-diagnosis.result.json",
       "confidence": "single_simulated_285deg_body_offset_counterfactual",
       "fact": "285° 夹身 −2 mm：仅稳定杯心参考替换即可完成落盘。原目标的自由杯副本抬升通过，冻结杯与同关节姿态相交。原执行被门禁拦下，不计新增成功。"
+    },
+    {
+      "time": "2026-12-17T12:53:00Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261217-047-mug-held-prediction.result.json",
+      "confidence": "nominal_simulation_truth_282_gripping_phase_samples",
+      "fact": "282 个夹持阶段起点中 48 个名义步进会接触。原预检提前拦下 10 个、漏放 38、误拒 9；刚性随爪漏放 25、误拒 6；四个摩擦与杯重扰动副本零漏放、误拒 11。按登记判据选扰动集成，仅供 048 研究侧重评。"
     }
   ],
-  "report": "research/reports/20261217-mug-lift-diagnosis.md",
+  "report": "research/reports/20261217-mug-held-prediction.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1217,6 +1225,17 @@
           "research/experiments/EXP-20261217-047-mug-held-prediction.md"
         ],
         "open": "在干净冻结检出运行 047，再按登记判据决定 048 重评 24 个朝向时的夹持阶段预检。"
+      },
+      {
+        "local_time": "2026-12-17T21:53:00+09:00",
+        "item": "EXP-20261217-047-mug-held-prediction",
+        "status": "completed_pending_human_review",
+        "done": "282 个夹持阶段起点中 48 个名义步进会接触。原预检提前拦下 10 个、漏放 38、误拒 9；刚性随爪漏放 25、误拒 6；四个摩擦与杯重扰动副本零漏放、误拒 11。按登记判据选扰动集成，仅供 048 研究侧重评。 未调用模型，0 日元。87 项输入、3 项产物复核。",
+        "evidence": [
+          "research/reports/EXP-20261217-047-mug-held-prediction.result.json",
+          "research/reports/20261217-mug-held-prediction.md"
+        ],
+        "open": "冻结并运行 048 重评 24 个朝向；草案判据下无入选，已在报告中并列。"
       }
     ],
     "pending_decisions": [

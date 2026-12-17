@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_held_prediction",
+  "result": {
+    "path": "research/reports/EXP-20261217-047-mug-held-prediction.result.json",
+    "sha256": "sha256:4c8d650fff02830c3488e1c2e8657b5c6b1dd861dc3e62b3f0f1e70075779624"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261217-047-mug-held-prediction",
+  "schema_version": "first-robots/experiment-record/v1"
+}
