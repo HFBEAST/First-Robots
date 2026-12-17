@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_layout_holdout",
+  "result": {
+    "path": "research/reports/EXP-20261217-050-mug-layout-holdout.result.json",
+    "sha256": "sha256:6189137ccb9a61a18892184598a7f4d5d1cf5eee11d2bec3a376f314fcc3d147"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261217-050-mug-layout-holdout",
+  "schema_version": "first-robots/experiment-record/v1"
+}
