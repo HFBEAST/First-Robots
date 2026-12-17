@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T14:06:00Z",
+  "updated_at": "2026-12-17T14:26:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_layout_holdout_review",
+  "phase": "w02_held_check_console",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -56,7 +56,7 @@
     "EXP-20261217-050-mug-layout-holdout"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "实现 PD-20261217-12：产品侧加入可选持物预测门禁（默认关闭），操作台用启动参数开启并显示当前模式，测试默认行为不变、与研究侧门禁一致。之后再回到下探接近方向与腕姿。",
+  "next": "新问题：下探阶段的接近方向与腕姿。先只读统计 049/050 中下探受阻的接触部位与朝向分布，再冻结最小验证；不放宽下探检查。操作台可选持物预测已接入（CHG-014），默认原预检。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -1318,6 +1318,18 @@
           "docs/技术知识库/33-持物碰撞预测的漏放与误拒.md"
         ],
         "open": "下探接近方向与腕姿；PD-20261217-12 操作台接入待所有者决定。"
+      },
+      {
+        "local_time": "2026-12-17T23:26:00+09:00",
+        "item": "PD-20261217-12 操作台可选持物预测",
+        "status": "completed_pending_human_review",
+        "done": "产品新增 held_prediction（默认关闭），grasping 按 task.held_check 替换夹持四阶段预检；操作台每次重置可选“持物预测”，持杯时锁定；中文说明。干净工作树 7f6e96a：107 项测试、研究侧一致性 8 格全等、关闭时与改动前相同。浏览器离线实测 285° 放盘 6.24 mm、165° 夹把夹紧前停止、分步持杯放盘 3.70 mm。未调用模型，0 日元。",
+        "evidence": [
+          "changes/CHG-20261217-014-held-check-console.json",
+          "research/protocols/held_gate_parity.py",
+          "tests/test_held_prediction.py"
+        ],
+        "open": "Astra 模式下的持物预测未实测；下探接近方向与腕姿为下一研究问题。"
       }
     ],
     "pending_decisions": [

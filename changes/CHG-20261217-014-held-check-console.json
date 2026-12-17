@@ -1,0 +1,94 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261217-014-held-check-console",
+  "title": "Opt-in held-object precheck in the simulation console",
+  "started_at": "2026-12-17T14:21:49Z",
+  "ended_at": "2026-12-17T14:24:28Z",
+  "timestamp_scope": "Independent verification of committed code in the clean shared worktree. Implementation and browser trials preceded this window.",
+  "code": {
+    "commit": "7f6e96a48b6c5aaa6563759f51945dbc114b8278",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached 7f6e96a in the shared verification worktree. The development checkout contained unrelated untracked IDE and personal files; nothing there was cleaned."
+  },
+  "scope": {
+    "summary": "Owner decision PD-20261217-12. Tasks with held_check true replace the frozen precheck of the gripping phases with four perturbed-dynamics rollouts. Off by default; the console offers a per-session selector. Chinese explanations for held-check stops and failed previews.",
+    "paths": [
+      "src/first_robots/held_prediction.py",
+      "src/first_robots/grasping.py",
+      "src/first_robots/feedback.py",
+      "src/first_robots/mug_session.py",
+      "src/first_robots/mug_demo.py",
+      "src/first_robots/demo/app.js",
+      "src/first_robots/demo/index.html",
+      "src/first_robots/demo/style.css",
+      "tests/test_held_prediction.py",
+      "research/protocols/held_gate_parity.py",
+      "docs/overview.md",
+      "docs/status.md",
+      "docs/技术知识库/33-持物碰撞预测的漏放与误拒.md",
+      "research/handoff.json"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "107 tests, including 8 new: default frozen check still blocks the 285 degree lift, opt-in passes and places it, opt-in stops the 165 degree handle grasp before motion contact, flag validation, session default off, Chinese wording."
+    },
+    {
+      "kind": "research-parity",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "research.protocols.held_gate_parity"
+      ],
+      "status": "passed",
+      "detail": "8 registered 049 cells (previews and true-scene executions): product with held_check equals the research ensemble gate in reason, stop payload and every trace array; without the flag the product equals the pre-change controller replica."
+    },
+    {
+      "kind": "offline-console-smoke",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "first_robots.mug_demo",
+        "--port",
+        "8791",
+        "--no-browser"
+      ],
+      "status": "passed",
+      "detail": "Development checkout, in-app browser, offline mode. Default check at 285 degrees with the tray at +120 mm: body grasp blocked at lift. Held check: plan ready, executed, 6.24 mm off center, 0.490 N support. Held check at 165 degrees: handle grasp stopped before closing. Staged lift, hold and place under the held check: 3.70 mm, 0.491 N. Selector locked while holding."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Revert 7f6e96a. The default path is unchanged and the flag is per session; no stored data depends on it."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261217-047-mug-held-prediction",
+      "EXP-20261217-049-mug-gated-regrid",
+      "EXP-20261217-050-mug-layout-holdout"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Simulation console only, opt-in, default unchanged. Adds about 2.3 s per execution when enabled and can reject feasible plans for perturbed parameters (050, 300 degrees). Not a hardware safety guarantee."
+    ]
+  }
+}
