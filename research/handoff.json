@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T11:03:45Z",
+  "updated_at": "2026-12-17T11:41:21Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_mug_console_walkthrough",
+  "phase": "w02_grasp_search_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -50,14 +50,14 @@
     "EXP-20261216-043-mug-compound-guard"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "已完成同机干净检出和浏览器计时。下一步按 docs/日语讲稿-单杯托盘.md 做首次独立试用与真人讲解计时，记录首个需要帮助的环节。无试用者时先整理可播放的离线演示短片，不能代填人工结论。暂缓命令行确认议题。正式前序仍为 043。",
+  "next": "在干净冻结检出运行 044。先复核 032 的 24 格，再对双受阻格自动搜索单轴偏移。已存在产物则先核验，不重复派发。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261217-044-mug-grasp-search",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1115,6 +1115,18 @@
           "changes/CHG-20261217-013-console-continuity.json"
         ],
         "open": "新指令线上泛化、他人独立试用和真人讲解计时未验证。"
+      },
+      {
+        "local_time": "2026-12-17T20:41:21+09:00",
+        "item": "044 规划",
+        "status": "planned_not_executed",
+        "done": "调整研究顺序，原计划及展示材料保留。",
+        "evidence": [
+          "research/experiments/EXP-20261217-044-mug-grasp-search.md",
+          "docs/roadmap.md",
+          "docs/backlog.md"
+        ],
+        "open": "在干净冻结检出运行 044。先复核 032 的 24 格，再对双受阻格自动搜索单轴偏移。已存在产物则先核验，不重复派发。"
       }
     ],
     "pending_decisions": [
@@ -1200,6 +1212,14 @@
         "default_if_no_answer": "各自按自己的对话确认。",
         "decision": "2026-12-16 23:15 所有者在对话中说：“同样的话说和要求我不希望在两个agent间总是重复提起确认”。听到决定的一方当场写入本列表或 HANDOFF 并推送，另一方以记录为准，不再就同一事项提问。只有记录未覆盖的新情况才提问，并说明差别。",
         "decided_at": "2026-12-16T23:15+09:00"
+      },
+      {
+        "id": "PD-20261217-11",
+        "topic": "自主能力优先",
+        "evidence": "docs/roadmap.md",
+        "question": "近期优先完善展示还是自主寻找可行操作？",
+        "decision": "所有者 2026-12-17 确认先验证原抓法不可行时的自主替代方案。保留操作台作验证，暂缓精修展示和重复参数对比。保留记录与恢复条件，同步技术知识。",
+        "decided_at": "2026-12-17T20:41:21+09:00"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
@@ -1232,8 +1252,8 @@
     "EXP-20261215-028-mug-heading"
   ],
   "continuity": {
-    "version": 1,
-    "time": "2026-12-17T10:53:00Z",
+    "version": 2,
+    "time": "2026-12-17T11:41:21Z",
     "source": "docs/roadmap.md",
     "confidence": "project_workflow",
     "goal": "转职优先。能在日本面试独立演示、讲清、复现。发表视进度和证据决定。",
@@ -1244,7 +1264,8 @@
     "decisions": [
       "PD-20261216-08",
       "PD-20261216-09",
-      "PD-20261216-10"
+      "PD-20261216-10",
+      "PD-20261217-11"
     ]
   }
 }

@@ -1,0 +1,26 @@
+{
+  "experiment_id": "EXP-20261217-044-mug-grasp-search",
+  "stage": "grasp_search",
+  "predecessor": "EXP-20261216-043-mug-compound-guard",
+  "plan": "research/experiments/EXP-20261217-044-mug-grasp-search.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "benchmark": "EXP-20261215-032-mug-heading-grasp-map",
+  "golden_yaws": [
+    30,
+    180,
+    90
+  ],
+  "x_offsets_mm": [
+    -6,
+    6,
+    -12,
+    12,
+    -18,
+    18,
+    -24,
+    24
+  ]
+}
