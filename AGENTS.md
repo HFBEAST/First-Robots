@@ -1,5 +1,7 @@
 # First-Robots 协作规则
 
+**跨 Agent 启动必读**　读完项目索引与三份文档后，接续任务先运行 `python -B -X utf8 -m research.protocols.check_handoff`。按输出的目标、已决定事项、交付要求及下一步行动。以 `research/handoff.json` 的当前字段为准，过期的夜间计划与旧日志只作历史。听到新的长期项目决定要当轮写入共享记录。提问前先查决定及适用范围。
+
 - 修改前说明假设、范围、成功标准和验收证据；失败、跳过和不确定性必须显式报告。
 - 先读 `project.json` 及其中列出的 overview、architecture、status，再决定是否需要读代码或研究旁车。
 - `src/`、`config/`、`scripts/`、`tests/` 不得导入或读取 `research/`；产品运行不依赖研究存在。

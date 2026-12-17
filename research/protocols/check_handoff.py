@@ -18,6 +18,21 @@ def check_pending(state, config):
         raise ValueError(f"Expected pending run {state['pending_id']} after {previous}")
 
 
+def briefing(state):
+    brief = state["continuity"]
+    labels = {"goal": "目标", "route": "路线", "delivery": "呈现", "limits": "边界", "usage": "中断预防"}
+    if not all(brief.get(k) for k in (*labels, "version", "source", "time", "confidence", "decisions")):
+        raise ValueError("Incomplete continuity brief")
+    lines = [f"{label}　{brief[k]}" for k, label in labels.items()]
+    decisions = state["autonomy"]["pending_decisions"]
+    for key in brief["decisions"]:
+        matches = [d for d in decisions if d["id"] == key]
+        if len(matches) != 1 or not all(matches[0].get(k) for k in ("decision", "decided_at", "evidence")):
+            raise ValueError(f"Missing or ambiguous decision: {key}")
+        lines.append(key + "　" + matches[0]["decision"])
+    return "\n".join(lines)
+
+
 def check(state, root=ROOT):
     research = root / "research"
     listed = state["active_runs"]
@@ -116,4 +131,8 @@ if __name__ == "__main__":
     if args.validate_checkout:
         validate_checkout(state)
     print(f"Checkpoint {state['phase']} | {len(state['active_runs'])} mug runs | {checks} artifact and result references OK")
-    print(state["next"])
+    print(briefing(state))
+    print("正式前序", state["active_runs"][-1], "待跑", state["pending_id"], "报告", state["report"])
+    print("下一步", state["next"])
+    from research.protocols.work_session import describe, inspect, location
+    print("写入锁", describe(inspect(location())))

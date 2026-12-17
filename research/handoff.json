@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T16:15:00Z",
+  "updated_at": "2026-12-17T10:53:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_mug_console_review",
   "source": "docs/roadmap.md",
@@ -1090,6 +1090,17 @@
           "research/reports/EXP-20261216-043-mug-compound-guard.result.json"
         ],
         "open": "字面规则可能误拦含“再把”的说法，拦不住无数字无衔接词的复合说法。"
+      },
+      {
+        "local_time": "2026-12-17T19:53+09:00",
+        "item": "跨 Agent 接续",
+        "status": "in_progress",
+        "done": "核验至 043，统一启动简报、短锁与中断恢复流程。未启动正式运行。",
+        "evidence": [
+          "research/protocols/work_session.py",
+          "research/protocols/check_handoff.py"
+        ],
+        "open": "验证新版操作台、移除托盘和持杯后继续操作，补齐面试演示。"
       }
     ],
     "pending_decisions": [
@@ -1205,5 +1216,21 @@
   },
   "failed_runs": [
     "EXP-20261215-028-mug-heading"
-  ]
+  ],
+  "continuity": {
+    "version": 1,
+    "time": "2026-12-17T10:53:00Z",
+    "source": "docs/roadmap.md",
+    "confidence": "project_workflow",
+    "goal": "转职优先。能在日本面试独立演示、讲清、复现。发表视进度和证据决定。",
+    "route": "从单杯端到端出发，依据自然语言、上下文、相机观测和物理预演决定执行、追问或停止。能单独拿起就不强求目的地。限深，暂缓留档，不重复低价值模型对比。",
+    "delivery": "中文先讲结果和边界，给可操作入口、可照说的指令、可见的判断依据与执行或反馈、失败例、证据和下一步。同步技术知识库、费用、状态与交接。日语面试材料单列。",
+    "limits": "只做仿真。LLM 提议意图，确定性校验与当前计划确认不可绕过。失败保留。阈值、采纳、真机、公开发布另行确认。",
+    "usage": "接手、长步骤前和阶段收尾查可用额度与重置时间。额度紧张或不可见，先存可恢复的小步，记录尚未验证项，不等到耗尽才交接。查研究锁与现场，暂停即释放自己的锁。",
+    "decisions": [
+      "PD-20261216-08",
+      "PD-20261216-09",
+      "PD-20261216-10"
+    ]
+  }
 }
