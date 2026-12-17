@@ -18,6 +18,11 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(self.styles["handle"]["xy_offset_m"], [0, -.006])
         self.assertEqual(fixture["destination_xy_m"], [.34, -.12])
 
+    def test_lateral_candidate_keeps_x_and_uses_relative_y(self):
+        fixture = policy.candidate(self.styles, self.est, "body", -4, axis=1)
+        self.assertEqual(fixture["body"]["xy_offset_m"], [0, .011])
+        self.assertEqual(self.styles["body"]["xy_offset_m"], [0, .015])
+
     def test_first_pass_or_exhaustion(self):
         for answers, expected in [([False, False, True], ("handle", 6)), ([False]*4, None)]:
             attempts = []

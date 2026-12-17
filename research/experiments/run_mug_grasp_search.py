@@ -1,4 +1,4 @@
-"""Run the offline 044 grasp offset search."""
+"""Run the offline single-axis grasp offset search."""
 import argparse
 import sys
 from pathlib import Path

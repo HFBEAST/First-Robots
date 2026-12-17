@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T11:47:07Z",
+  "updated_at": "2026-12-17T11:48:14Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grasp_search_review",
+  "phase": "w02_lateral_search_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -51,14 +51,14 @@
     "EXP-20261217-044-mug-grasp-search"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "以 044 的接触反例为依据，单独验证 Y 向抓点搜索，保持默认 X、腕姿和原门禁。",
+  "next": "干净检出运行 045。复核 044 观测和 032 物理基准，只改 Y 偏移。有残留先复查，不能重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261217-045-mug-lateral-search",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1147,6 +1147,16 @@
           "research/reports/20261217-mug-grasp-search.md"
         ],
         "open": "以 044 的接触反例为依据，单独验证 Y 向抓点搜索，保持默认 X、腕姿和原门禁。"
+      },
+      {
+        "local_time": "2026-12-17T20:48:14+09:00",
+        "item": "045 规划",
+        "status": "planned_not_executed",
+        "done": "044 无挽回。按非目标部位接触反例验证 Y 单轴偏移。",
+        "evidence": [
+          "research/experiments/EXP-20261217-045-mug-lateral-search.md"
+        ],
+        "open": "干净检出运行 045。复核 044 观测和 032 物理基准，只改 Y 偏移。有残留先复查，不能重派。"
       }
     ],
     "pending_decisions": [

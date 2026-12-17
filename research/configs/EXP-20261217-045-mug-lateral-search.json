@@ -1,0 +1,34 @@
+{
+  "experiment_id": "EXP-20261217-045-mug-lateral-search",
+  "stage": "grasp_search",
+  "predecessor": "EXP-20261217-044-mug-grasp-search",
+  "plan": "research/experiments/EXP-20261217-045-mug-lateral-search.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "benchmark": "EXP-20261215-032-mug-heading-grasp-map",
+  "golden_yaws": [
+    30,
+    180,
+    90
+  ],
+  "y_offsets_mm": [
+    -2,
+    2,
+    -4,
+    4,
+    -6,
+    6,
+    -8,
+    8,
+    -10,
+    10,
+    -12,
+    12,
+    -14,
+    14,
+    -16,
+    16
+  ]
+}

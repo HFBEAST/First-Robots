@@ -1,4 +1,4 @@
-"""044: search only the X component of the grasp offset after both default previews fail."""
+"""044–045: search one component of the grasp offset after both default previews fail."""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -14,41 +14,42 @@ from research.protocols.mug_revision import require
 from research.protocols.pick_place_evidence import ROOT, finish_run, read_json, start_run, verified_result
 
 
-def candidate(styles, est, part, dx):
-    """World X displacement from the standard part target. No fixture truth or labels."""
+def candidate(styles, est, part, delta_mm, axis=0):
+    """Single-axis displacement from the standard part target. No fixture truth or labels."""
     fixture = dict(deepcopy(styles), source_xy_m=est["center_xy_m"],
                    destination_xy_m=[est["tray"]["landing_x_m"][0], est["tray"]["center_xy_m"][1]],
                    heading_compensation=True)
-    fixture[part]["xy_offset_m"][0] += dx / 1000
+    fixture[part]["xy_offset_m"][axis] += delta_mm / 1000
     return fixture
 
 
-def search(base, styles, est, offsets, attempts, *, both=False):
+def search(base, styles, est, offsets, attempts, *, both=False, axis=0):
     selected = None
-    for dx in offsets:
+    for delta in offsets:
+        dx, dy = (delta, 0) if axis == 0 else (0, delta)
         for part in PARTS:
-            fixture = candidate(styles, est, part, dx)
+            fixture = candidate(styles, est, part, delta, axis)
             task, report, _ = simulate(base, est["heading_deg"], part, fixture, est["tray"]["center_xy_m"])
             require(report["reason"].split(":")[0] not in ("nonfinite_simulation_state", "simulator_warning"),
                     report["reason"])
             site = task["grasp_site_world_m"]
             ok = accepted(report, part)
             phases = report["phase_checkpoints"]
-            attempts.append(dict(part=part, dx_mm=dx, site_m=site, passed=ok, reason=report["reason"],
+            attempts.append(dict(part=part, dx_mm=dx, dy_mm=dy, site_m=site, passed=ok, reason=report["reason"],
                                  blocking=phases[-1].get("blocking_contacts", []) if phases else []))
             if ok:
-                selected = (part, dx, fixture)
+                selected = (part, dx, dy, fixture)
                 if not both:
                     return selected
     return selected
 
 
 def execute(base, est, choice, xy, yaw, tray_xy):
-    part, dx, fixture = choice
+    part, dx, dy, fixture = choice
     task, report, trace = simulate(base, est["heading_deg"], part, fixture, tray_xy, physical=(xy, yaw))
     final = report["final_cylinder_center_world_m"][:2]
     target = task["placement_region"]["center_world_m"][:2]
-    return dict(part=part, dx_mm=dx, passed=landed(report, trace, part), reason=report["reason"],
+    return dict(part=part, dx_mm=dx, dy_mm=dy, passed=landed(report, trace, part), reason=report["reason"],
                 site_m=task["grasp_site_world_m"], final_xy_m=final, target_xy_m=target,
                 error_mm=float(1000 * np.linalg.norm(np.subtract(final, target))),
                 margin_xy_m=report.get("tray", {}).get("margin_xy_m"),
@@ -65,7 +66,12 @@ def run(script, config):
              ROOT / "research/handoff.json"]
     files += [ROOT / f"research/protocols/{name}.py" for name in
               ("mug_heading", "mug_heading_grasp_map", "mug", "mug_revision", "check_handoff")]
-    verified_result(exp["predecessor"], files)
+    _, previous = verified_result(exp["predecessor"], files)
+    axis = int("y_offsets_mm" in exp)
+    offsets = exp["y_offsets_mm" if axis else "x_offsets_mm"]
+    if axis:
+        require(not previous["statistics"]["recovered"] and len(previous["statistics"]["no_plan"]) == 13,
+                "Expected 044 negative control")
     manifest, ref = verified_result(exp["benchmark"], files)
     prior = manifest["execution"]["parameters"]
     grid = prior["experiment"]
@@ -81,7 +87,7 @@ def run(script, config):
     out = ROOT / "research/artifacts" / exp["experiment_id"]
     rows, observed = {}, {}
     summary = dict(conditions=rows, baseline_remaining=yaws.copy(), search_remaining=None)
-    with start_run(script, config, params, files, "Can a bounded X offset search recover complete tray placements?") as rec:
+    with start_run(script, config, params, files, "Can a bounded single-axis offset search recover complete tray placements?") as rec:
         rec.manifest["code"]["repository"] = "."
         rec.manifest["execution"]["command"][0] = "python"
         out.mkdir(parents=True)
@@ -106,6 +112,9 @@ def run(script, config):
                                        tray_est_xy_m=est["tray"]["center_xy_m"], tray_xy_m=tray_xy, baseline=[])
                 require(abs(wrap(est["heading_deg"] - truth)) <= grid["perception_limit_deg"]
                         and len(est["tray"]["landing_x_m"]) == 1 and tray_xy == old["tray_xy_m"], key + " scene")
+                if axis:
+                    require(all(previous["conditions"][key][k] == v for k, v in row.items() if k != "baseline"),
+                            key + " observations differ from 044")
                 chosen = search(base, styles, est, [0], row["baseline"], both=True)
                 for a in row["baseline"]:
                     trial = old["parts"][a["part"]]["preview_trials"][0]
@@ -124,14 +133,14 @@ def run(script, config):
                 est = observed[yaw]
                 row["search"] = []
                 start = perf_counter()
-                choice = search(base, styles, est, exp["x_offsets_mm"], row["search"])
+                choice = search(base, styles, est, offsets, row["search"], axis=axis)
                 row["search_s"] = perf_counter() - start
-                expected = [(dx, p) for dx in exp["x_offsets_mm"] for p in PARTS]
-                require([(a["dx_mm"], a["part"]) for a in row["search"]] ==
+                expected = [(dx, p) for dx in offsets for p in PARTS]
+                require([(a["dy_mm" if axis else "dx_mm"], a["part"]) for a in row["search"]] ==
                         expected[:len(row["search"])] and (choice or len(row["search"]) == len(expected)), "Order")
                 for a in row["search"]:
                     original = next(b["site_m"] for b in row["baseline"] if b["part"] == a["part"])
-                    require(np.allclose(np.subtract(a["site_m"], original), [a["dx_mm"]/1000, 0, 0],
+                    require(np.allclose(np.subtract(a["site_m"], original), [a["dx_mm"]/1000, a["dy_mm"]/1000, 0],
                                         rtol=0, atol=1e-12), "Unintended grasp target change")
                 row["outcome"] = "no_plan"
                 if choice:
