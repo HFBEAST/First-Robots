@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T11:57:49Z",
+  "updated_at": "2026-12-17T12:03:17Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_mug_lift_diagnosis",
+  "phase": "w02_lift_diagnosis_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -49,17 +49,18 @@
     "EXP-20261216-042-mug-staged-prompt-fix",
     "EXP-20261216-043-mug-compound-guard",
     "EXP-20261217-044-mug-grasp-search",
-    "EXP-20261217-045-mug-lateral-search"
+    "EXP-20261217-045-mug-lateral-search",
+    "EXP-20261217-046-mug-lift-diagnosis"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 046。核查 045 的 285° 两端和逐项替换，分离静态采样与自由杯动力学。已有产物先检查，禁止重跑。",
+  "next": "在研究旁车对照原预检与持物动力学预测，保留已通过、285° 保守拦截和实际步进禁止接触三类样本。先看误放与误拒，勿移除现有门禁。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261217-046-mug-lift-diagnosis",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -361,9 +362,16 @@
       "source": "research/reports/EXP-20261217-045-mug-lateral-search.result.json",
       "confidence": "paired_simulation_fixed_mug_and_grid",
       "fact": "默认 11/24 完成，Y 方向新增 386 次预演，12 格无方案，285° 夹身 −2 mm 预演通过，独立执行抬升前预检被拦截。新增完成 0/13。"
+    },
+    {
+      "time": "2026-12-17T12:03:17Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261217-046-mug-lift-diagnosis.result.json",
+      "confidence": "single_simulated_285deg_body_offset_counterfactual",
+      "fact": "285° 夹身 −2 mm：仅稳定杯心参考替换即可完成落盘。原目标的自由杯副本抬升通过，冻结杯与同关节姿态相交。原执行被门禁拦下，不计新增成功。"
     }
   ],
-  "report": "research/reports/20261217-mug-lateral-search.md",
+  "report": "research/reports/20261217-mug-lift-diagnosis.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -376,7 +384,7 @@
     "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、真实异步与跨进程确认关联",
     "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及依赖 036 前文的短答理解",
     "分步与持杯提示词对未见说法的泛化；无数字无衔接词的复合说法（如“拿起来举高一点”）；持杯状态在真机上的夹持稳定性",
-    "285° 夹身 −2 mm 预演和执行分歧的具体来源、其他腕姿及未见杯位的抓取覆盖。"
+    "285° 原受阻抓点在随动抬升后的完整转运与放置、真实碰撞负例误放行、其他腕姿及未见杯位。"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -400,7 +408,8 @@
     "docs/技术知识库/28-连续朝向与抓取决策.md",
     "docs/技术知识库/29-交互仿真与计划确认.md",
     "docs/技术知识库/30-版本与中断恢复.md",
-    "docs/技术知识库/31-受阻后的抓取候选搜索.md"
+    "docs/技术知识库/31-受阻后的抓取候选搜索.md",
+    "docs/技术知识库/32-持物碰撞与估计误差.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -1187,6 +1196,17 @@
           "research/experiments/EXP-20261217-046-mug-lift-diagnosis.md"
         ],
         "open": "在干净冻结检出运行 046。核查 045 的 285° 两端和逐项替换，分离静态采样与自由杯动力学。已有产物先检查，禁止重跑。"
+      },
+      {
+        "local_time": "2026-12-17T21:03:17+09:00",
+        "item": "EXP-20261217-046-mug-lift-diagnosis",
+        "status": "completed_pending_human_review",
+        "done": "285° 夹身 −2 mm：仅稳定杯心参考替换即可完成落盘。原目标的自由杯副本抬升通过，冻结杯与同关节姿态相交。原执行被门禁拦下，不计新增成功。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261217-046-mug-lift-diagnosis.result.json",
+          "research/reports/20261217-mug-lift-diagnosis.md"
+        ],
+        "open": "在研究旁车对照原预检与持物动力学预测，保留已通过、285° 保守拦截和实际步进禁止接触三类样本。先看误放与误拒，勿移除现有门禁。"
       }
     ],
     "pending_decisions": [

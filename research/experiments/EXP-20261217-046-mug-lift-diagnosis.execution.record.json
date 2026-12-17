@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_lift_diagnosis",
+  "result": {
+    "path": "research/reports/EXP-20261217-046-mug-lift-diagnosis.result.json",
+    "sha256": "sha256:786f0ab2f8217449610d7b13ec636774f7a4f9cf1d5fb6e13b8fa909d61cc193"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261217-046-mug-lift-diagnosis",
+  "schema_version": "first-robots/experiment-record/v1"
+}
