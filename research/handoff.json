@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T11:54:11Z",
+  "updated_at": "2026-12-17T11:57:49Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grasp_search_review",
+  "phase": "w02_mug_lift_diagnosis",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -52,14 +52,14 @@
     "EXP-20261217-045-mug-lateral-search"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "优先按 045 报告的下一项最小验证，在新 ID 隔离 285° 的预演与执行分歧。复核两端后逐项换杯心、朝向或盘心。暂缓加密抓点、换腕姿和网页接入，保持物理门禁。",
+  "next": "在干净冻结检出运行 046。核查 045 的 285° 两端和逐项替换，分离静态采样与自由杯动力学。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261217-046-mug-lift-diagnosis",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1177,6 +1177,16 @@
           "research/reports/20261217-mug-lateral-search.md"
         ],
         "open": "优先按 045 报告的下一项最小验证，在新 ID 隔离 285° 的预演与执行分歧。复核两端后逐项换杯心、朝向或盘心。暂缓加密抓点、换腕姿和网页接入，保持物理门禁。"
+      },
+      {
+        "local_time": "2026-12-17T20:57:49+09:00",
+        "item": "046 计划",
+        "status": "planned_not_executed",
+        "done": "单个 285° 夹身反例的只读对照诊断，保持现有门禁。",
+        "evidence": [
+          "research/experiments/EXP-20261217-046-mug-lift-diagnosis.md"
+        ],
+        "open": "在干净冻结检出运行 046。核查 045 的 285° 两端和逐项替换，分离静态采样与自由杯动力学。已有产物先检查，禁止重跑。"
       }
     ],
     "pending_decisions": [

@@ -1,0 +1,28 @@
+{
+  "experiment_id": "EXP-20261217-046-mug-lift-diagnosis",
+  "stage": "lift_diagnosis",
+  "predecessor": "EXP-20261217-045-mug-lateral-search",
+  "plan": "research/experiments/EXP-20261217-046-mug-lift-diagnosis.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "yaw_deg": 285,
+  "dy_mm": -2,
+  "part": "body",
+  "fields": [
+    "center",
+    "heading",
+    "tray"
+  ],
+  "forward": [
+    "TEE",
+    "ETE",
+    "EET"
+  ],
+  "reverse": [
+    "ETT",
+    "TET",
+    "TTE"
+  ]
+}
