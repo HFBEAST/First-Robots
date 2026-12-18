@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:26:55Z",
+  "updated_at": "2026-12-18T10:27:55Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_descent_review",
+  "phase": "w02_mug_descent_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -59,14 +59,14 @@
     "EXP-20261218-053-mug-descent-endpoint"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "054 只改夹身的预抓取路点，尝试从靠基座一侧进入上连接件下方。保持抓取和放置目标、全程预演及独立执行验收。",
+  "next": "在干净冻结检出运行 EXP-20261218-054-mug-side-entry，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261218-054-mug-side-entry",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1418,6 +1418,16 @@
           "research/reports/20261218-mug-descent-endpoint.md"
         ],
         "open": "054 只改夹身的预抓取路点，尝试从靠基座一侧进入上连接件下方。保持抓取和放置目标、全程预演及独立执行验收。"
+      },
+      {
+        "local_time": "2026-12-18T19:27:55+09:00",
+        "item": "054 侧向进入对照",
+        "status": "planned_not_executed",
+        "done": "# 054 · 夹身时从基座一侧接近，能否避开上连接件并完成搬运？",
+        "evidence": [
+          "research/experiments/EXP-20261218-054-mug-side-entry.md"
+        ],
+        "open": "在干净冻结检出运行 EXP-20261218-054-mug-side-entry，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

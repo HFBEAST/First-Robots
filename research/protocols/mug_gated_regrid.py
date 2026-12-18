@@ -197,8 +197,12 @@ def scene(base, est, part, fixture, scene_tray, physical=None):
     return task, model, data
 
 
-def episode(base, est, part, fixture, scene_tray, physical=None, gate=None, product=False):
+def episode(base, est, part, fixture, scene_tray, physical=None, gate=None, product=False, *, entry_xz_mm=None):
     task, model, data = scene(base, est, part, fixture, scene_tray, physical)
+    if entry_xz_mm is not None:
+        x, y, z = task["grasp_site_world_m"]
+        dx, dz = entry_xz_mm
+        task["pregrasp_site_world_m"] = [x + dx / 1000, y, z + dz / 1000]
     check_fn = lambda m, d: mug.contacts(m, d, part)
     if product:
         report, trace = grasping._simulate_scene(model, data, task, check_fn)

@@ -83,8 +83,10 @@ def trial(base, styles, est, part, physical=None, *, inspect=False):
     fixture = fixture_for(styles, est, part)
     tray = est["tray"]["center_xy_m"] if physical is None else physical[2]
     pose = None if physical is None else physical[:2]
-    task, report, trace = episode(base, est, part, fixture, tray, pose, product=True)
+    task, report, trace = episode(base, est, part, fixture, tray, pose, product=True,
+                                  entry_xz_mm=base.get("entry_xz_mm"))
     result = outcome(task, report, trace, part)
+    result["sites"] = {k: v for k, v in task.items() if k.endswith("_site_world_m")}
     if inspect:
         result["static_path"] = inspect_descent(task, est["heading_deg"], part, report, trace)
     roll = base["side_pose_ik"]["wrist_roll_rad"]
@@ -119,6 +121,11 @@ def compare(result, old):
 
 
 def options(base, exp):
+    if "entry_xz_mm" in exp:
+        require("roll_deg" not in exp and "opening_rad" not in exp, "Choose one variable")
+        for delta in exp["entry_xz_mm"]:
+            yield dict(base, entry_xz_mm=delta), "body"
+        return
     if "opening_rad" in exp:
         require("roll_deg" not in exp, "Choose one variable")
         for angle in exp["opening_rad"]:
@@ -139,9 +146,16 @@ def search(base, exp, styles, est, physical, row):
         test = trial(variant, styles, est, part)
         attempts.append(test)
         require(test["site_m"] == row["default"][part]["site_m"], "Changed grasp site")
+        if "entry_xz_mm" in variant:
+            expected = dict(row["default"][part]["sites"])
+            x, y, z = test["site_m"]
+            dx, dz = variant["entry_xz_mm"]
+            expected["pregrasp_site_world_m"] = [x + dx / 1000, y, z + dz / 1000]
+            require(test["sites"] == expected, "Unexpected approach or destination")
         if test["accepted"]:
             executed = row["execution"] = trial(variant, styles, est, part, physical)
-            require(executed["site_m"] == test["site_m"], "Changed control")
+            require(executed["site_m"] == test["site_m"] and executed.get("sites") == test.get("sites"),
+                    "Changed control")
             return "recovered" if executed["landed"] else "execution_failed"
     return "no_plan"
 
@@ -158,7 +172,15 @@ def run(script, config):
                "mug_heading_grasp_map", "mug", "mug_revision", "check_handoff")]
     _, ref = verified_result(exp["reference"], files)
     diagnostic = exp["stage"] == "descent_endpoint"
-    if diagnostic:
+    if "entry_xz_mm" in exp:
+        _, previous = verified_result(exp["predecessor"], files)
+        for y in exp["targets"]:
+            trials = previous["conditions"][f"yaw_{y}"]["default"]
+            require(trials["body"]["static_path"]["classification"] == "path_only"
+                    and trials["handle"]["static_path"]["classification"] == "endpoint_blocked",
+                    "Entry rationale differs")
+        manifest, shifted = verified_result(exp["holdout"], files)
+    elif diagnostic:
         _, previous = verified_result(exp["predecessor"], files)
         require(all(previous["conditions"][f"yaw_{y}"]["status"] == "no_plan" for y in exp["targets"]),
                 "Opening study differs")

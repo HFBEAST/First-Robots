@@ -12,6 +12,17 @@ class DescentTests(unittest.TestCase):
         self.exp = {"roll_deg": [-75, -105]}
         self.row = {"default": {p: {"site_m": [1, 2, 3]} for p in study.PARTS}}
 
+    def test_entry_is_body_only_and_requires_path_change(self):
+        exp = {"entry_xz_mm": [[-80, 0], [-60, -10]]}
+        variants = list(study.options(self.base, exp))
+        self.assertEqual(variants, [(dict(self.base, entry_xz_mm=d), "body") for d in exp["entry_xz_mm"]])
+        self.assertNotIn("entry_xz_mm", self.base)
+        sites = {"grasp_site_world_m": [1, 2, 3], "pregrasp_site_world_m": [1, 2, 4]}
+        self.row["default"]["body"]["sites"] = sites
+        with patch.object(study, "trial", return_value=dict(site_m=[1, 2, 3], sites=sites, accepted=False)):
+            with self.assertRaisesRegex(ValueError, "Unexpected approach"):
+                study.search(self.base, exp, {}, {}, None, self.row)
+
     def test_path_and_endpoint_are_distinct(self):
         hit = [["body_wall_1", 46, -0.001]]
         self.assertEqual(study.classify([[], [], []]), "clear")
