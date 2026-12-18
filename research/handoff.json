@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:18:56Z",
+  "updated_at": "2026-12-18T10:21:55Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_descent_review",
+  "phase": "w02_mug_descent_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -57,14 +57,14 @@
     "EXP-20261218-051-mug-descent-roll"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "从 90° 夹把先碰杯壁出发，只改张开角。保持原滚转和下探检查，不放宽门限。",
+  "next": "在干净冻结检出运行 EXP-20261218-052-mug-handle-opening，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261218-052-mug-handle-opening",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1360,6 +1360,16 @@
           "research/reports/20261218-mug-descent-roll.md"
         ],
         "open": "从 90° 夹把先碰杯壁出发，只改张开角。保持原滚转和下探检查，不放宽门限。"
+      },
+      {
+        "local_time": "2026-12-18T19:21:55+09:00",
+        "item": "052 夹把开口对照",
+        "status": "planned_not_executed",
+        "done": "# 052 · 固定原腕姿，收小夹把时的开爪角能否恢复搬运？",
+        "evidence": [
+          "research/experiments/EXP-20261218-052-mug-handle-opening.md"
+        ],
+        "open": "在干净冻结检出运行 EXP-20261218-052-mug-handle-opening，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

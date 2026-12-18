@@ -12,6 +12,14 @@ class DescentTests(unittest.TestCase):
         self.exp = {"roll_deg": [-75, -105]}
         self.row = {"default": {p: {"site_m": [1, 2, 3]} for p in study.PARTS}}
 
+    def test_opening_only(self):
+        self.base["initial_qpos_rad"] = [0, 0, 0, 0, 0, 1.0]
+        variants = list(study.options(self.base, {"opening_rad": [0.8, 0.4]}))
+        self.assertEqual([p for _, p in variants], ["handle", "handle"])
+        for (task, _), angle in zip(variants, [0.8, 0.4]):
+            self.assertEqual(task, dict(self.base, initial_qpos_rad=[0, 0, 0, 0, 0, angle]))
+        self.assertEqual(self.base["initial_qpos_rad"][5], 1.0)
+
     def test_roll_only(self):
         variants = list(study.options(self.base, self.exp))
         self.assertEqual([(round(math.degrees(t["side_pose_ik"]["wrist_roll_rad"])), p) for t, p in variants],

@@ -53,7 +53,13 @@ def trial(base, styles, est, part, physical=None):
     roll = base["side_pose_ik"]["wrist_roll_rad"]
     require(task["held_check"] and all(v["qpos_rad"][4] == roll for v in report["side_pose_solutions"].values()),
             "Unexpected wrist roll or disabled held check")
+    opening = base["initial_qpos_rad"][5]
+    require(task["initial_qpos_rad"][5] == opening and task["closed_gripper_command_rad"] == styles[part]["close_rad"]
+            and all(v["qpos_rad"][5] == opening for k, v in report["side_pose_solutions"].items()
+                    if k in ("pregrasp", "descend", "retreat")), "Unexpected jaw command")
+    result.update(open_rad=opening, close_rad=task["closed_gripper_command_rad"])
     phases = report["phase_checkpoints"]
+    result["descend_end"] = next((v for v in phases if v["phase"] == "descend" and "contacts" in v), None)
     last = phases[-1] if phases else {}
     prediction = last.get("held_prediction")
     if prediction:
@@ -76,6 +82,13 @@ def compare(result, old):
 
 
 def options(base, exp):
+    if "opening_rad" in exp:
+        require("roll_deg" not in exp, "Choose one variable")
+        for angle in exp["opening_rad"]:
+            variant = deepcopy(base)
+            variant["initial_qpos_rad"][5] = angle
+            yield variant, "handle"
+        return
     for angle in exp["roll_deg"]:
         variant = deepcopy(base)
         variant["side_pose_ik"]["wrist_roll_rad"] = math.radians(angle)
@@ -107,7 +120,15 @@ def run(script, config):
               ("mug_gated_regrid", "mug_held_prediction", "mug_grasp_search", "mug_heading",
                "mug_heading_grasp_map", "mug", "mug_revision", "check_handoff")]
     _, ref = verified_result(exp["reference"], files)
-    manifest, shifted = verified_result(exp["predecessor"], files)
+    if "opening_rad" in exp:
+        _, previous = verified_result(exp["predecessor"], files)
+        for yaw in exp["targets"]:
+            row = previous["conditions"][f"yaw_{yaw}"]
+            require(row["status"] == "no_plan" and len(row["attempts"]) == 20
+                    and not any(t["accepted"] for t in row["attempts"]), "Wrist study differs")
+        manifest, shifted = verified_result(exp["holdout"], files)
+    else:
+        manifest, shifted = verified_result(exp["predecessor"], files)
     prior = manifest["execution"]["parameters"]
     grid = prior["grid"]
     require(prior["task"] == read_json(ROOT / "config/sim_pick_place.json")
