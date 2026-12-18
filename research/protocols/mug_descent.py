@@ -179,7 +179,13 @@ def run(script, config):
         run_search = mug_approach.search
         _, previous = verified_result(exp["predecessor"], files)
         old = previous["conditions"]["yaw_90"]
-        if exp["stage"] == "side_withdrawal":
+        if exp["stage"] == "tray_clearance":
+            require(old["stop"] == "exit_exhausted" and len(old["attempts"]) == 10
+                    and all(a["reason"] == "forbidden_actual_penetration:withdraw"
+                            for a in old["attempts"][2:]), "057 differs")
+            run_search = mug_approach.search_landing
+            replay = old["attempts"][:3]
+        elif exp["stage"] == "side_withdrawal":
             require(old["stop"] == "inspect_exit" and len(old["attempts"]) == 2
                     and old["attempts"][-1]["reason"] == "forbidden_sampled_penetration:retreat",
                     "056 differs")
@@ -255,7 +261,10 @@ def run(script, config):
                 old = ref["conditions"][key]["default"]
                 tray = grid["trays"][side_for(grid, yaw)]
                 scene = dict(deepcopy(base), tray_xy_m=tray)
-                est = estimate_handle_heading(capture_mug_depth(scene, xy, yaw), with_tray=True)
+                pairs = capture_mug_depth(scene, xy, yaw)
+                est = estimate_handle_heading(pairs, with_tray=True)
+                if exp["stage"] == "tray_clearance" and not control:
+                    est["bed_views"] = mug_approach.observed_bed(pairs, est)
                 truth, _ = settled_truth(scene, xy, yaw)
                 require(abs(wrap(est["heading_deg"] - truth)) <= grid["perception_limit_deg"]
                         and est["tray"]["landing_x_m"] == [est["tray"]["center_xy_m"][0]], "Perception drift")
@@ -278,7 +287,7 @@ def run(script, config):
             for yaw in searches:
                 row = rows[f"yaw_{yaw}"]
                 start = perf_counter()
-                if exp["stage"] in ("entry_axis", "side_withdrawal"):
+                if exp["stage"] in ("entry_axis", "side_withdrawal", "tray_clearance"):
                     row["status"] = run_search(base, exp, styles, *scenes[yaw], row, replay=replay)
                 else:
                     row["status"] = run_search(base, exp, styles, *scenes[yaw], row)

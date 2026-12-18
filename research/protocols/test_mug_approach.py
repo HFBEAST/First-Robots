@@ -35,6 +35,27 @@ class ApproachTests(unittest.TestCase):
         self.assertEqual(route["withdraw"][2], 0.079)
         self.assertEqual(route["clear"], [*route["withdraw"][:2], 0.16])
 
+    def test_no_substitution_or_unseen_landing(self):
+        import numpy as np
+        est = dict(tray=dict(center_xy_m=[0.35, -0.12], tile=None), bed_views=[np.zeros((0, 3))])
+        cfg = dict(intent="anywhere_in_empty_tray", away_from_y1=[0.5])
+        checks = []
+        self.assertEqual(list(study.destinations(est, cfg, checks)), [])
+        self.assertFalse(checks[0]["visible"])
+        with patch.object(study.tray, "_landings") as disk:
+            self.assertEqual(list(study.destinations(est, dict(cfg, intent="center"), [])), [])
+            est["tray"]["tile"] = [0.35, 0.008]
+            self.assertEqual(list(study.destinations(est, cfg, [])), [])
+            disk.assert_not_called()
+
+    def test_two_exit_contacts(self):
+        a = dict(reason="forbidden_sampled_penetration:retreat", blocking=[["handle_link_1", 36, -0.001]])
+        b = dict(reason="forbidden_actual_penetration:withdraw", blocking=[["handle_grip", "tray_y1", -0.001]])
+        for order in ([a, b], [b, a]):
+            msg = study.feedback(dict(attempts=order))
+            self.assertIn("直接抬爪会碰杯把", msg)
+            self.assertIn("侧向退出时杯把会碰盘壁", msg)
+
     def test_feedback_follows_evidence(self):
         row = dict(attempts=[], screen=dict(entries=[dict(reachable=False)]))
         self.assertIn("可达范围", study.feedback(row))

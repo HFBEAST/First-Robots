@@ -5,7 +5,7 @@ from unittest.mock import patch
 import mujoco
 import numpy as np
 
-from first_robots import grasping, mug
+from first_robots import grasping, mug, tray
 from first_robots.reachability import analyze_horizontal_side_pose
 from research.protocols.mug_gated_regrid import STOP, outcome, scene
 from research.protocols.mug_held_prediction import fixture_for
@@ -91,6 +91,8 @@ def paths(task, model, data, heading, settings, log):
 
 def rollout(base, styles, est, path, physical=None):
     fixture = fixture_for(styles, est, "body")
+    if "destination" in path:
+        fixture["destination_xy_m"] = path["destination"]
     tray = est["tray"]["center_xy_m"] if physical is None else physical[2]
     pose = None if physical is None else physical[:2]
     task, model, data = scene(base, est, "body", fixture, tray, pose)
@@ -157,7 +159,16 @@ def feedback(row):
                 reached = "预演已夹住杯身并抬起。" if "lift" in failed["reached"] else ""
                 why = (f"{reached}在摩擦系数为原来 {prediction['friction']:g} 倍、杯重为原来 "
                        f"{prediction['mass']:g} 倍的仿真中，预测{label}时杯把会碰到托盘边缘")
-        if any(str(pair[0]).startswith("handle_") for pair in failed["blocking"]):
+        ties = [a for a in attempts if len(a.get("reached", [])) == len(failed.get("reached", []))]
+        pairs = [(a["reason"], str(b)) for a in ties for f, b, _ in a["blocking"]
+                 if str(f).startswith("handle_")]
+        direct = any(reason.endswith(":retreat") and not b.startswith("tray_") for reason, b in pairs)
+        lateral = any(reason.endswith(":withdraw") and b.startswith("tray_") for reason, b in pairs)
+        if direct and lateral:
+            why = "预演中杯子已放到盘上，但直接抬爪会碰杯把，侧向退出时杯把会碰盘壁"
+        elif lateral:
+            why += "，杯把会碰盘壁"
+        elif pairs and not any(b.startswith("tray_") for _, b in pairs):
             why += "，夹爪路径与杯把干涉"
     return f"{why}。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。"
 
@@ -210,7 +221,7 @@ def exits(task, heading, settings):
                    clear=[*xy.tolist(), task["transfer_site_world_m"][2]])
 
 
-def search_exit(base, exp, styles, est, physical, row, *, replay):
+def search_exit(base, exp, styles, est, physical, row, *, replay, control_only=False):
     """Reconstruct the entry from observation. Prior evidence is only a consistency check."""
     status = search(base, exp, styles, est, None, row, replay=replay[0], control_only=True)
     require(status == "no_plan" and row["attempts"] == replay and row["stop"] == "inspect_exit",
@@ -231,9 +242,76 @@ def search_exit(base, exp, styles, est, physical, row, *, replay):
         require(test["sites"] == expected and test["checkpoints"][:len(control["reached"])] ==
                 control["checkpoints"][:-1], "Motion changed through release")
         if test["landed"]:
+            require(not control_only, "Unexpected successful withdrawal control")
             row["stop"] = "selected"
             result = row["execution"] = rollout(base, styles, est, path, physical)
             require(result["sites"] == expected, "Changed execution goals")
+            break
+    row["feedback"] = feedback(row)
+    if "execution" not in row:
+        return "no_plan"
+    return "recovered" if row["execution"]["landed"] else "execution_failed"
+
+
+def observed_bed(pairs, est):
+    """Same tray-interior and object exclusion as tray.locate, without shifting the rim."""
+    from first_robots.mug_vision import _mug_clouds
+
+    _, clouds, _, _ = _mug_clouds(pairs, True)
+    radius = np.hypot(mug.HANDLE_OFFSET + mug.HANDLE_HALF_SIZE[0], mug.HANDLE_HALF_SIZE[1])
+    center = np.array(est["tray"]["center_xy_m"])
+    return [p[(p[:, 2] < 2 * tray.TOP) & (np.linalg.norm(p[:, :2] - est["center_xy_m"], axis=1) > radius)
+              & np.all(np.abs(p[:, :2] - center) < tray.HALF - 2 * tray.WALL, axis=1)] for p in clouds]
+
+
+def destinations(est, settings, checks):
+    """Only a free landing in an empty tray. Validate the full disk at each new Y."""
+    if settings["intent"] != "anywhere_in_empty_tray" or est["tray"]["tile"] is not None:
+        return
+    center = np.asarray(est["tray"]["center_xy_m"])
+    space = tray.HALF - tray.WALL - mug.BASE_RADIUS
+    for fraction in settings["away_from_y1"]:
+        goal = center - [0, float(space[1] * fraction)]
+        require(np.all(np.abs(goal - center) <= space), "Outside tray")
+        row = dict(goal=goal.tolist(), visible=False)
+        checks.append(row)
+        try:
+            x = tray._landings(est["bed_views"], goal, None, mug.BASE_RADIUS)
+        except ValueError as exc:
+            if "无法看清杯底" not in str(exc):
+                raise
+            row["reason"] = str(exc)
+            continue
+        require(x == [goal[0]], "Landing X changed")
+        row["visible"] = True
+        yield row["goal"]
+
+
+def search_landing(base, exp, styles, est, physical, row, *, replay):
+    status = search_exit(base, exp, styles, est, None, row, replay=replay[:2], control_only=True)
+    require(status == "no_plan" and row["attempts"] == replay, "057 lateral withdrawal changed")
+    original = row["attempts"][-1]
+    require(original["blocking"][0][:2] == ["handle_grip", "tray_y1"], "Different obstruction")
+    row.update(landing_checks=[], center_feedback=row["feedback"], stop="landings_exhausted")
+    for goal in destinations(est, exp["landing"], row["landing_checks"]):
+        fixture = fixture_for(styles, est, "body")
+        fixture["destination_xy_m"] = goal
+        task, model, _ = scene(base, est, "body", fixture, est["tray"]["center_xy_m"])
+        sites = next(exits(task, est["heading_deg"], exp["exit"]))
+        unavailable = [k for k, site in sites.items() if witness(model, task, site) is None]
+        row["landing_checks"][-1]["unavailable"] = unavailable
+        if unavailable:
+            continue
+        path = dict(original["path"], destination=goal, **sites)
+        test = rollout(base, styles, est, path)
+        row["attempts"].append(test)
+        require(test["checkpoints"][:6] == original["checkpoints"][:6]
+                and test["sites"]["place_site_world_m"] == task["place_site_world_m"],
+                "Approach changed or destination not applied")
+        if test["landed"]:
+            row["stop"] = "selected"
+            result = row["execution"] = rollout(base, styles, est, path, physical)
+            require(result["sites"] == test["sites"], "Changed execution goals")
             break
     row["feedback"] = feedback(row)
     if "execution" not in row:

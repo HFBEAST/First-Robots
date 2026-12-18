@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:42:39Z",
+  "updated_at": "2026-12-18T10:44:01Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_descent_review",
+  "phase": "w02_mug_descent_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -63,14 +63,14 @@
     "EXP-20261218-057-mug-side-withdrawal"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "058 复现直接上抬和首条侧退阻挡，改进平手时的反馈。仅对空盘且未指定盘心的指令检查相机可见的盘内替代落点。",
+  "next": "在干净冻结检出运行 EXP-20261218-058-mug-tray-clearance，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261218-058-mug-tray-clearance",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1534,6 +1534,16 @@
           "research/reports/20261218-mug-side-withdrawal.md"
         ],
         "open": "058 复现直接上抬和首条侧退阻挡，改进平手时的反馈。仅对空盘且未指定盘心的指令检查相机可见的盘内替代落点。"
+      },
+      {
+        "local_time": "2026-12-18T19:44:01+09:00",
+        "item": "058 观测空盘内撤爪空间与反馈",
+        "status": "planned_not_executed",
+        "done": "# 058 · 空盘内为杯把留出撤离空间",
+        "evidence": [
+          "research/experiments/EXP-20261218-058-mug-tray-clearance.md"
+        ],
+        "open": "在干净冻结检出运行 EXP-20261218-058-mug-tray-clearance，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

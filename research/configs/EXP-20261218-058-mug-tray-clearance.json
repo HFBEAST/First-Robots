@@ -1,0 +1,67 @@
+{
+  "predecessor": "EXP-20261218-057-mug-side-withdrawal",
+  "reference": "EXP-20261217-049-mug-gated-regrid",
+  "holdout": "EXP-20261217-050-mug-layout-holdout",
+  "controls": [
+    [
+      30,
+      "body"
+    ]
+  ],
+  "targets": [
+    90
+  ],
+  "planner": {
+    "dz_mm": [
+      0
+    ],
+    "axis_radii": [
+      0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      -0.125,
+      -0.25,
+      -0.375,
+      -0.5
+    ],
+    "tangent_radii": [
+      1.75
+    ],
+    "bridge_radii": [
+      [
+        -2,
+        0
+      ]
+    ],
+    "budget": 9,
+    "via_only": true
+  },
+  "exit": {
+    "dz_mm": [
+      0
+    ],
+    "axis_radii": [
+      0.125
+    ],
+    "tangent_radii": [
+      1.75
+    ]
+  },
+  "landing": {
+    "intent": "anywhere_in_empty_tray",
+    "away_from_y1": [
+      0.5,
+      0.25,
+      0.75
+    ]
+  },
+  "experiment_id": "EXP-20261218-058-mug-tray-clearance",
+  "stage": "tray_clearance",
+  "plan": "research/experiments/EXP-20261218-058-mug-tray-clearance.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
