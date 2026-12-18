@@ -5,7 +5,10 @@ from copy import deepcopy
 from pathlib import Path
 from time import perf_counter
 
-from first_robots import held_prediction
+import mujoco
+import numpy as np
+
+from first_robots import held_prediction, mug
 from first_robots.mug_vision import CAMERAS, capture_mug_depth, estimate_handle_heading
 from research.protocols.check_handoff import check, check_pending
 from research.protocols.mug_gated_regrid import episode, outcome
@@ -44,12 +47,46 @@ def history(ref, shifted):
     return counts
 
 
-def trial(base, styles, est, part, physical=None):
+def classify(blocks):
+    if blocks[-1]:
+        return "endpoint_blocked"
+    return "path_only" if any(blocks) else "clear"
+
+
+def inspect_descent(task, yaw, part, report, trace):
+    """Repeat the controller's sampled precheck on a copy. Never step a blocked path."""
+    model, _ = mug.scene(Path(task["model"]), task, yaw)
+    data = mujoco.MjData(model)
+    initial = trace["qpos"][np.flatnonzero(trace["phase"] == "descend")[0]]
+    goal = np.array(report["side_pose_solutions"]["descend"]["qpos_rad"])
+    fractions = np.linspace(0, 1, task["motion"]["path_check_samples"])
+    blocks = []
+    for fraction in fractions:
+        data.qpos[:] = initial
+        data.qpos[:6] += fraction * (goal - initial[:6])
+        mujoco.mj_forward(model, data)
+        require(np.isfinite(data.qpos).all() and np.isfinite(data.qacc).all()
+                and not any(w.number for w in data.warning), "Invalid static sample")
+        blocks.append(mug.contacts(model, data, part)["forbidden_penetrations"])
+    first = next((i for i, pairs in enumerate(blocks) if pairs), None)
+    if report["reason"] == "forbidden_sampled_penetration:descend":
+        last = report["phase_checkpoints"][-1]
+        require(first is not None and fractions[first] == last["path_fraction"]
+                and blocks[first] == last["blocking_contacts"], "First interference differs")
+    else:
+        require(report["completed"] and first is None, "Unexpected reference interference")
+    return dict(classification=classify(blocks), first_index=first, start=initial.tolist(),
+                goal=goal.tolist(), blocked_by_sample=blocks)
+
+
+def trial(base, styles, est, part, physical=None, *, inspect=False):
     fixture = fixture_for(styles, est, part)
     tray = est["tray"]["center_xy_m"] if physical is None else physical[2]
     pose = None if physical is None else physical[:2]
     task, report, trace = episode(base, est, part, fixture, tray, pose, product=True)
     result = outcome(task, report, trace, part)
+    if inspect:
+        result["static_path"] = inspect_descent(task, est["heading_deg"], part, report, trace)
     roll = base["side_pose_ik"]["wrist_roll_rad"]
     require(task["held_check"] and all(v["qpos_rad"][4] == roll for v in report["side_pose_solutions"].values()),
             "Unexpected wrist roll or disabled held check")
@@ -120,7 +157,13 @@ def run(script, config):
               ("mug_gated_regrid", "mug_held_prediction", "mug_grasp_search", "mug_heading",
                "mug_heading_grasp_map", "mug", "mug_revision", "check_handoff")]
     _, ref = verified_result(exp["reference"], files)
-    if "opening_rad" in exp:
+    diagnostic = exp["stage"] == "descent_endpoint"
+    if diagnostic:
+        _, previous = verified_result(exp["predecessor"], files)
+        require(all(previous["conditions"][f"yaw_{y}"]["status"] == "no_plan" for y in exp["targets"]),
+                "Opening study differs")
+        manifest, shifted = verified_result(exp["holdout"], files)
+    elif "opening_rad" in exp:
         _, previous = verified_result(exp["predecessor"], files)
         for yaw in exp["targets"]:
             row = previous["conditions"][f"yaw_{yaw}"]
@@ -141,13 +184,15 @@ def run(script, config):
     styles = {k: prior["mug"]["fixture"][k] for k in PARTS}
     xy = grid["source_xy_m"]
     cases = exp["controls"] + [[y, None] for y in exp["targets"]]
+    searches = [] if diagnostic else exp["targets"]
     rows, scenes = {}, {}
     summary = dict(conditions=rows, unfinished=[f"baseline_{y}" for y, _ in cases]
-                   + [f"search_{y}" for y in exp["targets"]])
+                   + [f"search_{y}" for y in searches])
     out = ROOT / "research/artifacts" / exp["experiment_id"]
     progress = out / "progress.jsonl"
-    with start_run(script, config, dict(prior, experiment=exp, task=base), files,
-                   "Can an alternative approach complete a transfer after both descents failed?") as rec:
+    objective = ("Does the default open-jaw pose still interfere at the descent endpoint?" if diagnostic else
+                 "Can an alternative approach complete a transfer after both descents failed?")
+    with start_run(script, config, dict(prior, experiment=exp, task=base), files, objective) as rec:
         rec.manifest["code"]["repository"] = "."
         rec.manifest["execution"]["command"][0] = "python"
         out.mkdir(parents=True)
@@ -175,7 +220,7 @@ def run(script, config):
                 row = rows[key] = dict(observed=est["heading_deg"], center_xy_m=est["center_xy_m"],
                                        tray_est_xy_m=est["tray"]["center_xy_m"], tray_xy_m=tray, default={})
                 for part in ([control] if control else PARTS):
-                    probe = row["default"][part] = trial(base, styles, est, part)
+                    probe = row["default"][part] = trial(base, styles, est, part, inspect=diagnostic)
                     compare(probe, old[part]["preview"])
                     if control:
                         require(probe["accepted"], "Control refused")
@@ -186,20 +231,27 @@ def run(script, config):
                         require(probe["reason"] == "forbidden_sampled_penetration:descend", "Unexpected baseline")
                 row["status"] = "retained" if control else "blocked"
                 save(f"baseline_{yaw}", row)
-            for yaw in exp["targets"]:
+            for yaw in searches:
                 row = rows[f"yaw_{yaw}"]
                 start = perf_counter()
                 row["status"] = search(base, exp, styles, *scenes[yaw], row)
                 row["elapsed_s"] = perf_counter() - start
                 save(f"search_{yaw}", row)
-            rec.add_metric("recovered", sum(r["status"] == "recovered" for r in rows.values()), "count")
+            if diagnostic:
+                for label in ("path_only", "endpoint_blocked", "clear"):
+                    rec.add_metric(label, sum(t["static_path"]["classification"] == label
+                                              for r in rows.values() for t in r["default"].values()), "count")
+            else:
+                rec.add_metric("recovered", sum(r["status"] == "recovered" for r in rows.values()), "count")
             passed = not summary["unfinished"]
         except Exception as exc:
             summary.update(error=f"{type(exc).__name__}: {exc}", line=exc.__traceback__.tb_lineno)
             print(summary["error"], summary["line"], summary["unfinished"], flush=True)
         if progress.exists():
             rec.add_artifact(progress)
-        finish_run(rec, summary, passed, "Baselines reproduced and each alternative search recorded, including failures.",
+        description = ("Static descent samples checked against controller decisions." if diagnostic else
+                       "Baselines reproduced and each alternative search recorded, including failures.")
+        finish_run(rec, summary, passed, description,
                    note="Deterministic offline simulation with null seed. Diagnostic set only. Pending human review.")
     if not passed:
         raise SystemExit("Review partial evidence. Do not repeat this ID.")

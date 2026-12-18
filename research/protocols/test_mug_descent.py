@@ -12,6 +12,13 @@ class DescentTests(unittest.TestCase):
         self.exp = {"roll_deg": [-75, -105]}
         self.row = {"default": {p: {"site_m": [1, 2, 3]} for p in study.PARTS}}
 
+    def test_path_and_endpoint_are_distinct(self):
+        hit = [["body_wall_1", 46, -0.001]]
+        self.assertEqual(study.classify([[], [], []]), "clear")
+        self.assertEqual(study.classify([[], hit, []]), "path_only")
+        self.assertEqual(study.classify([[], [], hit]), "endpoint_blocked")
+        self.assertEqual(study.classify([[], hit, hit]), "endpoint_blocked")
+
     def test_opening_only(self):
         self.base["initial_qpos_rad"] = [0, 0, 0, 0, 0, 1.0]
         variants = list(study.options(self.base, {"opening_rad": [0.8, 0.4]}))
