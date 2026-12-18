@@ -1,0 +1,38 @@
+{
+  "predecessor": "EXP-20261217-050-mug-layout-holdout",
+  "reference": "EXP-20261217-049-mug-gated-regrid",
+  "controls": [
+    [
+      30,
+      "body"
+    ],
+    [
+      180,
+      "handle"
+    ]
+  ],
+  "targets": [
+    90,
+    75,
+    105
+  ],
+  "roll_deg": [
+    -75,
+    -105,
+    -60,
+    -120,
+    -45,
+    -135,
+    -30,
+    -150,
+    0,
+    90
+  ],
+  "experiment_id": "EXP-20261218-051-mug-descent-roll",
+  "stage": "descent_roll",
+  "plan": "research/experiments/EXP-20261218-051-mug-descent-roll.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

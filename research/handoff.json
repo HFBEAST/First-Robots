@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T14:26:00Z",
+  "updated_at": "2026-12-18T10:14:44Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_held_check_console",
+  "phase": "w02_mug_descent_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -56,14 +56,14 @@
     "EXP-20261217-050-mug-layout-holdout"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "新问题：下探阶段的接近方向与腕姿。先只读统计 049/050 中下探受阻的接触部位与朝向分布，再冻结最小验证；不放宽下探检查。操作台可选持物预测已接入（CHG-014），默认原预检。",
+  "next": "在干净冻结检出运行 EXP-20261218-051-mug-descent-roll，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261218-051-mug-descent-roll",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1330,6 +1330,16 @@
           "tests/test_held_prediction.py"
         ],
         "open": "Astra 模式下的持物预测未实测；下探接近方向与腕姿为下一研究问题。"
+      },
+      {
+        "local_time": "2026-12-18T19:14:44+09:00",
+        "item": "051 下探与腕姿",
+        "status": "planned_not_executed",
+        "done": "# 051 · 夹爪下探受阻时，单独改变腕部滚转能否完成搬运？",
+        "evidence": [
+          "research/experiments/EXP-20261218-051-mug-descent-roll.md"
+        ],
+        "open": "在干净冻结检出运行 EXP-20261218-051-mug-descent-roll，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

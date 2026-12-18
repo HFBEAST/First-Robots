@@ -1,0 +1,37 @@
+"""Test decision rules independently of scene physics."""
+import math
+import unittest
+from unittest.mock import patch
+
+from research.protocols import mug_descent as study
+
+
+class DescentTests(unittest.TestCase):
+    def setUp(self):
+        self.base = {"side_pose_ik": {"wrist_roll_rad": -math.pi / 2}, "held_check": True}
+        self.exp = {"roll_deg": [-75, -105]}
+        self.row = {"default": {p: {"site_m": [1, 2, 3]} for p in study.PARTS}}
+
+    def test_roll_only(self):
+        variants = list(study.options(self.base, self.exp))
+        self.assertEqual([(round(math.degrees(t["side_pose_ik"]["wrist_roll_rad"])), p) for t, p in variants],
+                         [(-75, "handle"), (-75, "body"), (-105, "handle"), (-105, "body")])
+        self.assertEqual(self.base["side_pose_ik"]["wrist_roll_rad"], -math.pi / 2)
+        self.assertTrue(all(t["held_check"] for t, _ in variants))
+
+    @patch.object(study, "trial")
+    def test_failed_execution_is_not_replaced(self, trial):
+        trial.side_effect = [dict(accepted=False, site_m=[1, 2, 3]), dict(accepted=True, site_m=[1, 2, 3]),
+                             dict(landed=False, site_m=[1, 2, 3])]
+        status = study.search(self.base, self.exp, {}, {}, "true-scene", self.row)
+        self.assertEqual(status, "execution_failed")
+        self.assertEqual(len(self.row["attempts"]), 2)
+        self.assertEqual(trial.call_args.args[-1], "true-scene")
+
+    @patch.object(study, "trial")
+    def test_no_execution_after_exhaustion(self, trial):
+        trial.return_value = dict(accepted=False, site_m=[1, 2, 3])
+        status = study.search(self.base, self.exp, {}, {}, "true-scene", self.row)
+        self.assertEqual(status, "no_plan")
+        self.assertEqual(trial.call_count, 4)
+        self.assertNotIn("execution", self.row)

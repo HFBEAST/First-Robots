@@ -1,0 +1,184 @@
+"""Single-variable approach comparisons. Use the product's optional held-object check throughout."""
+import json
+import math
+from copy import deepcopy
+from pathlib import Path
+from time import perf_counter
+
+from first_robots import held_prediction
+from first_robots.mug_vision import CAMERAS, capture_mug_depth, estimate_handle_heading
+from research.protocols.check_handoff import check, check_pending
+from research.protocols.mug_gated_regrid import episode, outcome
+from research.protocols.mug_heading import settled_truth, wrap
+from research.protocols.mug_heading_grasp_map import PARTS, side_for
+from research.protocols.mug_held_prediction import fixture_for
+from research.protocols.mug_revision import require
+from research.protocols.pick_place_evidence import ROOT, finish_run, read_json, start_run, verified_result
+
+
+def grid_statistics(ref, shifted):
+    layouts = [ref["conditions"]] + [{f"yaw_{k}": v["ensemble"] for k, v in x["rows"].items()} for x in shifted["layouts"].values()]
+    counts = {}
+    for yaw in range(0, 360, 15):
+        row = counts[str(yaw)] = {"both": 0}
+        reasons = {part: [] for part in ("handle", "body")}
+        for grid in layouts:
+            for part in reasons:
+                test = grid[f"yaw_{yaw}"]["default"][part]["preview"]
+                if test["reason"].endswith(":descend"):
+                    pair = test["blocking"][0][:2] if test["blocking"] else ["?", "?"]
+                    reasons[part].append([test["reason"], *pair])
+            row["both"] += int(all(grid[f"yaw_{yaw}"]["default"][p]["preview"]["reason"].endswith(":descend") for p in reasons))
+        row.update(reasons)
+    return counts
+
+
+def history(ref, shifted):
+    counts = grid_statistics(ref, shifted)
+    body, handle = ([a for v in counts.values() for a in v[p]] for p in ("body", "handle"))
+    require(len(body) == 69 and all(a[1].startswith("handle_") for a in body), "Body contact counts")
+    require(len(handle) == 90 and sum(a[1].startswith("body_wall") for a in handle) == 71
+            and sum(a[2] == "floor" for a in handle) == 14
+            and sum(a[0] == "endpoint_preflight_blocked:descend" for a in handle) == 5, "Handle contact counts")
+    require(sum(c["both"] for c in counts.values()) == 39, "Both blocked counts")
+    return counts
+
+
+def trial(base, styles, est, part, physical=None):
+    fixture = fixture_for(styles, est, part)
+    tray = est["tray"]["center_xy_m"] if physical is None else physical[2]
+    pose = None if physical is None else physical[:2]
+    task, report, trace = episode(base, est, part, fixture, tray, pose, product=True)
+    result = outcome(task, report, trace, part)
+    roll = base["side_pose_ik"]["wrist_roll_rad"]
+    require(task["held_check"] and all(v["qpos_rad"][4] == roll for v in report["side_pose_solutions"].values()),
+            "Unexpected wrist roll or disabled held check")
+    phases = report["phase_checkpoints"]
+    last = phases[-1] if phases else {}
+    prediction = last.get("held_prediction")
+    if prediction:
+        require(prediction["event"] not in ("simulator_warning", "nonfinite_simulation_state"), "Invalid prediction")
+    result.update(part=part, roll_deg=math.degrees(roll), held_prediction=prediction,
+                  descended=any(v["phase"] == "descend" and "contacts" in v for v in phases),
+                  solved=list(report["side_pose_solutions"]))
+    if not result["landed"]:
+        result["error_mm"] = None
+    if physical is not None:
+        result["checkpoints"] = phases
+    return result
+
+
+def compare(result, old):
+    fields = ["site_m", "accepted", "landed", "blocking", "final_forces_n"]
+    if old["landed"]:
+        fields += ["error_mm", "margin_xy_m"]
+    require(result["reason"] == old["reason"] and all(result[k] == old[k] for k in fields), "049 result changed")
+
+
+def options(base, exp):
+    for angle in exp["roll_deg"]:
+        variant = deepcopy(base)
+        variant["side_pose_ik"]["wrist_roll_rad"] = math.radians(angle)
+        for part in PARTS:
+            yield variant, part
+
+
+def search(base, exp, styles, est, physical, row):
+    attempts = row["attempts"] = []
+    for variant, part in options(base, exp):
+        test = trial(variant, styles, est, part)
+        attempts.append(test)
+        require(test["site_m"] == row["default"][part]["site_m"], "Changed grasp site")
+        if test["accepted"]:
+            executed = row["execution"] = trial(variant, styles, est, part, physical)
+            require(executed["site_m"] == test["site_m"], "Changed control")
+            return "recovered" if executed["landed"] else "execution_failed"
+    return "no_plan"
+
+
+def run(script, config):
+    exp = read_json(config)
+    state = read_json(ROOT / "research/handoff.json")
+    check_pending(state, exp)
+    check(state)
+    files = [Path(__file__), ROOT / "research/handoff.json", ROOT / CAMERAS, ROOT / "config/sim_pick_place.json",
+             ROOT / "config/sim_mug.json"]
+    files += [ROOT / f"research/protocols/{name}.py" for name in
+              ("mug_gated_regrid", "mug_held_prediction", "mug_grasp_search", "mug_heading",
+               "mug_heading_grasp_map", "mug", "mug_revision", "check_handoff")]
+    _, ref = verified_result(exp["reference"], files)
+    manifest, shifted = verified_result(exp["predecessor"], files)
+    prior = manifest["execution"]["parameters"]
+    grid = prior["grid"]
+    require(prior["task"] == read_json(ROOT / "config/sim_pick_place.json")
+            and prior["mug"] == read_json(ROOT / "config/sim_mug.json")
+            and prior["calibration"] == read_json(ROOT / CAMERAS), "Scene inputs changed")
+    ensemble = prior["experiment"]["ensemble"]
+    require(held_prediction.MEMBERS == tuple((f, m) for f in ensemble["friction_scale"]
+                                             for m in ensemble["mass_scale"]), "Ensemble differs")
+    base = dict(prior["task"], held_check=True)
+    styles = {k: prior["mug"]["fixture"][k] for k in PARTS}
+    xy = grid["source_xy_m"]
+    cases = exp["controls"] + [[y, None] for y in exp["targets"]]
+    rows, scenes = {}, {}
+    summary = dict(conditions=rows, unfinished=[f"baseline_{y}" for y, _ in cases]
+                   + [f"search_{y}" for y in exp["targets"]])
+    out = ROOT / "research/artifacts" / exp["experiment_id"]
+    progress = out / "progress.jsonl"
+    with start_run(script, config, dict(prior, experiment=exp, task=base), files,
+                   "Can an alternative approach complete a transfer after both descents failed?") as rec:
+        rec.manifest["code"]["repository"] = "."
+        rec.manifest["execution"]["command"][0] = "python"
+        out.mkdir(parents=True)
+        passed = False
+
+        def save(tag, row):
+            with progress.open("a", encoding="utf8", newline="\n") as stream:
+                print(json.dumps(dict(tag=tag, row=row), allow_nan=False), file=stream)
+            summary["unfinished"].remove(tag)
+            print(tag, row["status"], len(row.get("attempts", [])), flush=True)
+
+        try:
+            summary["history"] = history(ref, shifted)
+            for yaw, control in cases:
+                key = f"yaw_{yaw}"
+                old = ref["conditions"][key]["default"]
+                tray = grid["trays"][side_for(grid, yaw)]
+                scene = dict(deepcopy(base), tray_xy_m=tray)
+                est = estimate_handle_heading(capture_mug_depth(scene, xy, yaw), with_tray=True)
+                truth, _ = settled_truth(scene, xy, yaw)
+                require(abs(wrap(est["heading_deg"] - truth)) <= grid["perception_limit_deg"]
+                        and est["tray"]["landing_x_m"] == [est["tray"]["center_xy_m"][0]], "Perception drift")
+                physical = (xy, yaw, tray)
+                scenes[yaw] = (est, physical)
+                row = rows[key] = dict(observed=est["heading_deg"], center_xy_m=est["center_xy_m"],
+                                       tray_est_xy_m=est["tray"]["center_xy_m"], tray_xy_m=tray, default={})
+                for part in ([control] if control else PARTS):
+                    probe = row["default"][part] = trial(base, styles, est, part)
+                    compare(probe, old[part]["preview"])
+                    if control:
+                        require(probe["accepted"], "Control refused")
+                        row["execution"] = trial(base, styles, est, part, physical)
+                        compare(row["execution"], old[part]["execution"])
+                        require(row["execution"]["landed"], "Control did not land")
+                    else:
+                        require(probe["reason"] == "forbidden_sampled_penetration:descend", "Unexpected baseline")
+                row["status"] = "retained" if control else "blocked"
+                save(f"baseline_{yaw}", row)
+            for yaw in exp["targets"]:
+                row = rows[f"yaw_{yaw}"]
+                start = perf_counter()
+                row["status"] = search(base, exp, styles, *scenes[yaw], row)
+                row["elapsed_s"] = perf_counter() - start
+                save(f"search_{yaw}", row)
+            rec.add_metric("recovered", sum(r["status"] == "recovered" for r in rows.values()), "count")
+            passed = not summary["unfinished"]
+        except Exception as exc:
+            summary.update(error=f"{type(exc).__name__}: {exc}", line=exc.__traceback__.tb_lineno)
+            print(summary["error"], summary["line"], summary["unfinished"], flush=True)
+        if progress.exists():
+            rec.add_artifact(progress)
+        finish_run(rec, summary, passed, "Baselines reproduced and each alternative search recorded, including failures.",
+                   note="Deterministic offline simulation with null seed. Diagnostic set only. Pending human review.")
+    if not passed:
+        raise SystemExit("Review partial evidence. Do not repeat this ID.")
