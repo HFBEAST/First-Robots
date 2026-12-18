@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_descent",
+  "result": {
+    "path": "research/reports/EXP-20261218-054-mug-side-entry.result.json",
+    "sha256": "sha256:57061cabf268fb1ba27a433793a1063aa4305b369081ecc4c1db32c4aa67abea"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261218-054-mug-side-entry",
+  "schema_version": "first-robots/experiment-record/v1"
+}
