@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_descent",
+  "result": {
+    "path": "research/reports/EXP-20261218-053-mug-descent-endpoint.result.json",
+    "sha256": "sha256:f3e9882e2b81d3c35bfd2cd3b8e8d9b874705ab1c4cdb29bcf9810348816444a"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261218-053-mug-descent-endpoint",
+  "schema_version": "first-robots/experiment-record/v1"
+}

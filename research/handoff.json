@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:25:23Z",
+  "updated_at": "2026-12-18T10:26:55Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_mug_descent_frozen",
+  "phase": "w02_descent_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -55,17 +55,18 @@
     "EXP-20261217-049-mug-gated-regrid",
     "EXP-20261217-050-mug-layout-holdout",
     "EXP-20261218-051-mug-descent-roll",
-    "EXP-20261218-052-mug-handle-opening"
+    "EXP-20261218-052-mug-handle-opening",
+    "EXP-20261218-053-mug-descent-endpoint"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 EXP-20261218-053-mug-descent-endpoint，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
+  "next": "054 只改夹身的预抓取路点，尝试从靠基座一侧进入上连接件下方。保持抓取和放置目标、全程预演及独立执行验收。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261218-053-mug-descent-endpoint",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -409,9 +410,16 @@
       "source": "research/reports/EXP-20261218-052-mug-handle-opening.result.json",
       "confidence": "simulated_mug_three_selected_headings",
       "fact": "052 原腕姿夹把，30 个开口候选 27 次采样阻挡、2 次步进禁止接触、1 次合爪单边接触，未启动替代执行。"
+    },
+    {
+      "time": "2026-12-18T10:26:55Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261218-053-mug-descent-endpoint.result.json",
+      "confidence": "simulated_mug_three_selected_headings",
+      "fact": "三个朝向夹身仅中途碰上连接件，夹把在开爪终点仍碰杯壁。下一项优先试夹身侧向进入。"
     }
   ],
-  "report": "research/reports/20261218-mug-handle-opening.md",
+  "report": "research/reports/20261218-mug-descent-endpoint.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1399,6 +1407,17 @@
           "research/experiments/EXP-20261218-053-mug-descent-endpoint.md"
         ],
         "open": "在干净冻结检出运行 EXP-20261218-053-mug-descent-endpoint，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-18T19:26:55+09:00",
+        "item": "EXP-20261218-053-mug-descent-endpoint",
+        "status": "completed_pending_human_review",
+        "done": "三个朝向夹身仅中途碰上连接件，夹把在开爪终点仍碰杯壁。下一项优先试夹身侧向进入。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261218-053-mug-descent-endpoint.result.json",
+          "research/reports/20261218-mug-descent-endpoint.md"
+        ],
+        "open": "054 只改夹身的预抓取路点，尝试从靠基座一侧进入上连接件下方。保持抓取和放置目标、全程预演及独立执行验收。"
       }
     ],
     "pending_decisions": [
