@@ -1,0 +1,65 @@
+"""Render the 058 independent execution from recorded joint and mug states, with no physics rerun."""
+import subprocess
+
+import mujoco
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+from first_robots import mug
+from research.protocols.pick_place_evidence import ROOT, verified_result
+
+PHASES = {
+    "fixture_settle": "初始静置", "via": "高处中转", "pregrasp": "到达侧面入口",
+    "descend": "避开杯把进入抓点", "close": "夹紧杯身", "lift": "抬离桌面", "transfer": "转运",
+    "lower": "放到托盘上", "release": "松开夹爪", "withdraw": "侧向退出",
+    "clear": "抬高夹爪", "retreat": "回到托盘上方", "final_settle": "静置验收",
+}
+
+
+def render():
+    run, obs = verified_result("EXP-20261218-058-mug-tray-clearance", [])
+    row = obs["conditions"]["yaw_90"]
+    ex = row["execution"]
+    frames = ex["frames"]
+    if not ex["landed"] or ex["reached"] != list(PHASES) or len(frames["qpos"]) != len(frames["time_s"]):
+        raise ValueError("Missing verified phase or frame")
+    task = dict(run["execution"]["parameters"]["task"], tray_xy_m=row["tray_xy_m"], tile=None)
+    task["cylinder"]["initial_center_world_m"] = frames["qpos"][0][6:9]
+    model, data = mug.scene(ROOT / task["model"], task, 90)
+    camera = mujoco.MjvCamera()
+    views = [([.255, -.055, .105], .60, 216, -30), ([.347, -.06, .06], .475, 180, -84)]
+    large = ImageFont.truetype("msyhbd.ttc", 31)
+    small = ImageFont.truetype("msyh.ttc", 23)
+    path = ROOT / "research/reports/20261218-mug-tray-clearance.mp4"
+    command = ["ffmpeg", "-loglevel", "error", "-n", "-f", "rawvideo", "-pix_fmt", "rgb24",
+               "-s", "1280x640", "-r", "20", "-i", "-", "-c:v", "libx264", "-crf", "18",
+               "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)]
+    times = np.asarray(frames["time_s"])
+    indices = [int(np.argmin(abs(times - t))) for t in np.linspace(0, times[-1], 396)]
+    with mujoco.Renderer(model, height=480, width=640) as renderer, subprocess.Popen(command, stdin=subprocess.PIPE) as proc:
+        for i in indices:
+            data.qpos[:] = frames["qpos"][i]
+            mujoco.mj_forward(model, data)
+            canvas = Image.new("RGB", (1280, 640), "#102837")
+            pen = ImageDraw.Draw(canvas)
+            for j, (focus, distance, azimuth, elevation) in enumerate(views):
+                camera.lookat[:] = focus
+                camera.distance, camera.azimuth, camera.elevation = distance, azimuth, elevation
+                renderer.update_scene(data, camera)
+                canvas.paste(Image.fromarray(renderer.render()), (640*j, 76))
+            pen.text((24, 15), "90°   避开杯把，夹住杯身放进托盘", font=large, fill="white")
+            pen.text((810, 23), "SO-101    /    MuJoCo 独立执行回放    /    2×", font=small, fill="#b9dce5")
+            pen.rectangle((0, 556, int(1279 * times[i] / times[-1]), 561), fill="#4ce1bd")
+            name = frames["phase"][i]
+            pen.text((24, 578), PHASES[name], font=large, fill="#72f0d1")
+            center = data.body("task_cylinder").xpos[:2] * 1000
+            pen.text((410, 585), f"杯心 XY   {center[0]:.1f},  {center[1]:.1f} mm", font=small, fill="white")
+            pen.text((960, 585), f"仿真时间    {times[i]:05.2f} s", font=small, fill="white")
+            proc.stdin.write(canvas.tobytes())
+        proc.stdin.close()
+        if proc.wait(timeout=60):
+            raise RuntimeError("Video encoding failed")
+
+
+if __name__ == "__main__":
+    render()

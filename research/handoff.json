@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:44:01Z",
+  "updated_at": "2026-12-18T10:48:12Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_mug_descent_frozen",
+  "phase": "w02_descent_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -60,17 +60,18 @@
     "EXP-20261218-054-mug-side-entry",
     "EXP-20261218-055-mug-observed-entry",
     "EXP-20261218-056-mug-entry-axis",
-    "EXP-20261218-057-mug-side-withdrawal"
+    "EXP-20261218-057-mug-side-withdrawal",
+    "EXP-20261218-058-mug-tray-clearance"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 EXP-20261218-058-mug-tray-clearance，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
+  "next": "冻结 058 的入口、侧退和盘内落点策略，在不同布景下不依赖 90° 历史答案做小组迁移验证。优先测 90° 平移，再看 75°、105°，保留指定盘心和禁止夹身的拒绝测试。单列撤爪位移与误放行。暂缓扩充候选或接操作台。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261218-058-mug-tray-clearance",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -449,9 +450,16 @@
       "source": "research/reports/EXP-20261218-057-mug-side-withdrawal.result.json",
       "confidence": "simulated_mug_yaw_90_development_case",
       "fact": "八条侧退预演均在松爪后杯把碰盘壁，未独立执行。原反馈未覆盖这类接触。"
+    },
+    {
+      "time": "2026-12-18T10:48:12Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261218-058-mug-tray-clearance.result.json",
+      "confidence": "simulated_mug_yaw_90_development_case",
+      "fact": "90° 基于双深度观测生成侧入与侧退路径，目标在盘内偏移 18 mm，独立仿真完成一次，落点偏差 3.07 mm。松爪至侧退末杯心移动 6.24 mm。仅研究侧。"
     }
   ],
-  "report": "research/reports/20261218-mug-side-withdrawal.md",
+  "report": "research/reports/20261218-mug-tray-clearance.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1544,6 +1552,17 @@
           "research/experiments/EXP-20261218-058-mug-tray-clearance.md"
         ],
         "open": "在干净冻结检出运行 EXP-20261218-058-mug-tray-clearance，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-18T19:48:12+09:00",
+        "item": "EXP-20261218-058-mug-tray-clearance",
+        "status": "completed_pending_human_review",
+        "done": "90° 基于双深度观测生成侧入与侧退路径，目标在盘内偏移 18 mm，独立仿真完成一次，落点偏差 3.07 mm。松爪至侧退末杯心移动 6.24 mm。仅研究侧。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261218-058-mug-tray-clearance.result.json",
+          "research/reports/20261218-mug-tray-clearance.md"
+        ],
+        "open": "冻结 058 的入口、侧退和盘内落点策略，在不同布景下不依赖 90° 历史答案做小组迁移验证。优先测 90° 平移，再看 75°、105°，保留指定盘心和禁止夹身的拒绝测试。单列撤爪位移与误放行。暂缓扩充候选或接操作台。"
       }
     ],
     "pending_decisions": [

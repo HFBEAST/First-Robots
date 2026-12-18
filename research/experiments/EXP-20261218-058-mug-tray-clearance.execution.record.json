@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_descent",
+  "result": {
+    "path": "research/reports/EXP-20261218-058-mug-tray-clearance.result.json",
+    "sha256": "sha256:52b47908422dfe8921cb0dfbea6c4190fddb3b4cbd09989143869e6634f3f01c"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261218-058-mug-tray-clearance",
+  "schema_version": "first-robots/experiment-record/v1"
+}

@@ -9,6 +9,8 @@
 和真机能力尚未验证。
 所有研究结论仍为 `pending_human_review`。
 
+**2026-12-18 观测驱动的夹身搬运**　[058](../research/reports/20261218-mug-tray-clearance.md) · [独立执行回放](../research/reports/20261218-mug-tray-clearance.mp4) 90° 基于双深度观测生成侧入与侧退路径，目标在盘内偏移 18 mm，独立仿真完成一次，落点偏差 3.07 mm。松爪至侧退末杯心移动 6.24 mm。仅研究侧。
+
 **2026-12-18 侧向退出**　[057](../research/reports/20261218-mug-side-withdrawal.md) 八条侧退预演均在松爪后杯把碰盘壁，未独立执行。原反馈未覆盖这类接触。
 
 **2026-12-18 沿把手轴改变入口**　[056](../research/reports/20261218-mug-entry-axis.md) 90° 入口沿观测杯把轴偏移 4.375 mm 后，预演可放到盘上，撤回会碰把手，未启动独立执行。
