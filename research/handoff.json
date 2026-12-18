@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:35:25Z",
+  "updated_at": "2026-12-18T10:37:23Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_mug_descent_frozen",
+  "phase": "w02_descent_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -57,17 +57,18 @@
     "EXP-20261218-051-mug-descent-roll",
     "EXP-20261218-052-mug-handle-opening",
     "EXP-20261218-053-mug-descent-endpoint",
-    "EXP-20261218-054-mug-side-entry"
+    "EXP-20261218-054-mug-side-entry",
+    "EXP-20261218-055-mug-observed-entry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 EXP-20261218-055-mug-observed-entry，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
+  "next": "056 先复现首个入口，固定切向距离与高度，验证沿杯把轴改变进入方向对进爪位移及转运的影响。补充预测接触对象反馈。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261218-055-mug-observed-entry",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -425,9 +426,16 @@
       "source": "research/reports/EXP-20261218-054-mug-side-entry.result.json",
       "confidence": "simulated_mug_three_selected_headings",
       "fact": "三种朝向共 18 条夹身路线均未到达预抓取点。15 个水平端点不可达，3 次接近路径受阻。暂停手选路点加密。"
+    },
+    {
+      "time": "2026-12-18T10:37:23Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261218-055-mug-observed-entry.result.json",
+      "confidence": "simulated_mug_yaw_90_development_case",
+      "fact": "90° 六个候选均在预演中夹身抬起，低摩擦双倍质量副本预测转运时杯把碰盘壁。未启动独立执行。"
     }
   ],
-  "report": "research/reports/20261218-mug-side-entry.md",
+  "report": "research/reports/20261218-mug-observed-entry.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1457,6 +1465,17 @@
           "research/experiments/EXP-20261218-055-mug-observed-entry.md"
         ],
         "open": "在干净冻结检出运行 EXP-20261218-055-mug-observed-entry，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-18T19:37:23+09:00",
+        "item": "EXP-20261218-055-mug-observed-entry",
+        "status": "completed_pending_human_review",
+        "done": "90° 六个候选均在预演中夹身抬起，低摩擦双倍质量副本预测转运时杯把碰盘壁。未启动独立执行。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261218-055-mug-observed-entry.result.json",
+          "research/reports/20261218-mug-observed-entry.md"
+        ],
+        "open": "056 先复现首个入口，固定切向距离与高度，验证沿杯把轴改变进入方向对进爪位移及转运的影响。补充预测接触对象反馈。"
       }
     ],
     "pending_decisions": [
