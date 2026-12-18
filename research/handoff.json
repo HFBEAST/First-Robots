@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:39:40Z",
+  "updated_at": "2026-12-18T10:40:52Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_descent_review",
+  "phase": "w02_mug_descent_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -62,14 +62,14 @@
     "EXP-20261218-056-mug-entry-axis"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "057 复现 056 首两条路线，固定到松爪的全流程，只改撤离路径。考虑放置转角，先侧向退出再抬升。",
+  "next": "在干净冻结检出运行 EXP-20261218-057-mug-side-withdrawal，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261218-057-mug-side-withdrawal",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1505,6 +1505,16 @@
           "research/reports/20261218-mug-entry-axis.md"
         ],
         "open": "057 复现 056 首两条路线，固定到松爪的全流程，只改撤离路径。考虑放置转角，先侧向退出再抬升。"
+      },
+      {
+        "local_time": "2026-12-18T19:40:52+09:00",
+        "item": "057 侧向退出与落盘验收",
+        "status": "planned_not_executed",
+        "done": "# 057 · 松爪后顺着杯把空隙退出，能否完成放盘与撤离？",
+        "evidence": [
+          "research/experiments/EXP-20261218-057-mug-side-withdrawal.md"
+        ],
+        "open": "在干净冻结检出运行 EXP-20261218-057-mug-side-withdrawal，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

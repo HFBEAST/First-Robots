@@ -179,7 +179,13 @@ def run(script, config):
         run_search = mug_approach.search
         _, previous = verified_result(exp["predecessor"], files)
         old = previous["conditions"]["yaw_90"]
-        if exp["stage"] == "entry_axis":
+        if exp["stage"] == "side_withdrawal":
+            require(old["stop"] == "inspect_exit" and len(old["attempts"]) == 2
+                    and old["attempts"][-1]["reason"] == "forbidden_sampled_penetration:retreat",
+                    "056 differs")
+            run_search = mug_approach.search_exit
+            replay = old["attempts"]
+        elif exp["stage"] == "entry_axis":
             require(old["status"] == "no_plan" and len(old["attempts"]) == 6
                     and all(t["reason"] == "held_contact_predicted:transfer" for t in old["attempts"]),
                     "055 differs")
@@ -272,7 +278,7 @@ def run(script, config):
             for yaw in searches:
                 row = rows[f"yaw_{yaw}"]
                 start = perf_counter()
-                if exp["stage"] == "entry_axis":
+                if exp["stage"] in ("entry_axis", "side_withdrawal"):
                     row["status"] = run_search(base, exp, styles, *scenes[yaw], row, replay=replay)
                 else:
                     row["status"] = run_search(base, exp, styles, *scenes[yaw], row)

@@ -99,7 +99,13 @@ def rollout(base, styles, est, path, physical=None):
     if path["via"] is not None:
         task["via_site_world_m"] = path["via"]
         sequence = (("via", "via_site_world_m", False),) + sequence
-    # Isolated single-process experiment. Only prepend open-jaw phases, never replace checks.
+    if "withdraw" in path:
+        require(sequence[-1][0] == "retreat", "Missing original retreat")
+        extra = (("withdraw", "withdraw_site_world_m", False), ("clear", "clear_site_world_m", False))
+        for phase, name, _ in extra:
+            task[name] = path[phase]
+        sequence = sequence[:-1] + extra + sequence[-1:]
+    # Isolated single-process experiment. Add open-jaw phases, never replace checks.
     with patch.object(grasping, "PICK_PLACE_PHASES", sequence):
         report, trace = grasping._simulate_scene(model, data, task, lambda m, d: mug.contacts(m, d, "body"))
     require(task["held_check"] and report["reason"].split(":")[0] not in STOP, report["reason"])
@@ -114,6 +120,9 @@ def rollout(base, styles, est, path, physical=None):
     result.update(part="body", path=path, checkpoints=phases,
                   sites={k: v for k, v in task.items() if k.endswith("_site_world_m")},
                   solved=report["side_pose_solutions"], reached=[p["phase"] for p in phases if "contacts" in p])
+    if physical is not None and "withdraw" in path and trace:
+        indices = np.unique(np.r_[np.arange(0, len(trace["phase"]), 10), len(trace["phase"]) - 1])
+        result["frames"] = {key: trace[key][indices].tolist() for key in ("time_s", "phase", "qpos")}
     if not result["landed"]:
         result["error_mm"] = None
     return result
@@ -122,7 +131,7 @@ def rollout(base, styles, est, path, physical=None):
 def feedback(row):
     if "execution" in row:
         if row["execution"]["landed"]:
-            return "已夹住杯身并放进托盘，松爪后由托盘承重。"
+            return "已避开杯把，夹住杯身放进托盘。夹爪已撤回，确认托盘承重。"
         return "预演通过，但仿真执行未通过验收。已停止，请先核对杯子和夹爪的位置。"
     attempts = row["attempts"]
     if not attempts:
@@ -139,7 +148,7 @@ def feedback(row):
         stage = failed["reason"].split(":")[-1]
         label = {"via": "靠近杯子", "pregrasp": "到达入口", "descend": "进入抓点",
                  "close": "夹稳杯身", "lift": "抬起杯子", "transfer": "转运", "lower": "放下",
-                 "release": "松爪", "retreat": "撤回夹爪"}.get(stage, "完成落盘验收")
+                 "withdraw": "侧向退出", "clear": "抬高夹爪", "release": "松爪", "retreat": "撤回夹爪"}.get(stage, "完成落盘验收")
         why = f"进展最远的路线在预演中未能安全{label}"
         prediction = (failed.get("checkpoints") or [{}])[-1].get("held_prediction")
         if prediction:
@@ -153,7 +162,7 @@ def feedback(row):
     return f"{why}。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。"
 
 
-def search(base, exp, styles, est, physical, row, *, replay=None):
+def search(base, exp, styles, est, physical, row, *, replay=None, control_only=False):
     settings = exp["planner"]
     task, model, data = scene(base, est, "body", fixture_for(styles, est, "body"), est["tray"]["center_xy_m"])
     row.update(attempts=[], screen={}, stop="exhausted")
@@ -170,6 +179,7 @@ def search(base, exp, styles, est, physical, row, *, replay=None):
             row["replayed"] = True
             replay = None
         if test["accepted"] and test["landed"]:
+            require(not control_only, "Unexpected successful control")
             row["stop"] = "selected"
             result = row["execution"] = rollout(base, styles, est, path, physical)
             require(result["sites"] == expected, "Changed plan")
@@ -181,6 +191,50 @@ def search(base, exp, styles, est, physical, row, *, replay=None):
             row["stop"] = "preview_limit"
             break
     require(replay is None, "055 control missing")
+    row["feedback"] = feedback(row)
+    if "execution" not in row:
+        return "no_plan"
+    return "recovered" if row["execution"]["landed"] else "execution_failed"
+
+
+def exits(task, heading, settings):
+    """Rotate the local entry offsets with the predicted gripper turn at placement."""
+    turn = task["heading_compensation"]
+    require(turn["applied"], "No placement heading")
+    angle = math.radians(turn["place_heading_deg"] - turn["grasp_heading_deg"])
+    rotation = np.array([[math.cos(angle), -math.sin(angle)], [math.sin(angle), math.cos(angle)]])
+    for entry in entries(task, heading, settings):
+        delta = np.subtract(entry[:2], task["grasp_site_world_m"][:2])
+        xy = task["place_site_world_m"][:2] + rotation @ delta
+        yield dict(withdraw=[*xy.tolist(), task["place_site_world_m"][2]],
+                   clear=[*xy.tolist(), task["transfer_site_world_m"][2]])
+
+
+def search_exit(base, exp, styles, est, physical, row, *, replay):
+    """Reconstruct the entry from observation. Prior evidence is only a consistency check."""
+    status = search(base, exp, styles, est, None, row, replay=replay[0], control_only=True)
+    require(status == "no_plan" and row["attempts"] == replay and row["stop"] == "inspect_exit",
+            "056 control changed")
+    row["control_feedback"] = row["feedback"]
+    control = row["attempts"][-1]
+    task, model, _ = scene(base, est, "body", fixture_for(styles, est, "body"), est["tray"]["center_xy_m"])
+    row.update(exit_checks=[], stop="exit_exhausted")
+    for sites in exits(task, est["heading_deg"], exp["exit"]):
+        unavailable = [k for k, site in sites.items() if witness(model, task, site) is None]
+        row["exit_checks"].append(dict(sites=sites, unavailable=unavailable))
+        if unavailable:
+            continue
+        path = dict(control["path"], **sites)
+        test = rollout(base, styles, est, path)
+        row["attempts"].append(test)
+        expected = dict(control["sites"], **{k + "_site_world_m": v for k, v in sites.items()})
+        require(test["sites"] == expected and test["checkpoints"][:len(control["reached"])] ==
+                control["checkpoints"][:-1], "Motion changed through release")
+        if test["landed"]:
+            row["stop"] = "selected"
+            result = row["execution"] = rollout(base, styles, est, path, physical)
+            require(result["sites"] == expected, "Changed execution goals")
+            break
     row["feedback"] = feedback(row)
     if "execution" not in row:
         return "no_plan"

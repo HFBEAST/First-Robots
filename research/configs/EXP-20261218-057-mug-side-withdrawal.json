@@ -1,0 +1,63 @@
+{
+  "predecessor": "EXP-20261218-056-mug-entry-axis",
+  "reference": "EXP-20261217-049-mug-gated-regrid",
+  "holdout": "EXP-20261217-050-mug-layout-holdout",
+  "controls": [
+    [
+      30,
+      "body"
+    ]
+  ],
+  "targets": [
+    90
+  ],
+  "planner": {
+    "dz_mm": [
+      0
+    ],
+    "axis_radii": [
+      0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      -0.125,
+      -0.25,
+      -0.375,
+      -0.5
+    ],
+    "tangent_radii": [
+      1.75
+    ],
+    "bridge_radii": [
+      [
+        -2,
+        0
+      ]
+    ],
+    "budget": 9,
+    "via_only": true
+  },
+  "exit": {
+    "dz_mm": [
+      0
+    ],
+    "axis_radii": [
+      0.125,
+      0.25,
+      0,
+      0.375
+    ],
+    "tangent_radii": [
+      1.75,
+      2
+    ]
+  },
+  "experiment_id": "EXP-20261218-057-mug-side-withdrawal",
+  "stage": "side_withdrawal",
+  "plan": "research/experiments/EXP-20261218-057-mug-side-withdrawal.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

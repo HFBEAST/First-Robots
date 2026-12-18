@@ -25,6 +25,16 @@ class ApproachTests(unittest.TestCase):
         for word in ("预演已夹住杯身并抬起", "预测转运", "杯把", "托盘边缘", "未启动"):
             self.assertIn(word, msg)
 
+    def test_exit_rotates_with_placement(self):
+        task = dict(grasp_site_world_m=[0.35, 0, 0.075], cylinder=dict(radius_m=0.035),
+                    place_site_world_m=[0.35, -0.12, 0.079], transfer_site_world_m=[0.35, -0.12, 0.16],
+                    heading_compensation=dict(applied=True, place_heading_deg=90, grasp_heading_deg=0))
+        route = next(study.exits(task, 90, dict(dz_mm=[0], axis_radii=[0], tangent_radii=[1])))
+        self.assertAlmostEqual(route["withdraw"][0], 0.35)
+        self.assertAlmostEqual(route["withdraw"][1], -0.155)
+        self.assertEqual(route["withdraw"][2], 0.079)
+        self.assertEqual(route["clear"], [*route["withdraw"][:2], 0.16])
+
     def test_feedback_follows_evidence(self):
         row = dict(attempts=[], screen=dict(entries=[dict(reachable=False)]))
         self.assertIn("可达范围", study.feedback(row))
