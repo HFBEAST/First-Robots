@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_descent",
+  "result": {
+    "path": "research/reports/EXP-20261218-056-mug-entry-axis.result.json",
+    "sha256": "sha256:3dbe642d8eaa33a710631750f8cc6a4e35d7712f82ddece95b377909ed5c49b8"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261218-056-mug-entry-axis",
+  "schema_version": "first-robots/experiment-record/v1"
+}
