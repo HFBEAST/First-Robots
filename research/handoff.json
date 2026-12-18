@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T11:34:33Z",
+  "updated_at": "2026-12-18T11:39:03Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_mug_descent_frozen",
+  "phase": "w02_transfer_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -61,17 +61,18 @@
     "EXP-20261218-055-mug-observed-entry",
     "EXP-20261218-056-mug-entry-axis",
     "EXP-20261218-057-mug-side-withdrawal",
-    "EXP-20261218-058-mug-tray-clearance"
+    "EXP-20261218-058-mug-tray-clearance",
+    "EXP-20261218-059-mug-frozen-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 EXP-20261218-059-mug-frozen-transfer，先复现 058 四条预演和独立执行。有进度或产物先核验，禁止重派。",
+  "next": "先隔离杯 X=340 mm 时九个水平入口都不可达的关节原因，冻结其他条件。105° 夹持与固定爪干涉单独保留。059 仅有限句式，盘心容差未授权，不扩安全边界，不宣称网页或自由语言已支持。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261218-059-mug-frozen-transfer",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -457,9 +458,16 @@
       "source": "research/reports/EXP-20261218-058-mug-tray-clearance.result.json",
       "confidence": "simulated_mug_yaw_90_development_case",
       "fact": "90° 基于双深度观测生成侧入与侧退路径，目标在盘内偏移 18 mm，独立仿真完成一次，落点偏差 3.07 mm。松爪至侧退末杯心移动 6.24 mm。仅研究侧。"
+    },
+    {
+      "time": "2026-12-18T11:39:03Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261218-059-mug-frozen-transfer.result.json",
+      "confidence": "simulated_mug_frozen_seven_conditions_five_commands",
+      "fact": "七个变化条件完成五个，杯 X −15 mm 和 105° 未放行。五条有限句式约束均遵守，一次夹把完成、三次停止、一次问容差。"
     }
   ],
-  "report": "research/reports/20261218-mug-tray-clearance.md",
+  "report": "research/reports/20261218-mug-frozen-transfer.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1573,6 +1581,17 @@
           "research/experiments/EXP-20261218-059-mug-frozen-transfer.md"
         ],
         "open": "在干净冻结检出运行 EXP-20261218-059-mug-frozen-transfer，先复现 058 四条预演和独立执行。有进度或产物先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-18T20:39:03+09:00",
+        "item": "EXP-20261218-059-mug-frozen-transfer",
+        "status": "completed_pending_human_review",
+        "done": "七个变化条件完成五个，杯 X −15 mm 和 105° 未放行。五条有限句式约束均遵守，一次夹把完成、三次停止、一次问容差。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261218-059-mug-frozen-transfer.result.json",
+          "research/reports/20261218-mug-frozen-transfer.md"
+        ],
+        "open": "先隔离杯 X=340 mm 时九个水平入口都不可达的关节原因，冻结其他条件。105° 夹持与固定爪干涉单独保留。059 仅有限句式，盘心容差未授权，不扩安全边界，不宣称网页或自由语言已支持。"
       }
     ],
     "pending_decisions": [

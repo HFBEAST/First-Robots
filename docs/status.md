@@ -9,6 +9,8 @@
 和真机能力尚未验证。
 所有研究结论仍为 `pending_human_review`。
 
+**2026-12-18 冻结迁移与用户约束**　[059](../research/reports/20261218-mug-frozen-transfer.md) · [执行对照图](../research/reports/20261218-mug-frozen-transfer.png) 七个变化条件完成五个，杯 X −15 mm 和 105° 未放行。五条有限句式约束均遵守，一次夹把完成、三次停止、一次问容差。仅仿真，未接网页或 Astra。
+
 **2026-12-18 观测驱动的夹身搬运**　[058](../research/reports/20261218-mug-tray-clearance.md) · [独立执行回放](../research/reports/20261218-mug-tray-clearance.mp4) 90° 基于双深度观测生成侧入与侧退路径，目标在盘内偏移 18 mm，独立仿真完成一次，落点偏差 3.07 mm。松爪至侧退末杯心移动 6.24 mm。仅研究侧。
 
 **2026-12-18 侧向退出**　[057](../research/reports/20261218-mug-side-withdrawal.md) 八条侧退预演均在松爪后杯把碰盘壁，未独立执行。原反馈未覆盖这类接触。

@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_transfer",
+  "result": {
+    "path": "research/reports/EXP-20261218-059-mug-frozen-transfer.result.json",
+    "sha256": "sha256:846a96aa6d092b467f0fff520519fa8464a10164e8ecfff2b10b1e1f60e51766"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261218-059-mug-frozen-transfer",
+  "schema_version": "first-robots/experiment-record/v1"
+}
