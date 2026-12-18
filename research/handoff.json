@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:29:49Z",
+  "updated_at": "2026-12-18T10:35:25Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_descent_review",
+  "phase": "w02_mug_descent_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -60,14 +60,14 @@
     "EXP-20261218-054-mug-side-entry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先在 90° 可夹身任务验证能否由观测和水平逆解筛出可达入口，分开核查初始到入口、入口到抓点两段，再做全程预演和独立落盘。054 尚未到达入口。保留 051–054，不重复细扫腕姿、开口或手选路点，不放宽门禁。",
+  "next": "在干净冻结检出运行 EXP-20261218-055-mug-observed-entry，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261218-055-mug-observed-entry",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1447,6 +1447,16 @@
           "research/reports/20261218-mug-side-entry.md"
         ],
         "open": "先在 90° 可夹身任务验证能否由观测和水平逆解筛出可达入口，分开核查初始到入口、入口到抓点两段，再做全程预演和独立落盘。054 尚未到达入口。保留 051–054，不重复细扫腕姿、开口或手选路点，不放宽门禁。"
+      },
+      {
+        "local_time": "2026-12-18T19:35:25+09:00",
+        "item": "055 观测驱动的自主入口搜索",
+        "status": "planned_not_executed",
+        "done": "# 055 · 90° 夹杯身，能否根据相机观测找到避开杯把的入口？",
+        "evidence": [
+          "research/experiments/EXP-20261218-055-mug-observed-entry.md"
+        ],
+        "open": "在干净冻结检出运行 EXP-20261218-055-mug-observed-entry，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

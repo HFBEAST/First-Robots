@@ -172,7 +172,17 @@ def run(script, config):
                "mug_heading_grasp_map", "mug", "mug_revision", "check_handoff")]
     _, ref = verified_result(exp["reference"], files)
     diagnostic = exp["stage"] == "descent_endpoint"
-    if "entry_xz_mm" in exp:
+    run_search = search
+    if "planner" in exp:
+        from research.protocols import mug_approach
+        files.append(Path(mug_approach.__file__))
+        run_search = mug_approach.search
+        _, previous = verified_result(exp["predecessor"], files)
+        old = previous["conditions"]["yaw_90"]
+        require(old["status"] == "no_plan" and len(old["attempts"]) == 6
+                and all(t["reason"].endswith(":pregrasp") for t in old["attempts"]), "054 differs")
+        manifest, shifted = verified_result(exp["holdout"], files)
+    elif "entry_xz_mm" in exp:
         _, previous = verified_result(exp["predecessor"], files)
         for y in exp["targets"]:
             trials = previous["conditions"][f"yaw_{y}"]["default"]
@@ -256,7 +266,7 @@ def run(script, config):
             for yaw in searches:
                 row = rows[f"yaw_{yaw}"]
                 start = perf_counter()
-                row["status"] = search(base, exp, styles, *scenes[yaw], row)
+                row["status"] = run_search(base, exp, styles, *scenes[yaw], row)
                 row["elapsed_s"] = perf_counter() - start
                 save(f"search_{yaw}", row)
             if diagnostic:
