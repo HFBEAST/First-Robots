@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:14:44Z",
+  "updated_at": "2026-12-18T10:18:56Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_mug_descent_frozen",
+  "phase": "w02_descent_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -53,17 +53,18 @@
     "EXP-20261217-046-mug-lift-diagnosis",
     "EXP-20261217-047-mug-held-prediction",
     "EXP-20261217-049-mug-gated-regrid",
-    "EXP-20261217-050-mug-layout-holdout"
+    "EXP-20261217-050-mug-layout-holdout",
+    "EXP-20261218-051-mug-descent-roll"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 EXP-20261218-051-mug-descent-roll，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
+  "next": "从 90° 夹把先碰杯壁出发，只改张开角。保持原滚转和下探检查，不放宽门限。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261218-051-mug-descent-roll",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -393,9 +394,16 @@
       "source": "research/reports/EXP-20261217-050-mug-layout-holdout.result.json",
       "confidence": "paired_simulation_four_translated_layouts_research_gate",
       "fact": "整个布景沿 x、y 平移 ±20 mm 的 4 个未见布景共 96 格，同一观测成对：原门禁完成 44、扰动集成门禁 49，新增 5（285°、270° 抬升误拦类），零丢失；两者执行零步进接触。y −20 mm 的 300° 默认方案被单个偏离副本误拒，替代方案保住该格。复刻 192 个默认预演逐位一致。"
+    },
+    {
+      "time": "2026-12-18T10:18:56Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261218-051-mug-descent-roll.result.json",
+      "confidence": "simulated_mug_three_selected_headings",
+      "fact": "120 格中 39 格两种默认抓法均止于下探。三个原布景角度共 60 个替代候选，3 个完成下探但合爪失败，未新增完成。"
     }
   ],
-  "report": "research/reports/20261217-mug-layout-holdout.md",
+  "report": "research/reports/20261218-mug-descent-roll.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -434,7 +442,8 @@
     "docs/技术知识库/30-版本与中断恢复.md",
     "docs/技术知识库/31-受阻后的抓取候选搜索.md",
     "docs/技术知识库/32-持物碰撞与估计误差.md",
-    "docs/技术知识库/33-持物碰撞预测的漏放与误拒.md"
+    "docs/技术知识库/33-持物碰撞预测的漏放与误拒.md",
+    "docs/技术知识库/34-下探干涉与抓取姿态.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -1340,6 +1349,17 @@
           "research/experiments/EXP-20261218-051-mug-descent-roll.md"
         ],
         "open": "在干净冻结检出运行 EXP-20261218-051-mug-descent-roll，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-18T19:18:56+09:00",
+        "item": "EXP-20261218-051-mug-descent-roll",
+        "status": "completed_pending_human_review",
+        "done": "120 格中 39 格两种默认抓法均止于下探。三个原布景角度共 60 个替代候选，3 个完成下探但合爪失败，未新增完成。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261218-051-mug-descent-roll.result.json",
+          "research/reports/20261218-mug-descent-roll.md"
+        ],
+        "open": "从 90° 夹把先碰杯壁出发，只改张开角。保持原滚转和下探检查，不放宽门限。"
       }
     ],
     "pending_decisions": [
