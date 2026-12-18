@@ -179,8 +179,14 @@ def run(script, config):
         run_search = mug_approach.search
         _, previous = verified_result(exp["predecessor"], files)
         old = previous["conditions"]["yaw_90"]
-        require(old["status"] == "no_plan" and len(old["attempts"]) == 6
-                and all(t["reason"].endswith(":pregrasp") for t in old["attempts"]), "054 differs")
+        if exp["stage"] == "entry_axis":
+            require(old["status"] == "no_plan" and len(old["attempts"]) == 6
+                    and all(t["reason"] == "held_contact_predicted:transfer" for t in old["attempts"]),
+                    "055 differs")
+            replay = old["attempts"][0]
+        else:
+            require(old["status"] == "no_plan" and len(old["attempts"]) == 6
+                    and all(t["reason"].endswith(":pregrasp") for t in old["attempts"]), "054 differs")
         manifest, shifted = verified_result(exp["holdout"], files)
     elif "entry_xz_mm" in exp:
         _, previous = verified_result(exp["predecessor"], files)
@@ -266,7 +272,10 @@ def run(script, config):
             for yaw in searches:
                 row = rows[f"yaw_{yaw}"]
                 start = perf_counter()
-                row["status"] = run_search(base, exp, styles, *scenes[yaw], row)
+                if exp["stage"] == "entry_axis":
+                    row["status"] = run_search(base, exp, styles, *scenes[yaw], row, replay=replay)
+                else:
+                    row["status"] = run_search(base, exp, styles, *scenes[yaw], row)
                 row["elapsed_s"] = perf_counter() - start
                 save(f"search_{yaw}", row)
             if diagnostic:

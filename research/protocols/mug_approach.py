@@ -80,7 +80,8 @@ def paths(task, model, data, heading, settings, log):
         if row["to_grasp"]:
             continue
         row["to_entry"] = []
-        for via, origin in [(None, start), *bridges]:
+        sources = bridges if settings.get("via_only") else [(None, start), *bridges]
+        for via, origin in sources:
             hit = screen(model, scratch, origin, q, samples)
             row["to_entry"].append(dict(via=via, blocked=hit))
             if hit is None:
@@ -133,18 +134,26 @@ def feedback(row):
         else:
             why = "找到了通向抓点的入口，但从初始位置到入口的路线受阻"
     else:
-        failed = attempts[-1]
+        # Explain the furthest demonstrated phase, including predicted (not observed) contact.
+        failed = max(attempts, key=lambda t: len(t.get("reached", [])))
         stage = failed["reason"].split(":")[-1]
         label = {"via": "靠近杯子", "pregrasp": "到达入口", "descend": "进入抓点",
                  "close": "夹稳杯身", "lift": "抬起杯子", "transfer": "转运", "lower": "放下",
                  "release": "松爪", "retreat": "撤回夹爪"}.get(stage, "完成落盘验收")
-        why = f"最后一条路线在预演中未能安全{label}"
+        why = f"进展最远的路线在预演中未能安全{label}"
+        prediction = (failed.get("checkpoints") or [{}])[-1].get("held_prediction")
+        if prediction:
+            pairs = prediction["blocking_contacts"]
+            if any(str(a).startswith("handle_") and str(b).startswith("tray_") for a, b, _ in pairs):
+                reached = "预演已夹住杯身并抬起。" if "lift" in failed["reached"] else ""
+                why = (f"{reached}在摩擦系数为原来 {prediction['friction']:g} 倍、杯重为原来 "
+                       f"{prediction['mass']:g} 倍的仿真中，预测{label}时杯把会碰到托盘边缘")
         if any(str(pair[0]).startswith("handle_") for pair in failed["blocking"]):
             why += "，夹爪路径与杯把干涉"
     return f"{why}。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。"
 
 
-def search(base, exp, styles, est, physical, row):
+def search(base, exp, styles, est, physical, row, *, replay=None):
     settings = exp["planner"]
     task, model, data = scene(base, est, "body", fixture_for(styles, est, "body"), est["tray"]["center_xy_m"])
     row.update(attempts=[], screen={}, stop="exhausted")
@@ -156,6 +165,10 @@ def search(base, exp, styles, est, physical, row):
         if path["via"] is not None:
             expected["via_site_world_m"] = path["via"]
         require(test["sites"] == expected, "Changed target")
+        if replay is not None:
+            require(test == replay, "First route differs from 055")
+            row["replayed"] = True
+            replay = None
         if test["accepted"] and test["landed"]:
             row["stop"] = "selected"
             result = row["execution"] = rollout(base, styles, est, path, physical)
@@ -167,6 +180,7 @@ def search(base, exp, styles, est, physical, row):
         if len(row["attempts"]) == settings["budget"]:
             row["stop"] = "preview_limit"
             break
+    require(replay is None, "055 control missing")
     row["feedback"] = feedback(row)
     if "execution" not in row:
         return "no_plan"

@@ -16,6 +16,15 @@ class ApproachTests(unittest.TestCase):
         task["grasp_site_world_m"][0] += 0.02
         self.assertAlmostEqual(next(study.entries(task, 90, settings))[0], 0.335)
 
+    def test_prediction_is_not_reported_as_execution(self):
+        prediction = dict(friction=0.5, mass=2, blocking_contacts=[["handle_grip", "tray_y1", -0.003]])
+        blocked = dict(reason="held_contact_predicted:transfer", reached=["close", "lift"],
+                       blocking=[], checkpoints=[dict(held_prediction=prediction)])
+        earlier = dict(reason="forbidden_sampled_penetration:pregrasp", reached=[], blocking=[])
+        msg = study.feedback(dict(attempts=[blocked, earlier]))
+        for word in ("预演已夹住杯身并抬起", "预测转运", "杯把", "托盘边缘", "未启动"):
+            self.assertIn(word, msg)
+
     def test_feedback_follows_evidence(self):
         row = dict(attempts=[], screen=dict(entries=[dict(reachable=False)]))
         self.assertIn("可达范围", study.feedback(row))

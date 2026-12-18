@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T10:37:23Z",
+  "updated_at": "2026-12-18T10:38:25Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_descent_review",
+  "phase": "w02_mug_descent_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -61,14 +61,14 @@
     "EXP-20261218-055-mug-observed-entry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "056 先复现首个入口，固定切向距离与高度，验证沿杯把轴改变进入方向对进爪位移及转运的影响。补充预测接触对象反馈。",
+  "next": "在干净冻结检出运行 EXP-20261218-056-mug-entry-axis，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261218-056-mug-entry-axis",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1476,6 +1476,16 @@
           "research/reports/20261218-mug-observed-entry.md"
         ],
         "open": "056 先复现首个入口，固定切向距离与高度，验证沿杯把轴改变进入方向对进爪位移及转运的影响。补充预测接触对象反馈。"
+      },
+      {
+        "local_time": "2026-12-18T19:38:25+09:00",
+        "item": "056 复核轴向进入与阻挡反馈",
+        "status": "planned_not_executed",
+        "done": "# 056 · 只改沿杯把轴的入口偏移，观察进爪位移与搬运",
+        "evidence": [
+          "research/experiments/EXP-20261218-056-mug-entry-axis.md"
+        ],
+        "open": "在干净冻结检出运行 EXP-20261218-056-mug-entry-axis，先复现 049 的对照和受阻格。有进度或产物先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
