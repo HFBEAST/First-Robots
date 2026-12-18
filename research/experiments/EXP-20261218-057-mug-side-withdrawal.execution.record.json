@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_descent",
+  "result": {
+    "path": "research/reports/EXP-20261218-057-mug-side-withdrawal.result.json",
+    "sha256": "sha256:03d2d834aa8843d9aa5f13abee96ba05bcfac6c712d75cd03d1d8de351f401e2"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261218-057-mug-side-withdrawal",
+  "schema_version": "first-robots/experiment-record/v1"
+}
