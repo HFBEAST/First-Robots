@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_descent",
+  "result": {
+    "path": "research/reports/EXP-20261218-052-mug-handle-opening.result.json",
+    "sha256": "sha256:571a6117f174fea908bbaeb3f41fafa5c2217bc420237ba2a5baacaa340cd477"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261218-052-mug-handle-opening",
+  "schema_version": "first-robots/experiment-record/v1"
+}
