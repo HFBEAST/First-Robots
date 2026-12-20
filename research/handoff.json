@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:24:42Z",
+  "updated_at": "2026-12-20T09:26:40Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_constraint_review",
+  "phase": "w02_recovery_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -74,14 +74,14 @@
     "EXP-20261220-068-mug-scene-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先复现 068 组合场景的 0/9，再只改变触发条件，验证 75 mm 原入口无解时复用 061 关节间距选择能否恢复路径，保留全部门禁并回归盘心和禁夹身。另记反馈细分、98° 撤爪位移待查。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-069-mug-route-recovery。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-069-mug-route-recovery",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1853,6 +1853,16 @@
           "research/reports/20261220-mug-scene-transfer.md"
         ],
         "open": "先复现 068 组合场景的 0/9，再只改变触发条件，验证 75 mm 原入口无解时复用 061 关节间距选择能否恢复路径，保留全部门禁并回归盘心和禁夹身。另记反馈细分、98° 撤爪位移待查。"
+      },
+      {
+        "local_time": "2026-12-20T18:26:40+09:00",
+        "item": "EXP-20261220-069-mug-route-recovery",
+        "status": "planned_not_executed",
+        "done": "# 069 · 入口全部不可达时，能否自行选择已有的补救策略？",
+        "evidence": [
+          "research/experiments/EXP-20261220-069-mug-route-recovery.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-069-mug-route-recovery。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
