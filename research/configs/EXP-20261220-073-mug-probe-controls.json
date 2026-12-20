@@ -1,0 +1,30 @@
+{
+  "predecessor": "EXP-20261220-072-mug-exit-recovery",
+  "near": "EXP-20261220-061-mug-reachable-entry",
+  "replay": "EXP-20261220-070-mug-withdrawal-replay",
+  "transfer": "EXP-20261220-068-mug-scene-transfer",
+  "cases": [
+    [
+      "combined"
+    ],
+    [
+      "near"
+    ],
+    [
+      "yaw105"
+    ],
+    [
+      "tray_x"
+    ],
+    [
+      "angle_a"
+    ]
+  ],
+  "question": "冻结的定位预检能否拦住原失败，同时保留四条曾搬运成功的路线？",
+  "experiment_id": "EXP-20261220-073-mug-probe-controls",
+  "plan": "research/experiments/EXP-20261220-073-mug-probe-controls.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
