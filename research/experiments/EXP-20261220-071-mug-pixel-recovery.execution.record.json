@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_recovery",
+  "result": {
+    "path": "research/reports/EXP-20261220-071-mug-pixel-recovery.result.json",
+    "sha256": "sha256:aeb507fae4168957f0098b43835111ea084c5069df7d780592a9278ee01e8dca"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-071-mug-pixel-recovery",
+  "schema_version": "first-robots/experiment-record/v1"
+}

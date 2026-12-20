@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:34:51Z",
+  "updated_at": "2026-12-20T09:37:06Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_frozen",
+  "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -72,17 +72,18 @@
     "EXP-20261220-066-mug-reverse-exit",
     "EXP-20261220-067-mug-strict-commands",
     "EXP-20261220-068-mug-scene-transfer",
-    "EXP-20261220-070-mug-withdrawal-replay"
+    "EXP-20261220-070-mug-withdrawal-replay",
+    "EXP-20261220-071-mug-pixel-recovery"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-071-mug-pixel-recovery。已有进度或产物时先核验，禁止重派。",
+  "next": "只在已恢复入口、成功松爪但侧退干涉时复用 066 退出向量，保留 071 预检及全部约束。完成对照后停止扩展。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-071-mug-pixel-recovery",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -545,9 +546,16 @@
       "source": "research/reports/EXP-20261220-070-mug-withdrawal-replay.result.json",
       "confidence": "simulated_mug_recovery",
       "fact": "预演与受阻执行均复现。用观测杯心的四个副本通过，换成造景初值的四个副本均在侧退受阻。角度影响首个接触对，未建立通用阈值。"
+    },
+    {
+      "time": "2026-12-20T09:37:06Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-071-mug-pixel-recovery.result.json",
+      "confidence": "simulated_mug_recovery",
+      "fact": "组合与盘心均恢复 9 个入口。位置扰动提前拦下 069 问题路线，六组均在执行前停止。禁止夹身、路径碰撞和夹不稳均未误触发缩距。"
     }
   ],
-  "report": "research/reports/20261220-mug-withdrawal-replay.md",
+  "report": "research/reports/20261220-mug-pixel-recovery.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1914,6 +1922,17 @@
           "research/experiments/EXP-20261220-071-mug-pixel-recovery.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-071-mug-pixel-recovery。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T18:37:06+09:00",
+        "item": "EXP-20261220-071-mug-pixel-recovery",
+        "status": "completed_pending_human_review",
+        "done": "组合与盘心均恢复 9 个入口。位置扰动提前拦下 069 问题路线，六组均在执行前停止。禁止夹身、路径碰撞和夹不稳均未误触发缩距。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-071-mug-pixel-recovery.result.json",
+          "research/reports/20261220-mug-pixel-recovery.md"
+        ],
+        "open": "只在已恢复入口、成功松爪但侧退干涉时复用 066 退出向量，保留 071 预检及全部约束。完成对照后停止扩展。"
       }
     ],
     "pending_decisions": [
