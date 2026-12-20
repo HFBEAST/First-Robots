@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:45:36Z",
+  "updated_at": "2026-12-20T02:46:23Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grip_review",
+  "phase": "w02_grip_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -71,14 +71,14 @@
     "EXP-20261220-065-mug-height-entry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "只比较跟随已通过松爪的入口方向旋转侧退。保留原腕姿、盘内要求及原动力学门禁，禁止加密入口或高度。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-066-mug-reverse-exit，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-066-mug-reverse-exit",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1766,6 +1766,16 @@
           "research/reports/20261220-mug-height-entry.md"
         ],
         "open": "只比较跟随已通过松爪的入口方向旋转侧退。保留原腕姿、盘内要求及原动力学门禁，禁止加密入口或高度。"
+      },
+      {
+        "local_time": "2026-12-20T11:46:23+09:00",
+        "item": "EXP-20261220-066-mug-reverse-exit",
+        "status": "planned_not_executed",
+        "done": "# 066 · 根据能成功松爪的入口反向退出",
+        "evidence": [
+          "research/experiments/EXP-20261220-066-mug-reverse-exit.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-066-mug-reverse-exit，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

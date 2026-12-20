@@ -121,6 +121,36 @@ def combine(base, styles, prev, frozen, case, exp, summary, save):
     return False
 
 
+def reverse_exit(base, styles, prev, frozen, case, exp, summary, save):
+    for key, _ in exp["fractions"]:
+        control = summary[key + "_entry"]
+        original = control["adaptive"]
+        hits = original["attempts"]
+        i = next(i for i, t in enumerate(hits) if "release" in t.get("reached", []))
+        path = hits[i]["path"]
+        selected = control["selection"]["selected"]
+        j = selected["sites"].index(path["entry"])
+        planner = dict(frozen["planner"], tangent_radii=[selected["radii"]])
+        settings = dict(frozen["exit"], tangent_radii=planner["tangent_radii"],
+                        axis_radii=[planner["axis_radii"][j]])
+        config = dict(frozen, planner=planner, exit=settings)
+        variant = dict(styles, body=dict(styles["body"], z_m=hits[i]["site_m"][2]))
+        row = summary[key + "_exit"] = dict(exit_settings=settings)
+        evaluate(base, variant, prev["grid"], config, case, row)
+        require(row["observation"] == original["observation"] and row["attempts"][:i+1] == hits[:i+1],
+                "Pre-withdrawal drift")
+        require(row.get("exit_unreachable") or len(row["attempts"]) > i+1, "Missing exit")
+        save(key + "_exit")
+        if "execution" in row:
+            for rest, _ in exp["fractions"]:
+                if rest + "_exit" not in summary:
+                    summary[rest + "_exit"] = dict(decision="not_attempted_after_execution")
+                    save(rest + "_exit")
+            require(row["decision"] == "landed", "Execution mismatch, stop")
+            return True
+    return False
+
+
 def run(script, config):
     exp = read_json(config)
     state = read_json(ROOT / "research/handoff.json")
@@ -149,6 +179,8 @@ def run(script, config):
                 and exp["tiers"] == source["execution"]["parameters"]["experiment"]["tiers"], "061 drift")
         files.append(module)
         summary["unfinished"].extend(k + "_entry" for k, _ in exp["fractions"])
+    if exp.get("reverse_exit"):
+        summary["unfinished"].extend(k + "_exit" for k, _ in exp["fractions"])
     if exp["stage"] in ("height", "combine"):
         summary["unfinished"].extend(k for k, _ in exp["fractions"])
     progress = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
@@ -181,6 +213,10 @@ def run(script, config):
                     require(not landed and all(json.loads(json.dumps(summary[k])) == prior[k]
                                                for k, _ in exp["fractions"]), "064 drift")
                     landed = combine(base, styles, prev, frozen, case, exp, summary, save)
+                if exp.get("reverse_exit"):
+                    require(not landed and all(json.loads(json.dumps(summary[k + "_entry"])) == prior[k + "_entry"]
+                                               for k, _ in exp["fractions"]), "065 drift")
+                    landed = reverse_exit(base, styles, prev, frozen, case, exp, summary, save)
                 rec.add_metric("landed", int(landed), "count")
         except Exception as exc:
             summary.update(error=f"{type(exc).__name__}: {exc}", line=exc.__traceback__.tb_lineno)
