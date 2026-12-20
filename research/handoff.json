@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:37:06Z",
+  "updated_at": "2026-12-20T09:38:19Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_review",
+  "phase": "w02_recovery_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -76,14 +76,14 @@
     "EXP-20261220-071-mug-pixel-recovery"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "只在已恢复入口、成功松爪但侧退干涉时复用 066 退出向量，保留 071 预检及全部约束。完成对照后停止扩展。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-072-mug-exit-recovery。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-072-mug-exit-recovery",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1933,6 +1933,16 @@
           "research/reports/20261220-mug-pixel-recovery.md"
         ],
         "open": "只在已恢复入口、成功松爪但侧退干涉时复用 066 退出向量，保留 071 预检及全部约束。完成对照后停止扩展。"
+      },
+      {
+        "local_time": "2026-12-20T18:38:19+09:00",
+        "item": "EXP-20261220-072-mug-exit-recovery",
+        "status": "planned_not_executed",
+        "done": "# 072 · 恢复入口后，能否在侧退受阻时复用入口方向？",
+        "evidence": [
+          "research/experiments/EXP-20261220-072-mug-exit-recovery.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-072-mug-exit-recovery。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
