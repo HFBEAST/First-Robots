@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_recovery",
+  "result": {
+    "path": "research/reports/EXP-20261220-073-mug-probe-controls.result.json",
+    "sha256": "sha256:c0015ff1b24aa5ef244f43b5d4745034cf77fc025a95bf1f61e7f66f9f992d43"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-073-mug-probe-controls",
+  "schema_version": "first-robots/experiment-record/v1"
+}
