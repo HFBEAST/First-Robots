@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:29:13Z",
+  "updated_at": "2026-12-20T02:31:37Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_limits_frozen",
+  "phase": "w02_entry_limits_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -64,17 +64,18 @@
     "EXP-20261218-058-mug-tray-clearance",
     "EXP-20261218-059-mug-frozen-transfer",
     "EXP-20261220-060-mug-entry-limits",
-    "EXP-20261220-061-mug-reachable-entry"
+    "EXP-20261220-061-mug-reachable-entry",
+    "EXP-20261220-062-mug-entry-neighbors"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-062-mug-entry-neighbors，先复现 061 完整近基座执行。已有进度或产物时先核验，禁止重派。",
+  "next": "暂缓 90° 近基座加密。下一步回到 059 的 yaw105，先分离合爪缺失双侧接触和持物阶段预测固定爪碰把手上连接件的原因，保留旧原始证据。不要放宽门禁或擅自改盘心要求。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-062-mug-entry-neighbors",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -481,9 +482,16 @@
       "source": "research/reports/EXP-20261220-061-mug-reachable-entry.result.json",
       "confidence": "simulated_mug_near_base_diagnostic",
       "fact": "X=340 mm 原失败格，自动选择切向 48.125 mm 后独立仿真完成，距落点 3.12 mm，松爪后移动 6.10 mm。"
+    },
+    {
+      "time": "2026-12-20T02:31:37Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-062-mug-entry-neighbors.result.json",
+      "confidence": "simulated_mug_near_base_diagnostic",
+      "fact": "340 mm 原例完整复现。新增 335、345 mm 分别选择 43.75、52.5 mm 的切向距离，两次独立搬运都完成。仅空杯仿真。"
     }
   ],
-  "report": "research/reports/20261220-mug-reachable-entry.md",
+  "report": "research/reports/20261220-mug-entry-neighbors.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1660,6 +1668,17 @@
           "research/experiments/EXP-20261220-062-mug-entry-neighbors.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-062-mug-entry-neighbors，先复现 061 完整近基座执行。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T11:31:37+09:00",
+        "item": "EXP-20261220-062-mug-entry-neighbors",
+        "status": "completed_pending_human_review",
+        "done": "340 mm 原例完整复现。新增 335、345 mm 分别选择 43.75、52.5 mm 的切向距离，两次独立搬运都完成。仅空杯仿真。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-062-mug-entry-neighbors.result.json",
+          "research/reports/20261220-mug-entry-neighbors.md"
+        ],
+        "open": "暂缓 90° 近基座加密。下一步回到 059 的 yaw105，先分离合爪缺失双侧接触和持物阶段预测固定爪碰把手上连接件的原因，保留旧原始证据。不要放宽门禁或擅自改盘心要求。"
       }
     ],
     "pending_decisions": [

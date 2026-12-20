@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_entry_limits",
+  "result": {
+    "path": "research/reports/EXP-20261220-062-mug-entry-neighbors.result.json",
+    "sha256": "sha256:78b1525214287a543a92ccc70435897398e0769b1e3285e92f8e32e32f5da5b6"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-062-mug-entry-neighbors",
+  "schema_version": "first-robots/experiment-record/v1"
+}
