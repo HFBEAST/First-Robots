@@ -49,6 +49,54 @@ def diagnose(base, styles, frozen, row):
     return info
 
 
+def choose_distance(model, task, heading, planner, tiers):
+    """Maximize legal entries, keeping the longest tangent on ties. Only read the model and estimate."""
+    best = None
+    scans = []
+    for count in range(tiers, 0, -1):
+        distance = planner["tangent_radii"][0] * count / tiers
+        settings = dict(planner, tangent_radii=[distance])
+        sites = list(plan.entries(task, heading, settings))
+        mask = [plan.witness(model, task, site) is not None for site in sites]
+        scan = dict(radii=distance, sites=sites, reachable=mask, count=sum(mask))
+        scans.append(scan)
+        if scan["count"] and (best is None or scan["count"] > best["count"]):
+            best = scan
+        if all(mask):
+            break
+    return dict(scans=scans, selected=best)
+
+
+def adaptive(base, styles, prev, frozen, case, exp, row, summary, save):
+    estimate = row["observation"]
+    task, model, _ = plan.scene(base, estimate, "body", plan.fixture_for(styles, estimate, "body"),
+                                estimate["tray"]["center_xy_m"])
+    selection = summary["selection"] = choose_distance(model, task, estimate["heading_deg"],
+                                                       frozen["planner"], exp["tiers"])
+    require(selection["scans"][0]["sites"] == [node["site"] for node in row["screen"]["entries"]]
+            and selection["scans"][0]["count"] == 0, "Original entry set differs")
+    save("selection")
+    new = summary["adaptive"] = {}
+    best = selection["selected"]
+    if not best:
+        new.update(decision="refused", feedback="当前腕姿下未找到关节范围内的侧面入口，未启动搬运。")
+        save("adaptive")
+        return
+    config = dict(frozen, planner=dict(frozen["planner"], tangent_radii=[best["radii"]]))
+    evaluate(base, styles, prev["grid"], config, case, new)
+    require(new["observation"] == estimate and new["attempts"][0] == row["attempts"][0], "Scene drift")
+    nodes = new["screen"]["entries"]
+    require(nodes and [n["site"] for n in nodes] == best["sites"][:len(nodes)] and
+            [n["reachable"] for n in nodes] == best["reachable"][:len(nodes)], "Selection ignored")
+    passed = [n["site"] for n in nodes if any(t["blocked"] is None for t in n.get("to_entry", []))]
+    for attempt in new["attempts"][1:]:
+        require(attempt["path"]["entry"] in passed and attempt["site_m"] == row["attempts"][0]["site_m"],
+                "Unscreened entry or grasp changed")
+    if "execution" in new:
+        require(new["execution"]["path"] == new["attempts"][-1]["path"], "Execution plan drift")
+    save("adaptive")
+
+
 def run(script, config):
     exp = read_json(config)
     state = read_json(ROOT / "research/handoff.json")
@@ -68,6 +116,9 @@ def run(script, config):
     styles = {k: prev["mug"]["fixture"][k] for k in ("body", "handle")}
     case, = [c for c in prev["experiment"]["cases"] if c[0] == "cup_nearer"]
     summary = dict(unfinished=["baseline", "diagnosis"])
+    if exp["stage"] == "adaptive":
+        _, diagnosis = verified_result(exp["predecessor"], files)
+        summary["unfinished"].extend(["selection", "adaptive"])
     progress = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
 
     def save(key):
@@ -89,6 +140,10 @@ def run(script, config):
             save("diagnosis")
             for group in ("observed", "plus_x", "exact"):
                 rec.add_metric(group, sum(v["status"] == "endpoint_reachable" for v in info[group]), "count")
+            if exp["stage"] == "adaptive":
+                require(info == diagnosis["diagnosis"], "060 changed")
+                adaptive(base, styles, prev, frozen, case, exp, row, summary, save)
+                rec.add_metric("landed", int(summary["adaptive"]["decision"] == "landed"), "count")
         except Exception as exc:
             summary.update(error=f"{type(exc).__name__}: {exc}", line=exc.__traceback__.tb_lineno)
             print(summary["error"], summary["line"], summary["unfinished"], flush=True)

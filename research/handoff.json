@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:24:50Z",
+  "updated_at": "2026-12-20T02:25:49Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_limits_review",
+  "phase": "w02_entry_limits_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -66,14 +66,14 @@
     "EXP-20261220-060-mug-entry-limits"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "061 只改变入口切向距离生成规则，按模型逆解筛选，保持杯位、姿态、抓点、门禁和放置策略。分别验证静态路径、预演与独立执行。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-061-mug-reachable-entry，先复现 059 近基座场景。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-061-mug-reachable-entry",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1621,6 +1621,16 @@
           "research/reports/20261220-mug-entry-limits.md"
         ],
         "open": "061 只改变入口切向距离生成规则，按模型逆解筛选，保持杯位、姿态、抓点、门禁和放置策略。分别验证静态路径、预演与独立执行。"
+      },
+      {
+        "local_time": "2026-12-20T11:25:49+09:00",
+        "item": "EXP-20261220-061-mug-reachable-entry",
+        "status": "planned_not_executed",
+        "done": "# 061 · 根据自身水平关节解选择接近距离",
+        "evidence": [
+          "research/experiments/EXP-20261220-061-mug-reachable-entry.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-061-mug-reachable-entry，先复现 059 近基座场景。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
