@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:31:37Z",
+  "updated_at": "2026-12-20T02:37:36Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_limits_review",
+  "phase": "w02_grip_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -68,14 +68,14 @@
     "EXP-20261220-062-mug-entry-neighbors"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "暂缓 90° 近基座加密。下一步回到 059 的 yaw105，先分离合爪缺失双侧接触和持物阶段预测固定爪碰把手上连接件的原因，保留旧原始证据。不要放宽门禁或擅自改盘心要求。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-063-mug-grip-diagnosis，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-063-mug-grip-diagnosis",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1679,6 +1679,16 @@
           "research/reports/20261220-mug-entry-neighbors.md"
         ],
         "open": "暂缓 90° 近基座加密。下一步回到 059 的 yaw105，先分离合爪缺失双侧接触和持物阶段预测固定爪碰把手上连接件的原因，保留旧原始证据。不要放宽门禁或擅自改盘心要求。"
+      },
+      {
+        "local_time": "2026-12-20T11:37:36+09:00",
+        "item": "EXP-20261220-063-mug-grip-diagnosis",
+        "status": "planned_not_executed",
+        "done": "# 063 · 为什么 105° 夹不稳，夹住了又不许搬？",
+        "evidence": [
+          "research/experiments/EXP-20261220-063-mug-grip-diagnosis.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-063-mug-grip-diagnosis，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
@@ -1797,6 +1807,14 @@
         "decision": "允许本次近基座与自主入口研究各阶段推送",
         "decided_at": "2026-12-20",
         "evidence": "所有者本轮会话明确回复，仅本次近基座与自主入口研究。"
+      },
+      {
+        "id": "PD-20261220-15",
+        "topic": "105° 夹持与干涉研究同步",
+        "question": "是否允许将本次 105° 夹持与干涉诊断、必要的验证代码及结果推送至共享 origin/master？",
+        "decision": "允许本次 105° 研究各阶段推送",
+        "decided_at": "2026-12-20",
+        "evidence": "所有者本轮会话明确回复，仅本次 105° 研究。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
