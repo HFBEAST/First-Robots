@@ -16,8 +16,28 @@ PHASES = {
 }
 
 
-def render(*, near=False, reverse=False, transfer=None, stopped=False, resumed=False):
-    if resumed:
+def render(*, near=False, reverse=False, transfer=None, stopped=False, resumed=False, alternative=None):
+    if alternative is not None:
+        run, obs = verified_result("EXP-20261220-075-mug-rejected-routes", [])
+        sample = obs[alternative]
+        if alternative == "near":
+            slot = sample["extra"][-1]
+            row = slot["adaptive"]
+            label = f"近基座 90°  /  入口 {slot['index'] + 1}"
+        elif alternative == "yaw105":
+            initial = sample["control"]["before"]["control"]
+            row = initial["rows"][initial["last"]]
+            label = f"原位 105°  /  抓高 {row['execution']['site_m'][2]*1000:.0f} mm"
+        else:
+            raise ValueError("No independent execution for this case")
+        check = sample["checks"][-1]
+        if not (sample["decision"] == "landed" and check["passed"] and check["count"] == 8
+                and row["execution"]["path"] == check["path"] != sample["checks"][0]["path"]):
+            raise ValueError("Missing verified alternative")
+        tray = row["tray"]
+        path = ROOT / f"research/reports/20261220-mug-alt-{alternative}.mp4"
+        title = f"075  {label}  /  撤爪位移 {row['withdrawal_mm']:.2f} mm"
+    elif resumed:
         run, obs = verified_result("EXP-20261220-074-mug-resume-entries", [])
         sample = obs["combined"]
         selected = sample["extra"][-1]
@@ -75,6 +95,7 @@ def render(*, near=False, reverse=False, transfer=None, stopped=False, resumed=F
     camera = mujoco.MjvCamera()
     views = [([.255, -.055, .105], .60, 216, -30), ([.347, -.06, .06], .475, 180, -84)]
     large = ImageFont.truetype("msyhbd.ttc", 31)
+    title_font = ImageFont.truetype("msyhbd.ttc", 26) if alternative else large
     small = ImageFont.truetype("msyh.ttc", 23)
     command = ["ffmpeg", "-loglevel", "error", "-n", "-f", "rawvideo", "-pix_fmt", "rgb24",
                "-s", "1280x640", "-r", "20", "-i", "-", "-c:v", "libx264", "-crf", "18",
@@ -89,7 +110,7 @@ def render(*, near=False, reverse=False, transfer=None, stopped=False, resumed=F
         for i in indices:
             data.qpos[:] = frames["qpos"][i]
             mujoco.mj_forward(model, data)
-            if (near or reverse or transfer or resumed) and mug.contacts(model, data, "body")["forbidden_penetrations"]:
+            if (near or reverse or transfer or resumed or alternative) and mug.contacts(model, data, "body")["forbidden_penetrations"]:
                 raise ValueError(f"Playback interference at {i}")
             at_stop = stopped and i == len(times)-1
             if stopped:
@@ -103,8 +124,8 @@ def render(*, near=False, reverse=False, transfer=None, stopped=False, resumed=F
                 camera.distance, camera.azimuth, camera.elevation = distance, azimuth, elevation
                 renderer.update_scene(data, camera)
                 canvas.paste(Image.fromarray(renderer.render()), (640*j, 76))
-            pen.text((24, 15), title, font=large, fill="white")
-            pen.text((755 if stopped or reverse or transfer or resumed else 810, 23), "SO-101    /    MuJoCo 独立执行回放    /    2×", font=small, fill="#b9dce5")
+            pen.text((24, 15), title, font=title_font, fill="white")
+            pen.text((755 if stopped or reverse or transfer or resumed or alternative else 810, 23), "SO-101    /    MuJoCo 独立执行回放    /    2×", font=small, fill="#b9dce5")
             pen.rectangle((0, 556, int(1279 * times[i] / times[-1]), 561), fill="#4ce1bd")
             name = frames["phase"][i]
             if at_stop:

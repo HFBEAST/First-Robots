@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_recovery",
+  "result": {
+    "path": "research/reports/EXP-20261220-075-mug-rejected-routes.result.json",
+    "sha256": "sha256:9a037002e588239223e99ace164fb665bf792dc381f5b32232fbd2d938786a60"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-075-mug-rejected-routes",
+  "schema_version": "first-robots/experiment-record/v1"
+}
