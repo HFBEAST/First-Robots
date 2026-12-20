@@ -1,0 +1,24 @@
+{
+  "reference": "EXP-20261218-059-mug-frozen-transfer",
+  "predecessor": "EXP-20261220-064-mug-grip-height",
+  "stage": "combine",
+  "selector": "EXP-20261220-061-mug-reachable-entry",
+  "tiers": 14,
+  "fractions": [
+    [
+      "halfway",
+      0.5
+    ],
+    [
+      "middle",
+      1.0
+    ]
+  ],
+  "question": "低抓点改用关节可达入口选择，能否恢复 105° 夹身搬运？",
+  "experiment_id": "EXP-20261220-065-mug-height-entry",
+  "plan": "research/experiments/EXP-20261220-065-mug-height-entry.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

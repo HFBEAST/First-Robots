@@ -102,6 +102,25 @@ def alternatives(base, styles, prev, frozen, case, baseline, logs, exp, summary,
     return False
 
 
+def combine(base, styles, prev, frozen, case, exp, summary, save):
+    from research.protocols.mug_entry_limits import adaptive
+
+    for key, _ in exp["fractions"]:
+        control = summary[key]
+        variant = dict(styles, body=dict(styles["body"], z_m=control["attempts"][0]["site_m"][2]))
+        result = summary[key + "_entry"] = {}
+        adaptive(base, variant, prev, frozen, case, exp, control, result, lambda tag: None)
+        save(key + "_entry")
+        if "execution" in result["adaptive"]:
+            for rest, _ in exp["fractions"]:
+                if rest + "_entry" not in summary:
+                    summary[rest + "_entry"] = dict(decision="not_attempted_after_execution")
+                    save(rest + "_entry")
+            require(result["adaptive"]["decision"] == "landed", "Execution mismatch, stop")
+            return True
+    return False
+
+
 def run(script, config):
     exp = read_json(config)
     state = read_json(ROOT / "research/handoff.json")
@@ -122,7 +141,15 @@ def run(script, config):
     case, = [c for c in prev["experiment"]["cases"] if c[0] == "yaw105"]
     summary = dict(unfinished=["baseline", "diagnosis"])
     _, prior = verified_result(exp["predecessor"], files)
-    if exp["stage"] == "height":
+    if exp["stage"] == "combine":
+        source, _ = verified_result(exp["selector"], files)
+        module = ROOT / "research/protocols/mug_entry_limits.py"
+        item, = [i for i in source["inputs"] if ROOT / i["path"] == module]
+        require("sha256:" + hashlib.sha256(module.read_bytes()).hexdigest() == item["sha256"]
+                and exp["tiers"] == source["execution"]["parameters"]["experiment"]["tiers"], "061 drift")
+        files.append(module)
+        summary["unfinished"].extend(k + "_entry" for k, _ in exp["fractions"])
+    if exp["stage"] in ("height", "combine"):
         summary["unfinished"].extend(k for k, _ in exp["fractions"])
     progress = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
 
@@ -147,9 +174,13 @@ def run(script, config):
             for label in ("nominal", "friction_only", "mass_only", "joint"):
                 rec.add_metric(label, sum(bool(c[label]["stop"]) for c in blocked), "count")
             save("diagnosis")
-            if exp["stage"] == "height":
+            if exp["stage"] in ("height", "combine"):
                 require(json.loads(json.dumps(logs)) == prior["diagnosis"], "063 changed")
                 landed = alternatives(base, styles, prev, frozen, case, row, logs, exp, summary, save)
+                if exp["stage"] == "combine":
+                    require(not landed and all(json.loads(json.dumps(summary[k])) == prior[k]
+                                               for k, _ in exp["fractions"]), "064 drift")
+                    landed = combine(base, styles, prev, frozen, case, exp, summary, save)
                 rec.add_metric("landed", int(landed), "count")
         except Exception as exc:
             summary.update(error=f"{type(exc).__name__}: {exc}", line=exc.__traceback__.tb_lineno)
