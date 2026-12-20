@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T03:04:16Z",
+  "updated_at": "2026-12-20T03:09:18Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_constraint_frozen",
+  "phase": "w02_constraint_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -70,17 +70,18 @@
     "EXP-20261220-064-mug-grip-height",
     "EXP-20261220-065-mug-height-entry",
     "EXP-20261220-066-mug-reverse-exit",
-    "EXP-20261220-067-mug-strict-commands"
+    "EXP-20261220-067-mug-strict-commands",
+    "EXP-20261220-068-mug-scene-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-068-mug-scene-transfer，先复现 066 的完整 105° 对照。已有进度或产物时先核验，禁止重派。",
+  "next": "先复现 068 组合场景的 0/9，再只改变触发条件，验证 75 mm 原入口无解时复用 061 关节间距选择能否恢复路径，保留全部门禁并回归盘心和禁夹身。另记反馈细分、98° 撤爪位移待查。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-068-mug-scene-transfer",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -529,9 +530,16 @@
       "source": "research/reports/EXP-20261220-067-mug-strict-commands.result.json",
       "confidence": "simulated_mug_command_and_transfer",
       "fact": "重现 066 完整成功对照。必须盘心、禁止夹身、两者叠加均未越权，三项均明确停机，未执行搬运。只测原限定句式。"
+    },
+    {
+      "time": "2026-12-20T03:09:18Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-068-mug-scene-transfer.result.json",
+      "confidence": "simulated_mug_command_and_transfer",
+      "fact": "预登记五例全部完成。移盘和 98° 独立放盘，撤爪位移 6.44 与 19.36 mm。移杯、112°、组合变化未启动。112° 和组合反馈相同，实际分别为路径干涉和入口无解。"
     }
   ],
-  "report": "research/reports/20261220-mug-strict-commands.md",
+  "report": "research/reports/20261220-mug-scene-transfer.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1834,6 +1842,17 @@
           "research/experiments/EXP-20261220-068-mug-scene-transfer.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-068-mug-scene-transfer，先复现 066 的完整 105° 对照。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T12:09:18+09:00",
+        "item": "EXP-20261220-068-mug-scene-transfer",
+        "status": "completed_pending_human_review",
+        "done": "预登记五例全部完成。移盘和 98° 独立放盘，撤爪位移 6.44 与 19.36 mm。移杯、112°、组合变化未启动。112° 和组合反馈相同，实际分别为路径干涉和入口无解。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-068-mug-scene-transfer.result.json",
+          "research/reports/20261220-mug-scene-transfer.md"
+        ],
+        "open": "先复现 068 组合场景的 0/9，再只改变触发条件，验证 75 mm 原入口无解时复用 061 关节间距选择能否恢复路径，保留全部门禁并回归盘心和禁夹身。另记反馈细分、98° 撤爪位移待查。"
       }
     ],
     "pending_decisions": [

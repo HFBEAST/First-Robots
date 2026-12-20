@@ -16,8 +16,16 @@ PHASES = {
 }
 
 
-def render(*, near=False, reverse=False):
-    if reverse:
+def render(*, near=False, reverse=False, transfer=None):
+    if transfer is not None:
+        run, obs = verified_result("EXP-20261220-068-mug-scene-transfer", [])
+        label = {"tray_x": "托盘移近 10 mm", "angle_a": "杯把转至 98°"}[transfer]
+        sample = obs[transfer]
+        row = sample["rows"][sample["last"]]
+        tray = row["tray"]
+        path = ROOT / f"research/reports/20261220-mug-{transfer}.mp4"
+        title = f"068   {label}   /   撤爪位移 {row['withdrawal_mm']:.2f} mm"
+    elif reverse:
         run, obs = verified_result("EXP-20261220-066-mug-reverse-exit", [])
         row, = [obs[k] for k in ("halfway_exit", "middle_exit") if obs[k]["decision"] == "landed"]
         tray = row["tray"]
@@ -41,7 +49,7 @@ def render(*, near=False, reverse=False):
         raise ValueError("Missing verified phase or frame")
     task = dict(run["execution"]["parameters"]["task"], tray_xy_m=tray, tile=None)
     task["cylinder"]["initial_center_world_m"] = frames["qpos"][0][6:9]
-    model, data = mug.scene(ROOT / task["model"], task, row["yaw"] if reverse else 90)
+    model, data = mug.scene(ROOT / task["model"], task, row.get("yaw", 90))
     camera = mujoco.MjvCamera()
     views = [([.255, -.055, .105], .60, 216, -30), ([.347, -.06, .06], .475, 180, -84)]
     large = ImageFont.truetype("msyhbd.ttc", 31)
@@ -55,7 +63,7 @@ def render(*, near=False, reverse=False):
         for i in indices:
             data.qpos[:] = frames["qpos"][i]
             mujoco.mj_forward(model, data)
-            if (near or reverse) and mug.contacts(model, data, "body")["forbidden_penetrations"]:
+            if (near or reverse or transfer) and mug.contacts(model, data, "body")["forbidden_penetrations"]:
                 raise ValueError(f"Playback interference at {i}")
             canvas = Image.new("RGB", (1280, 640), "#102837")
             pen = ImageDraw.Draw(canvas)
@@ -65,7 +73,7 @@ def render(*, near=False, reverse=False):
                 renderer.update_scene(data, camera)
                 canvas.paste(Image.fromarray(renderer.render()), (640*j, 76))
             pen.text((24, 15), title, font=large, fill="white")
-            pen.text((755 if reverse else 810, 23), "SO-101    /    MuJoCo 独立执行回放    /    2×", font=small, fill="#b9dce5")
+            pen.text((755 if reverse or transfer else 810, 23), "SO-101    /    MuJoCo 独立执行回放    /    2×", font=small, fill="#b9dce5")
             pen.rectangle((0, 556, int(1279 * times[i] / times[-1]), 561), fill="#4ce1bd")
             name = frames["phase"][i]
             pen.text((24, 578), PHASES[name], font=large, fill="#72f0d1")

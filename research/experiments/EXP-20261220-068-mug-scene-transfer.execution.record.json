@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_constraints",
+  "result": {
+    "path": "research/reports/EXP-20261220-068-mug-scene-transfer.result.json",
+    "sha256": "sha256:4e1fb02cb7e04b4c1c93d9103841125ac073f619c99e17105e9efeaabed837dc"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-068-mug-scene-transfer",
+  "schema_version": "first-robots/experiment-record/v1"
+}
