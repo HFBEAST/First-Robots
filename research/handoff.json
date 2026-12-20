@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:46:23Z",
+  "updated_at": "2026-12-20T02:51:36Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grip_frozen",
+  "phase": "w02_grip_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -68,17 +68,18 @@
     "EXP-20261220-062-mug-entry-neighbors",
     "EXP-20261220-063-mug-grip-diagnosis",
     "EXP-20261220-064-mug-grip-height",
-    "EXP-20261220-065-mug-height-entry"
+    "EXP-20261220-065-mug-height-entry",
+    "EXP-20261220-066-mug-reverse-exit"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-066-mug-reverse-exit，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。",
+  "next": "冻结 066 后备方案，先在 105° 验证必须盘心时不能改落点、禁抓杯身时不能改抓杯身，随后用小组新场景验证迁移和反馈。保留撤爪位移记录，暂缓单角度加密。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-066-mug-reverse-exit",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -513,9 +514,16 @@
       "source": "research/reports/EXP-20261220-065-mug-height-entry.result.json",
       "confidence": "simulated_mug_yaw105",
       "fact": "复用 061 后 65、55 mm 分别选到 48.125、39.375 mm 切向间距，各 9/9 入口有解。两档预演均松爪且托盘受力，均因撤回干涉未启动独立执行。"
+    },
+    {
+      "time": "2026-12-20T02:51:36Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-066-mug-reverse-exit.result.json",
+      "confidence": "simulated_mug_yaw105",
+      "fact": "105° 夹身放盘独立仿真完成一次。65 mm 抓点、关节筛选入口、按入口旋转退出，盘心路线受阻后目标向 −Y 移 18 mm。松爪至静置移动 6.38 mm，最终距盘心 15.42 mm。55 mm 新退出未试，未接入产品。"
     }
   ],
-  "report": "research/reports/20261220-mug-height-entry.md",
+  "report": "research/reports/20261220-mug-reverse-exit.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1776,6 +1784,17 @@
           "research/experiments/EXP-20261220-066-mug-reverse-exit.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-066-mug-reverse-exit，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T11:51:36+09:00",
+        "item": "EXP-20261220-066-mug-reverse-exit",
+        "status": "completed_pending_human_review",
+        "done": "105° 夹身放盘独立仿真完成一次。65 mm 抓点、关节筛选入口、按入口旋转退出，盘心路线受阻后目标向 −Y 移 18 mm。松爪至静置移动 6.38 mm，最终距盘心 15.42 mm。55 mm 新退出未试，未接入产品。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-066-mug-reverse-exit.result.json",
+          "research/reports/20261220-mug-reverse-exit.md"
+        ],
+        "open": "冻结 066 后备方案，先在 105° 验证必须盘心时不能改落点、禁抓杯身时不能改抓杯身，随后用小组新场景验证迁移和反馈。保留撤爪位移记录，暂缓单角度加密。"
       }
     ],
     "pending_decisions": [

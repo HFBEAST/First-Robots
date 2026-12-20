@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_grip",
+  "result": {
+    "path": "research/reports/EXP-20261220-066-mug-reverse-exit.result.json",
+    "sha256": "sha256:1f0ecd4aa92d4fe0da7971b0b4e277a789fca5d838011bca4c8d1cbebde3bc07"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-066-mug-reverse-exit",
+  "schema_version": "first-robots/experiment-record/v1"
+}
