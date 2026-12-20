@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:43:12Z",
+  "updated_at": "2026-12-20T02:45:36Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grip_frozen",
+  "phase": "w02_grip_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -67,17 +67,18 @@
     "EXP-20261220-061-mug-reachable-entry",
     "EXP-20261220-062-mug-entry-neighbors",
     "EXP-20261220-063-mug-grip-diagnosis",
-    "EXP-20261220-064-mug-grip-height"
+    "EXP-20261220-064-mug-grip-height",
+    "EXP-20261220-065-mug-height-entry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-065-mug-height-entry，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。",
+  "next": "只比较跟随已通过松爪的入口方向旋转侧退。保留原腕姿、盘内要求及原动力学门禁，禁止加密入口或高度。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-065-mug-height-entry",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -505,9 +506,16 @@
       "source": "research/reports/EXP-20261220-064-mug-grip-height.result.json",
       "confidence": "simulated_mug_yaw105",
       "fact": "复现 063。原侧向距离下，65 和 55 mm 两档各九个入口均无水平关节解。未进入侧入物理预演，无法判断持物改善，未执行。"
+    },
+    {
+      "time": "2026-12-20T02:45:36Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-065-mug-height-entry.result.json",
+      "confidence": "simulated_mug_yaw105",
+      "fact": "复用 061 后 65、55 mm 分别选到 48.125、39.375 mm 切向间距，各 9/9 入口有解。两档预演均松爪且托盘受力，均因撤回干涉未启动独立执行。"
     }
   ],
-  "report": "research/reports/20261220-mug-grip-height.md",
+  "report": "research/reports/20261220-mug-height-entry.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1747,6 +1755,17 @@
           "research/experiments/EXP-20261220-065-mug-height-entry.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-065-mug-height-entry，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T11:45:36+09:00",
+        "item": "EXP-20261220-065-mug-height-entry",
+        "status": "completed_pending_human_review",
+        "done": "复用 061 后 65、55 mm 分别选到 48.125、39.375 mm 切向间距，各 9/9 入口有解。两档预演均松爪且托盘受力，均因撤回干涉未启动独立执行。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-065-mug-height-entry.result.json",
+          "research/reports/20261220-mug-height-entry.md"
+        ],
+        "open": "只比较跟随已通过松爪的入口方向旋转侧退。保留原腕姿、盘内要求及原动力学门禁，禁止加密入口或高度。"
       }
     ],
     "pending_decisions": [
