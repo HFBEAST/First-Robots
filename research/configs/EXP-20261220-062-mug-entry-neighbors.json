@@ -1,0 +1,15 @@
+{
+  "stage": "neighbor",
+  "dx_mm": [
+    -15,
+    -20,
+    -10
+  ],
+  "predecessor": "EXP-20261220-061-mug-reachable-entry",
+  "experiment_id": "EXP-20261220-062-mug-entry-neighbors",
+  "plan": "research/experiments/EXP-20261220-062-mug-entry-neighbors.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

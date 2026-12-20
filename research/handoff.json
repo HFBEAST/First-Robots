@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:28:13Z",
+  "updated_at": "2026-12-20T02:29:13Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_limits_review",
+  "phase": "w02_entry_limits_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -67,14 +67,14 @@
     "EXP-20261220-061-mug-reachable-entry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "062 冻结 061 入口选择器，仅改杯 X，先复核 340 mm，再看 335、345 mm。保留失败，不扩到 105° 或产品接入。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-062-mug-entry-neighbors，先复现 061 完整近基座执行。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-062-mug-entry-neighbors",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1650,6 +1650,16 @@
           "research/reports/20261220-mug-reachable-entry.md"
         ],
         "open": "062 冻结 061 入口选择器，仅改杯 X，先复核 340 mm，再看 335、345 mm。保留失败，不扩到 105° 或产品接入。"
+      },
+      {
+        "local_time": "2026-12-20T11:29:13+09:00",
+        "item": "EXP-20261220-062-mug-entry-neighbors",
+        "status": "planned_not_executed",
+        "done": "# 062 · 冻结入口选择器，验证相邻位置",
+        "evidence": [
+          "research/experiments/EXP-20261220-062-mug-entry-neighbors.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-062-mug-entry-neighbors，先复现 061 完整近基座执行。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
