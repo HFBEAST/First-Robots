@@ -1,0 +1,13 @@
+{
+  "experiment_id": "EXP-20261220-076-mug-entry-continuation",
+  "stage": "entry_continuation",
+  "predecessor": "EXP-20261220-075-mug-rejected-routes",
+  "reference": "EXP-20261220-073-mug-probe-controls",
+  "plan": "research/experiments/EXP-20261220-076-mug-entry-continuation.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "case": ["angle_a", 0, 0, 0, 0, 98, "夹住杯身放进托盘", "body", false],
+  "question": "原位 98° 的原间距分支在入口 2 撤爪与落点均被拒后，按原顺序继续入口 3–9，能否找到通过全部位置副本的路线？反馈能否只依据实际尝试记录？"
+}

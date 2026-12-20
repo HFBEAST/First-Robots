@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261220-076-mug-entry-continuation",
+  "kind": "formal_mug_entry_continuation",
+  "plan": "research/experiments/EXP-20261220-076-mug-entry-continuation.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

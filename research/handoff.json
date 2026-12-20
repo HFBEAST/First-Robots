@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T10:14:04Z",
+  "updated_at": "2026-12-20T13:47:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
@@ -80,14 +80,14 @@
     "EXP-20261220-075-mug-rejected-routes"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "建议先从原位 98° 单独验证原间距分支在位置预检拒绝后能否继续剩余入口，再检查移盘 105°，各自保留原预算与门禁。另按实际尝试校验失败反馈。未授权放宽阈值、采纳能力或连接真机。",
+  "next": "在干净冻结检出运行 076：先复现 075 的 98° 与入口 1、2 拆分，再按原顺序续搜入口 3–9，并按记录核对反馈。之后再做移盘 105°。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-076-mug-entry-continuation",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2061,6 +2061,16 @@
           "research/reports/20261220-mug-rejected-routes.md"
         ],
         "open": "建议先从原位 98° 单独验证原间距分支在位置预检拒绝后能否继续剩余入口，再检查移盘 105°，各自保留原预算与门禁。另按实际尝试校验失败反馈。未授权放宽阈值、采纳能力或连接真机。"
+      },
+      {
+        "local_time": "2026-12-20T22:47:00+09:00",
+        "item": "076 计划",
+        "status": "planned_not_executed",
+        "done": "所有者 2026-12-20 要求继续研究并每轮汇报。按 075 next 只改一处：98° 原间距分支在入口 2 被拒后，逐入口续搜 3–9，冻结规划、门禁与预算；另按记录生成并核对反馈。草稿区只跑过对照 A、B（与 075 逐项相同），入口 3–9 未运行。",
+        "evidence": [
+          "research/experiments/EXP-20261220-076-mug-entry-continuation.md"
+        ],
+        "open": "在干净冻结检出运行 076。"
       }
     ],
     "pending_decisions": [
