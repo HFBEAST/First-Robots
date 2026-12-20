@@ -1,0 +1,57 @@
+{
+  "predecessor": "EXP-20261220-073-mug-probe-controls",
+  "control": "EXP-20261220-072-mug-exit-recovery",
+  "cases": [
+    [
+      "combined",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "center",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "夹住杯身，必须放在盘心",
+      "body",
+      true
+    ],
+    [
+      "no_body",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "禁止抓杯身，放进托盘",
+      "handle",
+      false
+    ],
+    [
+      "both",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "禁止抓杯身，必须放在盘心",
+      "handle",
+      true
+    ]
+  ],
+  "question": "松爪后退出失败时，继续原入口序列能否通过组合场景全程检查和独立搬运？",
+  "experiment_id": "EXP-20261220-074-mug-resume-entries",
+  "plan": "research/experiments/EXP-20261220-074-mug-resume-entries.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

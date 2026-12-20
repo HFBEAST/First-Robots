@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:49:11Z",
+  "updated_at": "2026-12-20T09:50:40Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_review",
+  "phase": "w02_recovery_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -78,14 +78,14 @@
     "EXP-20261220-073-mug-probe-controls"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先逐项复现 072 组合场景，原位置检查不变，验证已松爪但退出受阻时继续检查余下原入口。沿用盘心和禁抓杯身约束。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-074-mug-resume-entries。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-074-mug-resume-entries",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1992,6 +1992,16 @@
           "research/reports/20261220-mug-probe-controls.md"
         ],
         "open": "先逐项复现 072 组合场景，原位置检查不变，验证已松爪但退出受阻时继续检查余下原入口。沿用盘心和禁抓杯身约束。"
+      },
+      {
+        "local_time": "2026-12-20T18:50:40+09:00",
+        "item": "EXP-20261220-074-mug-resume-entries",
+        "status": "planned_not_executed",
+        "done": "# 074 · 能放下却不能退出时，再看未用的原入口",
+        "evidence": [
+          "research/experiments/EXP-20261220-074-mug-resume-entries.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-074-mug-resume-entries。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
