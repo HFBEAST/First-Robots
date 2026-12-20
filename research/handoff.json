@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T13:47:00Z",
+  "updated_at": "2026-12-20T13:50:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
@@ -77,17 +77,18 @@
     "EXP-20261220-072-mug-exit-recovery",
     "EXP-20261220-073-mug-probe-controls",
     "EXP-20261220-074-mug-resume-entries",
-    "EXP-20261220-075-mug-rejected-routes"
+    "EXP-20261220-075-mug-rejected-routes",
+    "EXP-20261220-076-mug-entry-continuation"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 076：先复现 075 的 98° 与入口 1、2 拆分，再按原顺序续搜入口 3–9，并按记录核对反馈。之后再做移盘 105°。已有产物先检查，禁止重跑。",
+  "next": "移盘 105°：65 mm 反向退出分支停在入口 5，按 076 的逐入口拆分先复现 075，再续试入口 6–9，保持原预算与门禁。其后可单独验证把已有反向退出衔接到 98° 原间距入口 3–5。反馈改为按记录生成。未授权放宽阈值、采纳能力或连接真机。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-076-mug-entry-continuation",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -585,9 +586,16 @@
       "source": "research/reports/EXP-20261220-075-mug-rejected-routes.result.json",
       "confidence": "simulated_mug_recovery",
       "fact": "冻结 074，在初始搜索也调用同一位置预检。四条旧路线均复现 073 拦截。近基座 90° 换到入口 3、原位 105° 改用 55 mm 抓高，各通过八个副本并独立完成一次，撤爪位移 6.10 和 1.12 mm。移盘 105° 和原位 98° 均未启动，后者误称已缩短入口。只验证这四个历史仿真任务，待人工复核。"
+    },
+    {
+      "time": "2026-12-20T13:50:00Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-076-mug-entry-continuation.result.json",
+      "confidence": "simulated_mug_recovery",
+      "fact": "原位 98° 原间距分支：逐入口拆分先复现 075 与入口 1、2，再续试入口 3–9，全部在标称预演中被拒（3–5 撤爪夹爪碰杯把，6 抬起时杯壁碰桌面，7–9 未形成两侧夹持），位置副本 0、执行 0。075 原反馈“已缩短入口距离”不实；按记录生成的反馈通过核对。"
     }
   ],
-  "report": "research/reports/20261220-mug-rejected-routes.md",
+  "report": "research/reports/20261220-mug-entry-continuation.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2071,6 +2079,18 @@
           "research/experiments/EXP-20261220-076-mug-entry-continuation.md"
         ],
         "open": "在干净冻结检出运行 076。"
+      },
+      {
+        "local_time": "2026-12-20T22:50:00+09:00",
+        "item": "EXP-20261220-076-mug-entry-continuation",
+        "status": "completed_pending_human_review",
+        "done": "原位 98° 原间距分支：逐入口拆分先复现 075 与入口 1、2，再续试入口 3–9，全部在标称预演中被拒（3–5 撤爪夹爪碰杯把，6 抬起时杯壁碰桌面，7–9 未形成两侧夹持），位置副本 0、执行 0。075 原反馈“已缩短入口距离”不实；按记录生成的反馈通过核对。 109 项输入、3 项产物复核，运行 81 秒。未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-076-mug-entry-continuation.result.json",
+          "research/reports/20261220-mug-entry-continuation.md",
+          "docs/技术知识库/41-路线与任务恢复.md"
+        ],
+        "open": "移盘 105° 入口 6–9；98° 入口 3–5 的反向退出衔接；记录反馈措辞（夹紧未形成两侧夹持）与接入规划流程。"
       }
     ],
     "pending_decisions": [

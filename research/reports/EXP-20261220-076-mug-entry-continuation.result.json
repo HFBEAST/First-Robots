@@ -1,0 +1,174 @@
+{
+  "observations": {
+    "continuation": [
+      {
+        "attempts": 2,
+        "axis_radius": 0.25,
+        "checks": [],
+        "counts": {
+          "copies": 0,
+          "previews": 3
+        },
+        "decision": "refused",
+        "frozen_feedback": "进展最远的路线在预演中未能安全撤回夹爪，夹爪路径与杯把干涉。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。",
+        "index": 3,
+        "statically_clear": true,
+        "stops": [
+          "预演中撤回夹爪时夹爪与杯把相碰",
+          "预演中侧向退出时夹爪与杯把相碰"
+        ]
+      },
+      {
+        "attempts": 2,
+        "axis_radius": 0.375,
+        "checks": [],
+        "counts": {
+          "copies": 0,
+          "previews": 3
+        },
+        "decision": "refused",
+        "frozen_feedback": "进展最远的路线在预演中未能安全撤回夹爪，夹爪路径与杯把干涉。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。",
+        "index": 4,
+        "statically_clear": true,
+        "stops": [
+          "预演中撤回夹爪时夹爪与杯把相碰",
+          "预演中侧向退出时夹爪与杯把相碰"
+        ]
+      },
+      {
+        "attempts": 2,
+        "axis_radius": 0.5,
+        "checks": [],
+        "counts": {
+          "copies": 0,
+          "previews": 3
+        },
+        "decision": "refused",
+        "frozen_feedback": "进展最远的路线在预演中未能安全撤回夹爪，夹爪路径与杯把干涉。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。",
+        "index": 5,
+        "statically_clear": true,
+        "stops": [
+          "预演中撤回夹爪时夹爪与杯把相碰",
+          "预演中侧向退出时夹爪与杯把相碰"
+        ]
+      },
+      {
+        "attempts": 1,
+        "axis_radius": -0.125,
+        "checks": [],
+        "counts": {
+          "copies": 0,
+          "previews": 2
+        },
+        "decision": "refused",
+        "frozen_feedback": "进展最远的路线在预演中未能安全抬起杯子。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。",
+        "index": 6,
+        "statically_clear": true,
+        "stops": [
+          "持物预测显示抬起时杯壁与桌面可能相碰"
+        ]
+      },
+      {
+        "attempts": 1,
+        "axis_radius": -0.25,
+        "checks": [],
+        "counts": {
+          "copies": 0,
+          "previews": 2
+        },
+        "decision": "refused",
+        "frozen_feedback": "进展最远的路线在预演中未能安全夹稳杯身。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。",
+        "index": 7,
+        "statically_clear": true,
+        "stops": [
+          "预演中夹紧时未通过检查"
+        ]
+      },
+      {
+        "attempts": 1,
+        "axis_radius": -0.375,
+        "checks": [],
+        "counts": {
+          "copies": 0,
+          "previews": 2
+        },
+        "decision": "refused",
+        "frozen_feedback": "进展最远的路线在预演中未能安全夹稳杯身。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。",
+        "index": 8,
+        "statically_clear": true,
+        "stops": [
+          "预演中夹紧时未通过检查"
+        ]
+      },
+      {
+        "attempts": 1,
+        "axis_radius": -0.5,
+        "checks": [],
+        "counts": {
+          "copies": 0,
+          "previews": 2
+        },
+        "decision": "refused",
+        "frozen_feedback": "进展最远的路线在预演中未能安全夹稳杯身。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。",
+        "index": 9,
+        "statically_clear": true,
+        "stops": [
+          "预演中夹紧时未通过检查"
+        ]
+      }
+    ],
+    "control": {
+      "counts": {
+        "after_veto": 2,
+        "copies": 4,
+        "previews": 7
+      },
+      "decision": "refused",
+      "feedback": "已缩短入口距离。预演中能放下杯子，但杯心位置稍有变化时未通过全程检查。未启动搬运，请重新观察杯子和托盘后再规划。"
+    },
+    "counts": {
+      "copies": 0,
+      "executions": 0,
+      "previews": 17
+    },
+    "decision": "refused",
+    "decomposition": [
+      {
+        "attempts": 2,
+        "counts": {
+          "copies": 0,
+          "previews": 2
+        },
+        "decision": "refused",
+        "index": 1
+      },
+      {
+        "attempts": 6,
+        "counts": {
+          "copies": 4,
+          "previews": 6
+        },
+        "decision": "refused",
+        "index": 2
+      }
+    ],
+    "feedback": {
+      "frozen_075": "已缩短入口距离。预演中能放下杯子，但杯心位置稍有变化时未通过全程检查。未启动搬运，请重新观察杯子和托盘后再规划。",
+      "frozen_075_issues": [
+        "claims_shortened_distance"
+      ],
+      "frozen_last": "进展最远的路线在预演中未能安全夹稳杯身。本次搜索未找到通过全程检查的夹身路线，未启动搬运。请调整杯把朝向后重新观察。",
+      "frozen_last_issues": [],
+      "grounded": "保持原入口距离，试了第 1、2、3、4、5、6、7、8、9 个入口，并把盘内落点改为离盘心 -27、-18、-9 mm。主要阻挡：预演中撤回夹爪时夹爪与杯把相碰（4 次）；预演中侧向退出时夹爪与杯把相碰（3 次）；预演中夹紧时未通过检查（3 次）。未启动搬运。可以重新观察后换抓高或接近方向再规划。",
+      "grounded_issues": []
+    },
+    "unfinished": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-076-mug-entry-continuation",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
