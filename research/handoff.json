@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:40:46Z",
+  "updated_at": "2026-12-20T02:42:29Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grip_frozen",
+  "phase": "w02_grip_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -66,17 +66,18 @@
     "EXP-20261220-060-mug-entry-limits",
     "EXP-20261220-061-mug-reachable-entry",
     "EXP-20261220-062-mug-entry-neighbors",
-    "EXP-20261220-063-mug-grip-diagnosis"
+    "EXP-20261220-063-mug-grip-diagnosis",
+    "EXP-20261220-064-mug-grip-height"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-064-mug-grip-height，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。",
+  "next": "在 105° 的 65 和 55 mm 备选高度分别复用 061 原入口选择器。首个完整预演通过才独立执行一次。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-064-mug-grip-height",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -497,9 +498,16 @@
       "source": "research/reports/EXP-20261220-063-mug-grip-diagnosis.result.json",
       "confidence": "simulated_mug_yaw105",
       "fact": "逐字段复现 059 的 105°。5/9 路合爪从未双侧受力。4 路持物预测受阻，标称副本 1 路也碰，另 3 路仅联合扰动触发。未启动独立搬运。"
+    },
+    {
+      "time": "2026-12-20T02:42:29Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-064-mug-grip-height.result.json",
+      "confidence": "simulated_mug_yaw105",
+      "fact": "复现 063。原侧向距离下，65 和 55 mm 两档各九个入口均无水平关节解。未进入侧入物理预演，无法判断持物改善，未执行。"
     }
   ],
-  "report": "research/reports/20261220-mug-grip-diagnosis.md",
+  "report": "research/reports/20261220-mug-grip-height.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1718,6 +1726,17 @@
           "research/experiments/EXP-20261220-064-mug-grip-height.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-064-mug-grip-height，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T11:42:29+09:00",
+        "item": "EXP-20261220-064-mug-grip-height",
+        "status": "completed_pending_human_review",
+        "done": "复现 063。原侧向距离下，65 和 55 mm 两档各九个入口均无水平关节解。未进入侧入物理预演，无法判断持物改善，未执行。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-064-mug-grip-height.result.json",
+          "research/reports/20261220-mug-grip-height.md"
+        ],
+        "open": "在 105° 的 65 和 55 mm 备选高度分别复用 061 原入口选择器。首个完整预演通过才独立执行一次。"
       }
     ],
     "pending_decisions": [
