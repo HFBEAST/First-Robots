@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:39:36Z",
+  "updated_at": "2026-12-20T02:40:46Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grip_review",
+  "phase": "w02_grip_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -69,14 +69,14 @@
     "EXP-20261220-063-mug-grip-diagnosis"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先在 105° 复现原拒绝，再仅沿杯侧降低夹持高度，保留双深度、入口顺序、持物门禁和退出规则，验证完整放盘。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-064-mug-grip-height，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-064-mug-grip-height",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1708,6 +1708,16 @@
           "research/reports/20261220-mug-grip-diagnosis.md"
         ],
         "open": "先在 105° 复现原拒绝，再仅沿杯侧降低夹持高度，保留双深度、入口顺序、持物门禁和退出规则，验证完整放盘。"
+      },
+      {
+        "local_time": "2026-12-20T11:40:46+09:00",
+        "item": "EXP-20261220-064-mug-grip-height",
+        "status": "planned_not_executed",
+        "done": "# 064 · 遇到上连接件干涉后向杯身中部寻找夹持位置",
+        "evidence": [
+          "research/experiments/EXP-20261220-064-mug-grip-height.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-064-mug-grip-height，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

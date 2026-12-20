@@ -75,6 +75,33 @@ def observe(base, styles, prev, frozen, case, row, logs):
         require(blocked == ("copies" in log) == (min(log["grip"]["end_forces_n"]) > 0), "Gate mismatch")
 
 
+def alternatives(base, styles, prev, frozen, case, baseline, logs, exp, summary, save):
+    require(baseline["decision"] == "refused" and baseline["part"] == "body", "Wrong fallback")
+    hits = [log["copies"]["joint"]["stop"]["blocking_contacts"][0] for log in logs if "copies" in log]
+    require(hits and all(h[0] == "handle_link_1" for h in hits), "Missing upper interference")
+    start = styles["body"]["z_m"]
+    center = base["cylinder"]["half_height_m"]
+    require(center < start, "No downward interval")
+    keys = exp["fractions"]
+    for key, fraction in keys:
+        z = start + (center-start)*fraction
+        variant = dict(styles, body=dict(styles["body"], z_m=z))
+        row = summary[key] = {}
+        evaluate(base, variant, prev["grid"], frozen, case, row)
+        require(row["observation"] == baseline["observation"], "Observation drift")
+        target = [*baseline["attempts"][0]["site_m"][:2], z]
+        require(all(a["site_m"] == target for a in row["attempts"]), "Grasp drift")
+        save(key)
+        if "execution" in row:
+            for rest, _ in keys:
+                if rest not in summary:
+                    summary[rest] = dict(decision="not_attempted_after_execution")
+                    save(rest)
+            require(row["decision"] == "landed", "Execution mismatch, stop")
+            return True
+    return False
+
+
 def run(script, config):
     exp = read_json(config)
     state = read_json(ROOT / "research/handoff.json")
@@ -94,7 +121,9 @@ def run(script, config):
     styles = {k: prev["mug"]["fixture"][k] for k in ("body", "handle")}
     case, = [c for c in prev["experiment"]["cases"] if c[0] == "yaw105"]
     summary = dict(unfinished=["baseline", "diagnosis"])
-    verified_result(exp["predecessor"], files)
+    _, prior = verified_result(exp["predecessor"], files)
+    if exp["stage"] == "height":
+        summary["unfinished"].extend(k for k, _ in exp["fractions"])
     progress = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
 
     def save(key):
@@ -118,6 +147,10 @@ def run(script, config):
             for label in ("nominal", "friction_only", "mass_only", "joint"):
                 rec.add_metric(label, sum(bool(c[label]["stop"]) for c in blocked), "count")
             save("diagnosis")
+            if exp["stage"] == "height":
+                require(json.loads(json.dumps(logs)) == prior["diagnosis"], "063 changed")
+                landed = alternatives(base, styles, prev, frozen, case, row, logs, exp, summary, save)
+                rec.add_metric("landed", int(landed), "count")
         except Exception as exc:
             summary.update(error=f"{type(exc).__name__}: {exc}", line=exc.__traceback__.tb_lineno)
             print(summary["error"], summary["line"], summary["unfinished"], flush=True)
