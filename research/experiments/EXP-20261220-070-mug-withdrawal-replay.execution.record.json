@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_recovery",
+  "result": {
+    "path": "research/reports/EXP-20261220-070-mug-withdrawal-replay.result.json",
+    "sha256": "sha256:af59d2289b54bb03d89e1ee3f3e4562bdb6f7e77a5847a1e2ae94d7eaa8e7549"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-070-mug-withdrawal-replay",
+  "schema_version": "first-robots/experiment-record/v1"
+}

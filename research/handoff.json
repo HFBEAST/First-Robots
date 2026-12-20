@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:30:28Z",
+  "updated_at": "2026-12-20T09:33:07Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_frozen",
+  "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -71,17 +71,18 @@
     "EXP-20261220-065-mug-height-entry",
     "EXP-20261220-066-mug-reverse-exit",
     "EXP-20261220-067-mug-strict-commands",
-    "EXP-20261220-068-mug-scene-transfer"
+    "EXP-20261220-068-mug-scene-transfer",
+    "EXP-20261220-070-mug-withdrawal-replay"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-070-mug-withdrawal-replay。已有进度或产物时先核验，禁止重派。",
+  "next": "冻结原入口策略，在隔离仿真中用相机标定生成杯心扰动，验证能否拦下 069 的误放行，若拦下再按原预算选路并回归未执行项。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-070-mug-withdrawal-replay",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -537,9 +538,16 @@
       "source": "research/reports/EXP-20261220-068-mug-scene-transfer.result.json",
       "confidence": "simulated_mug_command_and_transfer",
       "fact": "预登记五例全部完成。移盘和 98° 独立放盘，撤爪位移 6.44 与 19.36 mm。移杯、112°、组合变化未启动。112° 和组合反馈相同，实际分别为路径干涉和入口无解。"
+    },
+    {
+      "time": "2026-12-20T09:33:07Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-070-mug-withdrawal-replay.result.json",
+      "confidence": "simulated_mug_recovery",
+      "fact": "预演与受阻执行均复现。用观测杯心的四个副本通过，换成造景初值的四个副本均在侧退受阻。角度影响首个接触对，未建立通用阈值。"
     }
   ],
-  "report": "research/reports/20261220-mug-route-recovery.md",
+  "report": "research/reports/20261220-mug-withdrawal-replay.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1885,6 +1893,17 @@
           "research/experiments/EXP-20261220-070-mug-withdrawal-replay.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-070-mug-withdrawal-replay。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T18:33:07+09:00",
+        "item": "EXP-20261220-070-mug-withdrawal-replay",
+        "status": "completed_pending_human_review",
+        "done": "预演与受阻执行均复现。用观测杯心的四个副本通过，换成造景初值的四个副本均在侧退受阻。角度影响首个接触对，未建立通用阈值。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-070-mug-withdrawal-replay.result.json",
+          "research/reports/20261220-mug-withdrawal-replay.md"
+        ],
+        "open": "冻结原入口策略，在隔离仿真中用相机标定生成杯心扰动，验证能否拦下 069 的误放行，若拦下再按原预算选路并回归未执行项。"
       }
     ],
     "pending_decisions": [
