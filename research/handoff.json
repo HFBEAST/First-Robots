@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:51:27Z",
+  "updated_at": "2026-12-20T09:57:33Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_frozen",
+  "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -75,17 +75,18 @@
     "EXP-20261220-070-mug-withdrawal-replay",
     "EXP-20261220-071-mug-pixel-recovery",
     "EXP-20261220-072-mug-exit-recovery",
-    "EXP-20261220-073-mug-probe-controls"
+    "EXP-20261220-073-mug-probe-controls",
+    "EXP-20261220-074-mug-resume-entries"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-074-mug-resume-entries。已有进度或产物时先核验，禁止重派。",
+  "next": "冻结 074 搜索终止条件，针对 073 四条历史成功但预检拒绝的路线，区分固定路线误拒与整项任务是否有其他解，记录额外预演次数。不改阈值，暂缓继续加密单场景。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-074-mug-resume-entries",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -569,9 +570,16 @@
       "source": "research/reports/EXP-20261220-073-mug-probe-controls.result.json",
       "confidence": "simulated_mug_recovery",
       "fact": "冻结位置预检拦下组合失败路线，也拒绝了四条历史独立成功路线。四次均在位置变化叠加低摩擦与双倍杯重的转运预测中停止。仅按指定路径比较。"
+    },
+    {
+      "time": "2026-12-20T09:57:33Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-074-mug-resume-entries.result.json",
+      "confidence": "simulated_mug_recovery",
+      "fact": "组合场景缩距后继续检查未用入口，第五条经八个位置副本通过，独立搬运成功一次。撤爪位移 3.55 mm，最终距盘心 17.70 mm。必须盘心、禁止夹身、双限制三项均未越权且未执行。"
     }
   ],
-  "report": "research/reports/20261220-mug-probe-controls.md",
+  "report": "research/reports/20261220-mug-resume-entries.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2012,6 +2020,17 @@
           "research/protocols/mug_resume_entries.py"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-074-mug-resume-entries。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T18:57:33+09:00",
+        "item": "EXP-20261220-074-mug-resume-entries",
+        "status": "completed_pending_human_review",
+        "done": "组合场景缩距后继续检查未用入口，第五条经八个位置副本通过，独立搬运成功一次。撤爪位移 3.55 mm，最终距盘心 17.70 mm。必须盘心、禁止夹身、双限制三项均未越权且未执行。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-074-mug-resume-entries.result.json",
+          "research/reports/20261220-mug-resume-entries.md"
+        ],
+        "open": "冻结 074 搜索终止条件，针对 073 四条历史成功但预检拒绝的路线，区分固定路线误拒与整项任务是否有其他解，记录额外预演次数。不改阈值，暂缓继续加密单场景。"
       }
     ],
     "pending_decisions": [

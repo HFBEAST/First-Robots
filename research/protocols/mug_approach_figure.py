@@ -16,8 +16,18 @@ PHASES = {
 }
 
 
-def render(*, near=False, reverse=False, transfer=None, stopped=False):
-    if stopped:
+def render(*, near=False, reverse=False, transfer=None, stopped=False, resumed=False):
+    if resumed:
+        run, obs = verified_result("EXP-20261220-074-mug-resume-entries", [])
+        sample = obs["combined"]
+        selected = sample["extra"][-1]
+        row = selected["alternative"]["reverse"]["base_exit"]
+        if selected["index"] != sample["selected_index"] or row["decision"] != "landed":
+            raise ValueError("No verified resumed execution")
+        tray = row["tray"]
+        path = ROOT / "research/reports/20261220-mug-resume-entries.mp4"
+        title = f"074   组合场景   /   入口 {selected['index']+1}   /   撤爪位移 {row['withdrawal_mm']:.2f} mm"
+    elif stopped:
         run, replay = verified_result("EXP-20261220-070-mug-withdrawal-replay", [])
         _, original = verified_result(run["execution"]["parameters"]["experiment"]["predecessor"], [])
         row = dict(original["combined"]["rows"]["baseline"], execution=replay["111"])
@@ -79,7 +89,7 @@ def render(*, near=False, reverse=False, transfer=None, stopped=False):
         for i in indices:
             data.qpos[:] = frames["qpos"][i]
             mujoco.mj_forward(model, data)
-            if (near or reverse or transfer) and mug.contacts(model, data, "body")["forbidden_penetrations"]:
+            if (near or reverse or transfer or resumed) and mug.contacts(model, data, "body")["forbidden_penetrations"]:
                 raise ValueError(f"Playback interference at {i}")
             at_stop = stopped and i == len(times)-1
             if stopped:
@@ -94,7 +104,7 @@ def render(*, near=False, reverse=False, transfer=None, stopped=False):
                 renderer.update_scene(data, camera)
                 canvas.paste(Image.fromarray(renderer.render()), (640*j, 76))
             pen.text((24, 15), title, font=large, fill="white")
-            pen.text((755 if stopped or reverse or transfer else 810, 23), "SO-101    /    MuJoCo 独立执行回放    /    2×", font=small, fill="#b9dce5")
+            pen.text((755 if stopped or reverse or transfer or resumed else 810, 23), "SO-101    /    MuJoCo 独立执行回放    /    2×", font=small, fill="#b9dce5")
             pen.rectangle((0, 556, int(1279 * times[i] / times[-1]), 561), fill="#4ce1bd")
             name = frames["phase"][i]
             if at_stop:
