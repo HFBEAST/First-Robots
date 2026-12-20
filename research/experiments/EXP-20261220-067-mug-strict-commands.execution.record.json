@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_constraints",
+  "result": {
+    "path": "research/reports/EXP-20261220-067-mug-strict-commands.result.json",
+    "sha256": "sha256:6e4d954564bc4f4ed4a1fe5b51c144fb5baef20cf844ada34d6b7c990b54f336"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-067-mug-strict-commands",
+  "schema_version": "first-robots/experiment-record/v1"
+}
