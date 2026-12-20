@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T03:03:57Z",
+  "updated_at": "2026-12-20T03:04:16Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_constraint_review",
+  "phase": "w02_constraint_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -73,14 +73,14 @@
     "EXP-20261220-067-mug-strict-commands"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "读取 067 配置 transfer，冻结原验证入口，按顺序验证五个新场景，记录独立执行、拒绝和实际反馈。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-068-mug-scene-transfer，先复现 066 的完整 105° 对照。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-068-mug-scene-transfer",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1824,6 +1824,16 @@
           "research/reports/20261220-mug-strict-commands.md"
         ],
         "open": "读取 067 配置 transfer，冻结原验证入口，按顺序验证五个新场景，记录独立执行、拒绝和实际反馈。"
+      },
+      {
+        "local_time": "2026-12-20T12:04:16+09:00",
+        "item": "EXP-20261220-068-mug-scene-transfer",
+        "status": "planned_not_executed",
+        "done": "# 068 · 冻结策略跨场景执行与反馈",
+        "evidence": [
+          "research/experiments/EXP-20261220-068-mug-scene-transfer.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-068-mug-scene-transfer，先复现 066 的完整 105° 对照。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

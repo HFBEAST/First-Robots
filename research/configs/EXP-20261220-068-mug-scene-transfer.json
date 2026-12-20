@@ -1,0 +1,68 @@
+{
+  "reference": "EXP-20261220-066-mug-reverse-exit",
+  "predecessor": "EXP-20261220-067-mug-strict-commands",
+  "cases": [
+    [
+      "cup_x",
+      -8,
+      0,
+      0,
+      0,
+      105,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "tray_x",
+      0,
+      0,
+      -10,
+      0,
+      105,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "angle_a",
+      0,
+      0,
+      0,
+      0,
+      98,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "angle_b",
+      0,
+      0,
+      0,
+      0,
+      112,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "combined",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ]
+  ],
+  "question": "冻结的 066 路径策略在五个新场景能否按指令完成搬运或准确说明停止原因？",
+  "experiment_id": "EXP-20261220-068-mug-scene-transfer",
+  "plan": "research/experiments/EXP-20261220-068-mug-scene-transfer.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

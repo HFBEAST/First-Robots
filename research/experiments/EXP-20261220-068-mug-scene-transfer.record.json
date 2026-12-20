@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261220-068-mug-scene-transfer",
+  "kind": "formal_mug_constraints",
+  "plan": "research/experiments/EXP-20261220-068-mug-scene-transfer.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
