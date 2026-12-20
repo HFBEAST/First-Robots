@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T14:30:00Z",
+  "updated_at": "2026-12-20T14:34:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
@@ -78,17 +78,18 @@
     "EXP-20261220-073-mug-probe-controls",
     "EXP-20261220-074-mug-resume-entries",
     "EXP-20261220-075-mug-rejected-routes",
-    "EXP-20261220-076-mug-entry-continuation"
+    "EXP-20261220-076-mug-entry-continuation",
+    "EXP-20261220-078-mug-staged-commit"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 078（077 修正抓高重做），须复现 077 近基座一行。之后视结果检验真实重新观测误差，或转向安全间隙择优。",
+  "next": "分段承诺下一步：先补退路——承诺前半程前要求已验证的放回或撤出路线（放回时复用规划器的侧向或按入口方向撤出），再给后半程加入真实重新观测误差。按安全间隙择优仍在队列。仅仿真，不放宽门禁。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-078-mug-staged-commit",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -593,9 +594,16 @@
       "source": "research/reports/EXP-20261220-076-mug-entry-continuation.result.json",
       "confidence": "simulated_mug_recovery",
       "fact": "原位 98° 原间距分支：逐入口拆分先复现 075 与入口 1、2，再续试入口 3–9，全部在标称预演中被拒（3–5 撤爪夹爪碰杯把，6 抬起时杯壁碰桌面，7–9 未形成两侧夹持），位置副本 0、执行 0。075 原反馈“已缩短入口距离”不实；按记录生成的反馈通过核对。"
+    },
+    {
+      "time": "2026-12-20T14:34:00Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-078-mug-staged-commit.result.json",
+      "confidence": "simulated_upper_bound_four_selected_routes",
+      "fact": "分段承诺上限：073 四条误拒的历史路线只对抬起前做八副本检查（32/32 稳住），拿起后从实际状态预演并执行后半程，四条全部落盘、零接触（离盘心 11.8–15.7 mm，承重 0.491 N）。后半程用仿真真值状态；四例放回原位预演均撤爪受阻，承诺前无已验证退路。"
     }
   ],
-  "report": "research/reports/20261220-mug-entry-continuation.md",
+  "report": "research/reports/20261220-mug-staged-commit.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -638,7 +646,8 @@
     "docs/技术知识库/34-下探干涉与抓取姿态.md",
     "docs/技术知识库/39-按失败原因复用策略.md",
     "docs/技术知识库/40-误拒与继续搜索.md",
-    "docs/技术知识库/41-路线与任务恢复.md"
+    "docs/技术知识库/41-路线与任务恢复.md",
+    "docs/技术知识库/42-分段承诺与退路.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -2121,6 +2130,18 @@
           "research/experiments/EXP-20261220-078-mug-staged-commit.md"
         ],
         "open": "在干净冻结检出运行 078。"
+      },
+      {
+        "local_time": "2026-12-20T23:34:00+09:00",
+        "item": "EXP-20261220-078-mug-staged-commit",
+        "status": "completed_pending_human_review",
+        "done": "分段承诺上限：073 四条误拒的历史路线只对抬起前做八副本检查（32/32 稳住），拿起后从实际状态预演并执行后半程，四条全部落盘、零接触（离盘心 11.8–15.7 mm，承重 0.491 N）。后半程用仿真真值状态；四例放回原位预演均撤爪受阻，承诺前无已验证退路。 复现 073 拒绝与 077 近基座行，切分逐帧一致。113 项输入、3 项产物复核，运行 149 秒，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-078-mug-staged-commit.result.json",
+          "research/reports/20261220-mug-staged-commit.md",
+          "docs/技术知识库/42-分段承诺与退路.md"
+        ],
+        "open": "退路验证；真实重新观测误差；按安全间隙择优。已作为重大成果向所有者汇报。"
       }
     ],
     "pending_decisions": [
