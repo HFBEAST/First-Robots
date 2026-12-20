@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T14:28:00Z",
+  "updated_at": "2026-12-20T14:30:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
@@ -81,14 +81,14 @@
     "EXP-20261220-076-mug-entry-continuation"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 077：分段承诺上限检验（073 四条误拒路线只对前半程做八副本检查，抬起后按实际状态规划后半程）。之后视结果检验真实重新观测误差，或转向安全间隙择优。",
+  "next": "在干净冻结检出运行 078（077 修正抓高重做），须复现 077 近基座一行。之后视结果检验真实重新观测误差，或转向安全间隙择优。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-077-mug-staged-commit",
+  "pending_id": "EXP-20261220-078-mug-staged-commit",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2101,6 +2101,26 @@
           "research/experiments/EXP-20261220-077-mug-staged-commit.md"
         ],
         "open": "在干净冻结检出运行 077。"
+      },
+      {
+        "local_time": "2026-12-20T23:30:00+09:00",
+        "item": "EXP-20261220-077-mug-staged-commit",
+        "status": "failed_preserved",
+        "done": "近基座完成（前半程八副本全过，后半程落盘，放回原位预演受阻）；105° 对照与 073 不符而停止。原因：抓高取默认 75 mm，历史路线为 65 mm。协议缺陷。111 项输入、3 项产物复核，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-077-mug-staged-commit.review.md"
+        ],
+        "open": "以 078 修正重做。"
+      },
+      {
+        "local_time": "2026-12-20T23:30:00+09:00",
+        "item": "078 计划",
+        "status": "planned_not_executed",
+        "done": "抓高改为从 075 记录读取，放回原位同抓高；须复现 077 近基座行。草稿区核对两个 105° 对照与 073 相同。",
+        "evidence": [
+          "research/experiments/EXP-20261220-078-mug-staged-commit.md"
+        ],
+        "open": "在干净冻结检出运行 078。"
       }
     ],
     "pending_decisions": [
@@ -2284,7 +2304,8 @@
   "failed_runs": [
     "EXP-20261215-028-mug-heading",
     "EXP-20261217-048-mug-gated-regrid",
-    "EXP-20261220-069-mug-route-recovery"
+    "EXP-20261220-069-mug-route-recovery",
+    "EXP-20261220-077-mug-staged-commit"
   ],
   "continuity": {
     "version": 3,

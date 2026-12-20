@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_staged_commit",
+  "result": {
+    "path": "research/reports/EXP-20261220-077-mug-staged-commit.result.json",
+    "sha256": "sha256:15f2c0b39251dbadd8de0bca700a973b748e4560522d551b7a1cd383c7b7f16f"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-077-mug-staged-commit",
+  "schema_version": "first-robots/experiment-record/v1"
+}

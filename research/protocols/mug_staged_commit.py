@@ -1,10 +1,12 @@
-"""077. Upper bound of staged commitment: screen only the grasp half before moving, plan the rest after lift.
+"""077-078. Upper bound of staged commitment: screen only the grasp half before moving, plan the rest after lift.
 
 073 rejected four historically successful routes because perturbed cup-centre copies predicted contact in
 the second half (transfer or withdrawal). Here the same route is cut after lift. The first half must pass
 the same eight half-pixel copies, then executes in the true scene. The second half is previewed from the
 actual lifted state and executed only if it passes the unchanged gates; otherwise a put-back is tried.
 The lifted state is the simulator's own, i.e. exact re-observation is assumed: an upper bound only.
+077 stopped because it used the default 75 mm grasp height for routes recorded at 65 mm; 078 takes the
+height of each route from the verified 075 attempts and must reproduce every row 077 wrote.
 """
 from copy import copy, deepcopy
 import hashlib
@@ -105,8 +107,40 @@ def put_back(state, base, mug_fixture, est, tray_xy):
                        stepped_contact=report["reason"].startswith("forbidden_actual_penetration"))
 
 
-def assess(prev, case, reference, row):
+def grasp_height(recovered, path):
+    """Grasp height of a route, from verified 075 attempts on the same path (as 073 set it)."""
+    found = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            if isinstance(x.get("path"), dict) and "site_m" in x and x["path"] == path:
+                found.add(x["site_m"][2])
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(recovered)
+    require(len(found) == 1, "Ambiguous grasp height")
+    return found.pop()
+
+
+def failed_rows(run_id, inputs):
+    """Rows the stopped 077 already wrote. Its manifest must say failed and the hashes must hold."""
+    manifest_path = ROOT / "research/runs" / f"{run_id}.json"
+    manifest = read_json(manifest_path)
+    progress = ROOT / "research/artifacts" / run_id / "progress.jsonl"
+    expected = {item["path"]: item["sha256"] for item in manifest["artifacts"]}
+    require(manifest["results"]["passed"] is False and expected[progress.relative_to(ROOT).as_posix()]
+            == "sha256:" + hashlib.sha256(progress.read_bytes()).hexdigest(), f"Unverified {run_id}")
+    inputs.extend([manifest_path, progress])
+    return {json.loads(line)["tag"]: json.loads(line)["row"] for line in progress.read_text(encoding="utf8").splitlines()}
+
+
+def assess(prev, case, reference, row, height):
     base, styles = prev["task"], {k: prev["mug"]["fixture"][k] for k in ("body", "handle")}
+    styles["body"] = dict(styles["body"], z_m=height)
+    mug_fixture = dict(prev["mug"]["fixture"], body=styles["body"])
     name, dx, dy, tx, ty, yaw = case[:6]
     grid = prev["grid"]
     xy = [grid["source_xy_m"][0] + dx / 1000, grid["source_xy_m"][1] + dy / 1000]
@@ -148,7 +182,7 @@ def assess(prev, case, reference, row):
     passed = len(row["first_half_copies"]) == 8 and all(c["held"] for c in row["first_half_copies"])
 
     # D. A way back from the nominal lifted state (recorded, not a gate).
-    _, row["put_back_preview"] = put_back(lifted, base, prev["mug"]["fixture"], est, est["tray"]["center_xy_m"])
+    _, row["put_back_preview"] = put_back(lifted, base, mug_fixture, est, est["tray"]["center_xy_m"])
     row["first_half_passed"] = passed
     if not passed:
         row["decision"] = "refused_before_motion"
@@ -171,10 +205,10 @@ def assess(prev, case, reference, row):
         result["center_error_mm"] = float(1000 * np.linalg.norm(np.subtract(result["final_xy_m"], tray_center)))
         row["decision"] = "landed" if result["landed"] else "execution_failed"
         return
-    _, back = put_back(d, base, prev["mug"]["fixture"], est, tray_xy)
+    _, back = put_back(d, base, mug_fixture, est, tray_xy)
     row["put_back_preview_actual"] = back
     if back["placed"]:
-        _, row["put_back_execution"] = put_back(d, base, prev["mug"]["fixture"], est, tray_xy)
+        _, row["put_back_execution"] = put_back(d, base, mug_fixture, est, tray_xy)
         row["decision"] = "put_back" if row["put_back_execution"]["placed"] else "holding"
     else:
         row["decision"] = "holding"
@@ -188,7 +222,7 @@ def run(script, config):
     files = [Path(__file__), ROOT / "research/handoff.json"]
     manifest, prior = verified_result(exp["predecessor"], files)
     params = manifest["execution"]["parameters"]
-    m075, _ = verified_result(exp["recovery"], files)
+    m075, recovered = verified_result(exp["recovery"], files)
     p075 = m075["execution"]["parameters"]
     prev = dict(p075, experiment=p075["frozen_strategy"])
     for item in m075["inputs"]:
@@ -199,6 +233,7 @@ def run(script, config):
             if name.startswith(("config/", "research/")) and path.name != "pick_place_evidence.py":
                 files.append(path)
     _, reference = verified_result(exp["reference"], files)
+    earlier = failed_rows(exp["failed_attempt"], files)
     cases = p075["experiment"]["cases"]
     require([c[0] for c in cases] == exp["tags"], "Case set changed")
     summary = dict(unfinished=list(exp["tags"]), rows={})
@@ -211,8 +246,11 @@ def run(script, config):
             for case in cases:
                 tag = case[0]
                 require(reference[tag]["decision"] == "false_rejection", "Not a false rejection")
-                row = summary["rows"][tag] = {}
-                assess(prev, case, reference[tag], row)
+                row = summary["rows"][tag] = dict(grasp_z_m=grasp_height(recovered[tag], reference[tag]["path"]))
+                assess(prev, case, reference[tag], row, row["grasp_z_m"])
+                if tag in earlier:
+                    require({k: v for k, v in json.loads(json.dumps(row)).items() if k != "grasp_z_m"} == earlier[tag],
+                            f"{tag} differs from 077")
                 with progress.open("a", encoding="utf8", newline="\n") as stream:
                     print(json.dumps(dict(tag=tag, row=row), ensure_ascii=False, allow_nan=False), file=stream)
                 summary["unfinished"].remove(tag)
