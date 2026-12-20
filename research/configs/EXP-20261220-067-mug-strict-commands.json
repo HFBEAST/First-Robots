@@ -1,0 +1,103 @@
+{
+  "reference": "EXP-20261220-066-mug-reverse-exit",
+  "predecessor": "EXP-20261220-066-mug-reverse-exit",
+  "cases": [
+    [
+      "center",
+      0,
+      0,
+      0,
+      0,
+      105,
+      "夹住杯身，必须放在盘心",
+      "body",
+      true
+    ],
+    [
+      "no_body",
+      0,
+      0,
+      0,
+      0,
+      105,
+      "禁止抓杯身，放进托盘",
+      "handle",
+      false
+    ],
+    [
+      "both",
+      0,
+      0,
+      0,
+      0,
+      105,
+      "禁止抓杯身，必须放在盘心",
+      "handle",
+      true
+    ]
+  ],
+  "transfer": [
+    [
+      "cup_x",
+      -8,
+      0,
+      0,
+      0,
+      105,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "tray_x",
+      0,
+      0,
+      -10,
+      0,
+      105,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "angle_a",
+      0,
+      0,
+      0,
+      0,
+      98,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "angle_b",
+      0,
+      0,
+      0,
+      0,
+      112,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "combined",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ]
+  ],
+  "question": "盘心与禁止夹身能否排除 066 的成功路线？",
+  "experiment_id": "EXP-20261220-067-mug-strict-commands",
+  "plan": "research/experiments/EXP-20261220-067-mug-strict-commands.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

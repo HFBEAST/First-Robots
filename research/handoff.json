@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:51:36Z",
+  "updated_at": "2026-12-20T03:00:32Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grip_review",
+  "phase": "w02_constraint_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -72,14 +72,14 @@
     "EXP-20261220-066-mug-reverse-exit"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "冻结 066 后备方案，先在 105° 验证必须盘心时不能改落点、禁抓杯身时不能改抓杯身，随后用小组新场景验证迁移和反馈。保留撤爪位移记录，暂缓单角度加密。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-067-mug-strict-commands，先复现 066 的完整 105° 对照。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-067-mug-strict-commands",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1795,6 +1795,16 @@
           "research/reports/20261220-mug-reverse-exit.md"
         ],
         "open": "冻结 066 后备方案，先在 105° 验证必须盘心时不能改落点、禁抓杯身时不能改抓杯身，随后用小组新场景验证迁移和反馈。保留撤爪位移记录，暂缓单角度加密。"
+      },
+      {
+        "local_time": "2026-12-20T12:00:32+09:00",
+        "item": "EXP-20261220-067-mug-strict-commands",
+        "status": "planned_not_executed",
+        "done": "# 067 · 硬约束能否阻断 066 的成功路径？",
+        "evidence": [
+          "research/experiments/EXP-20261220-067-mug-strict-commands.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-067-mug-strict-commands，先复现 066 的完整 105° 对照。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
@@ -1921,6 +1931,14 @@
         "decision": "允许本次 105° 研究各阶段推送",
         "decided_at": "2026-12-20",
         "evidence": "所有者本轮会话明确回复，仅本次 105° 研究。"
+      },
+      {
+        "id": "PD-20261220-16",
+        "topic": "硬约束与跨场景验证同步",
+        "question": "可否把本轮约束验证和跨场景验证的计划、代码、证据与交接推送至 origin/master？",
+        "decision": "允许本轮约束和跨场景研究各阶段推送",
+        "decided_at": "2026-12-20",
+        "evidence": "项目所有者本轮会话明确答复，范围为本次硬约束和跨场景验证。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
