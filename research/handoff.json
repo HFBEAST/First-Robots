@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:38:19Z",
+  "updated_at": "2026-12-20T09:41:34Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_frozen",
+  "phase": "w02_recovery_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -73,17 +73,18 @@
     "EXP-20261220-067-mug-strict-commands",
     "EXP-20261220-068-mug-scene-transfer",
     "EXP-20261220-070-mug-withdrawal-replay",
-    "EXP-20261220-071-mug-pixel-recovery"
+    "EXP-20261220-071-mug-pixel-recovery",
+    "EXP-20261220-072-mug-exit-recovery"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-072-mug-exit-recovery。已有进度或产物时先核验，禁止重派。",
+  "next": "冻结新增检查，先在原有可成功场景验证是否误拒，分开记录误放行与误拒，再决定是否改进撤爪。保留组合场景为失败例，暂缓继续细扫入口。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-072-mug-exit-recovery",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -553,9 +554,16 @@
       "source": "research/reports/EXP-20261220-071-mug-pixel-recovery.result.json",
       "confidence": "simulated_mug_recovery",
       "fact": "组合与盘心均恢复 9 个入口。位置扰动提前拦下 069 问题路线，六组均在执行前停止。禁止夹身、路径碰撞和夹不稳均未误触发缩距。"
+    },
+    {
+      "time": "2026-12-20T09:41:34Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-072-mug-exit-recovery.result.json",
+      "confidence": "simulated_mug_recovery",
+      "fact": "组合、盘心两例先缩距再按入口反向退出，其余四例均未误触发。仍有侧退干涉，最终策略六例均未启动，未完成组合搬运。保留 069 独立仿真失败及回放。"
     }
   ],
-  "report": "research/reports/20261220-mug-pixel-recovery.md",
+  "report": "research/reports/20261220-mug-exit-recovery.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1943,6 +1951,17 @@
           "research/experiments/EXP-20261220-072-mug-exit-recovery.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-072-mug-exit-recovery。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T18:41:34+09:00",
+        "item": "EXP-20261220-072-mug-exit-recovery",
+        "status": "completed_pending_human_review",
+        "done": "组合、盘心两例先缩距再按入口反向退出，其余四例均未误触发。仍有侧退干涉，最终策略六例均未启动，未完成组合搬运。保留 069 独立仿真失败及回放。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-072-mug-exit-recovery.result.json",
+          "research/reports/20261220-mug-exit-recovery.md"
+        ],
+        "open": "冻结新增检查，先在原有可成功场景验证是否误拒，分开记录误放行与误拒，再决定是否改进撤爪。保留组合场景为失败例，暂缓继续细扫入口。"
       }
     ],
     "pending_decisions": [
