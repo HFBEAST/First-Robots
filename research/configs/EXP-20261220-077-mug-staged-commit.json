@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP-20261220-077-mug-staged-commit",
+  "stage": "staged_commit",
+  "predecessor": "EXP-20261220-076-mug-entry-continuation",
+  "recovery": "EXP-20261220-075-mug-rejected-routes",
+  "reference": "EXP-20261220-073-mug-probe-controls",
+  "tags": ["near", "yaw105", "tray_x", "angle_a"],
+  "plan": "research/experiments/EXP-20261220-077-mug-staged-commit.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "question": "073 中被位置副本拒绝的四条历史成功路线，若只对抬起前的半程做同样的八个副本检查，抬起后按实际状态再规划后半程，能否在不出现接触的前提下完成？（夹后状态取仿真真值，上限检验）"
+}
