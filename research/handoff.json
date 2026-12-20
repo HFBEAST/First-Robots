@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:37:36Z",
+  "updated_at": "2026-12-20T02:39:36Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_grip_frozen",
+  "phase": "w02_grip_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -65,17 +65,18 @@
     "EXP-20261218-059-mug-frozen-transfer",
     "EXP-20261220-060-mug-entry-limits",
     "EXP-20261220-061-mug-reachable-entry",
-    "EXP-20261220-062-mug-entry-neighbors"
+    "EXP-20261220-062-mug-entry-neighbors",
+    "EXP-20261220-063-mug-grip-diagnosis"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-063-mug-grip-diagnosis，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。",
+  "next": "先在 105° 复现原拒绝，再仅沿杯侧降低夹持高度，保留双深度、入口顺序、持物门禁和退出规则，验证完整放盘。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-063-mug-grip-diagnosis",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -489,9 +490,16 @@
       "source": "research/reports/EXP-20261220-062-mug-entry-neighbors.result.json",
       "confidence": "simulated_mug_near_base_diagnostic",
       "fact": "340 mm 原例完整复现。新增 335、345 mm 分别选择 43.75、52.5 mm 的切向距离，两次独立搬运都完成。仅空杯仿真。"
+    },
+    {
+      "time": "2026-12-20T02:39:36Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-063-mug-grip-diagnosis.result.json",
+      "confidence": "simulated_mug_yaw105",
+      "fact": "逐字段复现 059 的 105°。5/9 路合爪从未双侧受力。4 路持物预测受阻，标称副本 1 路也碰，另 3 路仅联合扰动触发。未启动独立搬运。"
     }
   ],
-  "report": "research/reports/20261220-mug-entry-neighbors.md",
+  "report": "research/reports/20261220-mug-grip-diagnosis.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1689,6 +1697,17 @@
           "research/experiments/EXP-20261220-063-mug-grip-diagnosis.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-063-mug-grip-diagnosis，先复现 059 的 yaw105。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T11:39:36+09:00",
+        "item": "EXP-20261220-063-mug-grip-diagnosis",
+        "status": "completed_pending_human_review",
+        "done": "逐字段复现 059 的 105°。5/9 路合爪从未双侧受力。4 路持物预测受阻，标称副本 1 路也碰，另 3 路仅联合扰动触发。未启动独立搬运。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-063-mug-grip-diagnosis.result.json",
+          "research/reports/20261220-mug-grip-diagnosis.md"
+        ],
+        "open": "先在 105° 复现原拒绝，再仅沿杯侧降低夹持高度，保留双深度、入口顺序、持物门禁和退出规则，验证完整放盘。"
       }
     ],
     "pending_decisions": [

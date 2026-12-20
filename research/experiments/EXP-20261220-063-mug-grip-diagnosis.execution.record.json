@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_grip",
+  "result": {
+    "path": "research/reports/EXP-20261220-063-mug-grip-diagnosis.result.json",
+    "sha256": "sha256:8b526dc496db68c5edf28926425aa2e8862e1e8e6a7045cb8b601bc3cd06322c"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-063-mug-grip-diagnosis",
+  "schema_version": "first-robots/experiment-record/v1"
+}
