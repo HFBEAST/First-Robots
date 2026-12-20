@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T11:39:03Z",
+  "updated_at": "2026-12-20T02:22:31Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_transfer_review",
+  "phase": "w02_entry_limits_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -65,14 +65,14 @@
     "EXP-20261218-059-mug-frozen-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先隔离杯 X=340 mm 时九个水平入口都不可达的关节原因，冻结其他条件。105° 夹持与固定爪干涉单独保留。059 仅有限句式，盘心容差未授权，不扩安全边界，不宣称网页或自由语言已支持。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-060-mug-entry-limits，先复现 059 近基座场景。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-060-mug-entry-limits",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1592,6 +1592,16 @@
           "research/reports/20261218-mug-frozen-transfer.md"
         ],
         "open": "先隔离杯 X=340 mm 时九个水平入口都不可达的关节原因，冻结其他条件。105° 夹持与固定爪干涉单独保留。059 仅有限句式，盘心容差未授权，不扩安全边界，不宣称网页或自由语言已支持。"
+      },
+      {
+        "local_time": "2026-12-20T11:22:31+09:00",
+        "item": "EXP-20261220-060-mug-entry-limits",
+        "status": "planned_not_executed",
+        "done": "# 060 · 杯 X 从 355 到 340 mm，哪个约束排除了九个入口？",
+        "evidence": [
+          "research/experiments/EXP-20261220-060-mug-entry-limits.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-060-mug-entry-limits，先复现 059 近基座场景。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

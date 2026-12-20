@@ -1,0 +1,12 @@
+{
+  "stage": "entry_limits",
+  "reference": "EXP-20261218-059-mug-frozen-transfer",
+  "predecessor": "EXP-20261218-059-mug-frozen-transfer",
+  "question": "Which constraints exclude the nine near-base entries?",
+  "experiment_id": "EXP-20261220-060-mug-entry-limits",
+  "plan": "research/experiments/EXP-20261220-060-mug-entry-limits.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
