@@ -1,0 +1,21 @@
+{
+  "predecessor": "EXP-20261220-068-mug-scene-transfer",
+  "failure": "EXP-20261220-069-mug-route-recovery",
+  "masks": [
+    "000",
+    "111",
+    "100",
+    "010",
+    "001",
+    "110",
+    "101",
+    "011"
+  ],
+  "question": "冻结 069 路径后，哪些定位输入变化复现侧退干涉？",
+  "experiment_id": "EXP-20261220-070-mug-withdrawal-replay",
+  "plan": "research/experiments/EXP-20261220-070-mug-withdrawal-replay.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

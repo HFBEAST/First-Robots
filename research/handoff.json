@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:29:30Z",
+  "updated_at": "2026-12-20T09:30:28Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_blocked",
+  "phase": "w02_recovery_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -74,14 +74,14 @@
     "EXP-20261220-068-mug-scene-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "仅做 069 固定路径离线隔离，复现原预演与执行，分开检查杯心、角度和托盘输入差异。禁止重派 069。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-070-mug-withdrawal-replay。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-070-mug-withdrawal-replay",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1875,6 +1875,16 @@
           "research/reports/20261220-mug-route-recovery.md"
         ],
         "open": "仅做 069 固定路径离线隔离，复现原预演与执行，分开检查杯心、角度和托盘输入差异。禁止重派 069。"
+      },
+      {
+        "local_time": "2026-12-20T18:30:28+09:00",
+        "item": "EXP-20261220-070-mug-withdrawal-replay",
+        "status": "planned_not_executed",
+        "done": "# 070 · 只重放 069 的同一条路径，哪些定位差异能重现碰撞？",
+        "evidence": [
+          "research/experiments/EXP-20261220-070-mug-withdrawal-replay.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-070-mug-withdrawal-replay。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [
