@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:50:40Z",
+  "updated_at": "2026-12-20T09:51:27Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_recovery_frozen",
   "source": "docs/roadmap.md",
@@ -2000,6 +2000,16 @@
         "done": "# 074 · 能放下却不能退出时，再看未用的原入口",
         "evidence": [
           "research/experiments/EXP-20261220-074-mug-resume-entries.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-074-mug-resume-entries。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T18:51:27+09:00",
+        "item": "EXP-20261220-074-mug-resume-entries",
+        "status": "planned_not_executed",
+        "done": "2e69dc3 启动前置核对错误地引用 073 路线标签，已改为 072 原指令，未创建运行或产物，未改变预登记。",
+        "evidence": [
+          "research/protocols/mug_resume_entries.py"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-074-mug-resume-entries。已有进度或产物时先核验，禁止重派。"
       }

@@ -83,7 +83,7 @@ def run(script, config):
     check_pending(state, exp)
     check(state)
     files = [Path(__file__), ROOT / "research/handoff.json"]
-    manifest, old = verified_result(exp["predecessor"], files)
+    manifest, _ = verified_result(exp["predecessor"], files)
     params = manifest["execution"]["parameters"]
     prev = dict(params, experiment=params["frozen_strategy"])
     for item in manifest["inputs"]:
@@ -93,9 +93,9 @@ def run(script, config):
             require("sha256:" + hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], name)
             if name.startswith(("config/", "research/")) and path.name != "pick_place_evidence.py":
                 files.append(path)
-    _, old = verified_result(exp["control"], files)
+    source, old = verified_result(exp["control"], files)
     cases = exp["cases"]
-    require(cases == params["experiment"]["cases"][:4], "Changed commands")
+    require(cases == source["execution"]["parameters"]["experiment"]["cases"][:4], "Changed commands")
     summary = dict(unfinished=[c[0] for c in cases])
     progress = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
     with start_run(script, config, dict(params, experiment=exp), files, exp["question"]) as rec:
