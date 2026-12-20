@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:33:07Z",
+  "updated_at": "2026-12-20T09:34:51Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_review",
+  "phase": "w02_recovery_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -75,14 +75,14 @@
     "EXP-20261220-070-mug-withdrawal-replay"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "冻结原入口策略，在隔离仿真中用相机标定生成杯心扰动，验证能否拦下 069 的误放行，若拦下再按原预算选路并回归未执行项。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-071-mug-pixel-recovery。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-071-mug-pixel-recovery",
   "verified": [
     {
       "time": "2026-12-15",
@@ -1904,6 +1904,16 @@
           "research/reports/20261220-mug-withdrawal-replay.md"
         ],
         "open": "冻结原入口策略，在隔离仿真中用相机标定生成杯心扰动，验证能否拦下 069 的误放行，若拦下再按原预算选路并回归未执行项。"
+      },
+      {
+        "local_time": "2026-12-20T18:34:51+09:00",
+        "item": "EXP-20261220-071-mug-pixel-recovery",
+        "status": "planned_not_executed",
+        "done": "# 071 · 使用双相机标定提前检查恢复入口后的放置路径",
+        "evidence": [
+          "research/experiments/EXP-20261220-071-mug-pixel-recovery.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-071-mug-pixel-recovery。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

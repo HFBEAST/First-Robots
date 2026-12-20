@@ -1,0 +1,80 @@
+{
+  "predecessor": "EXP-20261220-070-mug-withdrawal-replay",
+  "reference": "EXP-20261220-068-mug-scene-transfer",
+  "failure": "EXP-20261220-069-mug-route-recovery",
+  "cases": [
+    [
+      "combined",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "center",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "夹住杯身，必须放在盘心",
+      "body",
+      true
+    ],
+    [
+      "no_body",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "禁止抓杯身，放进托盘",
+      "handle",
+      false
+    ],
+    [
+      "both",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "禁止抓杯身，必须放在盘心",
+      "handle",
+      true
+    ],
+    [
+      "angle_b",
+      0,
+      0,
+      0,
+      0,
+      112,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "cup_x",
+      -8,
+      0,
+      0,
+      0,
+      105,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ]
+  ],
+  "question": "能否在无真值的条件下提前识别已知撤爪误放行并恢复受限搜索？",
+  "experiment_id": "EXP-20261220-071-mug-pixel-recovery",
+  "plan": "research/experiments/EXP-20261220-071-mug-pixel-recovery.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
