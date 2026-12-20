@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_recovery",
+  "result": {
+    "path": "research/reports/EXP-20261220-069-mug-route-recovery.result.json",
+    "sha256": "sha256:d7dd1137b9b303ee9f15cef17918a073af7470790b50676898ebd90eec66e7ed"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-069-mug-route-recovery",
+  "schema_version": "first-robots/experiment-record/v1"
+}

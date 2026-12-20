@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:26:40Z",
+  "updated_at": "2026-12-20T09:29:30Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_frozen",
+  "phase": "w02_recovery_blocked",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -74,14 +74,14 @@
     "EXP-20261220-068-mug-scene-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-069-mug-route-recovery。已有进度或产物时先核验，禁止重派。",
+  "next": "仅做 069 固定路径离线隔离，复现原预演与执行，分开检查杯心、角度和托盘输入差异。禁止重派 069。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-069-mug-route-recovery",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -539,7 +539,7 @@
       "fact": "预登记五例全部完成。移盘和 98° 独立放盘，撤爪位移 6.44 与 19.36 mm。移杯、112°、组合变化未启动。112° 和组合反馈相同，实际分别为路径干涉和入口无解。"
     }
   ],
-  "report": "research/reports/20261220-mug-scene-transfer.md",
+  "report": "research/reports/20261220-mug-route-recovery.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -579,7 +579,8 @@
     "docs/技术知识库/31-受阻后的抓取候选搜索.md",
     "docs/技术知识库/32-持物碰撞与估计误差.md",
     "docs/技术知识库/33-持物碰撞预测的漏放与误拒.md",
-    "docs/技术知识库/34-下探干涉与抓取姿态.md"
+    "docs/技术知识库/34-下探干涉与抓取姿态.md",
+    "docs/技术知识库/39-按失败原因复用策略.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -1863,6 +1864,17 @@
           "research/experiments/EXP-20261220-069-mug-route-recovery.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-069-mug-route-recovery。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T18:29:30+09:00",
+        "item": "EXP-20261220-069-mug-route-recovery",
+        "status": "blocked_pending_human_review",
+        "done": "组合场景 75 mm 入口从 0/9 恢复为 9/9。预演通过，独立仿真松爪后杯把碰盘壁，侧退停止。069 封存，余五项未派发。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-069-mug-route-recovery.result.json",
+          "research/reports/20261220-mug-route-recovery.md"
+        ],
+        "open": "仅做 069 固定路径离线隔离，复现原预演与执行，分开检查杯心、角度和托盘输入差异。禁止重派 069。"
       }
     ],
     "pending_decisions": [
@@ -2037,7 +2049,8 @@
   },
   "failed_runs": [
     "EXP-20261215-028-mug-heading",
-    "EXP-20261217-048-mug-gated-regrid"
+    "EXP-20261217-048-mug-gated-regrid",
+    "EXP-20261220-069-mug-route-recovery"
   ],
   "continuity": {
     "version": 3,
