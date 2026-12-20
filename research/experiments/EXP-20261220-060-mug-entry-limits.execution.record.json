@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_entry_limits",
+  "result": {
+    "path": "research/reports/EXP-20261220-060-mug-entry-limits.result.json",
+    "sha256": "sha256:f776f9a9b93f3e1bcd51d39ff64a546dda2b47b79bed6251520bc1f2979b7686"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-060-mug-entry-limits",
+  "schema_version": "first-robots/experiment-record/v1"
+}

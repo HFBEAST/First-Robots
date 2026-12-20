@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:22:31Z",
+  "updated_at": "2026-12-20T02:24:50Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_limits_frozen",
+  "phase": "w02_entry_limits_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -62,17 +62,18 @@
     "EXP-20261218-056-mug-entry-axis",
     "EXP-20261218-057-mug-side-withdrawal",
     "EXP-20261218-058-mug-tray-clearance",
-    "EXP-20261218-059-mug-frozen-transfer"
+    "EXP-20261218-059-mug-frozen-transfer",
+    "EXP-20261220-060-mug-entry-limits"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-060-mug-entry-limits，先复现 059 近基座场景。已有进度或产物时先核验，禁止重派。",
+  "next": "061 只改变入口切向距离生成规则，按模型逆解筛选，保持杯位、姿态、抓点、门禁和放置策略。分别验证静态路径、预演与独立执行。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-060-mug-entry-limits",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -465,9 +466,16 @@
       "source": "research/reports/EXP-20261218-059-mug-frozen-transfer.result.json",
       "confidence": "simulated_mug_frozen_seven_conditions_five_commands",
       "fact": "七个变化条件完成五个，杯 X −15 mm 和 105° 未放行。五条有限句式约束均遵守，一次夹把完成、三次停止、一次问容差。"
+    },
+    {
+      "time": "2026-12-20T02:24:50Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-060-mug-entry-limits.result.json",
+      "confidence": "simulated_mug_near_base_diagnostic",
+      "fact": "九个原入口各有一条只违反腕俯仰的解，低于下限 4.29°–5.62°。已知杯位仍 0/9，入口 X 单独增加 15 mm 则 9/9。"
     }
   ],
-  "report": "research/reports/20261218-mug-frozen-transfer.md",
+  "report": "research/reports/20261220-mug-entry-limits.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1602,6 +1610,17 @@
           "research/experiments/EXP-20261220-060-mug-entry-limits.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-060-mug-entry-limits，先复现 059 近基座场景。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T11:24:50+09:00",
+        "item": "EXP-20261220-060-mug-entry-limits",
+        "status": "completed_pending_human_review",
+        "done": "九个原入口各有一条只违反腕俯仰的解，低于下限 4.29°–5.62°。已知杯位仍 0/9，入口 X 单独增加 15 mm 则 9/9。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-060-mug-entry-limits.result.json",
+          "research/reports/20261220-mug-entry-limits.md"
+        ],
+        "open": "061 只改变入口切向距离生成规则，按模型逆解筛选，保持杯位、姿态、抓点、门禁和放置策略。分别验证静态路径、预演与独立执行。"
       }
     ],
     "pending_decisions": [
