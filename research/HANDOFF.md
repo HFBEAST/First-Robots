@@ -13,6 +13,7 @@
 两边用同一套目录、环境和状态，任何一方都能从另一方停下的地方继续。2026-12-15 所有者确认。
 
 - **主检出**：项目根目录的 master。共享状态只有本文件和 `handoff.json`，每阶段提交并推送，不另写私有状态。
+- **研究推送常设授权**　2026-12-20 所有者确认（PD-20261220-17）。本项目后续研究计划、代码、证据、知识和交接按阶段常规推送至 origin/master，跨 Agent 和编号复用，无需逐轮再问。不得混入无关改动。
 - **仿真解释器**：主检出的 `research/.venvs/mrbtp-demo-py312`（Python 3.12.11、mujoco 3.12.0、numpy 2.5.2、experiment-management 0.5.1），正式运行用它的绝对路径。为复现而新建的环境只用于复现报告，并写明差异。
 - **正式运行检出**：共用 Codex 的验证工作树 `~/.codex/worktrees/single-arm-motion-verification/First-Robots`，分离 HEAD。运行前在其中 `git checkout --detach <冻结提交>`；若留有上一轮的未跟踪产物，先逐字节核对与主检出已提交内容一致再移除，不一致就保留现场并停止。该工作树缺失时，用 `git worktree add --detach` 在同一路径重建。运行后把产物复制回主检出，按 LF 规范化核对输入哈希再提交。
 - **接手必跑**　根目录 `python -B -X utf8 -m research.protocols.check_handoff`。以共享状态 continuity、已答 decision、当前 next 与实际 Git 为准。遇到冲突保留证据。不要套用旧的 default_if_no_answer。新长期要求当轮同步，并将需要每次显示的决定 ID 加入 continuity.decisions。
