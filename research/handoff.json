@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T02:25:49Z",
+  "updated_at": "2026-12-20T02:28:13Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_limits_frozen",
+  "phase": "w02_entry_limits_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -63,17 +63,18 @@
     "EXP-20261218-057-mug-side-withdrawal",
     "EXP-20261218-058-mug-tray-clearance",
     "EXP-20261218-059-mug-frozen-transfer",
-    "EXP-20261220-060-mug-entry-limits"
+    "EXP-20261220-060-mug-entry-limits",
+    "EXP-20261220-061-mug-reachable-entry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在独立干净检出按冻结计划执行 EXP-20261220-061-mug-reachable-entry，先复现 059 近基座场景。已有进度或产物时先核验，禁止重派。",
+  "next": "062 冻结 061 入口选择器，仅改杯 X，先复核 340 mm，再看 335、345 mm。保留失败，不扩到 105° 或产品接入。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261220-061-mug-reachable-entry",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -473,9 +474,16 @@
       "source": "research/reports/EXP-20261220-060-mug-entry-limits.result.json",
       "confidence": "simulated_mug_near_base_diagnostic",
       "fact": "九个原入口各有一条只违反腕俯仰的解，低于下限 4.29°–5.62°。已知杯位仍 0/9，入口 X 单独增加 15 mm 则 9/9。"
+    },
+    {
+      "time": "2026-12-20T02:28:13Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261220-061-mug-reachable-entry.result.json",
+      "confidence": "simulated_mug_near_base_diagnostic",
+      "fact": "X=340 mm 原失败格，自动选择切向 48.125 mm 后独立仿真完成，距落点 3.12 mm，松爪后移动 6.10 mm。"
     }
   ],
-  "report": "research/reports/20261220-mug-entry-limits.md",
+  "report": "research/reports/20261220-mug-reachable-entry.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -1631,6 +1639,17 @@
           "research/experiments/EXP-20261220-061-mug-reachable-entry.md"
         ],
         "open": "在独立干净检出按冻结计划执行 EXP-20261220-061-mug-reachable-entry，先复现 059 近基座场景。已有进度或产物时先核验，禁止重派。"
+      },
+      {
+        "local_time": "2026-12-20T11:28:13+09:00",
+        "item": "EXP-20261220-061-mug-reachable-entry",
+        "status": "completed_pending_human_review",
+        "done": "X=340 mm 原失败格，自动选择切向 48.125 mm 后独立仿真完成，距落点 3.12 mm，松爪后移动 6.10 mm。 未调用模型，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261220-061-mug-reachable-entry.result.json",
+          "research/reports/20261220-mug-reachable-entry.md"
+        ],
+        "open": "062 冻结 061 入口选择器，仅改杯 X，先复核 340 mm，再看 335、345 mm。保留失败，不扩到 105° 或产品接入。"
       }
     ],
     "pending_decisions": [
@@ -1741,6 +1760,14 @@
         "decision": "允许本次下探与腕姿研究各阶段推送至 origin/master",
         "evidence": "2026-12-18 所有者对话回复，仅本次研究范围。",
         "decided_at": "2026-12-18"
+      },
+      {
+        "id": "PD-20261220-14",
+        "topic": "近基座关节与自主入口研究同步",
+        "question": "060 及本次自主入口研究必要后续阶段计划、代码、结果和交接可否推送到 origin/master？",
+        "decision": "允许本次近基座与自主入口研究各阶段推送",
+        "decided_at": "2026-12-20",
+        "evidence": "所有者本轮会话明确回复，仅本次近基座与自主入口研究。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",

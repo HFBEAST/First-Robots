@@ -1,4 +1,4 @@
-"""Render the 058 independent execution from recorded joint and mug states, with no physics rerun."""
+"""Render a verified independent execution from recorded joint and mug states, with no physics rerun."""
 import subprocess
 
 import mujoco
@@ -16,21 +16,30 @@ PHASES = {
 }
 
 
-def render():
-    run, obs = verified_result("EXP-20261218-058-mug-tray-clearance", [])
-    row = obs["conditions"]["yaw_90"]
+def render(*, near=False):
+    if near:
+        run, obs = verified_result("EXP-20261220-061-mug-reachable-entry", [])
+        row = obs["adaptive"]
+        tray = row["tray"]
+        path = ROOT / "research/reports/20261220-mug-reachable-entry.mp4"
+        title = "061   杯心 X 340 mm   /   自主选择可达入口"
+    else:
+        run, obs = verified_result("EXP-20261218-058-mug-tray-clearance", [])
+        row = obs["conditions"]["yaw_90"]
+        tray = row["tray_xy_m"]
+        path = ROOT / "research/reports/20261218-mug-tray-clearance.mp4"
+        title = "90°   避开杯把，夹住杯身放进托盘"
     ex = row["execution"]
     frames = ex["frames"]
     if not ex["landed"] or ex["reached"] != list(PHASES) or len(frames["qpos"]) != len(frames["time_s"]):
         raise ValueError("Missing verified phase or frame")
-    task = dict(run["execution"]["parameters"]["task"], tray_xy_m=row["tray_xy_m"], tile=None)
+    task = dict(run["execution"]["parameters"]["task"], tray_xy_m=tray, tile=None)
     task["cylinder"]["initial_center_world_m"] = frames["qpos"][0][6:9]
     model, data = mug.scene(ROOT / task["model"], task, 90)
     camera = mujoco.MjvCamera()
     views = [([.255, -.055, .105], .60, 216, -30), ([.347, -.06, .06], .475, 180, -84)]
     large = ImageFont.truetype("msyhbd.ttc", 31)
     small = ImageFont.truetype("msyh.ttc", 23)
-    path = ROOT / "research/reports/20261218-mug-tray-clearance.mp4"
     command = ["ffmpeg", "-loglevel", "error", "-n", "-f", "rawvideo", "-pix_fmt", "rgb24",
                "-s", "1280x640", "-r", "20", "-i", "-", "-c:v", "libx264", "-crf", "18",
                "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)]
@@ -40,6 +49,8 @@ def render():
         for i in indices:
             data.qpos[:] = frames["qpos"][i]
             mujoco.mj_forward(model, data)
+            if near and mug.contacts(model, data, "body")["forbidden_penetrations"]:
+                raise ValueError(f"Playback interference at {i}")
             canvas = Image.new("RGB", (1280, 640), "#102837")
             pen = ImageDraw.Draw(canvas)
             for j, (focus, distance, azimuth, elevation) in enumerate(views):
@@ -47,7 +58,7 @@ def render():
                 camera.distance, camera.azimuth, camera.elevation = distance, azimuth, elevation
                 renderer.update_scene(data, camera)
                 canvas.paste(Image.fromarray(renderer.render()), (640*j, 76))
-            pen.text((24, 15), "90°   避开杯把，夹住杯身放进托盘", font=large, fill="white")
+            pen.text((24, 15), title, font=large, fill="white")
             pen.text((810, 23), "SO-101    /    MuJoCo 独立执行回放    /    2×", font=small, fill="#b9dce5")
             pen.rectangle((0, 556, int(1279 * times[i] / times[-1]), 561), fill="#4ce1bd")
             name = frames["phase"][i]

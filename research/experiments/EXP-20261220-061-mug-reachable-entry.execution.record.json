@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_entry_limits",
+  "result": {
+    "path": "research/reports/EXP-20261220-061-mug-reachable-entry.result.json",
+    "sha256": "sha256:fa89fae6518f54f24220ba045a15e87ae505e6cc7a7e0e6af1f3e0e3280ef54d"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261220-061-mug-reachable-entry",
+  "schema_version": "first-robots/experiment-record/v1"
+}
