@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T09:57:33Z",
+  "updated_at": "2026-12-20T10:03:05Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_review",
+  "phase": "w02_recovery_frozen",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -79,14 +79,14 @@
     "EXP-20261220-074-mug-resume-entries"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "冻结 074 搜索终止条件，针对 073 四条历史成功但预检拒绝的路线，区分固定路线误拒与整项任务是否有其他解，记录额外预演次数。不改阈值，暂缓继续加密单场景。",
+  "next": "在独立干净检出按冻结计划执行 EXP-20261220-075-mug-rejected-routes。已有进度或产物时先核验，禁止重派。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261220-075-mug-rejected-routes",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2031,6 +2031,16 @@
           "research/reports/20261220-mug-resume-entries.md"
         ],
         "open": "冻结 074 搜索终止条件，针对 073 四条历史成功但预检拒绝的路线，区分固定路线误拒与整项任务是否有其他解，记录额外预演次数。不改阈值，暂缓继续加密单场景。"
+      },
+      {
+        "local_time": "2026-12-20T19:03:05+09:00",
+        "item": "EXP-20261220-075-mug-rejected-routes",
+        "status": "planned_not_executed",
+        "done": "# 075 · 四条旧路线被拒后，原任务还能完成吗？",
+        "evidence": [
+          "research/experiments/EXP-20261220-075-mug-rejected-routes.md"
+        ],
+        "open": "在独立干净检出按冻结计划执行 EXP-20261220-075-mug-rejected-routes。已有进度或产物时先核验，禁止重派。"
       }
     ],
     "pending_decisions": [

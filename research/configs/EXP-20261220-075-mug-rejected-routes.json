@@ -1,0 +1,57 @@
+{
+  "predecessor": "EXP-20261220-074-mug-resume-entries",
+  "reference": "EXP-20261220-073-mug-probe-controls",
+  "cases": [
+    [
+      "near",
+      -15,
+      0,
+      0,
+      0,
+      90,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "yaw105",
+      0,
+      0,
+      0,
+      0,
+      105,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "tray_x",
+      0,
+      0,
+      -10,
+      0,
+      105,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "angle_a",
+      0,
+      0,
+      0,
+      0,
+      98,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ]
+  ],
+  "question": "四条历史成功路线被位置预检拒绝后，冻结的搜索能否改用其他路线完成搬运？",
+  "experiment_id": "EXP-20261220-075-mug-rejected-routes",
+  "plan": "research/experiments/EXP-20261220-075-mug-rejected-routes.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
