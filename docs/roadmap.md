@@ -8,7 +8,7 @@
 
 ## 12 月 21 日当前优先级 · 先验证拿起后能否安全结束任务
 
-[076](../research/reports/20261220-mug-entry-continuation.md) 的剩余入口未恢复 98°。[080](../research/reports/20261221-mug-staged-reobserve.md) 的分段策略恢复四个已知成功任务，但 [081](../research/reports/20261221-mug-staged-controls.md) 在已知碰撞场景里持杯停止。[082](../research/reports/20261221-mug-retreat-replay.md) 发现同类撤爪干涉在拿起前的首个副本就能预测。[083](../research/reports/20261221-mug-paired-exits.md) 表明双拒次数无法区分已知反例。下一步在拿起前优先查找完整预检通过且有退路的候选，保留执行、放回、持杯停止和提前拒绝四种结局。先解决反例，再恢复六例成对验证和按安全间隙择优，最后接回自然语言任务流程。保留 12 月 17 日分工及下表历史顺序。
+[076](../research/reports/20261220-mug-entry-continuation.md) 的剩余入口未恢复 98°。[080](../research/reports/20261221-mug-staged-reobserve.md) 的分段策略恢复四个已知成功任务，但 [081](../research/reports/20261221-mug-staged-controls.md) 在已知碰撞场景里持杯停止。[082](../research/reports/20261221-mug-retreat-replay.md) 发现同类撤爪干涉在拿起前的首个副本就能预测。[083](../research/reports/20261221-mug-paired-exits.md) 表明双拒次数无法区分已知反例。[084](../research/reports/20261221-mug-dual-route.md) 在原九入口中未找到搬运和放回都通过的方案。下一步查未展开的间距，保留执行、放回、持杯停止和提前拒绝四种结局。先解决反例，再恢复六例成对验证和按安全间隙择优，最后接回自然语言任务流程。保留 12 月 17 日分工及下表历史顺序。
 
 ## 12 月 17 日优先级 · 自主寻找可行操作
 

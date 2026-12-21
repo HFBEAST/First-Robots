@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T03:55:44Z",
+  "updated_at": "2026-12-21T04:03:11Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_dual_route",
+  "phase": "w02_dual_route_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -83,17 +83,18 @@
     "EXP-20261221-079-mug-staged-backout",
     "EXP-20261221-080-mug-staged-reobserve",
     "EXP-20261221-082-mug-retreat-replay",
-    "EXP-20261221-083-mug-paired-exits"
+    "EXP-20261221-083-mug-paired-exits",
+    "EXP-20261221-084-mug-dual-route"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "独立检出运行 084，先核对持杯负例，只有搬运和原路放回预检通过才执行，再跑盘心对照。已有产物不得重跑。",
+  "next": "保留门禁与原候选次序，先继续此前可达但未展开的间距，再查同一间距序列下一档。不能靠改变盘内落点消除同一入口的放回风险。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261221-084-mug-dual-route",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -633,9 +634,16 @@
       "source": "research/reports/EXP-20261221-083-mug-paired-exits.result.json",
       "confidence": "simulated_backout_replay",
       "fact": "40 个相同抬升状态分别预演放盘与放回，20 个两路通过，2 个只能放回，18 个两路受阻。组合反例双拒 5/8，原位 98° 成功路线双拒 7/8。副本计数不能直接决定放行，未新增独立执行。"
+    },
+    {
+      "time": "2026-12-21T04:03:11Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261221-084-mug-dual-route.result.json",
+      "confidence": "simulated_dual_route",
+      "fact": "组合场景在 52.5 mm 搜索九个入口。三条路线搬运副本全过，但同一放回副本在下放时受阻。普通放盘和严格盘心均未启动。"
     }
   ],
-  "report": "research/reports/20261221-mug-paired-exits.md",
+  "report": "research/reports/20261221-mug-dual-route.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -680,7 +688,8 @@
     "docs/技术知识库/40-误拒与继续搜索.md",
     "docs/技术知识库/41-路线与任务恢复.md",
     "docs/技术知识库/42-分段承诺与退路.md",
-    "docs/技术知识库/43-持杯停止与退路复核.md"
+    "docs/技术知识库/43-持杯停止与退路复核.md",
+    "docs/技术知识库/44-拿起前的双路线验证.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -2291,6 +2300,17 @@
           "research/experiments/EXP-20261221-084-mug-dual-route.md"
         ],
         "open": "独立检出运行 084，先核对持杯负例，只有搬运和原路放回预检通过才执行，再跑盘心对照。已有产物不得重跑。"
+      },
+      {
+        "local_time": "2026-12-21T13:03:11+09:00",
+        "item": "EXP-20261221-084-mug-dual-route",
+        "status": "completed_pending_human_review",
+        "done": "组合场景在 52.5 mm 搜索九个入口。三条路线搬运副本全过，但同一放回副本在下放时受阻。普通放盘和严格盘心均未启动。 仅仿真，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261221-084-mug-dual-route.result.json",
+          "research/reports/20261221-mug-dual-route.md"
+        ],
+        "open": "保留门禁与原候选次序，先继续此前可达但未展开的间距，再查同一间距序列下一档。不能靠改变盘内落点消除同一入口的放回风险。"
       }
     ],
     "pending_decisions": [
