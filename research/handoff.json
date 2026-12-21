@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T14:34:00Z",
+  "updated_at": "2026-12-21T01:57:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_recovery_review",
+  "phase": "w02_staged_commitment",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -82,14 +82,14 @@
     "EXP-20261220-078-mug-staged-commit"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "分段承诺下一步：先补退路——承诺前半程前要求已验证的放回或撤出路线（放回时复用规划器的侧向或按入口方向撤出），再给后半程加入真实重新观测误差。按安全间隙择优仍在队列。仅仿真，不放宽门禁。",
+  "next": "在干净冻结检出运行 079：分段承诺 + 承诺前原路放回退路 + 拿起后八个重新观测误差副本。须先复现 078。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261221-079-mug-staged-backout",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2142,6 +2142,16 @@
           "docs/技术知识库/42-分段承诺与退路.md"
         ],
         "open": "退路验证；真实重新观测误差；按安全间隙择优。已作为重大成果向所有者汇报。"
+      },
+      {
+        "local_time": "2026-12-21T10:57:00+09:00",
+        "item": "079 计划",
+        "status": "planned_not_executed",
+        "done": "所有者 2026-12-21 回复“Yes, continue”。冻结 079：承诺前要求原路放回在标称与八副本抬起状态都可行；拿起后后半程目标按抬起杯口处半像素误差平移八次全部通过才执行，否则放回。草稿区只核对放回目标几何。",
+        "evidence": [
+          "research/experiments/EXP-20261221-079-mug-staged-backout.md"
+        ],
+        "open": "在干净冻结检出运行 079。"
       }
     ],
     "pending_decisions": [

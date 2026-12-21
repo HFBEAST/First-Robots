@@ -126,7 +126,7 @@ $state = Get-Content research/handoff.json -Raw -Encoding utf8 | ConvertFrom-Jso
 $id = $state.pending_id
 if (!$id -or (Test-Path "research/runs/$id.json")) { throw "No unused pending ID" }
 $stage = (Get-Content "research/configs/$id.json" -Raw -Encoding utf8 | ConvertFrom-Json).stage
-if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session','tray_vision','tray','tray_dialogue','tray_astra','tray_space','tray_placement','landing_compensation','tray_language','heading','heading_recheck','heading_grasp_map','tray_noise','heading_session','change_feedback','mug_recovery','mug_context','tray_dropout','turn_demo','zone_compensation','staged_astra','staged_prompt_fix','compound_guard','grasp_search','lift_diagnosis','held_prediction','gated_regrid','layout_holdout','descent_roll','entry_continuation','staged_commit') {
+if ($stage -notin 'contact','azure','scenarios','revision','motion_revision','vision','joint','astra_session','tray_vision','tray','tray_dialogue','tray_astra','tray_space','tray_placement','landing_compensation','tray_language','heading','heading_recheck','heading_grasp_map','tray_noise','heading_session','change_feedback','mug_recovery','mug_context','tray_dropout','turn_demo','zone_compensation','staged_astra','staged_prompt_fix','compound_guard','grasp_search','lift_diagnosis','held_prediction','gated_regrid','layout_holdout','descent_roll','entry_continuation','staged_commit','staged_backout') {
   $llm = (Resolve-Path ../Qwen3-TTS/.venv/Scripts/python.exe -ErrorAction Stop).Path
   $weightRoot = if ($stage -in 'session','unseen') { '.venv/models' } else { 'research/sources' }
   $weights = (Resolve-Path "$weightRoot/Qwen3-4B-Instruct-2507" -ErrorAction Stop).Path
@@ -195,6 +195,8 @@ if ($stage -eq 'contact') {
   & $sim -X utf8 -B research/experiments/run_mug_gated_regrid.py --config $cfg  # 离线，无模型
 } elseif ($stage -eq 'descent_roll') {
   & $sim -X utf8 -B research/experiments/run_mug_descent.py --config $cfg
+} elseif ($stage -eq 'staged_backout') {
+  & $sim -X utf8 -B research/experiments/run_mug_staged_backout.py --config $cfg  # 离线，无模型
 } elseif ($stage -eq 'staged_commit') {
   & $sim -X utf8 -B research/experiments/run_mug_staged_commit.py --config $cfg  # 离线，无模型
 } elseif ($stage -eq 'entry_continuation') {

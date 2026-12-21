@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP-20261221-079-mug-staged-backout",
+  "stage": "staged_backout",
+  "predecessor": "EXP-20261220-078-mug-staged-commit",
+  "recovery": "EXP-20261220-075-mug-rejected-routes",
+  "reference": "EXP-20261220-073-mug-probe-controls",
+  "tags": ["near", "yaw105", "tray_x", "angle_a"],
+  "plan": "research/experiments/EXP-20261221-079-mug-staged-backout.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "question": "分段承诺加两条规则后还能完成几条：拿起前必须有在标称与八个副本中都可行的原路放回；拿起后后半程须在八个重新观测误差副本中都通过，否则执行放回。"
+}
