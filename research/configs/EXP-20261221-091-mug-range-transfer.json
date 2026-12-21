@@ -1,0 +1,45 @@
+{
+  "experiment_id": "EXP-20261221-091-mug-range-transfer",
+  "predecessor": "EXP-20261221-090-mug-entry-range",
+  "question": "冻结 090，在杯 X358、盘 X349、盘 X361 能否自主续搜并双分支完成或据实拒绝？",
+  "cases": {
+    "cup_plus": [
+      [
+        0.358,
+        0
+      ],
+      98,
+      [
+        0.355,
+        -0.12
+      ]
+    ],
+    "tray_minus": [
+      [
+        0.355,
+        0
+      ],
+      98,
+      [
+        0.349,
+        -0.12
+      ]
+    ],
+    "tray_plus": [
+      [
+        0.355,
+        0
+      ],
+      98,
+      [
+        0.361,
+        -0.12
+      ]
+    ]
+  },
+  "plan": "research/experiments/EXP-20261221-091-mug-range-transfer.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

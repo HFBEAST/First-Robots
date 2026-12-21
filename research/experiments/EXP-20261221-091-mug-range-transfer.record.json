@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261221-091-mug-range-transfer",
+  "kind": "formal_mug_range_transfer",
+  "plan": "research/experiments/EXP-20261221-091-mug-range-transfer.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
