@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T12:38:05Z",
+  "updated_at": "2026-12-21T12:59:26Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_reuse_audit",
+  "phase": "w02_scene_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -87,17 +87,18 @@
     "EXP-20261221-084-mug-dual-route",
     "EXP-20261221-085-mug-more-distances",
     "EXP-20261221-086-mug-single-plan",
-    "EXP-20261221-088-mug-isolated-scenes"
+    "EXP-20261221-088-mug-isolated-scenes",
+    "EXP-20261221-089-mug-reuse-audit"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "独立工作树执行 089，对照 088，发现进度或结果先核对，勿重跑。",
+  "next": "只取 088 杯 X352 变体，冻结已有搜索前缀、指令及全部检查，验证在 56.875 mm 之后按原步长续搜 52.5、48.125 mm 能否首次同时通过搬运和放回。仅双通过才独立执行并验证取消分支。无解则记录最早阻挡、停止扩扫，不改阈值。保留间隙择优与语言闭环待办。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261221-089-mug-reuse-audit",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -665,9 +666,16 @@
       "source": "research/reports/EXP-20261221-088-mug-isolated-scenes.result.json",
       "confidence": "simulated_cross_scene",
       "fact": "恢复 081 六例。新规划器在 95° 完成搬运与独立放回，另五例提前拒绝。旧首条路线整条预检无放行，旧分段完成五例。四个位置变体都有搬运可行候选，但放回副本受阻。"
+    },
+    {
+      "time": "2026-12-21T12:59:26Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261221-089-mug-reuse-audit.result.json",
+      "confidence": "simulated_cross_scene",
+      "fact": "关闭复用后六例规划逐项一致，95° 放行，其余五例拒绝。开启复用后预演实际计算从 823 降至 599 次，六项规划耗时之和缩短 17.5%（跨时段单次测量）。四个位置变体的放回拦截均可重现。"
     }
   ],
-  "report": "research/reports/20261221-mug-isolated-scenes.md",
+  "report": "research/reports/20261221-mug-reuse-audit.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2431,6 +2439,17 @@
           "research/experiments/EXP-20261221-089-mug-reuse-audit.md"
         ],
         "open": "独立工作树执行 089，对照 088，发现进度或结果先核对，勿重跑。"
+      },
+      {
+        "local_time": "2026-12-21T21:59:26+09:00",
+        "item": "EXP-20261221-089-mug-reuse-audit",
+        "status": "completed_pending_human_review",
+        "done": "关闭复用后六例规划逐项一致，95° 放行，其余五例拒绝。开启复用后预演实际计算从 823 降至 599 次，六项规划耗时之和缩短 17.5%（跨时段单次测量）。四个位置变体的放回拦截均可重现。 仅仿真，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261221-089-mug-reuse-audit.result.json",
+          "research/reports/20261221-mug-reuse-audit.md"
+        ],
+        "open": "只取 088 杯 X352 变体，冻结已有搜索前缀、指令及全部检查，验证在 56.875 mm 之后按原步长续搜 52.5、48.125 mm 能否首次同时通过搬运和放回。仅双通过才独立执行并验证取消分支。无解则记录最早阻挡、停止扩扫，不改阈值。保留间隙择优与语言闭环待办。"
       }
     ],
     "pending_decisions": [
