@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T03:26:48Z",
+  "updated_at": "2026-12-21T03:30:53Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_paired_exits",
+  "phase": "w02_backout_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -82,17 +82,18 @@
     "EXP-20261220-078-mug-staged-commit",
     "EXP-20261221-079-mug-staged-backout",
     "EXP-20261221-080-mug-staged-reobserve",
-    "EXP-20261221-082-mug-retreat-replay"
+    "EXP-20261221-082-mug-retreat-replay",
+    "EXP-20261221-083-mug-paired-exits"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "独立检出运行 083，若存在进度先核查，禁止重派。仅预演，不放行动作。",
+  "next": "优先验证拿起前的路线选择。对同一组合场景，冻结 074 原有候选与物理门禁，按观测生成候选，不预指定入口，先查完整预检可通过且有退路的路线，再决定是否启动。将 081 持杯路线作为负对照，无法确认退路则提前拒绝。若整条路线可行，记录相对原方案的间隙与独立执行。保留分段复核，暂缓 081 六个变体、扩大候选和实测抬升后视觉，待已知反例可处理再恢复。不要从 083 拟合拒绝阈值。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261221-083-mug-paired-exits",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -625,9 +626,16 @@
       "source": "research/reports/EXP-20261221-082-mug-retreat-replay.result.json",
       "confidence": "simulated_backout_replay",
       "fact": "固定 081 命令，杯心 XY 切换的四组配对均从放回通过变为杯把与夹爪撤离干涉。八个半像素副本中 3 个能放回、1 个同类干涉、4 个在持物预测中受阻。仅仿真诊断，未执行。"
+    },
+    {
+      "time": "2026-12-21T03:30:53Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261221-083-mug-paired-exits.result.json",
+      "confidence": "simulated_backout_replay",
+      "fact": "40 个相同抬升状态分别预演放盘与放回，20 个两路通过，2 个只能放回，18 个两路受阻。组合反例双拒 5/8，原位 98° 成功路线双拒 7/8。副本计数不能直接决定放行，未新增独立执行。"
     }
   ],
-  "report": "research/reports/20261221-mug-retreat-replay.md",
+  "report": "research/reports/20261221-mug-paired-exits.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2262,6 +2270,17 @@
           "research/experiments/EXP-20261221-083-mug-paired-exits.md"
         ],
         "open": "独立检出运行 083，若存在进度先核查，禁止重派。仅预演，不放行动作。"
+      },
+      {
+        "local_time": "2026-12-21T12:30:53+09:00",
+        "item": "EXP-20261221-083-mug-paired-exits",
+        "status": "completed_pending_human_review",
+        "done": "40 个相同抬升状态分别预演放盘与放回，20 个两路通过，2 个只能放回，18 个两路受阻。组合反例双拒 5/8，原位 98° 成功路线双拒 7/8。副本计数不能直接决定放行，未新增独立执行。 仅仿真，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261221-083-mug-paired-exits.result.json",
+          "research/reports/20261221-mug-paired-exits.md"
+        ],
+        "open": "优先验证拿起前的路线选择。对同一组合场景，冻结 074 原有候选与物理门禁，按观测生成候选，不预指定入口，先查完整预检可通过且有退路的路线，再决定是否启动。将 081 持杯路线作为负对照，无法确认退路则提前拒绝。若整条路线可行，记录相对原方案的间隙与独立执行。保留分段复核，暂缓 081 六个变体、扩大候选和实测抬升后视觉，待已知反例可处理再恢复。不要从 083 拟合拒绝阈值。"
       }
     ],
     "pending_decisions": [
