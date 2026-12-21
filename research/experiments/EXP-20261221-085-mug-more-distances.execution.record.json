@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_more_distances",
+  "result": {
+    "path": "research/reports/EXP-20261221-085-mug-more-distances.result.json",
+    "sha256": "sha256:b1653dc0c37895e65bdd120ce642bad8fcd5db33cb58a0f9bf21df0785c617bd"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-085-mug-more-distances",
+  "schema_version": "first-robots/experiment-record/v1"
+}
