@@ -1,0 +1,1365 @@
+{
+  "observations": {
+    "rows": {
+      "angle_a": {
+        "commit": true,
+        "decision": "landed",
+        "first_half_copies_held": 8,
+        "first_half_execution": {
+          "blocking": [],
+          "held": true,
+          "held_prediction": null,
+          "jaw_forces_n": [
+            21.337072063154974,
+            21.235060803053923
+          ],
+          "reached": [
+            "fixture_settle",
+            "via",
+            "pregrasp",
+            "descend",
+            "close",
+            "lift"
+          ],
+          "reason": "held",
+          "stepped_contact": false
+        },
+        "grasp_z_m": 0.075,
+        "second_half_execution": {
+          "blocking": [],
+          "center_error_mm": 11.783253320561055,
+          "final_xy_m": [
+            0.3460099632426329,
+            -0.1276173681752756
+          ],
+          "forces_n": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.0,
+            "moving_jaw_force_n": 0.0,
+            "tray_support_force_n": 0.49050019582538684
+          },
+          "held_prediction": null,
+          "landed": true,
+          "margin_xy_m": [
+            0.05601371007207586,
+            0.028357780995305212
+          ],
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        },
+        "second_half_nominal": {
+          "blocking": [],
+          "final_xy_m": [
+            0.3460099632426329,
+            -0.1276173681752756
+          ],
+          "forces_n": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.0,
+            "moving_jaw_force_n": 0.0,
+            "tray_support_force_n": 0.49050019582538684
+          },
+          "held_prediction": null,
+          "landed": true,
+          "margin_xy_m": [
+            0.05601371007207586,
+            0.028357780995305212
+          ],
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        },
+        "second_half_shifted": [
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              -0.0005691447359253566,
+              -0.00018971491197511896
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              0.0005691447359253566,
+              0.00018971491197511896
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              -0.00011569547872206116,
+              0.0003470864361661834
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              0.00011569547872206116,
+              -0.0003470864361661834
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              0.0005666138675293313,
+              -0.00018887128917644385
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              -0.0005666138675293313,
+              0.00018887128917644385
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              -0.00011518100496489882,
+              -0.00034554301489469634
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              0.00011518100496489882,
+              0.00034554301489469634
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          }
+        ],
+        "way_back": {
+          "copies": [
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3443657932845951,
+                0.004765140485724289
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3620104866732361,
+                0.0014269783615193572
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "handle_grip",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36208834452732186,
+                0.001508301925709197
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "handle_grip",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [
+                [
+                  "handle_grip",
+                  36,
+                  -3.0013130401724045e-06
+                ],
+                [
+                  "handle_grip",
+                  36,
+                  -3.0013130401731905e-06
+                ]
+              ],
+              "final_xy_m": [
+                0.34190052378018737,
+                0.005709760752956045
+              ],
+              "held_prediction": null,
+              "placed": false,
+              "reason": "forbidden_actual_penetration:withdraw",
+              "stepped_contact": true
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36165106852209755,
+                0.0013143728030434198
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "handle_link_1",
+                    36
+                  ],
+                  [
+                    "handle_link_1",
+                    36
+                  ]
+                ],
+                "phase": "lower"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:lower",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36219755885441884,
+                0.0015083150334814328
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "handle_grip",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [
+                [
+                  "handle_grip",
+                  36,
+                  -1.708492332090007e-05
+                ],
+                [
+                  "handle_grip",
+                  36,
+                  -1.708492332090007e-05
+                ]
+              ],
+              "final_xy_m": [
+                0.3418009218362506,
+                0.005799736708081019
+              ],
+              "held_prediction": null,
+              "placed": false,
+              "reason": "forbidden_actual_penetration:withdraw",
+              "stepped_contact": true
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3620697311126138,
+                0.001502642078452873
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "handle_grip",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            }
+          ],
+          "nominal": {
+            "blocking": [],
+            "final_xy_m": [
+              0.34410342484258644,
+              0.004615348380723447
+            ],
+            "held_prediction": null,
+            "placed": true,
+            "reason": "pick_place_completed",
+            "stepped_contact": false
+          }
+        },
+        "way_back_actual": {
+          "blocking": [],
+          "final_xy_m": [
+            0.34429081607203804,
+            0.004751796269486644
+          ],
+          "held_prediction": null,
+          "placed": true,
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        }
+      },
+      "near": {
+        "commit": true,
+        "decision": "landed",
+        "first_half_copies_held": 8,
+        "first_half_execution": {
+          "blocking": [],
+          "held": true,
+          "held_prediction": null,
+          "jaw_forces_n": [
+            35.17902859946724,
+            23.41090442904677
+          ],
+          "reached": [
+            "fixture_settle",
+            "via",
+            "pregrasp",
+            "descend",
+            "close",
+            "lift"
+          ],
+          "reason": "held",
+          "stepped_contact": false
+        },
+        "grasp_z_m": 0.075,
+        "second_half_execution": {
+          "blocking": [],
+          "center_error_mm": 15.65885778138709,
+          "final_xy_m": [
+            0.35691710018899475,
+            -0.1355410602560785
+          ],
+          "forces_n": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.0,
+            "moving_jaw_force_n": 0.0,
+            "tray_support_force_n": 0.490500196650372
+          },
+          "held_prediction": null,
+          "landed": true,
+          "margin_xy_m": [
+            0.06308726598115291,
+            0.020437576187744902
+          ],
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        },
+        "second_half_nominal": {
+          "blocking": [],
+          "final_xy_m": [
+            0.35691710018899475,
+            -0.1355410602560785
+          ],
+          "forces_n": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.0,
+            "moving_jaw_force_n": 0.0,
+            "tray_support_force_n": 0.490500196650372
+          },
+          "held_prediction": null,
+          "landed": true,
+          "margin_xy_m": [
+            0.06308726598115291,
+            0.020437576187744902
+          ],
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        },
+        "second_half_shifted": [
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              -0.0005742834356048101,
+              -0.0001914278118682701
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              0.0005742834356048101,
+              0.0001914278118682701
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              -0.00011674007121654614,
+              0.0003502202136496384
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              0.00011674007121654614,
+              -0.0003502202136496384
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              0.0005716093153176363,
+              -0.00019053643843921218
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              -0.0005716093153176363,
+              0.00019053643843921218
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              -0.00011619647728119694,
+              -0.0003485894318435907
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              0.00011619647728119694,
+              0.0003485894318435907
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          }
+        ],
+        "way_back": {
+          "copies": [
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.34391695083277407,
+                0.00218380974530741
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3427090574975996,
+                0.002362004142054699
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3459757703499892,
+                0.0014118507675515738
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "body_wall_18",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_19",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_19",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3427883005523691,
+                0.0023287847317034764
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.34279271036216746,
+                0.0023257359074515703
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3438496592910258,
+                0.0022007983874485584
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.34271892796032516,
+                0.002363664748808804
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.34609171794673127,
+                0.001395413469986193
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "body_wall_19",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_20",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            }
+          ],
+          "nominal": {
+            "blocking": [],
+            "final_xy_m": [
+              0.3442562710249985,
+              0.0021544575567834937
+            ],
+            "held_prediction": null,
+            "placed": true,
+            "reason": "pick_place_completed",
+            "stepped_contact": false
+          }
+        },
+        "way_back_actual": {
+          "blocking": [],
+          "final_xy_m": [
+            0.34269119238900225,
+            0.0023584075704939336
+          ],
+          "held_prediction": null,
+          "placed": true,
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        }
+      },
+      "tray_x": {
+        "commit": true,
+        "decision": "landed",
+        "first_half_copies_held": 8,
+        "first_half_execution": {
+          "blocking": [],
+          "held": true,
+          "held_prediction": null,
+          "jaw_forces_n": [
+            35.04489972382649,
+            23.311416529389348
+          ],
+          "reached": [
+            "fixture_settle",
+            "via",
+            "pregrasp",
+            "descend",
+            "close",
+            "lift"
+          ],
+          "reason": "held",
+          "stepped_contact": false
+        },
+        "grasp_z_m": 0.065,
+        "second_half_execution": {
+          "blocking": [],
+          "center_error_mm": 15.414397736512528,
+          "final_xy_m": [
+            0.3468161130846086,
+            -0.13530703729803112
+          ],
+          "forces_n": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.0,
+            "moving_jaw_force_n": 0.0,
+            "tray_support_force_n": 0.4905001966442333
+          },
+          "held_prediction": null,
+          "landed": true,
+          "margin_xy_m": [
+            0.06318268795337785,
+            0.020669427381119848
+          ],
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        },
+        "second_half_nominal": {
+          "blocking": [],
+          "final_xy_m": [
+            0.3468161130846086,
+            -0.13530703729803112
+          ],
+          "forces_n": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.0,
+            "moving_jaw_force_n": 0.0,
+            "tray_support_force_n": 0.4905001966442333
+          },
+          "held_prediction": null,
+          "landed": true,
+          "margin_xy_m": [
+            0.06318268795337785,
+            0.020669427381119848
+          ],
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        },
+        "second_half_shifted": [
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              -0.0005625932346397541,
+              -0.00018753107821325144
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              0.0005625932346397541,
+              0.00018753107821325144
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              -0.00011436369257041801,
+              0.00034309107771125395
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              0.00011436369257041801,
+              -0.00034309107771125395
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              0.0005605823666278787,
+              -0.00018686078887595963
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              -0.0005605823666278787,
+              0.00018686078887595963
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              -0.00011395492425087526,
+              -0.00034186477275262566
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              0.00011395492425087526,
+              0.00034186477275262566
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          }
+        ],
+        "way_back": {
+          "copies": [
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.35715941249144384,
+                0.0023367730258822303
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3571692920325292,
+                0.0023094661904530887
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36147584922790194,
+                0.0010066631407818093
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "body_wall_16",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_16",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_17",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.35731149188939654,
+                0.0022759520174065796
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3573633673705587,
+                0.002260480332238252
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3587463494921935,
+                0.0021707090643899533
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3572562076393835,
+                0.0022855776693975005
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36155212032071005,
+                0.0010004629379301187
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "body_wall_16",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_17",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_17",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            }
+          ],
+          "nominal": {
+            "blocking": [],
+            "final_xy_m": [
+              0.35716801987494207,
+              0.0023122085217993143
+            ],
+            "held_prediction": null,
+            "placed": true,
+            "reason": "pick_place_completed",
+            "stepped_contact": false
+          }
+        },
+        "way_back_actual": {
+          "blocking": [],
+          "final_xy_m": [
+            0.3571769873525035,
+            0.0023030494654754548
+          ],
+          "held_prediction": null,
+          "placed": true,
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        }
+      },
+      "yaw105": {
+        "commit": true,
+        "decision": "landed",
+        "first_half_copies_held": 8,
+        "first_half_execution": {
+          "blocking": [],
+          "held": true,
+          "held_prediction": null,
+          "jaw_forces_n": [
+            35.04489972382649,
+            23.311416529389348
+          ],
+          "reached": [
+            "fixture_settle",
+            "via",
+            "pregrasp",
+            "descend",
+            "close",
+            "lift"
+          ],
+          "reason": "held",
+          "stepped_contact": false
+        },
+        "grasp_z_m": 0.065,
+        "second_half_execution": {
+          "blocking": [],
+          "center_error_mm": 15.421494906607826,
+          "final_xy_m": [
+            0.3568552675435104,
+            -0.13530949011223195
+          ],
+          "forces_n": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.0,
+            "moving_jaw_force_n": 0.0,
+            "tray_support_force_n": 0.49050019664678945
+          },
+          "held_prediction": null,
+          "landed": true,
+          "margin_xy_m": [
+            0.06314331417891714,
+            0.020666978110310964
+          ],
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        },
+        "second_half_nominal": {
+          "blocking": [],
+          "final_xy_m": [
+            0.3568552675435104,
+            -0.13530949011223195
+          ],
+          "forces_n": {
+            "fixed_jaw_force_n": 0.0,
+            "floor_support_force_n": 0.0,
+            "moving_jaw_force_n": 0.0,
+            "tray_support_force_n": 0.49050019664678945
+          },
+          "held_prediction": null,
+          "landed": true,
+          "margin_xy_m": [
+            0.06314331417891714,
+            0.020666978110310964
+          ],
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        },
+        "second_half_shifted": [
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              -0.0005625932346397541,
+              -0.00018753107821325144
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              0.0005625932346397541,
+              0.00018753107821325144
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              -0.00011436369257041801,
+              0.00034309107771125395
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_01",
+            "delta_m": [
+              0.00011436369257041801,
+              -0.00034309107771125395
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              0.0005605823666278787,
+              -0.00018686078887595963
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 0,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              -0.0005605823666278787,
+              0.00018686078887595963
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              -0.00011395492425087526,
+              -0.00034186477275262566
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": -1
+          },
+          {
+            "axis": 1,
+            "blocking": [],
+            "camera": "fixed_depth_02",
+            "delta_m": [
+              0.00011395492425087526,
+              0.00034186477275262566
+            ],
+            "held_prediction": null,
+            "landed": true,
+            "reason": "pick_place_completed",
+            "sign": 1
+          }
+        ],
+        "way_back": {
+          "copies": [
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.35715941249144384,
+                0.0023367730258822303
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3571692920325292,
+                0.0023094661904530887
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36147584922790194,
+                0.0010066631407818093
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "body_wall_16",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_16",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_17",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.35731149188939654,
+                0.0022759520174065796
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3573633673705587,
+                0.002260480332238252
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3587463494921935,
+                0.0021707090643899533
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3572562076393835,
+                0.0022855776693975005
+              ],
+              "held_prediction": null,
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36155212032071005,
+                0.0010004629379301187
+              ],
+              "held_prediction": {
+                "event": "forbidden_actual_penetration",
+                "friction": 0.5,
+                "mass": 2.0,
+                "pairs": [
+                  [
+                    "body_wall_16",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_17",
+                    "floor"
+                  ],
+                  [
+                    "body_wall_17",
+                    "floor"
+                  ]
+                ],
+                "phase": "transfer"
+              },
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            }
+          ],
+          "nominal": {
+            "blocking": [],
+            "final_xy_m": [
+              0.35716801987494207,
+              0.0023122085217993143
+            ],
+            "held_prediction": null,
+            "placed": true,
+            "reason": "pick_place_completed",
+            "stepped_contact": false
+          }
+        },
+        "way_back_actual": {
+          "blocking": [],
+          "final_xy_m": [
+            0.3571769873525035,
+            0.0023030494654754548
+          ],
+          "held_prediction": null,
+          "placed": true,
+          "reason": "pick_place_completed",
+          "stepped_contact": false
+        }
+      }
+    },
+    "totals": {
+      "first_half_failed": 0,
+      "holding": 0,
+      "landed": 4,
+      "put_back": 0,
+      "refused_before_motion": 0,
+      "stepped_contacts": 0
+    },
+    "unfinished": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-080-mug-staged-reobserve",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

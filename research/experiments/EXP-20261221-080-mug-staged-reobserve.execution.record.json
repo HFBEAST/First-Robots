@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_staged_reobserve",
+  "result": {
+    "path": "research/reports/EXP-20261221-080-mug-staged-reobserve.result.json",
+    "sha256": "sha256:1889f108b3dae9de5d06781588ba9d68fc66401de2694813fda58ab8dd0ce8c7"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-080-mug-staged-reobserve",
+  "schema_version": "first-robots/experiment-record/v1"
+}
