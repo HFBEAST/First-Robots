@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T05:07:16Z",
+  "updated_at": "2026-12-21T12:36:23Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_mug_isolated_scenes",
+  "phase": "w02_scene_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -86,17 +86,18 @@
     "EXP-20261221-083-mug-paired-exits",
     "EXP-20261221-084-mug-dual-route",
     "EXP-20261221-085-mug-more-distances",
-    "EXP-20261221-086-mug-single-plan"
+    "EXP-20261221-086-mug-single-plan",
+    "EXP-20261221-088-mug-isolated-scenes"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "独立检出运行 088。已有进程或产物先核查，不重跑。恢复 081 六个固定变体，原同路径预检和分段执行各有什么结果？独立规划能否选出双通过路线或给出反馈？",
+  "next": "先关闭 086 复用，在 088 六个相同场景逐次核对路径、检查、决策与反馈。仅测规划，不重复独立执行。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261221-088-mug-isolated-scenes",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -657,9 +658,16 @@
       "source": "research/reports/EXP-20261221-086-mug-single-plan.result.json",
       "confidence": "simulated_dual_route",
       "fact": "单次观测规划复现 084、085 全部候选及检查、搬运与放回记录，保留盘心和禁止抓杯身拒绝。局部复用后普通放盘 513.67→459.84 秒，盘心 140.93→105.21 秒，禁夹身无加速。"
+    },
+    {
+      "time": "2026-12-21T12:36:23Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261221-088-mug-isolated-scenes.result.json",
+      "confidence": "simulated_cross_scene",
+      "fact": "恢复 081 六例。新规划器在 95° 完成搬运与独立放回，另五例提前拒绝。旧首条路线整条预检无放行，旧分段完成五例。四个位置变体都有搬运可行候选，但放回副本受阻。"
     }
   ],
-  "report": "research/reports/20261221-mug-six-scenes.md",
+  "report": "research/reports/20261221-mug-isolated-scenes.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -706,7 +714,8 @@
     "docs/技术知识库/42-分段承诺与退路.md",
     "docs/技术知识库/43-持杯停止与退路复核.md",
     "docs/技术知识库/44-拿起前的双路线验证.md",
-    "docs/技术知识库/45-单次观测与预演复用.md"
+    "docs/技术知识库/45-单次观测与预演复用.md",
+    "docs/技术知识库/46-跨场景验证与拒绝归因.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -2401,6 +2410,17 @@
           "research/experiments/EXP-20261221-088-mug-isolated-scenes.md"
         ],
         "open": "独立检出运行 088。已有进程或产物先核查，不重跑。恢复 081 六个固定变体，原同路径预检和分段执行各有什么结果？独立规划能否选出双通过路线或给出反馈？"
+      },
+      {
+        "local_time": "2026-12-21T21:36:23+09:00",
+        "item": "EXP-20261221-088-mug-isolated-scenes",
+        "status": "completed_pending_human_review",
+        "done": "恢复 081 六例。新规划器在 95° 完成搬运与独立放回，另五例提前拒绝。旧首条路线整条预检无放行，旧分段完成五例。四个位置变体都有搬运可行候选，但放回副本受阻。 仅仿真，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261221-088-mug-isolated-scenes.result.json",
+          "research/reports/20261221-mug-isolated-scenes.md"
+        ],
+        "open": "先关闭 086 复用，在 088 六个相同场景逐次核对路径、检查、决策与反馈。仅测规划，不重复独立执行。"
       }
     ],
     "pending_decisions": [

@@ -1,4 +1,4 @@
-"""Two synchronized outcomes from 085, using only the recorded simulation frames."""
+"""Two synchronized outcomes from 085 or 088, using only the recorded simulation frames."""
 from copy import deepcopy
 import subprocess
 
@@ -12,9 +12,17 @@ from research.protocols.mug_revision import require
 from research.protocols.pick_place_evidence import ROOT, verified_result
 
 
-def render():
-    manifest, result = verified_result("EXP-20261221-085-mug-more-distances", [])
-    row = result["rows"]["combined"]
+def render(*, cross_scene=False):
+    if cross_scene:
+        manifest, result = verified_result("EXP-20261221-088-mug-isolated-scenes", [])
+        case, number = result["rows"]["yaw_minus"], "088"
+        _, yaw, tray = case["physical"]
+        row = dict(case["integrated"], yaw=yaw, tray=tray)
+        path = ROOT / "research/reports/20261221-mug-95-outcomes.mp4"
+    else:
+        manifest, result = verified_result("EXP-20261221-085-mug-more-distances", [])
+        row, number = result["rows"]["combined"], "085"
+        path = ROOT / "research/reports/20261221-mug-dual-outcomes.mp4"
     actual, cancel = row["actual"], row["cancel"]
     require(actual["execution"]["landed"] and cancel["placed"], "Missing verified outcome")
     first, left, right = actual["lift_frames"], actual["end_frames"], cancel["frames"]
@@ -38,7 +46,6 @@ def render():
     explanations = (f"托盘承重   ·   距盘心 {row['center_error_mm']:.2f} mm",
                     f"桌面承重   ·   距起点 {cancel['error_mm']:.2f} mm")
     phases = dict(PHASES, transfer="返回抓取点上方", lower="放回桌面", retreat="回到起点上方")
-    path = ROOT / "research/reports/20261221-mug-dual-outcomes.mp4"
     command = ["ffmpeg", "-loglevel", "error", "-n", "-f", "rawvideo", "-pix_fmt", "rgb24",
                "-s", "1280x720", "-r", "20", "-i", "-", "-c:v", "libx264", "-crf", "18",
                "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)]
@@ -49,7 +56,7 @@ def render():
         for t in indices:
             canvas = Image.new("RGB", (1280, 720), "#0b1e2c")
             pen = ImageDraw.Draw(canvas)
-            pen.text((24, 14), f"085    同一抓取，两种结果    /    杯把 {row['yaw']}°", font=bold, fill="white")
+            pen.text((24, 14), f"{number}    同一抓取，两种结果    /    杯把 {row['yaw']}°", font=bold, fill="white")
             pen.text((845, 20), "SO-101    /    MuJoCo 独立仿真    /    2×", font=small, fill="#bfd0d9")
             for j, end in enumerate((left, right)):
                 f = first if t <= fork else end

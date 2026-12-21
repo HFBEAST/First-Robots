@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_isolated_scenes",
+  "result": {
+    "path": "research/reports/EXP-20261221-088-mug-isolated-scenes.result.json",
+    "sha256": "sha256:5a69fb5dae2239bc28a160ea1b05dd486898548f3cb70e9307eda915e2cdf546"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-088-mug-isolated-scenes",
+  "schema_version": "first-robots/experiment-record/v1"
+}
