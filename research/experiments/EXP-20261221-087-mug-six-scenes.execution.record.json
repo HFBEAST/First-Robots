@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_six_scenes",
+  "result": {
+    "path": "research/reports/EXP-20261221-087-mug-six-scenes.result.json",
+    "sha256": "sha256:762ee5add88e8f0c81193961f68c11ad7ad4a825517344ec4a96662e54803d30"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-087-mug-six-scenes",
+  "schema_version": "first-robots/experiment-record/v1"
+}

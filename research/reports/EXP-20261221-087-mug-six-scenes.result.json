@@ -1,0 +1,22 @@
+{
+  "observations": {
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "line": 71,
+    "rows": {},
+    "unfinished": [
+      "yaw_minus",
+      "yaw_plus",
+      "cup_minus",
+      "cup_plus",
+      "tray_minus",
+      "tray_plus"
+    ]
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-087-mug-six-scenes",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "blocked_pending_human_review"
+}
