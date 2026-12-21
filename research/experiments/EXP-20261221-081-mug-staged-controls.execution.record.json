@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_staged_controls",
+  "result": {
+    "path": "research/reports/EXP-20261221-081-mug-staged-controls.result.json",
+    "sha256": "sha256:bf6fa6192456ba3d4b4d34b4c0b207abe613f068dbb6539ece08a42c41e99e0d"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-081-mug-staged-controls",
+  "schema_version": "first-robots/experiment-record/v1"
+}
