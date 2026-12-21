@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T12:36:23Z",
+  "updated_at": "2026-12-21T12:38:05Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_scene_review",
+  "phase": "w02_reuse_audit",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -90,14 +90,14 @@
     "EXP-20261221-088-mug-isolated-scenes"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先关闭 086 复用，在 088 六个相同场景逐次核对路径、检查、决策与反馈。仅测规划，不重复独立执行。",
+  "next": "独立工作树执行 089，对照 088，发现进度或结果先核对，勿重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261221-089-mug-reuse-audit",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2421,6 +2421,16 @@
           "research/reports/20261221-mug-isolated-scenes.md"
         ],
         "open": "先关闭 086 复用，在 088 六个相同场景逐次核对路径、检查、决策与反馈。仅测规划，不重复独立执行。"
+      },
+      {
+        "local_time": "2026-12-21T21:38:05+09:00",
+        "item": "089 计划",
+        "status": "planned_not_executed",
+        "done": "在 088 六个跨场景上关闭复用，规划决策和证据是否不变？",
+        "evidence": [
+          "research/experiments/EXP-20261221-089-mug-reuse-audit.md"
+        ],
+        "open": "独立工作树执行 089，对照 088，发现进度或结果先核对，勿重跑。"
       }
     ],
     "pending_decisions": [

@@ -1,0 +1,10 @@
+{
+  "experiment_id": "EXP-20261221-089-mug-reuse-audit",
+  "predecessor": "EXP-20261221-088-mug-isolated-scenes",
+  "question": "在 088 六个跨场景上关闭复用，规划决策和证据是否不变？",
+  "plan": "research/experiments/EXP-20261221-089-mug-reuse-audit.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
