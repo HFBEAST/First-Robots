@@ -1,0 +1,36 @@
+{
+  "experiment_id": "EXP-20261221-084-mug-dual-route",
+  "predecessor": "EXP-20261221-083-mug-paired-exits",
+  "search": "EXP-20261220-074-mug-resume-entries",
+  "reference": "EXP-20261220-073-mug-probe-controls",
+  "cases": [
+    [
+      "combined",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "夹住杯身放进托盘",
+      "body",
+      false
+    ],
+    [
+      "center",
+      -8,
+      0,
+      -10,
+      0,
+      98,
+      "夹住杯身，必须放在盘心",
+      "body",
+      true
+    ]
+  ],
+  "question": "081 持杯场景中，拿起前能否根据观测搜索出整条搬运和原路放回都通过的候选？要求盘心时能否遵守或准确停止？",
+  "plan": "research/experiments/EXP-20261221-084-mug-dual-route.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

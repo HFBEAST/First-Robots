@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T03:30:53Z",
+  "updated_at": "2026-12-21T03:55:44Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_backout_review",
+  "phase": "w02_dual_route",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -86,14 +86,14 @@
     "EXP-20261221-083-mug-paired-exits"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "优先验证拿起前的路线选择。对同一组合场景，冻结 074 原有候选与物理门禁，按观测生成候选，不预指定入口，先查完整预检可通过且有退路的路线，再决定是否启动。将 081 持杯路线作为负对照，无法确认退路则提前拒绝。若整条路线可行，记录相对原方案的间隙与独立执行。保留分段复核，暂缓 081 六个变体、扩大候选和实测抬升后视觉，待已知反例可处理再恢复。不要从 083 拟合拒绝阈值。",
+  "next": "独立检出运行 084，先核对持杯负例，只有搬运和原路放回预检通过才执行，再跑盘心对照。已有产物不得重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261221-084-mug-dual-route",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2281,6 +2281,16 @@
           "research/reports/20261221-mug-paired-exits.md"
         ],
         "open": "优先验证拿起前的路线选择。对同一组合场景，冻结 074 原有候选与物理门禁，按观测生成候选，不预指定入口，先查完整预检可通过且有退路的路线，再决定是否启动。将 081 持杯路线作为负对照，无法确认退路则提前拒绝。若整条路线可行，记录相对原方案的间隙与独立执行。保留分段复核，暂缓 081 六个变体、扩大候选和实测抬升后视觉，待已知反例可处理再恢复。不要从 083 拟合拒绝阈值。"
+      },
+      {
+        "local_time": "2026-12-21T12:55:44+09:00",
+        "item": "084 计划",
+        "status": "planned_not_executed",
+        "done": "081 持杯场景中，拿起前能否根据观测搜索出整条搬运和原路放回都通过的候选？要求盘心时能否遵守或准确停止？",
+        "evidence": [
+          "research/experiments/EXP-20261221-084-mug-dual-route.md"
+        ],
+        "open": "独立检出运行 084，先核对持杯负例，只有搬运和原路放回预检通过才执行，再跑盘心对照。已有产物不得重跑。"
       }
     ],
     "pending_decisions": [
