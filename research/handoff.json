@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T12:59:26Z",
+  "updated_at": "2026-12-21T13:04:19Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_scene_review",
+  "phase": "w02_entry_range",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -91,14 +91,14 @@
     "EXP-20261221-089-mug-reuse-audit"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "只取 088 杯 X352 变体，冻结已有搜索前缀、指令及全部检查，验证在 56.875 mm 之后按原步长续搜 52.5、48.125 mm 能否首次同时通过搬运和放回。仅双通过才独立执行并验证取消分支。无解则记录最早阻挡、停止扩扫，不改阈值。保留间隙择优与语言闭环待办。",
+  "next": "090 独立工作树运行杯 X352 续搜，先核对进度，勿重复派发。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261221-090-mug-entry-range",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2450,6 +2450,16 @@
           "research/reports/20261221-mug-reuse-audit.md"
         ],
         "open": "只取 088 杯 X352 变体，冻结已有搜索前缀、指令及全部检查，验证在 56.875 mm 之后按原步长续搜 52.5、48.125 mm 能否首次同时通过搬运和放回。仅双通过才独立执行并验证取消分支。无解则记录最早阻挡、停止扩扫，不改阈值。保留间隙择优与语言闭环待办。"
+      },
+      {
+        "local_time": "2026-12-21T22:04:19+09:00",
+        "item": "090 计划",
+        "status": "planned_not_executed",
+        "done": "杯 X352 原两档耗尽后自主续搜两档，能否同时通过搬运和退路检查并执行？",
+        "evidence": [
+          "research/experiments/EXP-20261221-090-mug-entry-range.md"
+        ],
+        "open": "090 独立工作树运行杯 X352 续搜，先核对进度，勿重复派发。"
       }
     ],
     "pending_decisions": [

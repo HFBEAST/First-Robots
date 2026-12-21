@@ -1,0 +1,28 @@
+{
+  "experiment_id": "EXP-20261221-090-mug-entry-range",
+  "predecessor": "EXP-20261221-089-mug-reuse-audit",
+  "question": "杯 X352 原两档耗尽后自主续搜两档，能否同时通过搬运和退路检查并执行？",
+  "case": "cup_minus",
+  "physical": [
+    [
+      0.352,
+      0
+    ],
+    98,
+    [
+      0.355,
+      -0.12
+    ]
+  ],
+  "command": "夹住杯身放进托盘",
+  "extra_tiers": 2,
+  "expected_radii": [
+    1.5,
+    1.375
+  ],
+  "plan": "research/experiments/EXP-20261221-090-mug-entry-range.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
