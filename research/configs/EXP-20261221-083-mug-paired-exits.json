@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-20261221-083-mug-paired-exits",
+  "predecessor": "EXP-20261221-082-mug-retreat-replay",
+  "controls": "EXP-20261221-080-mug-staged-reobserve",
+  "reference": "EXP-20261220-073-mug-probe-controls",
+  "lifts": "EXP-20261220-078-mug-staged-commit",
+  "tags": [
+    "combined",
+    "angle_a",
+    "near",
+    "yaw105",
+    "tray_x"
+  ],
+  "question": "相同抬起状态下，放盘与放回能否互补？哪些位置副本同时失去两个选项？",
+  "plan": "research/experiments/EXP-20261221-083-mug-paired-exits.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

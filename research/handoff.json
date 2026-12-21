@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T03:25:23Z",
+  "updated_at": "2026-12-21T03:26:48Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_backout_review",
+  "phase": "w02_paired_exits",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -85,14 +85,14 @@
     "EXP-20261221-082-mug-retreat-replay"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "对比相同位置副本从同一抬起状态放盘与放回是否同时失败，优先 081 持杯例与四个 080 正例。只做诊断，不据此放行，不重跑 081。",
+  "next": "独立检出运行 083，若存在进度先核查，禁止重派。仅预演，不放行动作。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261221-083-mug-paired-exits",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2252,6 +2252,16 @@
           "research/reports/20261221-mug-retreat-replay.md"
         ],
         "open": "对比相同位置副本从同一抬起状态放盘与放回是否同时失败，优先 081 持杯例与四个 080 正例。只做诊断，不据此放行，不重跑 081。"
+      },
+      {
+        "local_time": "2026-12-21T12:26:48+09:00",
+        "item": "083 计划",
+        "status": "planned_not_executed",
+        "done": "相同抬起状态下，放盘与放回能否互补？哪些位置副本同时失去两个选项？",
+        "evidence": [
+          "research/experiments/EXP-20261221-083-mug-paired-exits.md"
+        ],
+        "open": "独立检出运行 083，若存在进度先核查，禁止重派。仅预演，不放行动作。"
       }
     ],
     "pending_decisions": [
