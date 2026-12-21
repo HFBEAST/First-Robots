@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T04:16:34Z",
+  "updated_at": "2026-12-21T04:54:59Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_dual_route_review",
+  "phase": "w02_mug_plan_comparison",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -88,14 +88,14 @@
     "EXP-20261221-085-mug-more-distances"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "下一步先把 084、085 两段合成不依赖历史运行结果的单次观测搜索，核对候选次序、持杯负例拦截、搬运与放回结果、盘心及禁止抓杯身约束。只复用相同初态与同一路径的重复预演，先验等价再量耗时。之后再恢复 081 六个变体。保留间隙择优和抬起后真实视觉重测，暂缓单场景加密。不采纳新阈值或连接真机。",
+  "next": "独立检出运行 086。已有进程或产物先核查，不重跑。单次观测、单次搜索能否逐项复现 084 与 085 的选路、执行和约束？同请求内复用预演能否节省规划时间？",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261221-086-mug-single-plan",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2340,6 +2340,16 @@
           "research/reports/20261221-mug-more-distances.md"
         ],
         "open": "下一步先把 084、085 两段合成不依赖历史运行结果的单次观测搜索，核对候选次序、持杯负例拦截、搬运与放回结果、盘心及禁止抓杯身约束。只复用相同初态与同一路径的重复预演，先验等价再量耗时。之后再恢复 081 六个变体。保留间隙择优和抬起后真实视觉重测，暂缓单场景加密。不采纳新阈值或连接真机。"
+      },
+      {
+        "local_time": "2026-12-21T13:54:59+09:00",
+        "item": "086 计划",
+        "status": "planned_not_executed",
+        "done": "单次观测、单次搜索能否逐项复现 084 与 085 的选路、执行和约束？同请求内复用预演能否节省规划时间？",
+        "evidence": [
+          "research/experiments/EXP-20261221-086-mug-single-plan.md"
+        ],
+        "open": "独立检出运行 086。已有进程或产物先核查，不重跑。单次观测、单次搜索能否逐项复现 084 与 085 的选路、执行和约束？同请求内复用预演能否节省规划时间？"
       }
     ],
     "pending_decisions": [

@@ -1,0 +1,54 @@
+{
+  "experiment_id": "EXP-20261221-086-mug-single-plan",
+  "predecessor": "EXP-20261221-085-mug-more-distances",
+  "initial": "EXP-20261221-084-mug-dual-route",
+  "constraint": "EXP-20261220-074-mug-resume-entries",
+  "settings": "research/configs/mug_single_plan.json",
+  "cases": [
+    [
+      "combined",
+      [
+        0.347,
+        0
+      ],
+      98,
+      [
+        0.345,
+        -0.12
+      ],
+      "夹住杯身放进托盘"
+    ],
+    [
+      "center",
+      [
+        0.347,
+        0
+      ],
+      98,
+      [
+        0.345,
+        -0.12
+      ],
+      "夹住杯身，必须放在盘心"
+    ],
+    [
+      "no_body",
+      [
+        0.347,
+        0
+      ],
+      98,
+      [
+        0.345,
+        -0.12
+      ],
+      "禁止抓杯身，放进托盘"
+    ]
+  ],
+  "question": "单次观测、单次搜索能否逐项复现 084 与 085 的选路、执行和约束？同请求内复用预演能否节省规划时间？",
+  "plan": "research/experiments/EXP-20261221-086-mug-single-plan.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

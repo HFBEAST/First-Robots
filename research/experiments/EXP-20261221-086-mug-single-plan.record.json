@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261221-086-mug-single-plan",
+  "kind": "formal_mug_plan_comparison",
+  "plan": "research/experiments/EXP-20261221-086-mug-single-plan.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
