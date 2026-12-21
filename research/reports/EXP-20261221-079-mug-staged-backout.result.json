@@ -1,0 +1,444 @@
+{
+  "observations": {
+    "rows": {
+      "angle_a": {
+        "commit": false,
+        "decision": "refused_before_motion",
+        "first_half_copies_held": 8,
+        "grasp_z_m": 0.075,
+        "way_back": {
+          "copies": [
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3443657932845951,
+                0.004765140485724289
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3620104866732361,
+                0.0014269783615193572
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36208834452732186,
+                0.001508301925709197
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [
+                [
+                  "handle_grip",
+                  36,
+                  -3.0013130401724045e-06
+                ],
+                [
+                  "handle_grip",
+                  36,
+                  -3.0013130401731905e-06
+                ]
+              ],
+              "final_xy_m": [
+                0.34190052378018737,
+                0.005709760752956045
+              ],
+              "placed": false,
+              "reason": "forbidden_actual_penetration:withdraw",
+              "stepped_contact": true
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36165106852209755,
+                0.0013143728030434198
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:lower",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36219755885441884,
+                0.0015083150334814328
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [
+                [
+                  "handle_grip",
+                  36,
+                  -1.708492332090007e-05
+                ],
+                [
+                  "handle_grip",
+                  36,
+                  -1.708492332090007e-05
+                ]
+              ],
+              "final_xy_m": [
+                0.3418009218362506,
+                0.005799736708081019
+              ],
+              "placed": false,
+              "reason": "forbidden_actual_penetration:withdraw",
+              "stepped_contact": true
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3620697311126138,
+                0.001502642078452873
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            }
+          ],
+          "nominal": {
+            "blocking": [],
+            "final_xy_m": [
+              0.34410342484258644,
+              0.004615348380723447
+            ],
+            "placed": true,
+            "reason": "pick_place_completed",
+            "stepped_contact": false
+          }
+        }
+      },
+      "near": {
+        "commit": false,
+        "decision": "refused_before_motion",
+        "first_half_copies_held": 8,
+        "grasp_z_m": 0.075,
+        "way_back": {
+          "copies": [
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.34391695083277407,
+                0.00218380974530741
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3427090574975996,
+                0.002362004142054699
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3459757703499892,
+                0.0014118507675515738
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3427883005523691,
+                0.0023287847317034764
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.34279271036216746,
+                0.0023257359074515703
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3438496592910258,
+                0.0022007983874485584
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.34271892796032516,
+                0.002363664748808804
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.34609171794673127,
+                0.001395413469986193
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            }
+          ],
+          "nominal": {
+            "blocking": [],
+            "final_xy_m": [
+              0.3442562710249985,
+              0.0021544575567834937
+            ],
+            "placed": true,
+            "reason": "pick_place_completed",
+            "stepped_contact": false
+          }
+        }
+      },
+      "tray_x": {
+        "commit": false,
+        "decision": "refused_before_motion",
+        "first_half_copies_held": 8,
+        "grasp_z_m": 0.065,
+        "way_back": {
+          "copies": [
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.35715941249144384,
+                0.0023367730258822303
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3571692920325292,
+                0.0023094661904530887
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36147584922790194,
+                0.0010066631407818093
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.35731149188939654,
+                0.0022759520174065796
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3573633673705587,
+                0.002260480332238252
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3587463494921935,
+                0.0021707090643899533
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3572562076393835,
+                0.0022855776693975005
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36155212032071005,
+                0.0010004629379301187
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            }
+          ],
+          "nominal": {
+            "blocking": [],
+            "final_xy_m": [
+              0.35716801987494207,
+              0.0023122085217993143
+            ],
+            "placed": true,
+            "reason": "pick_place_completed",
+            "stepped_contact": false
+          }
+        }
+      },
+      "yaw105": {
+        "commit": false,
+        "decision": "refused_before_motion",
+        "first_half_copies_held": 8,
+        "grasp_z_m": 0.065,
+        "way_back": {
+          "copies": [
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.35715941249144384,
+                0.0023367730258822303
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3571692920325292,
+                0.0023094661904530887
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36147584922790194,
+                0.0010066631407818093
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.35731149188939654,
+                0.0022759520174065796
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3573633673705587,
+                0.002260480332238252
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3587463494921935,
+                0.0021707090643899533
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.3572562076393835,
+                0.0022855776693975005
+              ],
+              "placed": true,
+              "reason": "pick_place_completed",
+              "stepped_contact": false
+            },
+            {
+              "blocking": [],
+              "final_xy_m": [
+                0.36155212032071005,
+                0.0010004629379301187
+              ],
+              "placed": false,
+              "reason": "held_contact_predicted:transfer",
+              "stepped_contact": false
+            }
+          ],
+          "nominal": {
+            "blocking": [],
+            "final_xy_m": [
+              0.35716801987494207,
+              0.0023122085217993143
+            ],
+            "placed": true,
+            "reason": "pick_place_completed",
+            "stepped_contact": false
+          }
+        }
+      }
+    },
+    "totals": {
+      "first_half_failed": 0,
+      "holding": 0,
+      "landed": 0,
+      "put_back": 0,
+      "refused_before_motion": 4,
+      "stepped_contacts": 0
+    },
+    "unfinished": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-079-mug-staged-backout",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

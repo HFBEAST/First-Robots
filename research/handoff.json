@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T01:57:00Z",
+  "updated_at": "2026-12-21T02:01:00Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_staged_commitment",
   "source": "docs/roadmap.md",
@@ -79,17 +79,18 @@
     "EXP-20261220-074-mug-resume-entries",
     "EXP-20261220-075-mug-rejected-routes",
     "EXP-20261220-076-mug-entry-continuation",
-    "EXP-20261220-078-mug-staged-commit"
+    "EXP-20261220-078-mug-staged-commit",
+    "EXP-20261221-079-mug-staged-backout"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 079：分段承诺 + 承诺前原路放回退路 + 拿起后八个重新观测误差副本。须先复现 078。",
+  "next": "080：承诺前只要求标称原路放回可行（拿起后按实际状态复核退路），并运行后半程八个重新观测误差副本；补记退路的持物预测接触对。仅仿真，不放宽其他门禁。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261221-079-mug-staged-backout",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -601,9 +602,16 @@
       "source": "research/reports/EXP-20261220-078-mug-staged-commit.result.json",
       "confidence": "simulated_upper_bound_four_selected_routes",
       "fact": "分段承诺上限：073 四条误拒的历史路线只对抬起前做八副本检查（32/32 稳住），拿起后从实际状态预演并执行后半程，四条全部落盘、零接触（离盘心 11.8–15.7 mm，承重 0.491 N）。后半程用仿真真值状态；四例放回原位预演均撤爪受阻，承诺前无已验证退路。"
+    },
+    {
+      "time": "2026-12-21T02:01:00Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261221-079-mug-staged-backout.result.json",
+      "confidence": "simulated_four_selected_routes",
+      "fact": "分段承诺加“拿起前退路须在标称与八副本均可行”：四例全部动作前拒绝，执行 0。原路放回（放回原抓点、沿入口水平退回再抬高）标称四例可行；副本中近基座与两个 105° 各 6/8、98° 仅 1/8 可行，失败多为持物预测在转运回原位时接触。重新观测误差副本未运行。"
     }
   ],
-  "report": "research/reports/20261220-mug-staged-commit.md",
+  "report": "research/reports/20261221-mug-staged-backout.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2152,6 +2160,17 @@
           "research/experiments/EXP-20261221-079-mug-staged-backout.md"
         ],
         "open": "在干净冻结检出运行 079。"
+      },
+      {
+        "local_time": "2026-12-21T11:01:00+09:00",
+        "item": "EXP-20261221-079-mug-staged-backout",
+        "status": "completed_pending_human_review",
+        "done": "分段承诺加“拿起前退路须在标称与八副本均可行”：四例全部动作前拒绝，执行 0。原路放回（放回原抓点、沿入口水平退回再抬高）标称四例可行；副本中近基座与两个 105° 各 6/8、98° 仅 1/8 可行，失败多为持物预测在转运回原位时接触。重新观测误差副本未运行。 112 项输入、3 项产物复核，运行 137 秒，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261221-079-mug-staged-backout.result.json",
+          "research/reports/20261221-mug-staged-backout.md"
+        ],
+        "open": "080 标称退路门 + 重新观测误差副本。"
       }
     ],
     "pending_decisions": [
