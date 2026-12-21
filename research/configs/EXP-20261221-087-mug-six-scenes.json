@@ -1,0 +1,62 @@
+{
+  "experiment_id": "EXP-20261221-087-mug-six-scenes",
+  "predecessor": "EXP-20261221-086-mug-single-plan",
+  "source": "research/configs/EXP-20261221-081-mug-staged-controls.json",
+  "settings": "research/configs/mug_single_plan.json",
+  "cases": [
+    [
+      "yaw_minus",
+      0,
+      0,
+      95
+    ],
+    [
+      "yaw_plus",
+      0,
+      0,
+      101
+    ],
+    [
+      "cup_minus",
+      -3,
+      0,
+      98
+    ],
+    [
+      "cup_plus",
+      3,
+      0,
+      98
+    ],
+    [
+      "tray_minus",
+      0,
+      -6,
+      98
+    ],
+    [
+      "tray_plus",
+      0,
+      6,
+      98
+    ]
+  ],
+  "grid": {
+    "source_xy_m": [
+      0.355,
+      0
+    ],
+    "trays": {
+      "opposite": [
+        0.355,
+        -0.12
+      ]
+    }
+  },
+  "question": "恢复 081 六个固定变体，原同路径预检和分段执行各有什么结果？独立规划能否选出双通过路线或给出反馈？",
+  "plan": "research/experiments/EXP-20261221-087-mug-six-scenes.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
