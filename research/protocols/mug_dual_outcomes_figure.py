@@ -1,4 +1,4 @@
-"""Two synchronized outcomes from 085, 088 or 090, using only the recorded simulation frames."""
+"""Two synchronized outcomes from 085, 088, 090 or 091, using only the recorded simulation frames."""
 from copy import deepcopy
 import subprocess
 
@@ -12,9 +12,16 @@ from research.protocols.mug_revision import require
 from research.protocols.pick_place_evidence import ROOT, verified_result
 
 
-def render(*, cross_scene=False, entry_range=False):
-    require(not (cross_scene and entry_range), "Select one experiment")
-    if entry_range:
+def render(*, cross_scene=False, entry_range=False, transfer_case=None):
+    require(sum([cross_scene, entry_range, transfer_case is not None]) <= 1, "Select one experiment")
+    if transfer_case is not None:
+        manifest, result = verified_result("EXP-20261221-091-mug-range-transfer", [])
+        exp = manifest["execution"]["parameters"]["experiment"]
+        cup, yaw, tray = exp["cases"][transfer_case]
+        row = dict(result["rows"][transfer_case]["plan"], yaw=yaw, tray=tray)
+        number = f"091   杯 X{cup[0]*1000:.0f}   盘 X{tray[0]*1000:.0f} mm"
+        path = ROOT / f"research/reports/20261221-mug-091-{transfer_case}.mp4"
+    elif entry_range:
         manifest, result = verified_result("EXP-20261221-090-mug-entry-range", [])
         exp = manifest["execution"]["parameters"]["experiment"]
         _, yaw, tray = exp["physical"]
@@ -63,7 +70,8 @@ def render(*, cross_scene=False, entry_range=False):
         for t in indices:
             canvas = Image.new("RGB", (1280, 720), "#0b1e2c")
             pen = ImageDraw.Draw(canvas)
-            pen.text((24, 14), f"{number}    同一抓取，两种结果    /    杯把 {row['yaw']}°", font=bold, fill="white")
+            title = number if transfer_case else f"{number}    同一抓取，两种结果"
+            pen.text((24, 14), f"{title}    /    杯把 {row['yaw']}°", font=bold, fill="white")
             pen.text((845, 20), "SO-101    /    MuJoCo 独立仿真    /    2×", font=small, fill="#bfd0d9")
             for j, end in enumerate((left, right)):
                 f = first if t <= fork else end

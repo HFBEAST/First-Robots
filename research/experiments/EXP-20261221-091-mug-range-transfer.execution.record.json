@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_range_transfer",
+  "result": {
+    "path": "research/reports/EXP-20261221-091-mug-range-transfer.result.json",
+    "sha256": "sha256:81e743f575c91d3fad32bf15bf2a1cbaae5427eb1c429e4d8852c356188d282b"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-091-mug-range-transfer",
+  "schema_version": "first-robots/experiment-record/v1"
+}

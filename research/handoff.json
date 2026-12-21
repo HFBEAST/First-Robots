@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T13:53:08Z",
+  "updated_at": "2026-12-21T14:10:03Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_range_transfer",
+  "phase": "w02_range_transfer_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -89,17 +89,18 @@
     "EXP-20261221-086-mug-single-plan",
     "EXP-20261221-088-mug-isolated-scenes",
     "EXP-20261221-089-mug-reuse-audit",
-    "EXP-20261221-090-mug-entry-range"
+    "EXP-20261221-090-mug-entry-range",
+    "EXP-20261221-091-mug-range-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "091 独立检出验证三个位置变体，先核对进度和进程，勿重复派发。",
+  "next": "暂停继续加档。先用 090–091 冻结记录离线找出同一观测内共享失败退路的不同落点，估算提前排除能少做多少次物理预演。验证入口、中转、抓法、起始状态及放回动作完全一致，防止误删可行路线或改变反馈。有收益再单独冻结验证。保留间隙排序、101° 无标称路线、未见布景与自然语言闭环。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261221-091-mug-range-transfer",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -681,9 +682,16 @@
       "source": "research/reports/EXP-20261221-090-mug-entry-range.result.json",
       "confidence": "simulated_single_case",
       "fact": "杯 X352 的原两档未找到合格退路。沿原步长续搜，52.5 mm 档仍受阻，48.125 mm 档第 5 个入口首次通过搬运和放回检查。两次独立仿真分别放盘、放回，距盘心 17.73 mm、距起点 5.97 mm。单次规划 900.36 秒，未改门禁。"
+    },
+    {
+      "time": "2026-12-21T14:10:03Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261221-091-mug-range-transfer.result.json",
+      "confidence": "simulated_cross_scene",
+      "fact": "冻结 090 规划器后，杯 X358、盘 X349、盘 X361 三例均在 48.125 mm 档第 5 个入口首次双通过，分别完成放盘和独立取消放回。单例规划 670–727 秒。三例均未触发最终拒绝，拒绝依据另核对 088 记录与分支测试。"
     }
   ],
-  "report": "research/reports/20261221-mug-entry-range.md",
+  "report": "research/reports/20261221-mug-range-transfer.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2492,6 +2500,21 @@
           "research/experiments/EXP-20261221-091-mug-range-transfer.md"
         ],
         "open": "091 独立检出验证三个位置变体，先核对进度和进程，勿重复派发。"
+      },
+      {
+        "local_time": "2026-12-21T23:10:03+09:00",
+        "item": "EXP-20261221-091-mug-range-transfer",
+        "status": "completed_pending_human_review",
+        "done": "冻结 090 规划器后，杯 X358、盘 X349、盘 X361 三例均在 48.125 mm 档第 5 个入口首次双通过，分别完成放盘和独立取消放回。单例规划 670–727 秒。三例均未触发最终拒绝，拒绝依据另核对 088 记录与分支测试。 仅仿真，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261221-091-mug-range-transfer.result.json",
+          "research/reports/20261221-mug-range-transfer.md",
+          "docs/技术知识库/47-有界扩展入口搜索.md",
+          "research/reports/20261221-mug-091-cup_plus.mp4",
+          "research/reports/20261221-mug-091-tray_minus.mp4",
+          "research/reports/20261221-mug-091-tray_plus.mp4"
+        ],
+        "open": "暂停继续加档。先用 090–091 冻结记录离线找出同一观测内共享失败退路的不同落点，估算提前排除能少做多少次物理预演。验证入口、中转、抓法、起始状态及放回动作完全一致，防止误删可行路线或改变反馈。有收益再单独冻结验证。保留间隙排序、101° 无标称路线、未见布景与自然语言闭环。"
       }
     ],
     "pending_decisions": [
