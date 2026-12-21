@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T13:04:19Z",
+  "updated_at": "2026-12-21T13:24:10Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_range",
+  "phase": "w02_entry_range_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -88,17 +88,18 @@
     "EXP-20261221-085-mug-more-distances",
     "EXP-20261221-086-mug-single-plan",
     "EXP-20261221-088-mug-isolated-scenes",
-    "EXP-20261221-089-mug-reuse-audit"
+    "EXP-20261221-089-mug-reuse-audit",
+    "EXP-20261221-090-mug-entry-range"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "090 独立工作树运行杯 X352 续搜，先核对进度，勿重复派发。",
+  "next": "冻结 090 的两档续搜上限与原有门禁，对 088 剩余三个放回受阻位置变体（杯 X358、盘 X349、盘 X361）作迁移检验。分别验证原前缀，首条双通过才执行两分支，否则记录拒绝和耗时。不得指定成功入口。101° 无标称路线另留，暂缓继续加档。保留间隙择优、减少无效计算和自然语言闭环。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261221-090-mug-entry-range",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -673,9 +674,16 @@
       "source": "research/reports/EXP-20261221-089-mug-reuse-audit.result.json",
       "confidence": "simulated_cross_scene",
       "fact": "关闭复用后六例规划逐项一致，95° 放行，其余五例拒绝。开启复用后预演实际计算从 823 降至 599 次，六项规划耗时之和缩短 17.5%（跨时段单次测量）。四个位置变体的放回拦截均可重现。"
+    },
+    {
+      "time": "2026-12-21T13:24:10Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261221-090-mug-entry-range.result.json",
+      "confidence": "simulated_single_case",
+      "fact": "杯 X352 的原两档未找到合格退路。沿原步长续搜，52.5 mm 档仍受阻，48.125 mm 档第 5 个入口首次通过搬运和放回检查。两次独立仿真分别放盘、放回，距盘心 17.73 mm、距起点 5.97 mm。单次规划 900.36 秒，未改门禁。"
     }
   ],
-  "report": "research/reports/20261221-mug-reuse-audit.md",
+  "report": "research/reports/20261221-mug-entry-range.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -723,7 +731,8 @@
     "docs/技术知识库/43-持杯停止与退路复核.md",
     "docs/技术知识库/44-拿起前的双路线验证.md",
     "docs/技术知识库/45-单次观测与预演复用.md",
-    "docs/技术知识库/46-跨场景验证与拒绝归因.md"
+    "docs/技术知识库/46-跨场景验证与拒绝归因.md",
+    "docs/技术知识库/47-有界扩展入口搜索.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -2460,6 +2469,19 @@
           "research/experiments/EXP-20261221-090-mug-entry-range.md"
         ],
         "open": "090 独立工作树运行杯 X352 续搜，先核对进度，勿重复派发。"
+      },
+      {
+        "local_time": "2026-12-21T22:24:10+09:00",
+        "item": "EXP-20261221-090-mug-entry-range",
+        "status": "completed_pending_human_review",
+        "done": "杯 X352 的原两档未找到合格退路。沿原步长续搜，52.5 mm 档仍受阻，48.125 mm 档第 5 个入口首次通过搬运和放回检查。两次独立仿真分别放盘、放回，距盘心 17.73 mm、距起点 5.97 mm。单次规划 900.36 秒，未改门禁。 仅仿真，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261221-090-mug-entry-range.result.json",
+          "research/reports/20261221-mug-entry-range.md",
+          "docs/技术知识库/47-有界扩展入口搜索.md",
+          "research/reports/20261221-mug-x352-outcomes.mp4"
+        ],
+        "open": "冻结 090 的两档续搜上限与原有门禁，对 088 剩余三个放回受阻位置变体（杯 X358、盘 X349、盘 X361）作迁移检验。分别验证原前缀，首条双通过才执行两分支，否则记录拒绝和耗时。不得指定成功入口。101° 无标称路线另留，暂缓继续加档。保留间隙择优、减少无效计算和自然语言闭环。"
       }
     ],
     "pending_decisions": [

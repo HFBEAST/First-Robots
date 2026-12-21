@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_entry_range",
+  "result": {
+    "path": "research/reports/EXP-20261221-090-mug-entry-range.result.json",
+    "sha256": "sha256:a53742b3a140dce28729f3c60a4d9c48e79d60578abda6c6ab431204033f2bb1"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-090-mug-entry-range",
+  "schema_version": "first-robots/experiment-record/v1"
+}

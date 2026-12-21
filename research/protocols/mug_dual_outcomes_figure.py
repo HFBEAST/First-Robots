@@ -1,4 +1,4 @@
-"""Two synchronized outcomes from 085 or 088, using only the recorded simulation frames."""
+"""Two synchronized outcomes from 085, 088 or 090, using only the recorded simulation frames."""
 from copy import deepcopy
 import subprocess
 
@@ -12,8 +12,15 @@ from research.protocols.mug_revision import require
 from research.protocols.pick_place_evidence import ROOT, verified_result
 
 
-def render(*, cross_scene=False):
-    if cross_scene:
+def render(*, cross_scene=False, entry_range=False):
+    require(not (cross_scene and entry_range), "Select one experiment")
+    if entry_range:
+        manifest, result = verified_result("EXP-20261221-090-mug-entry-range", [])
+        exp = manifest["execution"]["parameters"]["experiment"]
+        _, yaw, tray = exp["physical"]
+        row, number = dict(result["rows"][exp["case"]], yaw=yaw, tray=tray), "090"
+        path = ROOT / "research/reports/20261221-mug-x352-outcomes.mp4"
+    elif cross_scene:
         manifest, result = verified_result("EXP-20261221-088-mug-isolated-scenes", [])
         case, number = result["rows"]["yaw_minus"], "088"
         _, yaw, tray = case["physical"]

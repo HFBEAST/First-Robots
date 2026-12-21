@@ -1,0 +1,4 @@
+{"stage": "before_extension_1", "groups": 2, "attempts": 76, "checks": 24, "decision": null}
+{"stage": "before_extension_2", "groups": 3, "attempts": 112, "checks": 36, "decision": null}
+{"stage": "planned", "groups": 4, "attempts": 142, "checks": 46, "decision": "ready"}
+{"stage": "verified", "groups": 4, "attempts": 142, "checks": 46, "decision": "landed"}
