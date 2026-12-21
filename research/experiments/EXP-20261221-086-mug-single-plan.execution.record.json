@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_plan_comparison",
+  "result": {
+    "path": "research/reports/EXP-20261221-086-mug-single-plan.result.json",
+    "sha256": "sha256:8128ac49d348b3eaac2d9570168744348c8f0127f7e4b4c07ee7d458c8a45a44"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261221-086-mug-single-plan",
+  "schema_version": "first-robots/experiment-record/v1"
+}
