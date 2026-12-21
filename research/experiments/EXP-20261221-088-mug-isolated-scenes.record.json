@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261221-088-mug-isolated-scenes",
+  "kind": "formal_mug_isolated_scenes",
+  "plan": "research/experiments/EXP-20261221-088-mug-isolated-scenes.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
