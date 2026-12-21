@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T02:07:00Z",
+  "updated_at": "2026-12-21T03:16:33Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_staged_commitment",
+  "phase": "w02_staged_controls",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -84,14 +84,14 @@
     "EXP-20261221-080-mug-staged-reobserve"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在未挑选的场景（其他朝向、杯位与布景）上成对比较整条预检与 080 分段规则：完成、拒绝、放回、持杯停止与执行接触，重点检查分段规则会不会放行真正危险的路线。按安全间隙择优仍在队列。仅仿真。",
+  "next": "独立检出运行 081。先复现 080 原位 98°，再核对 069 碰撞路线，二者通过后方可进入六个固定变体。已有进度或产物先核查，不重复运行。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261221-081-mug-staged-controls",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2201,6 +2201,16 @@
           "docs/技术知识库/42-分段承诺与退路.md"
         ],
         "open": "未挑选场景的成对验证；夹持余量作为承诺依据；安全间隙择优。"
+      },
+      {
+        "local_time": "2026-12-21T12:16:33+09:00",
+        "item": "081 计划",
+        "status": "planned_not_executed",
+        "done": "分段搬运能否拦下已知危险路线并完成放回或提前拒绝？在六个预先指定变体上与整条预检有何差异？",
+        "evidence": [
+          "research/experiments/EXP-20261221-081-mug-staged-controls.md"
+        ],
+        "open": "独立检出运行 081。先复现 080 原位 98°，再核对 069 碰撞路线，二者通过后方可进入六个固定变体。已有进度或产物先核查，不重复运行。"
       }
     ],
     "pending_decisions": [

@@ -1,0 +1,62 @@
+{
+  "experiment_id": "EXP-20261221-081-mug-staged-controls",
+  "predecessor": "EXP-20261221-080-mug-staged-reobserve",
+  "reference": "EXP-20261220-073-mug-probe-controls",
+  "command": "夹住杯身放进托盘",
+  "cases": [
+    [
+      "angle_a",
+      0,
+      0,
+      98
+    ],
+    [
+      "combined",
+      -8,
+      -10,
+      98
+    ],
+    [
+      "yaw_minus",
+      0,
+      0,
+      95
+    ],
+    [
+      "yaw_plus",
+      0,
+      0,
+      101
+    ],
+    [
+      "cup_minus",
+      -3,
+      0,
+      98
+    ],
+    [
+      "cup_plus",
+      3,
+      0,
+      98
+    ],
+    [
+      "tray_minus",
+      0,
+      -6,
+      98
+    ],
+    [
+      "tray_plus",
+      0,
+      6,
+      98
+    ]
+  ],
+  "question": "分段搬运能否拦下已知危险路线并完成放回或提前拒绝？在六个预先指定变体上与整条预检有何差异？",
+  "plan": "research/experiments/EXP-20261221-081-mug-staged-controls.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
