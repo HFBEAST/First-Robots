@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T03:20:50Z",
+  "updated_at": "2026-12-21T03:22:53Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_staged_blocked",
+  "phase": "w02_backout_diagnosis",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -84,14 +84,14 @@
     "EXP-20261221-080-mug-staged-reobserve"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先隔离 081 持杯停止。用 080 为正式前序，核对失败 081 的冻结输入与输出，分解杯心、朝向与盘位，检查拿起前的八个位置副本能否预测放回受阻。先不扩大场景，不改阈值。",
+  "next": "独立检出运行 082，仅隔离 081 放回反例。发现未登记产物先检查，不重复运行。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261221-082-mug-retreat-replay",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2223,6 +2223,16 @@
           "research/reports/20261221-mug-staged-controls.md"
         ],
         "open": "先隔离 081 持杯停止。用 080 为正式前序，核对失败 081 的冻结输入与输出，分解杯心、朝向与盘位，检查拿起前的八个位置副本能否预测放回受阻。先不扩大场景，不改阈值。"
+      },
+      {
+        "local_time": "2026-12-21T12:22:53+09:00",
+        "item": "082 计划",
+        "status": "planned_not_executed",
+        "done": "081 的原路放回预演从通过变为撤爪受阻，与杯心、朝向、盘位中的哪项输入有关？原八个位置副本能否提前观察到该接触？",
+        "evidence": [
+          "research/experiments/EXP-20261221-082-mug-retreat-replay.md"
+        ],
+        "open": "独立检出运行 082，仅隔离 081 放回反例。发现未登记产物先检查，不重复运行。"
       }
     ],
     "pending_decisions": [

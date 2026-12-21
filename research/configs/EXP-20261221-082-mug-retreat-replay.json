@@ -1,0 +1,21 @@
+{
+  "experiment_id": "EXP-20261221-082-mug-retreat-replay",
+  "predecessor": "EXP-20261221-080-mug-staged-reobserve",
+  "failure": "EXP-20261221-081-mug-staged-controls",
+  "masks": [
+    "000",
+    "111",
+    "100",
+    "010",
+    "001",
+    "110",
+    "101",
+    "011"
+  ],
+  "question": "081 的原路放回预演从通过变为撤爪受阻，与杯心、朝向、盘位中的哪项输入有关？原八个位置副本能否提前观察到该接触？",
+  "plan": "research/experiments/EXP-20261221-082-mug-retreat-replay.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
