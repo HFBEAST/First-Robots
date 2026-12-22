@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T01:43:11Z",
+  "updated_at": "2026-12-22T02:15:18Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_paired_retreat",
+  "phase": "w02_live_retreat_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -92,17 +92,18 @@
     "EXP-20261221-090-mug-entry-range",
     "EXP-20261221-091-mug-range-transfer",
     "EXP-20261222-093-mug-retreat-inputs",
-    "EXP-20261222-094-mug-retreat-diagnostics"
+    "EXP-20261222-094-mug-retreat-diagnostics",
+    "EXP-20261222-096-mug-paired-retreat"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "096 独立检出分批测两对。先查进度与进程，勿重复派发，095 只留作失败对照。",
+  "next": "先在杯 X358 验证 094 离线发现的诊断反例，第 12 个标称通过候选在搬运副本中本身受阻时，实测能否保留搬运原因。保留原门禁、执行与对照，不加档。后续评估按间隙排序、101°、未见布景和自然语言闭环。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-096-mug-paired-retreat",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -705,9 +706,16 @@
       "source": "research/reports/EXP-20261222-094-mug-retreat-diagnostics.result.json",
       "confidence": "offline_replay",
       "fact": "离线回放 090–091 四例，按已知放回失败的偏移序号保留前段搬运检查，净少算 114/1030 次（11.1%）。四条获选路径、四份 088 拒绝反馈、21 条命中候选的最先受阻分支、偏移和原因均保留。未测在线耗时。"
+    },
+    {
+      "time": "2026-12-22T02:15:18Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261222-096-mug-paired-retreat.result.json",
+      "confidence": "paired_live_simulation",
+      "fact": "杯 X352 两对独立实测均缩短。平均规划从 818.82 降至 696.31 秒（−14.96%），含平均 2.11 秒的失败退路匹配。实算 280→244 次，首个阻挡、选路和最终反馈一致。四次均放盘并另验取消放回。仅单场景仿真。"
     }
   ],
-  "report": "research/reports/20261222-mug-live-retreat.md",
+  "report": "research/reports/20261222-mug-paired-retreat.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -757,7 +765,8 @@
     "docs/技术知识库/45-单次观测与预演复用.md",
     "docs/技术知识库/46-跨场景验证与拒绝归因.md",
     "docs/技术知识库/47-有界扩展入口搜索.md",
-    "docs/技术知识库/48-失败退路与提前排除.md"
+    "docs/技术知识库/48-失败退路与提前排除.md",
+    "docs/技术知识库/49-物理预演的配对计时.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -2627,6 +2636,19 @@
           "research/experiments/EXP-20261222-096-mug-paired-retreat.md"
         ],
         "open": "096 独立检出分批测两对。先查进度与进程，勿重复派发，095 只留作失败对照。"
+      },
+      {
+        "local_time": "2026-12-22T11:15:18+09:00",
+        "item": "EXP-20261222-096-mug-paired-retreat",
+        "status": "completed_pending_human_review",
+        "done": "杯 X352 两对独立实测均缩短。平均规划从 818.82 降至 696.31 秒（−14.96%），含平均 2.11 秒的失败退路匹配。实算 280→244 次，首个阻挡、选路和最终反馈一致。四次均放盘并另验取消放回。仅单场景仿真。 仅仿真，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-096-mug-paired-retreat.result.json",
+          "research/reports/20261222-mug-paired-retreat.md",
+          "docs/技术知识库/49-物理预演的配对计时.md",
+          "research/reports/20261222-mug-x352-early-outcomes.mp4"
+        ],
+        "open": "先在杯 X358 验证 094 离线发现的诊断反例，第 12 个标称通过候选在搬运副本中本身受阻时，实测能否保留搬运原因。保留原门禁、执行与对照，不加档。后续评估按间隙排序、101°、未见布景和自然语言闭环。"
       }
     ],
     "pending_decisions": [
