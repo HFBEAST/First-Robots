@@ -1,9 +1,11 @@
-"""104. When the frozen planner refuses, find a small change a person can make that would let it succeed.
+"""104-105. When the frozen planner refuses, find a small change a person can make that would let it succeed.
 
 Basis: "good excuses" (Goebelbecker et al., ICAPS 2010) and minimum constraint removal (Hauser) look for the
 smallest change that makes an unsolvable task solvable. Here feasibility is the existing contact-physics
 planner with every gate unchanged, and a change only counts if it also holds around itself, because people
 do not place things exactly. The search sees the depth estimate only, never the fixture pose.
+104 stopped when a worker crashed natively (0xC0000409) before any advice was searched. 105 limits each
+worker to one BLAS thread, keeps the fault line, and retries a crashed worker once, counting it.
 """
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
@@ -11,6 +13,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from time import perf_counter
@@ -83,12 +86,15 @@ with redirect_stdout(sys.stderr):
     out = {name}(*json.load(sys.stdin))
 print(json.dumps(out, ensure_ascii=False, allow_nan=False))
 """
-    try:
-        child = subprocess.run([sys.executable, "-B", "-X", "utf8", "-c", code], input=json.dumps(args), stdout=subprocess.PIPE,
-                               stderr=subprocess.DEVNULL, encoding="utf8", timeout=1800, check=True)
-        return json.loads(child.stdout)
-    except subprocess.CalledProcessError as exc:
-        return dict(ok=False, decision="worker_error", error=f"exit {exc.returncode}", s=0.0)
+    crashes = []
+    for _ in range(2):
+        child = subprocess.run([sys.executable, "-B", "-X", "utf8", "-X", "faulthandler", "-c", code], input=json.dumps(args),
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf8", errors="replace", timeout=1800)
+        if child.returncode == 0:
+            return dict(json.loads(child.stdout), crashes=crashes)
+        lines = [s for s in child.stderr.splitlines() if re.search("error|fatal|exception", s, re.I)] or ["no message"]
+        crashes.append(f"exit {child.returncode}: " + re.sub(r"[A-Za-z]:[\\/][^\"']*", "<path>", lines[0])[:160])
+    return dict(ok=False, decision="worker_error", error=crashes[-1], s=0.0, crashes=crashes)
 
 
 def advise(pool, params, seen, command, extra_tiers, rule):
@@ -136,7 +142,11 @@ def run(script, config):
                 files.append(path)
     rule, command, tiers = exp["rule"], trial["command"], trial["extra_tiers"]
     os.environ["PYTHONPATH"] = os.pathsep.join([str(ROOT / "src"), str(ROOT)])
+    os.environ["OPENBLAS_NUM_THREADS"] = os.environ["OMP_NUM_THREADS"] = "1"
     subprocess.run([sys.executable, "-B", "-X", "utf8", "-c", "import research.protocols.mug_repair_advice"], check=True, cwd=ROOT)
+    if "failed_attempt" in exp:
+        require(exp["failed_attempt"] in state["failed_runs"], "Missing 104 record")
+        files.append(ROOT / "research/runs" / (exp["failed_attempt"] + ".json"))
     summary = dict(unfinished=list(exp["scenes"]), rows={})
     log = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
     with start_run(script, config, dict(params, experiment=exp), files, exp["question"]) as rec:
@@ -148,7 +158,7 @@ def run(script, config):
                 now = list(pool.map(lambda s: worker("complete", params, s, command, tiers), exp["scenes"].values()))
                 for (name, scene), before in zip(exp["scenes"].items(), now):
                     row = summary["rows"][name] = dict(scene=scene, before=before)
-                    require("error" not in before or before["error"] is None, f"{name}: {before.get('error')}")
+                    require(not before.get("error"), f"{name}: {before.get('error')}")
                     if before["decision"] == "refused":
                         (xy, yaw, tray) = scene
                         pairs = planner.transfer.capture_mug_depth(dict(deepcopy(params["task"]), tray_xy_m=tray), xy, yaw)
@@ -165,7 +175,11 @@ def run(script, config):
                           (row.get("after") or {}).get("decision"), flush=True)
             refused = [r for r in summary["rows"].values() if r["before"]["decision"] == "refused"]
             good = [r for r in refused if r["advice"] and r["s"] <= rule["limit_s"] and r["after"]["decision"] == "landed"]
-            summary["totals"] = dict(refused=len(refused), advised=sum(bool(r["advice"]) for r in refused), success=len(good),
+            def crashed(x):
+                own = len(x.get("crashes", [])) if isinstance(x, dict) else 0
+                inner = x.values() if isinstance(x, dict) else x if isinstance(x, list) else ()
+                return own + sum(crashed(v) for v in inner if isinstance(v, (dict, list)))
+            summary["totals"] = dict(crashes=crashed(summary["rows"]), refused=len(refused), advised=sum(bool(r["advice"]) for r in refused), success=len(good),
                                      go=len(refused) >= rule["min_refused"] and 3 * len(good) >= 2 * len(refused), contacts=sum(bool(r["after"].get("contact")) for r in refused if r.get("after")))
         except Exception as exc:
             summary["error"] = f"{type(exc).__name__}: {exc}"

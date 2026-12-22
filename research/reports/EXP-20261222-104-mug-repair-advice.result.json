@@ -1,0 +1,42 @@
+{
+  "observations": {
+    "error": "ValueError: cup_y_minus: exit 3221226505",
+    "rows": {
+      "cup_y_minus": {
+        "before": {
+          "decision": "worker_error",
+          "error": "exit 3221226505",
+          "ok": false,
+          "s": 0.0
+        },
+        "scene": [
+          [
+            0.355,
+            -0.003
+          ],
+          98,
+          [
+            0.355,
+            -0.12
+          ]
+        ]
+      }
+    },
+    "unfinished": [
+      "cup_y_minus",
+      "yaw_99",
+      "cup_xy",
+      "yaw_101",
+      "yaw_103",
+      "yaw_106",
+      "cup_xy_99"
+    ]
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-104-mug-repair-advice",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "blocked_pending_human_review"
+}

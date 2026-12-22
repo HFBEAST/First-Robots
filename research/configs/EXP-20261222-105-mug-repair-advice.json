@@ -1,0 +1,108 @@
+{
+  "experiment_id": "EXP-20261222-105-mug-repair-advice",
+  "predecessor": "EXP-20261222-103-mug-push-audit",
+  "settings": "EXP-20261222-098-mug-first-block-live",
+  "scenes": {
+    "cup_y_minus": [
+      [
+        0.355,
+        -0.003
+      ],
+      98,
+      [
+        0.355,
+        -0.12
+      ]
+    ],
+    "yaw_99": [
+      [
+        0.355,
+        0
+      ],
+      99,
+      [
+        0.355,
+        -0.12
+      ]
+    ],
+    "cup_xy": [
+      [
+        0.358,
+        -0.003
+      ],
+      98,
+      [
+        0.355,
+        -0.12
+      ]
+    ],
+    "yaw_101": [
+      [
+        0.355,
+        0
+      ],
+      101,
+      [
+        0.355,
+        -0.12
+      ]
+    ],
+    "yaw_103": [
+      [
+        0.355,
+        0
+      ],
+      103,
+      [
+        0.355,
+        -0.12
+      ]
+    ],
+    "yaw_106": [
+      [
+        0.355,
+        0
+      ],
+      106,
+      [
+        0.355,
+        -0.12
+      ]
+    ],
+    "cup_xy_99": [
+      [
+        0.352,
+        -0.003
+      ],
+      99,
+      [
+        0.355,
+        -0.12
+      ]
+    ]
+  },
+  "rule": {
+    "levels": 2,
+    "turn_deg": 5,
+    "shift_mm": 10,
+    "top_entries": 2,
+    "margin_mm": 3,
+    "margin_deg": 3,
+    "margin_pass": 5,
+    "limit_s": 600,
+    "workers": 6,
+    "min_refused": 5
+  },
+  "placement_error": [
+    2,
+    -2,
+    2
+  ],
+  "question": "规划器拒绝后，能否在十分钟内找到一个小的、人摆得准的改动，并在人照做且略有偏差时真正完成搬运？",
+  "plan": "research/experiments/EXP-20261222-105-mug-repair-advice.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "failed_attempt": "EXP-20261222-104-mug-repair-advice"
+}

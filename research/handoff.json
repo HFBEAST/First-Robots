@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T09:47:14Z",
+  "updated_at": "2026-12-22T09:57:15Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_repair_advice",
   "source": "docs/roadmap.md",
@@ -101,14 +101,14 @@
     "EXP-20261222-103-mug-push-audit"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 104（约 40 分钟，后台，六进程）：七个布景上搜索经物理验证的小改动。已有产物先检查，禁止重跑。",
+  "next": "在干净冻结检出运行 105（104 增加崩溃处理后重做，约 40 分钟，后台）。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-104-mug-repair-advice",
+  "pending_id": "EXP-20261222-105-mug-repair-advice",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2876,6 +2876,16 @@
           "research/experiments/EXP-20261222-104-mug-repair-advice.md"
         ],
         "open": "运行 104。"
+      },
+      {
+        "local_time": "2026-12-22T18:57:15+09:00",
+        "item": "EXP-20261222-104-mug-repair-advice",
+        "status": "failed_preserved",
+        "done": "一个子进程以 0xC0000409 崩溃，未开始搜索改法。根因未定，与 095 类似。",
+        "evidence": [
+          "research/reports/EXP-20261222-104-mug-repair-advice.review.md"
+        ],
+        "open": "105 限线程、留错误行、重试一次并计数，判据不变。"
       }
     ],
     "pending_decisions": [
@@ -3091,7 +3101,8 @@
     "EXP-20261222-092-mug-retreat-replay-cost",
     "EXP-20261222-095-mug-live-retreat",
     "EXP-20261222-097-mug-first-block-live",
-    "EXP-20261222-102-mug-push-first"
+    "EXP-20261222-102-mug-push-first",
+    "EXP-20261222-104-mug-repair-advice"
   ],
   "continuity": {
     "version": 4,
