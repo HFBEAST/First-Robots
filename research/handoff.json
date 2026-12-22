@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T00:06:53Z",
+  "updated_at": "2026-12-22T00:07:45Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_retreat_cost_blocked",
+  "phase": "w02_retreat_inputs",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -93,14 +93,14 @@
     "EXP-20261221-091-mug-range-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "093 先隔离 092 首个失配，再核对四对历史记录，边界和门禁保持不变。",
+  "next": "093 独立工作树先核对 092 首个失配，再做原定四对离线回放。先核对进度和进程，勿重复派发。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261222-093-mug-retreat-inputs",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2537,6 +2537,16 @@
           "research/reports/20261222-mug-retreat-replay-cost.md"
         ],
         "open": "093 先隔离 092 首个失配，再核对四对历史记录，边界和门禁保持不变。"
+      },
+      {
+        "local_time": "2026-12-22T09:07:45+09:00",
+        "item": "093 计划",
+        "status": "planned_not_executed",
+        "done": "去除仅送达阶段的诊断差异后，按完整抬升与放回输入识别失败退路能省多少实际预演？",
+        "evidence": [
+          "research/experiments/EXP-20261222-093-mug-retreat-inputs.md"
+        ],
+        "open": "093 独立工作树先核对 092 首个失配，再做原定四对离线回放。先核对进度和进程，勿重复派发。"
       }
     ],
     "pending_decisions": [

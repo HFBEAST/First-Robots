@@ -20,7 +20,7 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, allow_nan=False)
 
 
-def witness_inputs(params, est, path, pose):
+def witness_inputs(params, est, path, pose, *, diagnostic=False):
     """Build the exact starting state and segment inputs. Never advance the simulator."""
     base, styles = params["task"], params["mug"]["fixture"]
     task, model, data, phases = staged.setup(base, styles, est, path, pose)
@@ -32,10 +32,31 @@ def witness_inputs(params, est, path, pose):
         task.pop(site, None)
     # The delivery-region XY applies after lift. The put-back has its own complete region.
     task["placement_region"]["center_world_m"][:2] = [None, None]
+    compensation = task.get("heading_compensation", {})
+    if not diagnostic and compensation.get("applied"):
+        for field in ("place_heading_deg", "place_xy_m", "iterations", "residual_m", "shift_m"):
+            compensation.pop(field)
     fields = mujoco.mjtState.mjSTATE_INTEGRATION
     state = np.empty(mujoco.mj_stateSize(model, fields))
     mujoco.mj_getState(model, data, state, fields)
     return canonical([pose, state.tolist(), task, lift, home, reverse[4:]])
+
+
+def isolate(params, row):
+    """Reproduce the first 092 disagreement before evaluating any savings."""
+    est = row["observation"]
+    first, second = row["checks"][9:11]
+    require(len(first["return"]) == 3 and not first["return"][-1]["placed"]
+            and first["return"] == second["return"], "Missing 092 rejection")
+    pose = [first["delivery"][1]["center"], est["heading_deg"], est["tray"]["center_xy_m"]]
+    left, right = first["path"], second["path"]
+    raw = [json.loads(witness_inputs(params, est, p, pose, diagnostic=True)) for p in (left, right)]
+    notes = [inputs[2].pop("heading_compensation") for inputs in raw]
+    require(raw[0] == raw[1] and notes[0] != notes[1], "Unexpected 092 discrepancy")
+    signature = witness_inputs(params, est, left, pose)
+    require(signature == witness_inputs(params, est, right, pose), "Unresolved 092 discrepancy")
+    require(signature != witness_inputs(params, est, dict(right, via=None), pose), "Lost via sensitivity")
+    return dict(indices=[10, 11], delivery_notes=notes, matched=True, changed_via_matched=False)
 
 
 def count(memo):
@@ -128,6 +149,8 @@ def run(script, config):
     check_pending(state, exp)
     check(state)
     files = [Path(__file__), ROOT / "research/handoff.json"]
+    require(exp["blocked"] in state["failed_runs"], "Missing 092 failure")
+    files.append(ROOT / "research/runs" / (exp["blocked"] + ".json"))
     later, transfer = verified_result(exp["predecessor"], files)
     first, golden = verified_result(exp["golden"], files)
     earlier, controls = verified_result(exp["controls"], files)
@@ -154,6 +177,8 @@ def run(script, config):
             result = summary["rows"][key] = {}
             try:
                 old = controls["rows"][key]["integrated"]
+                if key == "cup_minus":
+                    summary["isolation"] = isolate(params, old)
                 for field in ("observation", "text", "direct", "part", "center", "selection"):
                     require(row[field] == old[field], f"Different {field}")
                 for field in ("groups", "attempts", "checks"):
