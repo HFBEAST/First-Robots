@@ -75,6 +75,8 @@ def run(script, config):
     check_pending(state, exp)
     check(state)
     files = [Path(__file__), Path(live.__file__), ROOT / "research/handoff.json"]
+    require(exp["interrupted"] in state["failed_runs"], "Missing 095 interruption")
+    files.append(ROOT / "research/runs" / (exp["interrupted"] + ".json"))
     audit, predictions = verified_result(exp["predecessor"], files)
     baseline, control = verified_result(exp["baseline"], files)
     params = baseline["execution"]["parameters"].copy()
@@ -92,29 +94,37 @@ def run(script, config):
             if name.startswith(("config/", "research/")) and path.name != "pick_place_evidence.py":
                 files.append(path)
     trial = {k: source[k] for k in ("physical", "command", "extra_tiers")}
-    jobs = {"base1": False, "early1": True, "early2": True, "base2": False}
+    pairs = [{"base1": False, "early1": True}, {"early2": True, "base2": False}]
+    jobs = {tag: flag for pair in pairs for tag, flag in pair.items()}
     summary = dict(unfinished=list(jobs), rows={}, pairs=[])
     progress = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
     with start_run(script, config, dict(params, trial=trial, experiment=exp), files, exp["question"]) as rec:
         rec.manifest["code"]["repository"] = "."
         rec.manifest["execution"]["command"][0] = "python"
         progress.parent.mkdir(parents=True)
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            pending = {pool.submit(isolated, params, trial["physical"], trial["command"], trial["extra_tiers"],
-                                   early): tag for tag, early in jobs.items()}
-            for job in as_completed(pending):
-                tag = pending[job]
-                row = {}
-                try:
-                    row = job.result()
-                    verify(row, golden, prediction, jobs[tag])
-                    summary["unfinished"].remove(tag)
-                except Exception as exc:
-                    row["error"] = f"{type(exc).__name__}: {exc}"
-                summary["rows"][tag] = row
-                with progress.open("a", encoding="utf8", newline="\n") as stream:
-                    print(json.dumps(dict(tag=tag, row=row), ensure_ascii=False, allow_nan=False), file=stream)
-                print(tag, row.get("error", "verified"), row.get("timing"), flush=True)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            for pair in pairs:
+                pending = {pool.submit(isolated, params, trial["physical"], trial["command"], trial["extra_tiers"],
+                                       early): tag for tag, early in pair.items()}
+                for job in as_completed(pending):
+                    tag = pending[job]
+                    row = {}
+                    try:
+                        row = job.result()
+                        verify(row, golden, prediction, jobs[tag])
+                        summary["unfinished"].remove(tag)
+                    except subprocess.CalledProcessError as exc:
+                        row["error"] = f"Worker exit {exc.returncode}"
+                    except subprocess.TimeoutExpired:
+                        row["error"] = "Worker timeout"
+                    except Exception as exc:
+                        row["error"] = f"{type(exc).__name__}: {exc}"
+                    summary["rows"][tag] = row
+                    with progress.open("a", encoding="utf8", newline="\n") as stream:
+                        print(json.dumps(dict(tag=tag, row=row), ensure_ascii=False, allow_nan=False), file=stream)
+                    print(tag, row.get("error", "verified"), row.get("timing"), flush=True)
+                if any(tag in summary["unfinished"] for tag in pair):
+                    break
         rec.add_artifact(progress)
         passed = not summary["unfinished"]
         rec.add_metric("verified", len(jobs)-len(summary["unfinished"]), "count")

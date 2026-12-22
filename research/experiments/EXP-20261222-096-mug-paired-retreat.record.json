@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261222-096-mug-paired-retreat",
+  "kind": "formal_mug_live_retreat",
+  "plan": "research/experiments/EXP-20261222-096-mug-paired-retreat.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
