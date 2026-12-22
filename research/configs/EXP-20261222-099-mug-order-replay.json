@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP-20261222-099-mug-order-replay",
+  "predecessor": "EXP-20261222-098-mug-first-block-live",
+  "cup_minus": "EXP-20261221-090-mug-entry-range",
+  "others": "EXP-20261221-091-mug-range-transfer",
+  "prediction": "EXP-20261222-094-mug-retreat-diagnostics",
+  "cases": ["cup_minus", "cup_plus", "tray_minus", "tray_plus"],
+  "question": "不改候选与门禁，只改入口的尝试顺序。按静态间隙或按上一档进展排序，能否让四个已记录场景更早到达同一条合格路线？",
+  "plan": "research/experiments/EXP-20261222-099-mug-order-replay.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
