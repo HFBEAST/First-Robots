@@ -1,0 +1,18 @@
+{
+  "experiment_id": "EXP-20261222-101-mug-push-probe",
+  "predecessor": "EXP-20261222-100-mug-guided-order",
+  "cup_minus": "EXP-20261221-090-mug-entry-range",
+  "others": "EXP-20261221-091-mug-range-transfer",
+  "prediction": "EXP-20261222-094-mug-retreat-diagnostics",
+  "origin": "EXP-20261220-063-mug-grip-diagnosis",
+  "origin_yaw": 105,
+  "origin_tolerance_mm": 0.1,
+  "radii": [1.75, 1.625, 1.5, 1.375],
+  "extended_axes": [0.625, 0.75, 0.875, 1.0],
+  "question": "只模拟到夹爪插入杯旁，测量杯子被推开多远，能否提前排出更有希望的入口？",
+  "plan": "research/experiments/EXP-20261222-101-mug-push-probe.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

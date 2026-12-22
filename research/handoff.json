@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T08:06:12Z",
+  "updated_at": "2026-12-22T08:07:19Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_order_review",
+  "phase": "w02_physical_route_prior",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -99,14 +99,14 @@
     "EXP-20261222-100-mug-guided-order"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先读 research/HANDOFF.md 的“100 后的接手卡”。以新编号把杯把方向候选延伸到 +0.625、+0.75 并停用负侧，每档总数与全部门禁不变。先跑杯 Y −3 mm 与 99° 两个拒绝布景，再用 97°、杯 X358、95° 核对没有退步。若仍倒在同一持物副本，再研究夹持余量。静态间隙排序停止。仅仿真。",
+  "next": "在干净冻结检出运行 101（离线，数分钟）：只模拟到插入，按杯子被推开的距离给入口排序，与八个已记录布景对照。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261222-101-mug-push-probe",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2772,6 +2772,16 @@
           "docs/技术知识库/50-搜索顺序与留出验证.md"
         ],
         "open": "移动候选范围；夹持余量；101° 与自然语言闭环。"
+      },
+      {
+        "local_time": "2026-12-22T17:07:19+09:00",
+        "item": "101 计划",
+        "status": "planned_not_executed",
+        "done": "按 PD-20261222-19 转向物理条件选路。信号取自 063 的合爪前推开距离，开发只在 105° 测单次耗时约 0.33 秒，八个对照布景未查看。只排序，不放行不否决。",
+        "evidence": [
+          "research/experiments/EXP-20261222-101-mug-push-probe.md"
+        ],
+        "open": "运行 101。"
       }
     ],
     "pending_decisions": [
