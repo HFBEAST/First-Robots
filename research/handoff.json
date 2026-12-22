@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T00:11:05Z",
+  "updated_at": "2026-12-22T00:14:08Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_retreat_diagnostics",
+  "phase": "w02_retreat_cost_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -91,17 +91,18 @@
     "EXP-20261221-089-mug-reuse-audit",
     "EXP-20261221-090-mug-entry-range",
     "EXP-20261221-091-mug-range-transfer",
-    "EXP-20261222-093-mug-retreat-inputs"
+    "EXP-20261222-093-mug-retreat-inputs",
+    "EXP-20261222-094-mug-retreat-diagnostics"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "094 独立检出核对 093 的首阻诊断与净计算量。先查进度再派发。",
+  "next": "下一步只在杯 X352 仿真评测中接入 094 的有限提前终止，与原版同条件对照计算次数和包含识别开销的规划耗时。保持所有放行门禁及退路失败证据，核对路径、拒因、放盘和独立取消。不能把偏移 2 写死。若无实际收益或诊断改变，停止扩展并留证。保留间隙择优、101°、未见场景和语言闭环。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-094-mug-retreat-diagnostics",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -697,9 +698,16 @@
       "source": "research/reports/EXP-20261222-093-mug-retreat-inputs.result.json",
       "confidence": "offline_replay",
       "fact": "四例原成功路线和四个原拒绝反馈保留。识别 11 组失败退路，提前排除 21 条后续落点，估算实际预演 1030→874 次（−15.1%）。两条会遗漏更早的搬运受阻信息。"
+    },
+    {
+      "time": "2026-12-22T00:14:08Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261222-094-mug-retreat-diagnostics.result.json",
+      "confidence": "offline_replay",
+      "fact": "离线回放 090–091 四例，按已知放回失败的偏移序号保留前段搬运检查，净少算 114/1030 次（11.1%）。四条获选路径、四份 088 拒绝反馈、21 条命中候选的最先受阻分支、偏移和原因均保留。未测在线耗时。"
     }
   ],
-  "report": "research/reports/20261222-mug-retreat-inputs.md",
+  "report": "research/reports/20261222-mug-retreat-diagnostics.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2576,6 +2584,18 @@
           "research/experiments/EXP-20261222-094-mug-retreat-diagnostics.md"
         ],
         "open": "094 独立检出核对 093 的首阻诊断与净计算量。先查进度再派发。"
+      },
+      {
+        "local_time": "2026-12-22T09:14:08+09:00",
+        "item": "EXP-20261222-094-mug-retreat-diagnostics",
+        "status": "completed_pending_human_review",
+        "done": "离线回放 090–091 四例，按已知放回失败的偏移序号保留前段搬运检查，净少算 114/1030 次（11.1%）。四条获选路径、四份 088 拒绝反馈、21 条命中候选的最先受阻分支、偏移和原因均保留。未测在线耗时。 仅离线，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-094-mug-retreat-diagnostics.result.json",
+          "research/reports/20261222-mug-retreat-diagnostics.md",
+          "docs/技术知识库/48-失败退路与提前排除.md"
+        ],
+        "open": "下一步只在杯 X352 仿真评测中接入 094 的有限提前终止，与原版同条件对照计算次数和包含识别开销的规划耗时。保持所有放行门禁及退路失败证据，核对路径、拒因、放盘和独立取消。不能把偏移 2 写死。若无实际收益或诊断改变，停止扩展并留证。保留间隙择优、101°、未见场景和语言闭环。"
       }
     ],
     "pending_decisions": [

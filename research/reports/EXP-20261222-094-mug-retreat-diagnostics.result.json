@@ -1,0 +1,1320 @@
+{
+  "observations": {
+    "isolation": {
+      "changed_via_matched": false,
+      "delivery_notes": [
+        {
+          "applied": true,
+          "grasp_heading_deg": 5.001770830355784,
+          "iterations": 3,
+          "place_heading_deg": -19.075972701669095,
+          "place_xy_m": [
+            0.3611278803105368,
+            -0.12431158253434074
+          ],
+          "residual_m": 1.2962735671919124e-07,
+          "shift_m": 0.006257257730175895
+        },
+        {
+          "applied": true,
+          "grasp_heading_deg": 5.001770830355784,
+          "iterations": 3,
+          "place_heading_deg": -17.64556851422259,
+          "place_xy_m": [
+            0.3607841122998926,
+            -0.11516308759048628
+          ],
+          "residual_m": 1.1164470240731645e-07,
+          "shift_m": 0.0058905369862358005
+        }
+      ],
+      "indices": [
+        10,
+        11
+      ],
+      "matched": true
+    },
+    "rows": {
+      "cup_minus": {
+        "extended": {
+          "after": {
+            "computed": {
+              "default": 1,
+              "delivery": 104,
+              "nominal": 121,
+              "return": 18
+            },
+            "hits": {
+              "default": 47,
+              "delivery": 4,
+              "nominal": 21
+            },
+            "requests": {
+              "default": 48,
+              "delivery": 108,
+              "nominal": 142,
+              "return": 18
+            }
+          },
+          "before": {
+            "computed": {
+              "default": 1,
+              "delivery": 140,
+              "nominal": 121,
+              "return": 18
+            },
+            "hits": {
+              "default": 47,
+              "delivery": 4,
+              "nominal": 21,
+              "return": 18
+            },
+            "requests": {
+              "default": 48,
+              "delivery": 144,
+              "nominal": 142,
+              "return": 36
+            }
+          },
+          "decision": "landed",
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "path": {
+            "clear": [
+              0.31986986227485514,
+              -0.09397939545910051,
+              0.16
+            ],
+            "destination": [
+              0.35500824270478976,
+              -0.13800647339094588
+            ],
+            "entry": [
+              0.30203018611667004,
+              0.026075880777926462,
+              0.075
+            ],
+            "via": [
+              0.28207325589325,
+              0.015215089262739942,
+              0.16
+            ],
+            "withdraw": [
+              0.31986986227485514,
+              -0.09397939545910051,
+              0.079
+            ]
+          },
+          "qualified": [
+            46
+          ],
+          "skipped": [
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 11,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 10
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 12,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 10
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 23,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 24,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 35,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 34
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 36,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 34
+            }
+          ],
+          "witnesses": [
+            {
+              "index": 10,
+              "inputs_sha256": "aff840866151dc219e86cd8af8f3789d45b9deb0ace768b3938cce64db82d8d9",
+              "pose": [
+                [
+                  0.3527032384723585,
+                  0.00042508345577611415
+                ],
+                97.73816246250978,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 22,
+              "inputs_sha256": "064a1364f1df0a99aafb3e3cb125377019d34d66f0a3a86034463235c724d5aa",
+              "pose": [
+                [
+                  0.3527032384723585,
+                  0.00042508345577611415
+                ],
+                97.73816246250978,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 34,
+              "inputs_sha256": "d6a809e652e7958197ff26e809487f651253ce5dc4983c574dc13b8daa03b5d7",
+              "pose": [
+                [
+                  0.3527032384723585,
+                  0.00042508345577611415
+                ],
+                97.73816246250978,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            }
+          ]
+        },
+        "refusal": {
+          "after": {
+            "computed": {
+              "default": 1,
+              "delivery": 56,
+              "nominal": 63,
+              "return": 6
+            },
+            "hits": {
+              "default": 25,
+              "delivery": 4,
+              "nominal": 13
+            },
+            "requests": {
+              "default": 26,
+              "delivery": 60,
+              "nominal": 76,
+              "return": 6
+            }
+          },
+          "before": {
+            "computed": {
+              "default": 1,
+              "delivery": 80,
+              "nominal": 63,
+              "return": 6
+            },
+            "hits": {
+              "default": 25,
+              "delivery": 4,
+              "nominal": 13,
+              "return": 12
+            },
+            "requests": {
+              "default": 26,
+              "delivery": 84,
+              "nominal": 76,
+              "return": 18
+            }
+          },
+          "decision": "refused",
+          "feedback": "有路线通过搬运检查，但放回桌面仍有受阻风险。未启动搬运。请调整杯把朝向后重新观察。",
+          "path": null,
+          "qualified": [],
+          "skipped": [
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 11,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 10
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 12,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 10
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 23,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 24,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            }
+          ],
+          "witnesses": [
+            {
+              "index": 10,
+              "inputs_sha256": "aff840866151dc219e86cd8af8f3789d45b9deb0ace768b3938cce64db82d8d9",
+              "pose": [
+                [
+                  0.3527032384723585,
+                  0.00042508345577611415
+                ],
+                97.73816246250978,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 22,
+              "inputs_sha256": "064a1364f1df0a99aafb3e3cb125377019d34d66f0a3a86034463235c724d5aa",
+              "pose": [
+                [
+                  0.3527032384723585,
+                  0.00042508345577611415
+                ],
+                97.73816246250978,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            }
+          ]
+        }
+      },
+      "cup_plus": {
+        "extended": {
+          "after": {
+            "computed": {
+              "default": 1,
+              "delivery": 100,
+              "nominal": 113,
+              "return": 18
+            },
+            "hits": {
+              "default": 46,
+              "delivery": 4,
+              "nominal": 20
+            },
+            "requests": {
+              "default": 47,
+              "delivery": 104,
+              "nominal": 133,
+              "return": 18
+            }
+          },
+          "before": {
+            "computed": {
+              "default": 1,
+              "delivery": 124,
+              "nominal": 113,
+              "return": 18
+            },
+            "hits": {
+              "default": 46,
+              "delivery": 4,
+              "nominal": 20,
+              "return": 12
+            },
+            "requests": {
+              "default": 47,
+              "delivery": 128,
+              "nominal": 133,
+              "return": 30
+            }
+          },
+          "decision": "landed",
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "path": {
+            "clear": [
+              0.3197958432918965,
+              -0.09404298325594561,
+              0.16
+            ],
+            "destination": [
+              0.35500824270478976,
+              -0.13800647339094588
+            ],
+            "entry": [
+              0.30806402951301826,
+              0.026110803784168198,
+              0.075
+            ],
+            "via": [
+              0.28810990324135427,
+              0.01526294004205521,
+              0.16
+            ],
+            "withdraw": [
+              0.3197958432918965,
+              -0.09404298325594561,
+              0.079
+            ]
+          },
+          "qualified": [
+            44
+          ],
+          "skipped": [
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 2,
+              "diagnosis": [
+                "delivery",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 12,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 0,
+              "source": 11
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 23,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 24,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 33,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 32
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 34,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 32
+            }
+          ],
+          "witnesses": [
+            {
+              "index": 11,
+              "inputs_sha256": "624ce8ed80f32e1c82cccfc9698cb29e49411d0c2a3aaaa730f39b68ed5c583c",
+              "pose": [
+                [
+                  0.35873820052463223,
+                  0.0004723724698145281
+                ],
+                97.75296343463636,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 22,
+              "inputs_sha256": "361106a0bafb5492f208dc7d44397654b5241ff68f7016e5276fc151dd83c6d9",
+              "pose": [
+                [
+                  0.35873820052463223,
+                  0.0004723724698145281
+                ],
+                97.75296343463636,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 32,
+              "inputs_sha256": "6ad3f6b123763bb3e0d82a9a4f36be4458b98a2667beac2e47093541048cd130",
+              "pose": [
+                [
+                  0.35873820052463223,
+                  0.0004723724698145281
+                ],
+                97.75296343463636,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            }
+          ]
+        },
+        "refusal": {
+          "after": {
+            "computed": {
+              "default": 1,
+              "delivery": 56,
+              "nominal": 60,
+              "return": 6
+            },
+            "hits": {
+              "default": 25,
+              "delivery": 4,
+              "nominal": 13
+            },
+            "requests": {
+              "default": 26,
+              "delivery": 60,
+              "nominal": 73,
+              "return": 6
+            }
+          },
+          "before": {
+            "computed": {
+              "default": 1,
+              "delivery": 68,
+              "nominal": 60,
+              "return": 6
+            },
+            "hits": {
+              "default": 25,
+              "delivery": 4,
+              "nominal": 13,
+              "return": 6
+            },
+            "requests": {
+              "default": 26,
+              "delivery": 72,
+              "nominal": 73,
+              "return": 12
+            }
+          },
+          "decision": "refused",
+          "feedback": "有路线通过搬运检查，但放回桌面仍有受阻风险。未启动搬运。请调整杯把朝向后重新观察。",
+          "path": null,
+          "qualified": [],
+          "skipped": [
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 2,
+              "diagnosis": [
+                "delivery",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 12,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 0,
+              "source": 11
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 23,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 24,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            }
+          ],
+          "witnesses": [
+            {
+              "index": 11,
+              "inputs_sha256": "624ce8ed80f32e1c82cccfc9698cb29e49411d0c2a3aaaa730f39b68ed5c583c",
+              "pose": [
+                [
+                  0.35873820052463223,
+                  0.0004723724698145281
+                ],
+                97.75296343463636,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 22,
+              "inputs_sha256": "361106a0bafb5492f208dc7d44397654b5241ff68f7016e5276fc151dd83c6d9",
+              "pose": [
+                [
+                  0.35873820052463223,
+                  0.0004723724698145281
+                ],
+                97.75296343463636,
+                [
+                  0.35500824270478976,
+                  -0.12000647339094589
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            }
+          ]
+        }
+      },
+      "tray_minus": {
+        "extended": {
+          "after": {
+            "computed": {
+              "default": 1,
+              "delivery": 90,
+              "nominal": 108,
+              "return": 15
+            },
+            "hits": {
+              "default": 45,
+              "delivery": 4,
+              "nominal": 19
+            },
+            "requests": {
+              "default": 46,
+              "delivery": 94,
+              "nominal": 127,
+              "return": 15
+            }
+          },
+          "before": {
+            "computed": {
+              "default": 1,
+              "delivery": 114,
+              "nominal": 108,
+              "return": 15
+            },
+            "hits": {
+              "default": 45,
+              "delivery": 4,
+              "nominal": 19,
+              "return": 12
+            },
+            "requests": {
+              "default": 46,
+              "delivery": 118,
+              "nominal": 127,
+              "return": 27
+            }
+          },
+          "decision": "landed",
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "path": {
+            "clear": [
+              0.31401558416959613,
+              -0.09388390257799514,
+              0.16
+            ],
+            "destination": [
+              0.34899439490492973,
+              -0.13800622544019717
+            ],
+            "entry": [
+              0.3052991894213152,
+              0.025983891642764784,
+              0.075
+            ],
+            "via": [
+              0.2853623724748149,
+              0.015216193302275346,
+              0.16
+            ],
+            "withdraw": [
+              0.31401558416959613,
+              -0.09388390257799514,
+              0.079
+            ]
+          },
+          "qualified": [
+            40
+          ],
+          "skipped": [
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 21,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 20
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 22,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 20
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 31,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 30
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 32,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 30
+            }
+          ],
+          "witnesses": [
+            {
+              "index": 20,
+              "inputs_sha256": "487c408f958fdbbd7fce47c73275ddd94fa7cce2dd20a6be0fa0368727784c22",
+              "pose": [
+                [
+                  0.35599141538596424,
+                  0.0004258742726584581
+                ],
+                97.84472612508358,
+                [
+                  0.34899439490492973,
+                  -0.12000622544019716
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 30,
+              "inputs_sha256": "f501da95c69d8928d2b5e7f050262a8609d9f94db74e05ee89ba0dd99164cc54",
+              "pose": [
+                [
+                  0.35599141538596424,
+                  0.0004258742726584581
+                ],
+                97.84472612508358,
+                [
+                  0.34899439490492973,
+                  -0.12000622544019716
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            }
+          ]
+        },
+        "refusal": {
+          "after": {
+            "computed": {
+              "default": 1,
+              "delivery": 46,
+              "nominal": 60,
+              "return": 3
+            },
+            "hits": {
+              "default": 25,
+              "delivery": 4,
+              "nominal": 13
+            },
+            "requests": {
+              "default": 26,
+              "delivery": 50,
+              "nominal": 73,
+              "return": 3
+            }
+          },
+          "before": {
+            "computed": {
+              "default": 1,
+              "delivery": 58,
+              "nominal": 60,
+              "return": 3
+            },
+            "hits": {
+              "default": 25,
+              "delivery": 4,
+              "nominal": 13,
+              "return": 6
+            },
+            "requests": {
+              "default": 26,
+              "delivery": 62,
+              "nominal": 73,
+              "return": 9
+            }
+          },
+          "decision": "refused",
+          "feedback": "有路线通过搬运检查，但放回桌面仍有受阻风险。未启动搬运。请调整杯把朝向后重新观察。",
+          "path": null,
+          "qualified": [],
+          "skipped": [
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 21,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 20
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 22,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 20
+            }
+          ],
+          "witnesses": [
+            {
+              "index": 20,
+              "inputs_sha256": "487c408f958fdbbd7fce47c73275ddd94fa7cce2dd20a6be0fa0368727784c22",
+              "pose": [
+                [
+                  0.35599141538596424,
+                  0.0004258742726584581
+                ],
+                97.84472612508358,
+                [
+                  0.34899439490492973,
+                  -0.12000622544019716
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            }
+          ]
+        }
+      },
+      "tray_plus": {
+        "extended": {
+          "after": {
+            "computed": {
+              "default": 1,
+              "delivery": 99,
+              "nominal": 108,
+              "return": 18
+            },
+            "hits": {
+              "default": 45,
+              "delivery": 4,
+              "nominal": 19
+            },
+            "requests": {
+              "default": 46,
+              "delivery": 103,
+              "nominal": 127,
+              "return": 18
+            }
+          },
+          "before": {
+            "computed": {
+              "default": 1,
+              "delivery": 129,
+              "nominal": 108,
+              "return": 18
+            },
+            "hits": {
+              "default": 45,
+              "delivery": 4,
+              "nominal": 19,
+              "return": 15
+            },
+            "requests": {
+              "default": 46,
+              "delivery": 133,
+              "nominal": 127,
+              "return": 33
+            }
+          },
+          "decision": "landed",
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "path": {
+            "clear": [
+              0.32552093679922794,
+              -0.09428686730081406,
+              0.16
+            ],
+            "destination": [
+              0.3610009086142217,
+              -0.1380072078212393
+            ],
+            "entry": [
+              0.3052991894213152,
+              0.025983891642764784,
+              0.075
+            ],
+            "via": [
+              0.2853623724748149,
+              0.015216193302275346,
+              0.16
+            ],
+            "withdraw": [
+              0.32552093679922794,
+              -0.09428686730081406,
+              0.079
+            ]
+          },
+          "qualified": [
+            42
+          ],
+          "skipped": [
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 11,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 10
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 2,
+              "diagnosis": [
+                "delivery",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 12,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 0,
+              "source": 10
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 23,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 24,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 33,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 32
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 34,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 32
+            }
+          ],
+          "witnesses": [
+            {
+              "index": 10,
+              "inputs_sha256": "f61f4ba0bc04d2477083fe11d405120f90f7c287cbdfb9a94b5ba8380e57a55c",
+              "pose": [
+                [
+                  0.35599141538596424,
+                  0.0004258742726584581
+                ],
+                97.84472612508358,
+                [
+                  0.3610009086142217,
+                  -0.1200072078212393
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 22,
+              "inputs_sha256": "904d6e26bdb8976add714d03ac0e86410489ef5199b4ed7cefe4cff5262a0a9d",
+              "pose": [
+                [
+                  0.35599141538596424,
+                  0.0004258742726584581
+                ],
+                97.84472612508358,
+                [
+                  0.3610009086142217,
+                  -0.1200072078212393
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 32,
+              "inputs_sha256": "52d9d3fb9726ff718837d3a1ef352f5e97970602efeebc45ad4e93bcbe08a408",
+              "pose": [
+                [
+                  0.35599141538596424,
+                  0.0004258742726584581
+                ],
+                97.84472612508358,
+                [
+                  0.3610009086142217,
+                  -0.1200072078212393
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            }
+          ]
+        },
+        "refusal": {
+          "after": {
+            "computed": {
+              "default": 1,
+              "delivery": 55,
+              "nominal": 60,
+              "return": 6
+            },
+            "hits": {
+              "default": 25,
+              "delivery": 4,
+              "nominal": 13
+            },
+            "requests": {
+              "default": 26,
+              "delivery": 59,
+              "nominal": 73,
+              "return": 6
+            }
+          },
+          "before": {
+            "computed": {
+              "default": 1,
+              "delivery": 73,
+              "nominal": 60,
+              "return": 6
+            },
+            "hits": {
+              "default": 25,
+              "delivery": 4,
+              "nominal": 13,
+              "return": 9
+            },
+            "requests": {
+              "default": 26,
+              "delivery": 77,
+              "nominal": 73,
+              "return": 15
+            }
+          },
+          "decision": "refused",
+          "feedback": "有路线通过搬运检查，但放回桌面仍有受阻风险。未启动搬运。请调整杯把朝向后重新观察。",
+          "path": null,
+          "qualified": [],
+          "skipped": [
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 11,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 10
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 2,
+              "diagnosis": [
+                "delivery",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 12,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 0,
+              "source": 10
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 23,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            },
+            {
+              "changed_destination": true,
+              "checked": 2,
+              "delivery": 8,
+              "diagnosis": [
+                "return",
+                2,
+                "held_contact_predicted:lower"
+              ],
+              "index": 24,
+              "original_reason": "held_contact_predicted:lower",
+              "returns": 3,
+              "source": 22
+            }
+          ],
+          "witnesses": [
+            {
+              "index": 10,
+              "inputs_sha256": "f61f4ba0bc04d2477083fe11d405120f90f7c287cbdfb9a94b5ba8380e57a55c",
+              "pose": [
+                [
+                  0.35599141538596424,
+                  0.0004258742726584581
+                ],
+                97.84472612508358,
+                [
+                  0.3610009086142217,
+                  -0.1200072078212393
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            },
+            {
+              "index": 22,
+              "inputs_sha256": "904d6e26bdb8976add714d03ac0e86410489ef5199b4ed7cefe4cff5262a0a9d",
+              "pose": [
+                [
+                  0.35599141538596424,
+                  0.0004258742726584581
+                ],
+                97.84472612508358,
+                [
+                  0.3610009086142217,
+                  -0.1200072078212393
+                ]
+              ],
+              "reason": "held_contact_predicted:lower"
+            }
+          ]
+        }
+      }
+    },
+    "unfinished": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-094-mug-retreat-diagnostics",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
