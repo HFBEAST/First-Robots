@@ -87,7 +87,8 @@ def run(script, config):
     clean = {k: without_repeats(v) for k, v in rows.items()}
     summary = dict(unfinished=["control", "refused", "scenes", "blocks", "fallback"], repeats={}, pairs={}, facts={})
     log = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
-    with start_run(script, config, dict(experiment=exp, audited=source), files, exp["question"]) as rec:
+    settings = {k: v for k, v in manifest["execution"]["parameters"].items() if k != "experiment"}
+    with start_run(script, config, dict(settings, experiment=exp, audited=source), files, exp["question"]) as rec:
         rec.manifest["code"]["repository"] = "."
         rec.manifest["execution"]["command"][0] = "python"
         log.parent.mkdir(parents=True)
