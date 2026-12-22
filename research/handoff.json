@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T07:36:05Z",
+  "updated_at": "2026-12-22T07:58:23Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_entry_order",
+  "phase": "w02_entry_order_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -95,17 +95,18 @@
     "EXP-20261222-094-mug-retreat-diagnostics",
     "EXP-20261222-096-mug-paired-retreat",
     "EXP-20261222-098-mug-first-block-live",
-    "EXP-20261222-099-mug-order-replay"
+    "EXP-20261222-099-mug-order-replay",
+    "EXP-20261222-100-mug-guided-order"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 100（约 25 分钟，后台，三进程）：四个未规划过的布景上实时对照原顺序与按进展，另有 X358 接线对照。已有产物先检查，禁止重跑。",
+  "next": "先读 research/HANDOFF.md 的“100 后的接手卡”。以新编号把杯把方向候选延伸到 +0.625、+0.75 并停用负侧，每档总数与全部门禁不变。先跑杯 Y −3 mm 与 99° 两个拒绝布景，再用 97°、杯 X358、95° 核对没有退步。若仍倒在同一持物副本，再研究夹持余量。静态间隙排序停止。仅仿真。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-100-mug-guided-order",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -729,9 +730,16 @@
       "source": "research/reports/EXP-20261222-099-mug-order-replay.result.json",
       "confidence": "offline_in_sample_replay",
       "fact": "离线回放四份已记录搜索：先试上一档走得最远的轴向，实算 916→509 次（−44.4%，含提前终止），到达同一合格入口。规则由这些记录启发，为样本内收益。静态最小间隙在共享抓点退化为同一数值，未能评估间隙排序。"
+    },
+    {
+      "time": "2026-12-22T07:58:23Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261222-100-mug-guided-order.result.json",
+      "confidence": "simulated_four_unseen_scenes_single_mug",
+      "fact": "四个未规划过的布景实时配对：按进展的入口顺序实算 524→482 次（−8.0%），仅 97° 受益（124→82），杯 Y +3 mm 第一档成功无差别，杯 Y −3 mm 与 99° 两版均拒绝，无丢失。逐入口结果与顺序无关。X358 接线对照 232→121 次，路线与执行同 098。97°–98° 六个成功布景均选中候选边缘 +0.5，负侧四个入口从未走到转运以后。"
     }
   ],
-  "report": "research/reports/20261222-mug-order-replay.md",
+  "report": "research/reports/20261222-mug-guided-order.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -744,7 +752,8 @@
     "真实语音的漏词频率、用户能否发现待确认抓法与原意不符、真实异步与跨进程确认关联",
     "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及依赖 036 前文的短答理解",
     "分步与持杯提示词对未见说法的泛化；无数字无衔接词的复合说法（如“拿起来举高一点”）；持杯状态在真机上的夹持稳定性",
-    "持物预测在几何、刚度、时间步、控制增益与观测误差下的漏放；松爪与撤离阶段的预见；平移以外的布景变化（托盘相对位置、杯型、多物体）；下探阶段的接近方向与腕姿；新门禁接入操作台的延迟与采纳。"
+    "持物预测在几何、刚度、时间步、控制增益与观测误差下的漏放；松爪与撤离阶段的预见；平移以外的布景变化（托盘相对位置、杯型、多物体）；下探阶段的接近方向与腕姿；新门禁接入操作台的延迟与采纳。",
+    "入口候选延伸到 +0.625、+0.75 倍杯半径后的可达与放行；按进展排序在 97–99° 与现有托盘以外的收益；盘 X349、X361 提前终止的实时诊断；杯 Y −3 mm 与 99° 的拒绝是否过于保守。"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -782,7 +791,8 @@
     "docs/技术知识库/46-跨场景验证与拒绝归因.md",
     "docs/技术知识库/47-有界扩展入口搜索.md",
     "docs/技术知识库/48-失败退路与提前排除.md",
-    "docs/技术知识库/49-物理预演的配对计时.md"
+    "docs/技术知识库/49-物理预演的配对计时.md",
+    "docs/技术知识库/50-搜索顺序与留出验证.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -2750,6 +2760,18 @@
           "research/experiments/EXP-20261222-100-mug-guided-order.md"
         ],
         "open": "运行 100。"
+      },
+      {
+        "local_time": "2026-12-22T16:58:23+09:00",
+        "item": "EXP-20261222-100-mug-guided-order",
+        "status": "completed_pending_human_review",
+        "done": "四个未规划过的布景实时配对：按进展的入口顺序实算 524→482 次（−8.0%），仅 97° 受益（124→82），杯 Y +3 mm 第一档成功无差别，杯 Y −3 mm 与 99° 两版均拒绝，无丢失。逐入口结果与顺序无关。X358 接线对照 232→121 次，路线与执行同 098。97°–98° 六个成功布景均选中候选边缘 +0.5，负侧四个入口从未走到转运以后。 149 项输入、3 项产物复核，0 日元。静态间隙两种指标收益很小，停止该方向。",
+        "evidence": [
+          "research/reports/EXP-20261222-100-mug-guided-order.result.json",
+          "research/reports/20261222-mug-guided-order.md",
+          "docs/技术知识库/50-搜索顺序与留出验证.md"
+        ],
+        "open": "移动候选范围；夹持余量；101° 与自然语言闭环。"
       }
     ],
     "pending_decisions": [
