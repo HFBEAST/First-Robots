@@ -1,0 +1,12 @@
+{
+  "experiment_id": "EXP-20261222-092-mug-retreat-replay-cost",
+  "predecessor": "EXP-20261221-091-mug-range-transfer",
+  "golden": "EXP-20261221-090-mug-entry-range",
+  "controls": "EXP-20261221-088-mug-isolated-scenes",
+  "question": "单次规划内已证实失败的放回路线，能否在标称通过后提前排除共享退路的候选并减少实际预演？",
+  "plan": "research/experiments/EXP-20261222-092-mug-retreat-replay-cost.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T14:10:03Z",
+  "updated_at": "2026-12-22T00:04:51Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_range_transfer_review",
+  "phase": "w02_retreat_replay_cost",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -93,14 +93,14 @@
     "EXP-20261221-091-mug-range-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "暂停继续加档。先用 090–091 冻结记录离线找出同一观测内共享失败退路的不同落点，估算提前排除能少做多少次物理预演。验证入口、中转、抓法、起始状态及放回动作完全一致，防止误删可行路线或改变反馈。有收益再单独冻结验证。保留间隙排序、101° 无标称路线、未见布景与自然语言闭环。",
+  "next": "独立工作树执行 092 离线核验，先查进度，勿重复派发。无动力学步进。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261222-092-mug-retreat-replay-cost",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2515,6 +2515,16 @@
           "research/reports/20261221-mug-091-tray_plus.mp4"
         ],
         "open": "暂停继续加档。先用 090–091 冻结记录离线找出同一观测内共享失败退路的不同落点，估算提前排除能少做多少次物理预演。验证入口、中转、抓法、起始状态及放回动作完全一致，防止误删可行路线或改变反馈。有收益再单独冻结验证。保留间隙排序、101° 无标称路线、未见布景与自然语言闭环。"
+      },
+      {
+        "local_time": "2026-12-22T09:04:51+09:00",
+        "item": "092 计划",
+        "status": "planned_not_executed",
+        "done": "单次规划内已证实失败的放回路线，能否在标称通过后提前排除共享退路的候选并减少实际预演？",
+        "evidence": [
+          "research/experiments/EXP-20261222-092-mug-retreat-replay-cost.md"
+        ],
+        "open": "独立工作树执行 092 离线核验，先查进度，勿重复派发。无动力学步进。"
       }
     ],
     "pending_decisions": [
