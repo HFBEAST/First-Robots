@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T00:09:42Z",
+  "updated_at": "2026-12-22T00:11:05Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_retreat_cost_review",
+  "phase": "w02_retreat_diagnostics",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -94,14 +94,14 @@
     "EXP-20261222-093-mug-retreat-inputs"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "094 先检查至已有放回失败对应偏移，核对各候选原始首阻分支、序号和原因码，量出保留诊断后的收益。",
+  "next": "094 独立检出核对 093 的首阻诊断与净计算量。先查进度再派发。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261222-094-mug-retreat-diagnostics",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2566,6 +2566,16 @@
           "research/reports/20261222-mug-retreat-inputs.md"
         ],
         "open": "094 先检查至已有放回失败对应偏移，核对各候选原始首阻分支、序号和原因码，量出保留诊断后的收益。"
+      },
+      {
+        "local_time": "2026-12-22T09:11:05+09:00",
+        "item": "094 计划",
+        "status": "planned_not_executed",
+        "done": "先验证至失败退路的对应偏移，能否保留首阻分支、序号和原因，同时减少物理预演？",
+        "evidence": [
+          "research/experiments/EXP-20261222-094-mug-retreat-diagnostics.md"
+        ],
+        "open": "094 独立检出核对 093 的首阻诊断与净计算量。先查进度再派发。"
       }
     ],
     "pending_decisions": [

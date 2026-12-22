@@ -51,3 +51,28 @@ class FailedReturn(unittest.TestCase):
         row["hits"] = {}
         with self.assertRaisesRegex(ValueError, "Cache totals"):
             replay({}, row, lambda *args: "same")
+
+    def test_guarded_prefix_uses_only_previous_offset(self):
+        row = log()
+        success = dict(placed=True, reason="ok")
+        for check in row["checks"]:
+            check["return"][:0] = [success, success]
+        row["calls"]["return"] = 6
+        row["hits"]["return"] = 3
+        result = replay({}, row, lambda *args: "same", preserve=True)
+        self.assertEqual(result["after"]["computed"]["delivery"], 10)
+        self.assertEqual(result["skipped"][0]["diagnosis"], ["return", 2, "blocked"])
+        second = row["checks"][1]
+        second["return"] = []
+        row["calls"]["return"] = 3
+        row["hits"] = {}
+        second["delivery"] = second["delivery"][:3]
+        second["delivery"][-1].update(landed=False, reason="blocked")
+        row["calls"]["delivery"] = 11
+        with self.assertRaisesRegex(ValueError, "Earliest failure changed"):
+            replay({}, row, lambda *args: "same", preserve=True)
+        second["delivery"].pop()
+        second["delivery"][-1].update(landed=False, reason="blocked")
+        row["calls"]["delivery"] = 10
+        item = replay({}, row, lambda *args: "same", preserve=True)["skipped"][0]
+        self.assertEqual(item["diagnosis"], ["delivery", 2, "blocked"])

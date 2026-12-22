@@ -84,7 +84,25 @@ def probe(memo, est, check):
     return poses[len(back)-1]
 
 
-def replay(params, row, identify=witness_inputs):
+def guarded_prefix(memo, est, path, samples, prior):
+    """Only inspect offsets through the failed return copy, in the original order."""
+    limit = len(prior["outcomes"]) - 1
+    for i in range(limit):
+        p = samples[i]
+        pose = [p["center"], est["heading_deg"], est["tray"]["center_xy_m"]]
+        require(memo.get("delivery", [path, pose], lambda: p) == p, "Conflicting prefix")
+        if not p["landed"]:
+            return ["delivery", i+1, p["reason"]]
+    return ["return", limit, prior["outcomes"][-1]["reason"]]
+
+
+def first_block(check):
+    if check["return"]:
+        return ["return", len(check["return"])-1, check["return"][-1]["reason"]]
+    return ["delivery", len(check["delivery"]), check["delivery"][-1]["reason"]]
+
+
+def replay(params, row, identify=witness_inputs, *, preserve=False):
     require(row["part"] == "body" and not row["center"] and not row["direct"]["landed"], "Scope drift")
     est = row["observation"]
     original, early = Previews(True), Previews(True)
@@ -104,6 +122,9 @@ def replay(params, row, identify=witness_inputs):
         prior = failed.get(key)
         # Only the current path and an already witnessed failed offset inform this decision.
         prune = prior is not None and identify(params, est, path, prior["pose"]) == prior["inputs"]
+        if prune and preserve:
+            diagnosis = guarded_prefix(early, est, path, check["delivery"], prior)
+            require(diagnosis == first_block(check), "Earliest failure changed")
         pose = probe(original, est, check)
         if check["return"]:
             mask = [(p["camera"], p["axis"], p["sign"], p["center"], p["delta_m"]) for p in check["delivery"]]
@@ -118,6 +139,9 @@ def replay(params, row, identify=witness_inputs):
             skipped.append(dict(index=index, source=prior["index"], delivery=len(check["delivery"]),
                                 returns=len(check["return"]), original_reason=(check["return"] or check["delivery"])[-1]["reason"],
                                 changed_destination=path.get("destination") != prior["path"].get("destination")))
+            if preserve:
+                skipped[-1]["diagnosis"] = diagnosis
+                skipped[-1]["checked"] = diagnosis[1]
             continue
         hits = early.hits["return"]
         probe(early, est, check)
@@ -151,7 +175,8 @@ def run(script, config):
     files = [Path(__file__), ROOT / "research/handoff.json"]
     require(exp["blocked"] in state["failed_runs"], "Missing 092 failure")
     files.append(ROOT / "research/runs" / (exp["blocked"] + ".json"))
-    later, transfer = verified_result(exp["predecessor"], files)
+    _, direct = verified_result(exp["predecessor"], files)
+    later, transfer = verified_result(exp["transfer"], files)
     first, golden = verified_result(exp["golden"], files)
     earlier, controls = verified_result(exp["controls"], files)
     params = first["execution"]["parameters"]
@@ -183,8 +208,13 @@ def run(script, config):
                     require(row[field] == old[field], f"Different {field}")
                 for field in ("groups", "attempts", "checks"):
                     require(row[field][:len(old[field])] == old[field], f"Different {field} prefix")
-                result["refusal"] = replay(params, old)
-                result["extended"] = replay(params, row)
+                for label, data in (("refusal", old), ("extended", row)):
+                    current = result[label] = replay(params, data, preserve=True)
+                    prior = direct["rows"][key][label]
+                    for field in ("before", "witnesses", "qualified", "decision", "path", "feedback"):
+                        require(current[field] == prior[field], f"093 drift in {field}")
+                    require([{k: v for k, v in item.items() if k not in ("diagnosis", "checked")}
+                             for item in current["skipped"]] == prior["skipped"], "Changed witness matches")
                 require(old["decision"] == "refused" and row["decision"] == "landed", "Control outcome")
                 n = len(old["checks"])
                 for field in ("witnesses", "skipped"):
@@ -205,6 +235,6 @@ def run(script, config):
             for stage in ("before", "after"):
                 total = sum(sum(v["extended"][stage]["computed"].values()) for v in summary["rows"].values())
                 rec.add_metric(stage + "_uncached_previews", total, "count")
-        finish_run(rec, summary, passed, "Ordered replay preserves all four selections and four refusal controls.")
+        finish_run(rec, summary, passed, "Preserve first failure branch, offset, reason, four selections and four refusal controls.")
     if not passed:
         raise SystemExit("Keep partial evidence and inspect the first contradiction.")

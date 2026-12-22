@@ -1,0 +1,14 @@
+{
+  "experiment_id": "EXP-20261222-094-mug-retreat-diagnostics",
+  "predecessor": "EXP-20261222-093-mug-retreat-inputs",
+  "golden": "EXP-20261221-090-mug-entry-range",
+  "controls": "EXP-20261221-088-mug-isolated-scenes",
+  "question": "先验证至失败退路的对应偏移，能否保留首阻分支、序号和原因，同时减少物理预演？",
+  "plan": "research/experiments/EXP-20261222-094-mug-retreat-diagnostics.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "blocked": "EXP-20261222-092-mug-retreat-replay-cost",
+  "transfer": "EXP-20261221-091-mug-range-transfer"
+}
