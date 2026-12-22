@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T00:07:45Z",
+  "updated_at": "2026-12-22T00:09:42Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_retreat_inputs",
+  "phase": "w02_retreat_cost_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -90,17 +90,18 @@
     "EXP-20261221-088-mug-isolated-scenes",
     "EXP-20261221-089-mug-reuse-audit",
     "EXP-20261221-090-mug-entry-range",
-    "EXP-20261221-091-mug-range-transfer"
+    "EXP-20261221-091-mug-range-transfer",
+    "EXP-20261222-093-mug-retreat-inputs"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "093 独立工作树先核对 092 首个失配，再做原定四对离线回放。先核对进度和进程，勿重复派发。",
+  "next": "094 先检查至已有放回失败对应偏移，核对各候选原始首阻分支、序号和原因码，量出保留诊断后的收益。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-093-mug-retreat-inputs",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -689,9 +690,16 @@
       "source": "research/reports/EXP-20261221-091-mug-range-transfer.result.json",
       "confidence": "simulated_cross_scene",
       "fact": "冻结 090 规划器后，杯 X358、盘 X349、盘 X361 三例均在 48.125 mm 档第 5 个入口首次双通过，分别完成放盘和独立取消放回。单例规划 670–727 秒。三例均未触发最终拒绝，拒绝依据另核对 088 记录与分支测试。"
+    },
+    {
+      "time": "2026-12-22T00:09:42Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261222-093-mug-retreat-inputs.result.json",
+      "confidence": "offline_replay",
+      "fact": "四例原成功路线和四个原拒绝反馈保留。识别 11 组失败退路，提前排除 21 条后续落点，估算实际预演 1030→874 次（−15.1%）。两条会遗漏更早的搬运受阻信息。"
     }
   ],
-  "report": "research/reports/20261222-mug-retreat-replay-cost.md",
+  "report": "research/reports/20261222-mug-retreat-inputs.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2547,6 +2555,17 @@
           "research/experiments/EXP-20261222-093-mug-retreat-inputs.md"
         ],
         "open": "093 独立工作树先核对 092 首个失配，再做原定四对离线回放。先核对进度和进程，勿重复派发。"
+      },
+      {
+        "local_time": "2026-12-22T09:09:42+09:00",
+        "item": "EXP-20261222-093-mug-retreat-inputs",
+        "status": "completed_pending_human_review",
+        "done": "四例原成功路线和四个原拒绝反馈保留。识别 11 组失败退路，提前排除 21 条后续落点，估算实际预演 1030→874 次（−15.1%）。两条会遗漏更早的搬运受阻信息。 仅离线，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-093-mug-retreat-inputs.result.json",
+          "research/reports/20261222-mug-retreat-inputs.md"
+        ],
+        "open": "094 先检查至已有放回失败对应偏移，核对各候选原始首阻分支、序号和原因码，量出保留诊断后的收益。"
       }
     ],
     "pending_decisions": [
