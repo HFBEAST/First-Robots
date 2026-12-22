@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T07:08:55Z",
+  "updated_at": "2026-12-22T07:17:55Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_live_retreat_review",
+  "phase": "w02_first_block_live",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -96,14 +96,14 @@
     "EXP-20261222-096-mug-paired-retreat"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先读 research/HANDOFF.md 的“096 后的接手卡”。建议新编号验证杯 X358 的第 12 个标称通过项，保留搬运先受阻诊断。分别绑定 091 实测和 094 预测，以 096 为正式前序。保留门禁、选路、放盘和独立取消对照，不加档。后续保留间隙排序、101°、未见布景与自然语言闭环。",
+  "next": "在干净冻结检出运行 097（杯 X358，原版与优化版各一进程，约 13 分钟，后台）。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261222-097-mug-first-block-live",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2662,6 +2662,16 @@
           "research/reports/EXP-20261222-094-mug-retreat-diagnostics.result.json"
         ],
         "open": "先读 research/HANDOFF.md 的“096 后的接手卡”。建议新编号验证杯 X358 的第 12 个标称通过项，保留搬运先受阻诊断。分别绑定 091 实测和 094 预测，以 096 为正式前序。保留门禁、选路、放盘和独立取消对照，不加档。后续保留间隙排序、101°、未见布景与自然语言闭环。"
+      },
+      {
+        "local_time": "2026-12-22T16:17:55+09:00",
+        "item": "097 计划",
+        "status": "planned_not_executed",
+        "done": "Claude 按 096 后的接手卡接手。冻结 X358 首阻诊断对照：第 12 个标称通过项须保留搬运分支，091 实测与 094 预测分别绑定，规划器沿用 096 哈希。只跑一对，另在计时外重放两次失败记录接触部位。",
+        "evidence": [
+          "research/experiments/EXP-20261222-097-mug-first-block-live.md"
+        ],
+        "open": "在干净冻结检出运行 097。"
       }
     ],
     "pending_decisions": [
