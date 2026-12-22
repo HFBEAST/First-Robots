@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T08:13:35Z",
+  "updated_at": "2026-12-22T08:48:34Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_physical_route_prior",
   "source": "docs/roadmap.md",
@@ -100,14 +100,14 @@
     "EXP-20261222-101-mug-push-probe"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 102（约 25 分钟，后台，三进程）：四个新布景三种做法实时对照，另用移动后的候选范围重试两个被拒布景。已有产物先检查，禁止重跑。",
+  "next": "在干净冻结检出运行 103（离线，数秒）：按哈希读取 102 的 15 份完整记录，去掉完全相同的重复预演后套用原判据。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-102-mug-push-first",
+  "pending_id": "EXP-20261222-103-mug-push-audit",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2811,6 +2811,26 @@
           "research/experiments/EXP-20261222-102-mug-push-first.md"
         ],
         "open": "运行 102。"
+      },
+      {
+        "local_time": "2026-12-22T17:48:34+09:00",
+        "item": "EXP-20261222-102-mug-push-first",
+        "status": "failed_preserved",
+        "done": "15 个规划进程与执行验收全部完成，父进程比较代码把缓存命中的重复日志当成结果不同而停止。去重后无差异，属比较代码错误。148 项输入、3 项产物复核，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-102-mug-push-first.review.md"
+        ],
+        "open": "103 离线复核，102 保持失败。"
+      },
+      {
+        "local_time": "2026-12-22T17:48:34+09:00",
+        "item": "103 计划",
+        "status": "planned_not_executed",
+        "done": "只修正重复记录的比较，其余判据照搬 102。",
+        "evidence": [
+          "research/experiments/EXP-20261222-103-mug-push-audit.md"
+        ],
+        "open": "运行 103。"
       }
     ],
     "pending_decisions": [
@@ -3008,7 +3028,8 @@
     "EXP-20261221-087-mug-six-scenes",
     "EXP-20261222-092-mug-retreat-replay-cost",
     "EXP-20261222-095-mug-live-retreat",
-    "EXP-20261222-097-mug-first-block-live"
+    "EXP-20261222-097-mug-first-block-live",
+    "EXP-20261222-102-mug-push-first"
   ],
   "continuity": {
     "version": 3,

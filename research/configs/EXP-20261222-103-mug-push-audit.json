@@ -1,0 +1,13 @@
+{
+  "experiment_id": "EXP-20261222-103-mug-push-audit",
+  "predecessor": "EXP-20261222-101-mug-push-probe",
+  "audited": "EXP-20261222-102-mug-push-first",
+  "refusals": "EXP-20261222-100-mug-guided-order",
+  "live_control": "EXP-20261222-098-mug-first-block-live",
+  "question": "去掉完全相同的重复预演记录后，102 的全部预登记判据是否成立？",
+  "plan": "research/experiments/EXP-20261222-103-mug-push-audit.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
