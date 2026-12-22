@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_live_retreat",
+  "result": {
+    "path": "research/reports/EXP-20261222-095-mug-live-retreat.result.json",
+    "sha256": "sha256:0aec9f6f768671cb204f69b68bd71a63434edd9f5a31d5aad4caabb723dbbccc"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-095-mug-live-retreat",
+  "schema_version": "first-robots/experiment-record/v1"
+}
