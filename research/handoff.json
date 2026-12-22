@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T00:04:51Z",
+  "updated_at": "2026-12-22T00:06:53Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_retreat_replay_cost",
+  "phase": "w02_retreat_cost_blocked",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -93,14 +93,14 @@
     "EXP-20261221-091-mug-range-transfer"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "独立工作树执行 092 离线核验，先查进度，勿重复派发。无动力学步进。",
+  "next": "093 先隔离 092 首个失配，再核对四对历史记录，边界和门禁保持不变。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-092-mug-retreat-replay-cost",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -691,7 +691,7 @@
       "fact": "冻结 090 规划器后，杯 X358、盘 X349、盘 X361 三例均在 48.125 mm 档第 5 个入口首次双通过，分别完成放盘和独立取消放回。单例规划 670–727 秒。三例均未触发最终拒绝，拒绝依据另核对 088 记录与分支测试。"
     }
   ],
-  "report": "research/reports/20261221-mug-range-transfer.md",
+  "report": "research/reports/20261222-mug-retreat-replay-cost.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -740,7 +740,8 @@
     "docs/技术知识库/44-拿起前的双路线验证.md",
     "docs/技术知识库/45-单次观测与预演复用.md",
     "docs/技术知识库/46-跨场景验证与拒绝归因.md",
-    "docs/技术知识库/47-有界扩展入口搜索.md"
+    "docs/技术知识库/47-有界扩展入口搜索.md",
+    "docs/技术知识库/48-失败退路与提前排除.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -2525,6 +2526,17 @@
           "research/experiments/EXP-20261222-092-mug-retreat-replay-cost.md"
         ],
         "open": "独立工作树执行 092 离线核验，先查进度，勿重复派发。无动力学步进。"
+      },
+      {
+        "local_time": "2026-12-22T09:06:53+09:00",
+        "item": "EXP-20261222-092-mug-retreat-replay-cost",
+        "status": "blocked_pending_human_review",
+        "done": "首个拒绝对照因放盘补偿诊断被纳入抬升条件而中止。0/4 对完成，未报告收益。 仅离线，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-092-mug-retreat-replay-cost.result.json",
+          "research/reports/20261222-mug-retreat-replay-cost.md"
+        ],
+        "open": "093 先隔离 092 首个失配，再核对四对历史记录，边界和门禁保持不变。"
       }
     ],
     "pending_decisions": [
@@ -2711,7 +2723,8 @@
     "EXP-20261220-069-mug-route-recovery",
     "EXP-20261220-077-mug-staged-commit",
     "EXP-20261221-081-mug-staged-controls",
-    "EXP-20261221-087-mug-six-scenes"
+    "EXP-20261221-087-mug-six-scenes",
+    "EXP-20261222-092-mug-retreat-replay-cost"
   ],
   "continuity": {
     "version": 3,

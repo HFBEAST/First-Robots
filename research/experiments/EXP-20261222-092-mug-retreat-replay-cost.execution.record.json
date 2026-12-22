@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_retreat_replay_cost",
+  "result": {
+    "path": "research/reports/EXP-20261222-092-mug-retreat-replay-cost.result.json",
+    "sha256": "sha256:05a48850bd93c9310c9fb185756252de69d401a18f0fd052c7a377a78ce5fe44"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-092-mug-retreat-replay-cost",
+  "schema_version": "first-robots/experiment-record/v1"
+}
