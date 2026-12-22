@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T08:48:34Z",
+  "updated_at": "2026-12-22T08:50:49Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_physical_route_prior",
+  "phase": "w02_physical_route_prior_review",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -97,17 +97,18 @@
     "EXP-20261222-098-mug-first-block-live",
     "EXP-20261222-099-mug-order-replay",
     "EXP-20261222-100-mug-guided-order",
-    "EXP-20261222-101-mug-push-probe"
+    "EXP-20261222-101-mug-push-probe",
+    "EXP-20261222-103-mug-push-audit"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 103（离线，数秒）：按哈希读取 102 的 15 份完整记录，去掉完全相同的重复预演后套用原判据。",
+  "next": "先读 research/HANDOFF.md 的“103 后的接手卡”。研究夹持余量：在三个拒绝布景上单独改变抓点高度或闭合指令，测低摩擦双倍杯重副本中杯子相对固定爪的下滑，保持全部检查。其后验证先原范围后延伸的组合与杯把另一侧布景。仅仿真。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-103-mug-push-audit",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -745,9 +746,16 @@
       "source": "research/reports/EXP-20261222-101-mug-push-probe.result.json",
       "confidence": "offline_eight_recorded_scenes_independent_signal",
       "fact": "插入试探：只模拟到张爪插入杯旁，测杯心被推开的距离，每入口约 0.30 秒。八个已记录布景中与检查进度的秩相关 0.82–0.96，六个合格入口排名第 1、1、1、1、3、4，四个末档成功布景的完整检查 214–244→22 次。信号取自 063 的 105°，非这些布景拟合。布景集中在 97°–99°，尚不能与固定位置优先区分。"
+    },
+    {
+      "time": "2026-12-22T08:50:49Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261222-103-mug-push-audit.result.json",
+      "confidence": "offline_audit_of_complete_live_workers_four_new_scenes",
+      "fact": "实时规划先按插入推开距离排序再完整检查：四个新布景（93°、103°、杯 (358,−3)、盘 Y −126）实算 491→274 次、合计 1252→722 秒，均完成 2 个，无丢失。候选负侧四偏移换为 +0.625 至 +1.0 后完成 3 个，103° 首次完成并通过放盘与独立取消，但总量 523 次、1546 秒，盘 Y −126 由 77 变 472 秒。杯 Y −3、99°、杯 (358,−3) 仍拒绝，几乎均在偏移副本 2 放下时持物预测接触。"
     }
   ],
-  "report": "research/reports/20261222-mug-push-probe.md",
+  "report": "research/reports/20261222-mug-push-first.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -761,7 +769,7 @@
     "真实习惯学习、两种抓法均可行时的偏好排序、热杯接收者风险推理及依赖 036 前文的短答理解",
     "分步与持杯提示词对未见说法的泛化；无数字无衔接词的复合说法（如“拿起来举高一点”）；持杯状态在真机上的夹持稳定性",
     "持物预测在几何、刚度、时间步、控制增益与观测误差下的漏放；松爪与撤离阶段的预见；平移以外的布景变化（托盘相对位置、杯型、多物体）；下探阶段的接近方向与腕姿；新门禁接入操作台的延迟与采纳。",
-    "入口候选延伸到 +0.625、+0.75 倍杯半径后的可达与放行；按进展排序在 97–99° 与现有托盘以外的收益；盘 X349、X361 提前终止的实时诊断；杯 Y −3 mm 与 99° 的拒绝是否过于保守。"
+    "插入试探对杯把朝向另一侧、其他杯径与爪形的有效性，及与固定位置规则的区别；先原范围后延伸入口的组合；三个拒绝布景的夹持余量，以及拒绝是否过于保守；盘 X349、X361 提前终止的实时诊断。"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -800,7 +808,8 @@
     "docs/技术知识库/47-有界扩展入口搜索.md",
     "docs/技术知识库/48-失败退路与提前排除.md",
     "docs/技术知识库/49-物理预演的配对计时.md",
-    "docs/技术知识库/50-搜索顺序与留出验证.md"
+    "docs/技术知识库/50-搜索顺序与留出验证.md",
+    "docs/技术知识库/51-插入试探与物理先验.md"
   ],
   "azure_budget": {
     "time": "2026-12-16T15:25:00Z",
@@ -2831,6 +2840,19 @@
           "research/experiments/EXP-20261222-103-mug-push-audit.md"
         ],
         "open": "运行 103。"
+      },
+      {
+        "local_time": "2026-12-22T17:50:49+09:00",
+        "item": "EXP-20261222-103-mug-push-audit",
+        "status": "completed_pending_human_review",
+        "done": "实时规划先按插入推开距离排序再完整检查：四个新布景（93°、103°、杯 (358,−3)、盘 Y −126）实算 491→274 次、合计 1252→722 秒，均完成 2 个，无丢失。候选负侧四偏移换为 +0.625 至 +1.0 后完成 3 个，103° 首次完成并通过放盘与独立取消，但总量 523 次、1546 秒，盘 Y −126 由 77 变 472 秒。杯 Y −3、99°、杯 (358,−3) 仍拒绝，几乎均在偏移副本 2 放下时持物预测接触。 102 保持失败，103 只修正重复日志比较。83 项输入、3 项产物复核，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-103-mug-push-audit.result.json",
+          "research/reports/20261222-mug-push-first.md",
+          "research/reports/20261222-mug-yaw103-outcomes.mp4",
+          "docs/技术知识库/51-插入试探与物理先验.md"
+        ],
+        "open": "夹持余量；先原范围后延伸；杯把另一侧布景。已作为重大成果汇报。"
       }
     ],
     "pending_decisions": [

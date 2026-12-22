@@ -1,4 +1,4 @@
-"""Two synchronized outcomes from 085, 088, 090, 091 or 096, using only the recorded simulation frames."""
+"""Two synchronized outcomes from 085, 088, 090, 091, 096 or 102, using only the recorded simulation frames."""
 from copy import deepcopy
 import subprocess
 
@@ -12,9 +12,17 @@ from research.protocols.mug_revision import require
 from research.protocols.pick_place_evidence import ROOT, verified_result
 
 
-def render(*, cross_scene=False, entry_range=False, transfer_case=None, paired_retreat=False):
-    require(sum([cross_scene, entry_range, transfer_case is not None, paired_retreat]) <= 1, "Select one experiment")
-    if paired_retreat:
+def render(*, cross_scene=False, entry_range=False, transfer_case=None, paired_retreat=False, push_first=False):
+    require(sum([cross_scene, entry_range, transfer_case is not None, paired_retreat, push_first]) <= 1, "Select one experiment")
+    if push_first:
+        from research.protocols.mug_push_audit import workers
+        verified_result("EXP-20261222-103-mug-push-audit", [])
+        manifest, rows = workers("EXP-20261222-102-mug-push-first", [])
+        _, yaw, tray = manifest["execution"]["parameters"]["experiment"]["scenes"]["yaw_103"]
+        row = dict(rows["yaw_103:shifted"], yaw=yaw, tray=tray)
+        number = "102   试探优先，入口移向杯把一侧"
+        path = ROOT / "research/reports/20261222-mug-yaw103-outcomes.mp4"
+    elif paired_retreat:
         manifest, result = verified_result("EXP-20261222-096-mug-paired-retreat", [])
         cup, yaw, tray = manifest["execution"]["parameters"]["trial"]["physical"]
         row = dict(result["rows"]["early1"], yaw=yaw, tray=tray)
@@ -76,7 +84,7 @@ def render(*, cross_scene=False, entry_range=False, transfer_case=None, paired_r
         for t in indices:
             canvas = Image.new("RGB", (1280, 720), "#0b1e2c")
             pen = ImageDraw.Draw(canvas)
-            title = number if transfer_case or paired_retreat else f"{number}    同一抓取，两种结果"
+            title = number if transfer_case or paired_retreat or push_first else f"{number}    同一抓取，两种结果"
             pen.text((24, 14), f"{title}    /    杯把 {row['yaw']}°", font=bold, fill="white")
             pen.text((845, 20), "SO-101    /    MuJoCo 独立仿真    /    2×", font=small, fill="#bfd0d9")
             for j, end in enumerate((left, right)):
