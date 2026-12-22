@@ -18,6 +18,7 @@
 
 - [091 配置](configs/EXP-20261221-091-mug-range-transfer.json)取 `cases.cup_plus`。[091 实测](reports/EXP-20261221-091-mug-range-transfer.result.json)取 `observations.rows.cup_plus.plan`。[094 离线预测](reports/EXP-20261222-094-mug-retreat-diagnostics.result.json)取 `observations.rows.cup_plus.extended`。实算 256→232 次只是预期。不得把候选序号、偏移、历史路径或结论交给规划器。
 - [评测入口](protocols/mug_live_retreat_study.py) 的 `run` 依赖 090 单例结构和 094 预测。新实验的正式前序为 096，须将 091 对照和 094 预测分别绑定并核验。不能只换配置中的前序或坐标。沿用[实时规划器](protocols/mug_live_retreat.py)与分批独立进程，不重派旧 ID。
+- **启动条件**　091–096 的子进程从 `PYTHONPATH` 读取模块路径。复用这些入口前在同一终端设置 `$env:PYTHONPATH='src;.'`。097 因漏设而未进入规划，[复盘](reports/EXP-20261222-097-mug-first-block-live.review.md)。098 起的协议在登记前自行设置并试导入。
 - 验收重点为第 **12 个标称通过项**（`checks[11]`）。第 11 项先发现放回受阻，第 12 项自身已在搬运偏移 2 受阻，应保留 `["delivery", 2, "held_contact_predicted:lower"]`，放回列表为空。两者原因码相同，必须核对分支。核对所有提前终止项、最终选择、反馈、放盘和独立取消放回。若偏离，保留证据并定位第一处差异。
 - 通过后优先评估按物理间隙排序以减少搜索。101° 无标称路线、未见布景和自然语言闭环保留，见[路线图](../docs/roadmap.md)。本次交接未启动这些工作。
 

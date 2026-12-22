@@ -1,16 +1,20 @@
-"""097. Live counterexample: a candidate that shares a failed put-back but is itself blocked in delivery.
+"""097-098. Live counterexample: a candidate that shares a failed put-back but is itself blocked in delivery.
 
 At mug X358 the 11th nominal pass fails its put-back at offset 2 and the 12th fails delivery at the same
 offset with the same reason code. Excluding the 12th on the known put-back failure alone would blame the
 wrong branch. The unchanged 096 planner runs live, once with and once without early exits. Workers receive
 only the scene, command, tier limit and switch. The parent compares every field with 091 and 094, then,
 outside the timing, replays the two failures to record which parts are predicted to touch.
+097 dispatched nothing: its workers inherit PYTHONPATH and none was set. 098 sets it and imports the worker
+before a run is registered, so a wrong launch environment no longer spends an ID.
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 
 from research.protocols import mug_dual_route as dual
 from research.protocols import mug_live_retreat as live
@@ -72,6 +76,13 @@ def attribute(params, row, index):
     return dict(index=index, branch=branch, offset=offset, reason=reason, **predicted_contact(report))
 
 
+def prepare_workers():
+    """The frozen 096 worker inherits this environment. Fail here, before anything is registered."""
+    os.environ["PYTHONPATH"] = os.pathsep.join([str(ROOT / "src"), str(ROOT)])
+    subprocess.run([sys.executable, "-B", "-X", "utf8", "-c", "import research.protocols.mug_live_retreat_study"],
+                   check=True, cwd=ROOT)
+
+
 def without(params, *names):
     return {k: v for k, v in params.items() if k not in names}
 
@@ -82,6 +93,8 @@ def run(script, config):
     check_pending(state, exp)
     check(state)
     files = [Path(__file__), ROOT / "research/handoff.json"]
+    require(exp["failed_attempt"] in state["failed_runs"], "Missing 097 record")
+    files.append(ROOT / "research/runs" / (exp["failed_attempt"] + ".json"))
     latest, paired = verified_result(exp["predecessor"], files)
     source, control = verified_result(exp["control"], files)
     audit, predictions = verified_result(exp["prediction"], files)
@@ -111,6 +124,7 @@ def run(script, config):
     require(golden["decision"] == "landed" and prediction["path"] == golden["path"], "Unmatched control")
     counterexample(golden, rule, False)
     jobs = dict(base=False, early=True)
+    prepare_workers()
     summary = dict(unfinished=[*jobs, "attribution"], rows={}, counterexample={})
     progress = ROOT / "research/artifacts" / exp["experiment_id"] / "progress.jsonl"
     with start_run(script, config, dict(params, trial=trial, experiment=exp), files, exp["question"]) as rec:

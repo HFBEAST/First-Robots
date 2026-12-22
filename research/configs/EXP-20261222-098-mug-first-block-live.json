@@ -1,0 +1,19 @@
+{
+  "experiment_id": "EXP-20261222-098-mug-first-block-live",
+  "predecessor": "EXP-20261222-096-mug-paired-retreat",
+  "control": "EXP-20261221-091-mug-range-transfer",
+  "prediction": "EXP-20261222-094-mug-retreat-diagnostics",
+  "case": "cup_plus",
+  "counterexample": {
+    "index": 12,
+    "source": 11,
+    "offset": 2
+  },
+  "question": "杯 X358 的实际规划中，第 12 个标称通过项与已失败的退路共享抓取，但自身先在搬运偏移受阻。提前终止能否保留搬运原因，并保持选路、反馈、放盘与独立取消不变？",
+  "plan": "research/experiments/EXP-20261222-098-mug-first-block-live.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  },
+  "failed_attempt": "EXP-20261222-097-mug-first-block-live"
+}

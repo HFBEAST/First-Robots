@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_first_block_live",
+  "result": {
+    "path": "research/reports/EXP-20261222-097-mug-first-block-live.result.json",
+    "sha256": "sha256:1e1755ee47f8a8feb1d304ef8a60fe0944e99a85ead3f580f0c71bfb6dc78063"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-097-mug-first-block-live",
+  "schema_version": "first-robots/experiment-record/v1"
+}

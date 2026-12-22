@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261222-098-mug-first-block-live",
+  "kind": "formal_mug_first_block_live",
+  "plan": "research/experiments/EXP-20261222-098-mug-first-block-live.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

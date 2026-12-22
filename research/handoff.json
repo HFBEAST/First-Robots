@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T07:17:55Z",
+  "updated_at": "2026-12-22T07:19:17Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_first_block_live",
   "source": "docs/roadmap.md",
@@ -96,14 +96,14 @@
     "EXP-20261222-096-mug-paired-retreat"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 097（杯 X358，原版与优化版各一进程，约 13 分钟，后台）。已有产物先检查，禁止重跑。",
+  "next": "在干净冻结检出运行 098（097 修正启动环境后重做，约 13 分钟，后台）。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-097-mug-first-block-live",
+  "pending_id": "EXP-20261222-098-mug-first-block-live",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2672,6 +2672,26 @@
           "research/experiments/EXP-20261222-097-mug-first-block-live.md"
         ],
         "open": "在干净冻结检出运行 097。"
+      },
+      {
+        "local_time": "2026-12-22T16:19:17+09:00",
+        "item": "EXP-20261222-097-mug-first-block-live",
+        "status": "failed_preserved",
+        "done": "两个子进程在导入阶段退出，未设 PYTHONPATH，未进入规划。启动条件漏记加接手未核对，与规划器无关。142 项输入、3 项产物复核，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-097-mug-first-block-live.review.md"
+        ],
+        "open": "协议自设子进程路径并在登记前试导入，以 098 重做。"
+      },
+      {
+        "local_time": "2026-12-22T16:19:17+09:00",
+        "item": "098 计划",
+        "status": "planned_not_executed",
+        "done": "沿用 097 全部设计与判据，只修启动环境。",
+        "evidence": [
+          "research/experiments/EXP-20261222-098-mug-first-block-live.md"
+        ],
+        "open": "在干净冻结检出运行 098。"
       }
     ],
     "pending_decisions": [
@@ -2860,7 +2880,8 @@
     "EXP-20261221-081-mug-staged-controls",
     "EXP-20261221-087-mug-six-scenes",
     "EXP-20261222-092-mug-retreat-replay-cost",
-    "EXP-20261222-095-mug-live-retreat"
+    "EXP-20261222-095-mug-live-retreat",
+    "EXP-20261222-097-mug-first-block-live"
   ],
   "continuity": {
     "version": 3,
