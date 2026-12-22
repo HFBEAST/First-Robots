@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-20261222-102-mug-push-first",
+  "predecessor": "EXP-20261222-101-mug-push-probe",
+  "refusals": "EXP-20261222-100-mug-guided-order",
+  "live_control": "EXP-20261222-098-mug-first-block-live",
+  "refused": ["cup_y_minus", "yaw_99"],
+  "scenes": {
+    "yaw_93": [[0.355, 0], 93, [0.355, -0.12]],
+    "yaw_103": [[0.355, 0], 103, [0.355, -0.12]],
+    "cup_xy": [[0.358, -0.003], 98, [0.355, -0.12]],
+    "tray_y": [[0.355, 0], 98, [0.355, -0.126]]
+  },
+  "shifted_axes": [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0],
+  "question": "实时规划先用插入试探排序再完整检查，能否在新布景上更快得到不差于原顺序的结果？候选移向杯把正侧后，被拒的布景能否完成？",
+  "plan": "research/experiments/EXP-20261222-102-mug-push-first.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

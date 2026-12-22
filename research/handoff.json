@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T08:07:19Z",
+  "updated_at": "2026-12-22T08:13:35Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_physical_route_prior",
   "source": "docs/roadmap.md",
@@ -96,17 +96,18 @@
     "EXP-20261222-096-mug-paired-retreat",
     "EXP-20261222-098-mug-first-block-live",
     "EXP-20261222-099-mug-order-replay",
-    "EXP-20261222-100-mug-guided-order"
+    "EXP-20261222-100-mug-guided-order",
+    "EXP-20261222-101-mug-push-probe"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 101（离线，数分钟）：只模拟到插入，按杯子被推开的距离给入口排序，与八个已记录布景对照。已有产物先检查，禁止重跑。",
+  "next": "在干净冻结检出运行 102（约 25 分钟，后台，三进程）：四个新布景三种做法实时对照，另用移动后的候选范围重试两个被拒布景。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-101-mug-push-probe",
+  "pending_id": "EXP-20261222-102-mug-push-first",
   "verified": [
     {
       "time": "2026-12-15",
@@ -737,9 +738,16 @@
       "source": "research/reports/EXP-20261222-100-mug-guided-order.result.json",
       "confidence": "simulated_four_unseen_scenes_single_mug",
       "fact": "四个未规划过的布景实时配对：按进展的入口顺序实算 524→482 次（−8.0%），仅 97° 受益（124→82），杯 Y +3 mm 第一档成功无差别，杯 Y −3 mm 与 99° 两版均拒绝，无丢失。逐入口结果与顺序无关。X358 接线对照 232→121 次，路线与执行同 098。97°–98° 六个成功布景均选中候选边缘 +0.5，负侧四个入口从未走到转运以后。"
+    },
+    {
+      "time": "2026-12-22T08:13:35Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261222-101-mug-push-probe.result.json",
+      "confidence": "offline_eight_recorded_scenes_independent_signal",
+      "fact": "插入试探：只模拟到张爪插入杯旁，测杯心被推开的距离，每入口约 0.30 秒。八个已记录布景中与检查进度的秩相关 0.82–0.96，六个合格入口排名第 1、1、1、1、3、4，四个末档成功布景的完整检查 214–244→22 次。信号取自 063 的 105°，非这些布景拟合。布景集中在 97°–99°，尚不能与固定位置优先区分。"
     }
   ],
-  "report": "research/reports/20261222-mug-guided-order.md",
+  "report": "research/reports/20261222-mug-push-probe.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2782,6 +2790,27 @@
           "research/experiments/EXP-20261222-101-mug-push-probe.md"
         ],
         "open": "运行 101。"
+      },
+      {
+        "local_time": "2026-12-22T17:13:35+09:00",
+        "item": "EXP-20261222-101-mug-push-probe",
+        "status": "completed_pending_human_review",
+        "done": "插入试探：只模拟到张爪插入杯旁，测杯心被推开的距离，每入口约 0.30 秒。八个已记录布景中与检查进度的秩相关 0.82–0.96，六个合格入口排名第 1、1、1、1、3、4，四个末档成功布景的完整检查 214–244→22 次。信号取自 063 的 105°，非这些布景拟合。布景集中在 97°–99°，尚不能与固定位置优先区分。 85 项输入、3 项产物复核，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-101-mug-push-probe.result.json",
+          "research/reports/20261222-mug-push-probe.md"
+        ],
+        "open": "实时对照与更偏朝向。"
+      },
+      {
+        "local_time": "2026-12-22T17:13:35+09:00",
+        "item": "102 计划",
+        "status": "planned_not_executed",
+        "done": "冻结三种做法。开发仅实时跑过杯 X358（与 098 相同，75.6 秒），新布景只确认可观测。",
+        "evidence": [
+          "research/experiments/EXP-20261222-102-mug-push-first.md"
+        ],
+        "open": "运行 102。"
       }
     ],
     "pending_decisions": [

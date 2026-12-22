@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_push_probe",
+  "result": {
+    "path": "research/reports/EXP-20261222-101-mug-push-probe.result.json",
+    "sha256": "sha256:75bbf78d8425a7003cea6d7395066773d538e5833d81278366199c843ae70da9"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-101-mug-push-probe",
+  "schema_version": "first-robots/experiment-record/v1"
+}

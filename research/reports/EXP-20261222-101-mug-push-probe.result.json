@@ -1,0 +1,5143 @@
+{
+  "observations": {
+    "origin": [
+      {
+        "probe_mm": 10.761704487068176,
+        "published_mm": 10.758660404493185
+      },
+      {
+        "probe_mm": 8.702689791047014,
+        "published_mm": 8.695663561153015
+      },
+      {
+        "probe_mm": 5.618315630791153,
+        "published_mm": 5.603623844481853
+      },
+      {
+        "probe_mm": 3.798468805315953,
+        "published_mm": 3.76979892742609
+      },
+      {
+        "probe_mm": 2.871532514625959,
+        "published_mm": 2.828185601774776
+      },
+      {
+        "probe_mm": 16.40802818993309,
+        "published_mm": 16.40670940772025
+      },
+      {
+        "probe_mm": 20.113012610236527,
+        "published_mm": 20.117132414901192
+      },
+      {
+        "probe_mm": 27.191496447761743,
+        "published_mm": 27.204023092742105
+      },
+      {
+        "probe_mm": 31.51963516211429,
+        "published_mm": 31.54124830933683
+      }
+    ],
+    "rows": {
+      "cup_minus": {
+        "accepted": [
+          3,
+          4
+        ],
+        "known": 32,
+        "nodes": [
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.525914171595707,
+            "reason": "inserted",
+            "s": 0.323889400002372,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 9,
+            "push_mm": 4.525703035242293,
+            "reason": "inserted",
+            "s": 0.3132573000002594,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.4660208995468484,
+            "reason": "inserted",
+            "s": 0.31458089999796357,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.6828895616201656,
+            "reason": "inserted",
+            "s": 0.3153228000010131,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.365689861171827,
+            "reason": "inserted",
+            "s": 0.3129140999990341,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.457752338160692,
+            "reason": "inserted",
+            "s": 0.319569399998727,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 12.692966156898452,
+            "reason": "inserted",
+            "s": 0.3198309999970661,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 16.167842603522004,
+            "reason": "inserted",
+            "s": 0.3176482999988366,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 22.885777743286138,
+            "reason": "inserted",
+            "s": 0.31193789999815635,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 9,
+            "push_mm": null,
+            "reason": "unreachable",
+            "s": 0.0,
+            "static": "unreachable",
+            "tier": 0
+          },
+          {
+            "axis": 10,
+            "push_mm": null,
+            "reason": "unreachable",
+            "s": 0.0,
+            "static": "unreachable",
+            "tier": 0
+          },
+          {
+            "axis": 11,
+            "push_mm": null,
+            "reason": "unreachable",
+            "s": 0.0,
+            "static": "unreachable",
+            "tier": 0
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0061145952201112,
+            "reason": "inserted",
+            "s": 0.31587230000150157,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.4628871175667415,
+            "reason": "inserted",
+            "s": 0.3170955999994476,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.329323481927802,
+            "reason": "inserted",
+            "s": 0.29514560000097845,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 13,
+            "push_mm": 2.2148864094889826,
+            "reason": "inserted",
+            "s": 0.3019955999989179,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.6296060481063284,
+            "reason": "inserted",
+            "s": 0.30091689999972004,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.3222194708620099,
+            "reason": "inserted",
+            "s": 0.2909342999992077,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.585995836598489,
+            "reason": "inserted",
+            "s": 0.3026699000001827,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 12.918979379609999,
+            "reason": "inserted",
+            "s": 0.3075786999979755,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 17.28347997993626,
+            "reason": "inserted",
+            "s": 0.3062307000000146,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 23.3554038212954,
+            "reason": "inserted",
+            "s": 0.31206810000003316,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1700877061514945,
+            "reason": "inserted",
+            "s": 0.30799860000115586,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0701566822347806,
+            "reason": "inserted",
+            "s": 0.2945179000016651,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0239448883479525,
+            "reason": "inserted",
+            "s": 0.2931800000005751,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9952989428830413,
+            "reason": "inserted",
+            "s": 0.2969678000008571,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.363521460820589,
+            "reason": "inserted",
+            "s": 0.299844099998154,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 13,
+            "push_mm": 3.9900923549463934,
+            "reason": "inserted",
+            "s": 0.29411229999823263,
+            "score": [
+              9,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.077554089405743,
+            "reason": "inserted",
+            "s": 0.29635309999866877,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.5336281870704462,
+            "reason": "inserted",
+            "s": 0.3014627999982622,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.2743147382568356,
+            "reason": "inserted",
+            "s": 0.2947139000025345,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.900671615663144,
+            "reason": "inserted",
+            "s": 0.3025478000017756,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.170901814534842,
+            "reason": "inserted",
+            "s": 0.299886199998582,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 18.634809281569368,
+            "reason": "inserted",
+            "s": 0.30432240000300226,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 24.33049531381087,
+            "reason": "inserted",
+            "s": 0.3067453999974532,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1331115760244774,
+            "reason": "inserted",
+            "s": 0.30716600000232575,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0532543547431181,
+            "reason": "inserted",
+            "s": 0.29911080000238144,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0105883190862688,
+            "reason": "inserted",
+            "s": 0.30133070000010775,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.983628342199104,
+            "reason": "inserted",
+            "s": 0.29764069999873755,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.400431472138681,
+            "reason": "inserted",
+            "s": 0.29867400000148336,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 13,
+            "push_mm": 3.81409008647159,
+            "reason": "inserted",
+            "s": 0.2970888999989256,
+            "score": [
+              9,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 1.928786168411834,
+            "reason": "inserted",
+            "s": 0.2996614000003319,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.456860694236589,
+            "reason": "inserted",
+            "s": 0.29379010000047856,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": true,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.2245651020881763,
+            "reason": "inserted",
+            "s": 0.3067680999993172,
+            "score": [
+              9,
+              8,
+              9
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 5,
+            "push_mm": 9.07413522158446,
+            "reason": "inserted",
+            "s": 0.3038723999998183,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 6,
+            "push_mm": 13.514328482966762,
+            "reason": "inserted",
+            "s": 0.30076159999953234,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 7,
+            "push_mm": 21.111542116887268,
+            "reason": "inserted",
+            "s": 0.3068219000015233,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 8,
+            "push_mm": 24.137298723392615,
+            "reason": "inserted",
+            "s": 0.3107617999994545,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.0984470817019139,
+            "reason": "inserted",
+            "s": 0.29828529999940656,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0339664316779438,
+            "reason": "inserted",
+            "s": 0.30156109999734326,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.000170914194007,
+            "reason": "inserted",
+            "s": 0.3038535000014235,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9682929639527091,
+            "reason": "inserted",
+            "s": 0.2976918000022124,
+            "static": "clear",
+            "tier": 3
+          }
+        ],
+        "orders": {
+          "progress": {
+            "early": 121,
+            "entries": 12,
+            "unknown": []
+          },
+          "push": {
+            "early": 22,
+            "entries": 1,
+            "unknown": []
+          },
+          "recorded": {
+            "early": 244,
+            "entries": 32,
+            "unknown": []
+          }
+        },
+        "probe_s": 11.001774699987436,
+        "spearman": 0.9555605847679224
+      },
+      "cup_plus": {
+        "accepted": [
+          3,
+          4
+        ],
+        "known": 32,
+        "nodes": [
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.515109648886634,
+            "reason": "inserted",
+            "s": 0.3019739999981539,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 9,
+            "push_mm": 4.539122157046403,
+            "reason": "inserted",
+            "s": 0.29600760000175796,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.4579635383917364,
+            "reason": "inserted",
+            "s": 0.29498099999909755,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.6821074981082815,
+            "reason": "inserted",
+            "s": 0.292184099998849,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.375177739956835,
+            "reason": "inserted",
+            "s": 0.29794659999970463,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.483704743969358,
+            "reason": "inserted",
+            "s": 0.2993534000015643,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 12.690200088782158,
+            "reason": "inserted",
+            "s": 0.29715009999927133,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 16.24617604794554,
+            "reason": "inserted",
+            "s": 0.2966921999977785,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 22.899548075939425,
+            "reason": "inserted",
+            "s": 0.29973900000186404,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.2030451323810794,
+            "reason": "inserted",
+            "s": 0.3037463000000571,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.1016996899362588,
+            "reason": "inserted",
+            "s": 0.2946656999993138,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0393927343549807,
+            "reason": "inserted",
+            "s": 0.2968832000005932,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0061243732190976,
+            "reason": "inserted",
+            "s": 0.2964194000014686,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.438357484588258,
+            "reason": "inserted",
+            "s": 0.30195589999857475,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.244998615803075,
+            "reason": "inserted",
+            "s": 0.29303969999818946,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.2316158326045175,
+            "reason": "inserted",
+            "s": 0.2970439999990049,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.6317746928360175,
+            "reason": "inserted",
+            "s": 0.2945934000017587,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.268509399903064,
+            "reason": "inserted",
+            "s": 0.29591179999988526,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.718795428764087,
+            "reason": "inserted",
+            "s": 0.29653630000029807,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 12.959475123675011,
+            "reason": "inserted",
+            "s": 0.2992000999984157,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 16.88580079542121,
+            "reason": "inserted",
+            "s": 0.30034489999889047,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 23.389260763387004,
+            "reason": "inserted",
+            "s": 0.3073404999995546,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1698143576354643,
+            "reason": "inserted",
+            "s": 0.29287400000248454,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0783191172178286,
+            "reason": "inserted",
+            "s": 0.3038090000009106,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.02519228485152,
+            "reason": "inserted",
+            "s": 0.29204220000247005,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9972437115329422,
+            "reason": "inserted",
+            "s": 0.294575400002941,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.357188238857383,
+            "reason": "inserted",
+            "s": 0.3009595999974408,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 13,
+            "push_mm": 4.015675319997862,
+            "reason": "inserted",
+            "s": 0.29524680000031367,
+            "score": [
+              9,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.180928396271281,
+            "reason": "inserted",
+            "s": 0.29383210000014515,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.5532831480406533,
+            "reason": "inserted",
+            "s": 0.294578700002603,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.274695068913994,
+            "reason": "inserted",
+            "s": 0.3019322000000102,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.9709858606156,
+            "reason": "inserted",
+            "s": 0.30631170000197017,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.207813744740157,
+            "reason": "inserted",
+            "s": 0.30246009999973467,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 18.52966483438489,
+            "reason": "inserted",
+            "s": 0.3056259000004502,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 24.338009294920095,
+            "reason": "inserted",
+            "s": 0.30183369999940624,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.133946102849991,
+            "reason": "inserted",
+            "s": 0.2966116999996302,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.054967061262308,
+            "reason": "inserted",
+            "s": 0.2904056000006676,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.013331349403258,
+            "reason": "inserted",
+            "s": 0.29547180000008666,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9844566392370436,
+            "reason": "inserted",
+            "s": 0.2960748999976204,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.457367594347636,
+            "reason": "inserted",
+            "s": 0.2950312999964808,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 13,
+            "push_mm": 3.948511448551134,
+            "reason": "inserted",
+            "s": 0.2951013999991119,
+            "score": [
+              9,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 1.9366506842766997,
+            "reason": "inserted",
+            "s": 0.2971814999982598,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.4571131986487071,
+            "reason": "inserted",
+            "s": 0.2967949000012595,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": true,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.222070356552953,
+            "reason": "inserted",
+            "s": 0.2955903000001854,
+            "score": [
+              9,
+              8,
+              9
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 5,
+            "push_mm": 9.185508841971417,
+            "reason": "inserted",
+            "s": 0.30180230000041774,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 6,
+            "push_mm": 13.490507853993737,
+            "reason": "inserted",
+            "s": 0.30149789999995846,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 7,
+            "push_mm": 21.14967241877556,
+            "reason": "inserted",
+            "s": 0.3113148000011279,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 8,
+            "push_mm": 24.814798370239778,
+            "reason": "inserted",
+            "s": 0.31743960000312654,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.0972877278271362,
+            "reason": "inserted",
+            "s": 0.29993950000061886,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.034464875813994,
+            "reason": "inserted",
+            "s": 0.29585969999970985,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 11,
+            "push_mm": 0.9989797013636753,
+            "reason": "inserted",
+            "s": 0.3028943999997864,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9443956239001645,
+            "reason": "inserted",
+            "s": 0.2990780000000086,
+            "static": "clear",
+            "tier": 3
+          }
+        ],
+        "orders": {
+          "progress": {
+            "early": 121,
+            "entries": 12,
+            "unknown": []
+          },
+          "push": {
+            "early": 22,
+            "entries": 1,
+            "unknown": []
+          },
+          "recorded": {
+            "early": 232,
+            "entries": 32,
+            "unknown": []
+          }
+        },
+        "probe_s": 10.776529399994615,
+        "spearman": 0.9444687146868365
+      },
+      "cup_y_minus": {
+        "accepted": null,
+        "known": 36,
+        "nodes": [
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.712442174648416,
+            "reason": "inserted",
+            "s": 0.2972528999998758,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 9,
+            "push_mm": 4.542689747950206,
+            "reason": "inserted",
+            "s": 0.29703840000001946,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.515460274459476,
+            "reason": "inserted",
+            "s": 0.2936922000008053,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.7224314120273947,
+            "reason": "inserted",
+            "s": 0.2938474000002316,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.4242516185277632,
+            "reason": "inserted",
+            "s": 0.29342670000187354,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.603363591515196,
+            "reason": "inserted",
+            "s": 0.29550100000051316,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 12.985925309927401,
+            "reason": "inserted",
+            "s": 0.29929379999884986,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 16.583530317784465,
+            "reason": "inserted",
+            "s": 0.29872660000182805,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 23.235876561785624,
+            "reason": "inserted",
+            "s": 0.3006445999999414,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.2397914703470072,
+            "reason": "inserted",
+            "s": 0.2926341999991564,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.1187110086353942,
+            "reason": "inserted",
+            "s": 0.2963311000021349,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0570926105325045,
+            "reason": "inserted",
+            "s": 0.29676260000269394,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0250645789520654,
+            "reason": "inserted",
+            "s": 0.29541819999940344,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.618789322131837,
+            "reason": "inserted",
+            "s": 0.30369380000047386,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.540121322975988,
+            "reason": "inserted",
+            "s": 0.3014281999967352,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.4081394277485066,
+            "reason": "inserted",
+            "s": 0.2956913000016357,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.6974400440143178,
+            "reason": "inserted",
+            "s": 0.29236130000208504,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.3572273261039767,
+            "reason": "inserted",
+            "s": 0.30305419999785954,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.899817611071587,
+            "reason": "inserted",
+            "s": 0.3023295999992115,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.166922513976635,
+            "reason": "inserted",
+            "s": 0.30294619999767747,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 17.766983507372693,
+            "reason": "inserted",
+            "s": 0.30674209999779123,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 23.7124818340833,
+            "reason": "inserted",
+            "s": 0.3067233999972814,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1954352861421464,
+            "reason": "inserted",
+            "s": 0.29620929999873624,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0928642042961367,
+            "reason": "inserted",
+            "s": 0.2969744999973045,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0477949701005367,
+            "reason": "inserted",
+            "s": 0.29828210000050603,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0135274592647006,
+            "reason": "inserted",
+            "s": 0.297122699997999,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.525322265189712,
+            "reason": "inserted",
+            "s": 0.301866699999664,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.216456675809687,
+            "reason": "inserted",
+            "s": 0.29675810000117053,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.276753427633509,
+            "reason": "inserted",
+            "s": 0.2964873999990232,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.5996071959237734,
+            "reason": "inserted",
+            "s": 0.3009526999994705,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.3123473503518177,
+            "reason": "inserted",
+            "s": 0.30063109999900917,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 9.01323119990357,
+            "reason": "inserted",
+            "s": 0.306640899998456,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.487521100147296,
+            "reason": "inserted",
+            "s": 0.3057966000014858,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 20.686037507501975,
+            "reason": "inserted",
+            "s": 0.3128098000015598,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 24.816264905155546,
+            "reason": "inserted",
+            "s": 0.3052949999982957,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.161690918546645,
+            "reason": "inserted",
+            "s": 0.2965671999991173,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0728849566406433,
+            "reason": "inserted",
+            "s": 0.3016953999976977,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0340593536855776,
+            "reason": "inserted",
+            "s": 0.297883000002912,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9488622768138791,
+            "reason": "inserted",
+            "s": 0.3009566000000632,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.5072697776737645,
+            "reason": "inserted",
+            "s": 0.30738089999795193,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 13,
+            "push_mm": 3.9920774935080576,
+            "reason": "inserted",
+            "s": 0.3041558000004443,
+            "score": [
+              9,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.136474688980248,
+            "reason": "inserted",
+            "s": 0.30200170000171056,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.4952711076022902,
+            "reason": "inserted",
+            "s": 0.29863489999843296,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.2489706174990258,
+            "reason": "inserted",
+            "s": 0.30141029999867897,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 9.461229806003484,
+            "reason": "inserted",
+            "s": 0.304816199997731,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.742077080750317,
+            "reason": "inserted",
+            "s": 0.3052568999992218,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 21.45839764711757,
+            "reason": "inserted",
+            "s": 0.31737799999973504,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 24.618124986923366,
+            "reason": "inserted",
+            "s": 0.32094190000134404,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1210536300859368,
+            "reason": "inserted",
+            "s": 0.2987945999993826,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0596839072395137,
+            "reason": "inserted",
+            "s": 0.30103500000041095,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0179475206723911,
+            "reason": "inserted",
+            "s": 0.30228059999717516,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.940801650057837,
+            "reason": "inserted",
+            "s": 0.31132410000282107,
+            "static": "clear",
+            "tier": 3
+          }
+        ],
+        "orders": {
+          "progress": {
+            "early": 173,
+            "entries": 36,
+            "unknown": []
+          },
+          "recorded": {
+            "early": 173,
+            "entries": 36,
+            "unknown": []
+          }
+        },
+        "probe_s": 10.873608599988074,
+        "spearman": 0.9032950273597522
+      },
+      "cup_y_plus": {
+        "accepted": [
+          0,
+          4
+        ],
+        "known": 5,
+        "nodes": [
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.1726177247835485,
+            "reason": "inserted",
+            "s": 0.29717909999817493,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 9,
+            "push_mm": 4.390400440755071,
+            "reason": "inserted",
+            "s": 0.292036900002131,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 19,
+            "push_mm": 2.2799176655529254,
+            "reason": "inserted",
+            "s": 0.29335319999881904,
+            "score": [
+              9,
+              4,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.5882375714801429,
+            "reason": "inserted",
+            "s": 0.2884879999983241,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": true,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.3449320422060609,
+            "reason": "inserted",
+            "s": 0.2929949999997916,
+            "score": [
+              9,
+              8,
+              9
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 5,
+            "push_mm": 8.166367443521198,
+            "reason": "inserted",
+            "s": 0.2956728999997722,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 6,
+            "push_mm": 12.392203150115444,
+            "reason": "inserted",
+            "s": 0.29861979999986943,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 7,
+            "push_mm": 15.525316498040645,
+            "reason": "inserted",
+            "s": 0.3033414999990782,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 8,
+            "push_mm": 22.378869163018333,
+            "reason": "inserted",
+            "s": 0.3049745000025723,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1863490769699654,
+            "reason": "inserted",
+            "s": 0.2953964000007545,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0883780048515415,
+            "reason": "inserted",
+            "s": 0.296889099998225,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0278300753242784,
+            "reason": "inserted",
+            "s": 0.29296030000114115,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9859565883804273,
+            "reason": "inserted",
+            "s": 0.2965579000010621,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 0,
+            "push_mm": 6.171506193847516,
+            "reason": "inserted",
+            "s": 0.29483479999908013,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 1,
+            "push_mm": 4.012729105704033,
+            "reason": "inserted",
+            "s": 0.29253349999999045,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 2,
+            "push_mm": 2.2282174286070022,
+            "reason": "inserted",
+            "s": 0.2939927000006719,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 3,
+            "push_mm": 1.579867821682768,
+            "reason": "inserted",
+            "s": 0.2984025000005204,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 4,
+            "push_mm": 1.2956781406223281,
+            "reason": "inserted",
+            "s": 0.29781869999715127,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 5,
+            "push_mm": 8.33695092196946,
+            "reason": "inserted",
+            "s": 0.30204289999892353,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 6,
+            "push_mm": 12.562425452450102,
+            "reason": "inserted",
+            "s": 0.30017839999709395,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 7,
+            "push_mm": 16.414252279041833,
+            "reason": "inserted",
+            "s": 0.3063679000006232,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 8,
+            "push_mm": 22.90110774128998,
+            "reason": "inserted",
+            "s": 0.3064282999985153,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1534100387489032,
+            "reason": "inserted",
+            "s": 0.297840900002484,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.062860521063011,
+            "reason": "inserted",
+            "s": 0.2981173000007402,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0092174577578341,
+            "reason": "inserted",
+            "s": 0.30667869999888353,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9787074587119504,
+            "reason": "inserted",
+            "s": 0.2939802000000782,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 0,
+            "push_mm": 6.187514726738714,
+            "reason": "inserted",
+            "s": 0.3038242000002356,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 1,
+            "push_mm": 3.886924366365666,
+            "reason": "inserted",
+            "s": 0.30349540000315756,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 2,
+            "push_mm": 2.1144957323047353,
+            "reason": "inserted",
+            "s": 0.3115289000015764,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 3,
+            "push_mm": 1.523226151742646,
+            "reason": "inserted",
+            "s": 0.30156759999954375,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 4,
+            "push_mm": 1.2465920630877374,
+            "reason": "inserted",
+            "s": 0.3068429999984801,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 5,
+            "push_mm": 8.647958362286335,
+            "reason": "inserted",
+            "s": 0.3036567000017385,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 6,
+            "push_mm": 12.831189720650226,
+            "reason": "inserted",
+            "s": 0.3054274999994959,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 7,
+            "push_mm": 18.008406423577675,
+            "reason": "inserted",
+            "s": 0.31046229999992647,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 8,
+            "push_mm": 23.792451346981075,
+            "reason": "inserted",
+            "s": 0.3108033999997133,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1179637593010305,
+            "reason": "inserted",
+            "s": 0.29965850000007777,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0415943366388603,
+            "reason": "inserted",
+            "s": 0.30268770000111545,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 11,
+            "push_mm": 0.9947119293452047,
+            "reason": "inserted",
+            "s": 0.3035655999992741,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9655624603640204,
+            "reason": "inserted",
+            "s": 0.2984104999995907,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 0,
+            "push_mm": 6.164154745195304,
+            "reason": "inserted",
+            "s": 0.30213129999901867,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 1,
+            "push_mm": 3.713679308964776,
+            "reason": "inserted",
+            "s": 0.3066060000019206,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 2,
+            "push_mm": 1.9785614885528482,
+            "reason": "inserted",
+            "s": 0.3022975000021688,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 3,
+            "push_mm": 1.4412102827676108,
+            "reason": "inserted",
+            "s": 0.30763999999908265,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 4,
+            "push_mm": 1.2027303410147374,
+            "reason": "inserted",
+            "s": 0.2951469999970868,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 5,
+            "push_mm": 8.918293028797144,
+            "reason": "inserted",
+            "s": 0.3030566000015824,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 6,
+            "push_mm": 13.161000614809712,
+            "reason": "inserted",
+            "s": 0.30552389999866136,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 7,
+            "push_mm": 20.674410304304697,
+            "reason": "inserted",
+            "s": 0.3066631999972742,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 8,
+            "push_mm": 25.753658097758045,
+            "reason": "inserted",
+            "s": 0.30958079999982147,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.0862319413705595,
+            "reason": "inserted",
+            "s": 0.29571869999927003,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.017441496144805,
+            "reason": "inserted",
+            "s": 0.2983367000015278,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 11,
+            "push_mm": 0.9812540923380454,
+            "reason": "inserted",
+            "s": 0.2989888999982213,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.955582606432515,
+            "reason": "inserted",
+            "s": 0.3014317999986815,
+            "static": "clear",
+            "tier": 3
+          }
+        ],
+        "orders": {
+          "progress": {
+            "early": 61,
+            "entries": 5,
+            "unknown": []
+          },
+          "push": {
+            "early": 22,
+            "entries": 4,
+            "unknown": [
+              [
+                3,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          "recorded": {
+            "early": 61,
+            "entries": 5,
+            "unknown": []
+          }
+        },
+        "probe_s": 10.855515899991588,
+        "spearman": 0.8207826816681234
+      },
+      "tray_minus": {
+        "accepted": [
+          3,
+          4
+        ],
+        "known": 32,
+        "nodes": [
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.617723153037816,
+            "reason": "inserted",
+            "s": 0.2974710000016785,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 9,
+            "push_mm": 4.504074481769049,
+            "reason": "inserted",
+            "s": 0.2952649999970163,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.3945714010140238,
+            "reason": "inserted",
+            "s": 0.2940841999989061,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.6449864912927408,
+            "reason": "inserted",
+            "s": 0.29149669999969774,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.3794073820979156,
+            "reason": "inserted",
+            "s": 0.29601829999955953,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.600080206476036,
+            "reason": "inserted",
+            "s": 0.2998111999986577,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 12.76139861925421,
+            "reason": "inserted",
+            "s": 0.3021611000003759,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 16.264359097928036,
+            "reason": "inserted",
+            "s": 0.30322420000084094,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 22.981768011023224,
+            "reason": "inserted",
+            "s": 0.3092445000002044,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.210492086253374,
+            "reason": "inserted",
+            "s": 0.29919969999900786,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.1097438164165896,
+            "reason": "inserted",
+            "s": 0.2997948999982327,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.048228166180833,
+            "reason": "inserted",
+            "s": 0.293943799999397,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0126931882785826,
+            "reason": "inserted",
+            "s": 0.3018518999997468,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.534454614282576,
+            "reason": "inserted",
+            "s": 0.2996208000004117,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.35275897476172,
+            "reason": "inserted",
+            "s": 0.29244850000031875,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.168062221223877,
+            "reason": "inserted",
+            "s": 0.2938694999975269,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.5787197727252706,
+            "reason": "inserted",
+            "s": 0.29348160000154166,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.3266258716703156,
+            "reason": "inserted",
+            "s": 0.2958939999989525,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.69695028852821,
+            "reason": "inserted",
+            "s": 0.29933470000105444,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.103410406248614,
+            "reason": "inserted",
+            "s": 0.2965719999992871,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 17.472625153983905,
+            "reason": "inserted",
+            "s": 0.3065220999997109,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 23.50972640427975,
+            "reason": "inserted",
+            "s": 0.30011670000021695,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1766804662538657,
+            "reason": "inserted",
+            "s": 0.29254969999965397,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0837006109633474,
+            "reason": "inserted",
+            "s": 0.29037650000100257,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0320250910632294,
+            "reason": "inserted",
+            "s": 0.2991723000013735,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0026731144386767,
+            "reason": "inserted",
+            "s": 0.3066891000016767,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.45163591316724,
+            "reason": "inserted",
+            "s": 0.3052626999997301,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.089571057497946,
+            "reason": "inserted",
+            "s": 0.29205480000018724,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.1149300701219462,
+            "reason": "inserted",
+            "s": 0.2945298999984516,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.565862048517144,
+            "reason": "inserted",
+            "s": 0.2953708999993978,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.2674405390165069,
+            "reason": "inserted",
+            "s": 0.291612900000473,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 9.000453425600641,
+            "reason": "inserted",
+            "s": 0.29799089999869466,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.268871801327224,
+            "reason": "inserted",
+            "s": 0.3035271000007924,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 18.796599341275577,
+            "reason": "inserted",
+            "s": 0.3000567000017327,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 24.388853216807874,
+            "reason": "inserted",
+            "s": 0.3016127000009874,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.14268504032372,
+            "reason": "inserted",
+            "s": 0.2930101999991166,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0619027455634522,
+            "reason": "inserted",
+            "s": 0.2925557000016852,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0204720090122583,
+            "reason": "inserted",
+            "s": 0.29699780000009923,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9819164522492886,
+            "reason": "inserted",
+            "s": 0.2994736999971792,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.472508523623936,
+            "reason": "inserted",
+            "s": 0.2981843999987177,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 13,
+            "push_mm": 4.0124467854787085,
+            "reason": "inserted",
+            "s": 0.29785529999935534,
+            "score": [
+              9,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.0495680617243646,
+            "reason": "inserted",
+            "s": 0.30256630000076257,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.4089780560668137,
+            "reason": "inserted",
+            "s": 0.3015984000012395,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": true,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.239850062651811,
+            "reason": "inserted",
+            "s": 0.2975246000023617,
+            "score": [
+              9,
+              8,
+              9
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 5,
+            "push_mm": 9.244006166376181,
+            "reason": "inserted",
+            "s": 0.3059341999978642,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 6,
+            "push_mm": 13.5017459765817,
+            "reason": "inserted",
+            "s": 0.30516440000064904,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 7,
+            "push_mm": 21.204752659732684,
+            "reason": "inserted",
+            "s": 0.30508950000148616,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 8,
+            "push_mm": 25.625992423989388,
+            "reason": "inserted",
+            "s": 0.3106335000011313,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.102838723481256,
+            "reason": "inserted",
+            "s": 0.29703890000018873,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0440648163986854,
+            "reason": "inserted",
+            "s": 0.2994911999994656,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0049766622847498,
+            "reason": "inserted",
+            "s": 0.29642299999977695,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9455469106202795,
+            "reason": "inserted",
+            "s": 0.2942634999999427,
+            "static": "clear",
+            "tier": 3
+          }
+        ],
+        "orders": {
+          "progress": {
+            "early": 147,
+            "entries": 15,
+            "unknown": []
+          },
+          "push": {
+            "early": 22,
+            "entries": 1,
+            "unknown": []
+          },
+          "recorded": {
+            "early": 214,
+            "entries": 32,
+            "unknown": []
+          }
+        },
+        "probe_s": 10.773205299999972,
+        "spearman": 0.9288600865152168
+      },
+      "tray_plus": {
+        "accepted": [
+          3,
+          4
+        ],
+        "known": 32,
+        "nodes": [
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.617723153037816,
+            "reason": "inserted",
+            "s": 0.2958354000002146,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 9,
+            "push_mm": 4.504074481769049,
+            "reason": "inserted",
+            "s": 0.2915644999993674,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.3945714010140238,
+            "reason": "inserted",
+            "s": 0.29637150000053225,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 11,
+            "push_mm": 1.6449864912927408,
+            "reason": "inserted",
+            "s": 0.3001135000013164,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.3794073820979156,
+            "reason": "inserted",
+            "s": 0.2946462999971118,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.600080206476036,
+            "reason": "inserted",
+            "s": 0.29899250000016764,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 12.76139861925421,
+            "reason": "inserted",
+            "s": 0.29883129999871016,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 16.264359097928036,
+            "reason": "inserted",
+            "s": 0.29839200000060373,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 22.981768011023224,
+            "reason": "inserted",
+            "s": 0.298349299999245,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.210492086253374,
+            "reason": "inserted",
+            "s": 0.2971109999998589,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.1097438164165896,
+            "reason": "inserted",
+            "s": 0.2994150999984413,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.048228166180833,
+            "reason": "inserted",
+            "s": 0.300368600001093,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0126931882785826,
+            "reason": "inserted",
+            "s": 0.29543589999957476,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.534454614282576,
+            "reason": "inserted",
+            "s": 0.30101379999905475,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.35275897476172,
+            "reason": "inserted",
+            "s": 0.29174179999972694,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.168062221223877,
+            "reason": "inserted",
+            "s": 0.2987539999994624,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.5787197727252706,
+            "reason": "inserted",
+            "s": 0.2968080999999074,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.3266258716703156,
+            "reason": "inserted",
+            "s": 0.29451500000141095,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 8.69695028852821,
+            "reason": "inserted",
+            "s": 0.3037229000001389,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.103410406248614,
+            "reason": "inserted",
+            "s": 0.3074631999988924,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 17.472625153983905,
+            "reason": "inserted",
+            "s": 0.3058424000009836,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 23.50972640427975,
+            "reason": "inserted",
+            "s": 0.30540409999957774,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1766804662538657,
+            "reason": "inserted",
+            "s": 0.3005955000007816,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0837006109633474,
+            "reason": "inserted",
+            "s": 0.2956653000001097,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0320250910632294,
+            "reason": "inserted",
+            "s": 0.2949931999974069,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0026731144386767,
+            "reason": "inserted",
+            "s": 0.29735839999921154,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.45163591316724,
+            "reason": "inserted",
+            "s": 0.299452499999461,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.089571057497946,
+            "reason": "inserted",
+            "s": 0.29149210000105086,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.1149300701219462,
+            "reason": "inserted",
+            "s": 0.2990123000017775,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.565862048517144,
+            "reason": "inserted",
+            "s": 0.2942049999983283,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.2674405390165069,
+            "reason": "inserted",
+            "s": 0.2948551999979827,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 9.000453425600641,
+            "reason": "inserted",
+            "s": 0.29949959999794373,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.268871801327224,
+            "reason": "inserted",
+            "s": 0.29601610000099754,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 18.796599341275577,
+            "reason": "inserted",
+            "s": 0.30517150000014226,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 24.388853216807874,
+            "reason": "inserted",
+            "s": 0.30243630000040866,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.14268504032372,
+            "reason": "inserted",
+            "s": 0.29900049999923795,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0619027455634522,
+            "reason": "inserted",
+            "s": 0.30521289999887813,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0204720090122583,
+            "reason": "inserted",
+            "s": 0.2979293999997026,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9819164522492886,
+            "reason": "inserted",
+            "s": 0.2991515000030631,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.472508523623936,
+            "reason": "inserted",
+            "s": 0.3042341000000306,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 13,
+            "push_mm": 4.0124467854787085,
+            "reason": "inserted",
+            "s": 0.30230959999971674,
+            "score": [
+              9,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.0495680617243646,
+            "reason": "inserted",
+            "s": 0.29976840000017546,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.4089780560668137,
+            "reason": "inserted",
+            "s": 0.30884799999694224,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": true,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.239850062651811,
+            "reason": "inserted",
+            "s": 0.29488169999967795,
+            "score": [
+              9,
+              8,
+              9
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 5,
+            "push_mm": 9.244006166376181,
+            "reason": "inserted",
+            "s": 0.30239399999845773,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 6,
+            "push_mm": 13.5017459765817,
+            "reason": "inserted",
+            "s": 0.30230589999700896,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 7,
+            "push_mm": 21.204752659732684,
+            "reason": "inserted",
+            "s": 0.3063667999995232,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 8,
+            "push_mm": 25.625992423989388,
+            "reason": "inserted",
+            "s": 0.30768150000221794,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.102838723481256,
+            "reason": "inserted",
+            "s": 0.2950874999987718,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0440648163986854,
+            "reason": "inserted",
+            "s": 0.29480250000051456,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0049766622847498,
+            "reason": "inserted",
+            "s": 0.2964713000001211,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9455469106202795,
+            "reason": "inserted",
+            "s": 0.3060568000000785,
+            "static": "clear",
+            "tier": 3
+          }
+        ],
+        "orders": {
+          "progress": {
+            "early": 120,
+            "entries": 12,
+            "unknown": []
+          },
+          "push": {
+            "early": 22,
+            "entries": 1,
+            "unknown": []
+          },
+          "recorded": {
+            "early": 226,
+            "entries": 32,
+            "unknown": []
+          }
+        },
+        "probe_s": 10.789292199988267,
+        "spearman": 0.935453737312796
+      },
+      "yaw_97": {
+        "accepted": [
+          1,
+          4
+        ],
+        "known": 14,
+        "nodes": [
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.013914459280456,
+            "reason": "inserted",
+            "s": 0.301439400001982,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 9,
+            "push_mm": 4.0066218187008245,
+            "reason": "inserted",
+            "s": 0.29796709999936866,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 16,
+            "push_mm": 2.2989697906600006,
+            "reason": "inserted",
+            "s": 0.3034126999991713,
+            "score": [
+              9,
+              4,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.6123865010702498,
+            "reason": "inserted",
+            "s": 0.30220570000165026,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 20,
+            "push_mm": 1.313299771966922,
+            "reason": "inserted",
+            "s": 0.2994724000018323,
+            "score": [
+              9,
+              8,
+              2
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 7.921674256443408,
+            "reason": "inserted",
+            "s": 0.3048839000002772,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 12.145401954497405,
+            "reason": "inserted",
+            "s": 0.30934399999750894,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 15.265478295606561,
+            "reason": "inserted",
+            "s": 0.301231800000096,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 22.04905333581428,
+            "reason": "inserted",
+            "s": 0.3064561999999569,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1601225158167998,
+            "reason": "inserted",
+            "s": 0.30193169999984093,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.064042523266453,
+            "reason": "inserted",
+            "s": 0.3007188999981736,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0029070280535906,
+            "reason": "inserted",
+            "s": 0.30173219999778667,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.965255606874354,
+            "reason": "inserted",
+            "s": 0.30071749999842723,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 6.049716222610923,
+            "reason": "inserted",
+            "s": 0.30225830000199494,
+            "score": [
+              4,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 21,
+            "push_mm": 3.82203108042086,
+            "reason": "inserted",
+            "s": 0.30037350000202423,
+            "score": [
+              9,
+              2,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 10,
+            "push_mm": 2.091167188002181,
+            "reason": "inserted",
+            "s": 0.29655950000233133,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.5430063190224073,
+            "reason": "inserted",
+            "s": 0.29636679999748594,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": true,
+            "axis": 4,
+            "cost": 21,
+            "push_mm": 1.2583734373538302,
+            "reason": "inserted",
+            "s": 0.29699130000153673,
+            "score": [
+              9,
+              8,
+              9
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 5,
+            "push_mm": 8.184317969511275,
+            "reason": "inserted",
+            "s": 0.2987561000009009,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 6,
+            "push_mm": 12.28323392538127,
+            "reason": "inserted",
+            "s": 0.3049941999997827,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 7,
+            "push_mm": 15.99469894111314,
+            "reason": "inserted",
+            "s": 0.30379910000192467,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 8,
+            "push_mm": 22.545534421106453,
+            "reason": "inserted",
+            "s": 0.30291179999767337,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.1287416326579183,
+            "reason": "inserted",
+            "s": 0.2959625999974378,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0423570920127627,
+            "reason": "inserted",
+            "s": 0.29350759999942966,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 11,
+            "push_mm": 0.9925340246413423,
+            "reason": "inserted",
+            "s": 0.29096089999802643,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9570747407298256,
+            "reason": "inserted",
+            "s": 0.2939217999992252,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 0,
+            "push_mm": 6.02040498667822,
+            "reason": "inserted",
+            "s": 0.29600699999718927,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 1,
+            "push_mm": 3.800886811952714,
+            "reason": "inserted",
+            "s": 0.29632979999951203,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 2,
+            "push_mm": 2.041153322439136,
+            "reason": "inserted",
+            "s": 0.29239740000048187,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 3,
+            "push_mm": 1.4564138908353483,
+            "reason": "inserted",
+            "s": 0.28537169999981415,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 4,
+            "push_mm": 1.2249480424648072,
+            "reason": "inserted",
+            "s": 0.29356950000146753,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 5,
+            "push_mm": 8.407370879210738,
+            "reason": "inserted",
+            "s": 0.29684679999991204,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 6,
+            "push_mm": 12.553858296711415,
+            "reason": "inserted",
+            "s": 0.30269460000272375,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 7,
+            "push_mm": 17.023520967654605,
+            "reason": "inserted",
+            "s": 0.3024040000018431,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 8,
+            "push_mm": 23.330917195938362,
+            "reason": "inserted",
+            "s": 0.3017863999994006,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.0921869425146515,
+            "reason": "inserted",
+            "s": 0.30123299999831943,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0164857563681722,
+            "reason": "inserted",
+            "s": 0.30016170000089915,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 11,
+            "push_mm": 0.9764764377964026,
+            "reason": "inserted",
+            "s": 0.29981469999984256,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9435998432919982,
+            "reason": "inserted",
+            "s": 0.3028740000008838,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 0,
+            "push_mm": 5.996096373288844,
+            "reason": "inserted",
+            "s": 0.30777060000036727,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 1,
+            "push_mm": 3.503019501015514,
+            "reason": "inserted",
+            "s": 0.30236969999896246,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 2,
+            "push_mm": 1.8332950161106532,
+            "reason": "inserted",
+            "s": 0.29731859999810695,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 3,
+            "push_mm": 1.3805971137712487,
+            "reason": "inserted",
+            "s": 0.2996192999999039,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 4,
+            "push_mm": 1.1750446950635935,
+            "reason": "inserted",
+            "s": 0.2995420000006561,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 5,
+            "push_mm": 8.803226395000223,
+            "reason": "inserted",
+            "s": 0.30294190000131493,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 6,
+            "push_mm": 12.88199660723441,
+            "reason": "inserted",
+            "s": 0.3033722000000125,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 7,
+            "push_mm": 20.31444420680772,
+            "reason": "inserted",
+            "s": 0.30747429999973974,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 8,
+            "push_mm": 24.785997455304848,
+            "reason": "inserted",
+            "s": 0.3054819999997562,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.06182273284634,
+            "reason": "inserted",
+            "s": 0.29597970000031637,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0031192796957051,
+            "reason": "inserted",
+            "s": 0.29664449999836506,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 11,
+            "push_mm": 0.9600598586782587,
+            "reason": "inserted",
+            "s": 0.29245670000091195,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9318731380677451,
+            "reason": "inserted",
+            "s": 0.2982512999988103,
+            "static": "clear",
+            "tier": 3
+          }
+        ],
+        "orders": {
+          "progress": {
+            "early": 82,
+            "entries": 10,
+            "unknown": []
+          },
+          "push": {
+            "early": 22,
+            "entries": 3,
+            "unknown": [
+              [
+                3,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          "recorded": {
+            "early": 124,
+            "entries": 14,
+            "unknown": []
+          }
+        },
+        "probe_s": 10.822721600008663,
+        "spearman": 0.8992862555140612
+      },
+      "yaw_99": {
+        "accepted": null,
+        "known": 36,
+        "nodes": [
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 7.082310919079839,
+            "reason": "inserted",
+            "s": 0.2988439999971888,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 1,
+            "push_mm": 5.561848262008791,
+            "reason": "inserted",
+            "s": 0.29806119999921066,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.9207448426912683,
+            "reason": "inserted",
+            "s": 0.2934763999983261,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.8968187628656288,
+            "reason": "inserted",
+            "s": 0.29584890000114683,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.5422010430598807,
+            "reason": "inserted",
+            "s": 0.29206259999773465,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 9.127670312704579,
+            "reason": "inserted",
+            "s": 0.2987162999997963,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.704631896237332,
+            "reason": "inserted",
+            "s": 0.3001260999990336,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 17.93182875652772,
+            "reason": "inserted",
+            "s": 0.30121540000254754,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 24.112991277292135,
+            "reason": "inserted",
+            "s": 0.30021380000107456,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.3155217858532136,
+            "reason": "inserted",
+            "s": 0.29298500000004424,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.1996166475421153,
+            "reason": "inserted",
+            "s": 0.29318639999837615,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0505965689507355,
+            "reason": "inserted",
+            "s": 0.29704599999968195,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0255658749926926,
+            "reason": "inserted",
+            "s": 0.2940453000010166,
+            "static": "clear",
+            "tier": 0
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 7.0338755875582875,
+            "reason": "inserted",
+            "s": 0.30090280000149505,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 17,
+            "push_mm": 4.811946931583547,
+            "reason": "inserted",
+            "s": 0.2973872000002302,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.6397683308643245,
+            "reason": "inserted",
+            "s": 0.2898538000008557,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 10,
+            "push_mm": 1.7852715328122397,
+            "reason": "inserted",
+            "s": 0.29526609999811626,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.4775965342560267,
+            "reason": "inserted",
+            "s": 0.29154120000021067,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 9.441495543065615,
+            "reason": "inserted",
+            "s": 0.3003656000000774,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 13.824139729903132,
+            "reason": "inserted",
+            "s": 0.2988722999980382,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 18.625484760059386,
+            "reason": "inserted",
+            "s": 0.2994409999992058,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 24.795462018147592,
+            "reason": "inserted",
+            "s": 0.2946257000003243,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.2868231418624887,
+            "reason": "inserted",
+            "s": 0.29681210000126157,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.1837344043125568,
+            "reason": "inserted",
+            "s": 0.29400909999822034,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.036028731422542,
+            "reason": "inserted",
+            "s": 0.29620340000110446,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "axis": 12,
+            "push_mm": 1.0120368878758017,
+            "reason": "inserted",
+            "s": 0.2936827999983507,
+            "static": "clear",
+            "tier": 1
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 7.08040234266091,
+            "reason": "inserted",
+            "s": 0.30014399999708985,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 16,
+            "push_mm": 4.7001714985987055,
+            "reason": "inserted",
+            "s": 0.2949551999990945,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.463929083660194,
+            "reason": "inserted",
+            "s": 0.2951721000026737,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.6727556847686245,
+            "reason": "inserted",
+            "s": 0.29438650000156485,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.4064308197827313,
+            "reason": "inserted",
+            "s": 0.3002641000020958,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 9.696068816072954,
+            "reason": "inserted",
+            "s": 0.30534110000007786,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 14.00912961105803,
+            "reason": "inserted",
+            "s": 0.30305869999938295,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 21.547292446260712,
+            "reason": "inserted",
+            "s": 0.3055041000006895,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 25.824516798547897,
+            "reason": "inserted",
+            "s": 0.3043848000015714,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.2424312471845893,
+            "reason": "inserted",
+            "s": 0.29684679999991204,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0699696215950767,
+            "reason": "inserted",
+            "s": 0.296335299997736,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.028391779532497,
+            "reason": "inserted",
+            "s": 0.29490509999959613,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "axis": 12,
+            "push_mm": 0.9952681638124724,
+            "reason": "inserted",
+            "s": 0.29469740000058664,
+            "static": "clear",
+            "tier": 2
+          },
+          {
+            "accepted": false,
+            "axis": 0,
+            "cost": 1,
+            "push_mm": 7.024260237481716,
+            "reason": "inserted",
+            "s": 0.3004817999972147,
+            "score": [
+              5,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 1,
+            "cost": 15,
+            "push_mm": 4.344183088161741,
+            "reason": "inserted",
+            "s": 0.2958589000008942,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 2,
+            "cost": 1,
+            "push_mm": 2.3435120293368374,
+            "reason": "inserted",
+            "s": 0.29687009999906877,
+            "score": [
+              6,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 3,
+            "cost": 12,
+            "push_mm": 1.65518988255428,
+            "reason": "inserted",
+            "s": 0.2990071000021999,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 4,
+            "cost": 12,
+            "push_mm": 1.3477950551572926,
+            "reason": "inserted",
+            "s": 0.29978510000000824,
+            "score": [
+              9,
+              1,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 5,
+            "cost": 1,
+            "push_mm": 10.85859227482538,
+            "reason": "inserted",
+            "s": 0.31347230000028503,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 6,
+            "cost": 1,
+            "push_mm": 14.399264972659852,
+            "reason": "inserted",
+            "s": 0.3093090999973356,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 7,
+            "cost": 1,
+            "push_mm": 22.30681858979216,
+            "reason": "inserted",
+            "s": 0.3143746999994619,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "accepted": false,
+            "axis": 8,
+            "cost": 1,
+            "push_mm": 26.915436250213016,
+            "reason": "inserted",
+            "s": 0.31979990000036196,
+            "score": [
+              3,
+              0,
+              0
+            ],
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 9,
+            "push_mm": 1.2050051233871517,
+            "reason": "inserted",
+            "s": 0.30525109999871347,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 10,
+            "push_mm": 1.0558857131470285,
+            "reason": "inserted",
+            "s": 0.3036446000005526,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 11,
+            "push_mm": 1.0154104786206697,
+            "reason": "inserted",
+            "s": 0.303570199997921,
+            "static": "clear",
+            "tier": 3
+          },
+          {
+            "axis": 12,
+            "push_mm": null,
+            "reason": "blocked",
+            "s": 0.0,
+            "static": "blocked",
+            "tier": 3
+          }
+        ],
+        "orders": {
+          "progress": {
+            "early": 166,
+            "entries": 36,
+            "unknown": []
+          },
+          "recorded": {
+            "early": 166,
+            "entries": 36,
+            "unknown": []
+          }
+        },
+        "probe_s": 10.798989999995683,
+        "spearman": 0.913557040455282
+      }
+    },
+    "unfinished": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-101-mug-push-probe",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
