@@ -1,0 +1,28 @@
+{
+  "experiment_id": "EXP-20261222-100-mug-guided-order",
+  "predecessor": "EXP-20261222-099-mug-order-replay",
+  "live_control": "EXP-20261222-098-mug-first-block-live",
+  "cup_minus": "EXP-20261221-090-mug-entry-range",
+  "others": "EXP-20261221-091-mug-range-transfer",
+  "prediction": "EXP-20261222-094-mug-retreat-diagnostics",
+  "scenes": {
+    "cup_y_plus": [[0.355, 0.003], 98, [0.355, -0.12]],
+    "cup_y_minus": [[0.355, -0.003], 98, [0.355, -0.12]],
+    "yaw_97": [[0.355, 0], 97, [0.355, -0.12]],
+    "yaw_99": [[0.355, 0], 99, [0.355, -0.12]]
+  },
+  "seen": [
+    [[0.352, 0], 98, [0.355, -0.12]],
+    [[0.355, 0], 98, [0.355, -0.12]],
+    [[0.355, 0], 98, [0.349, -0.12]],
+    [[0.355, 0], 98, [0.361, -0.12]],
+    [[0.355, 0], 95, [0.355, -0.12]],
+    [[0.355, 0], 101, [0.355, -0.12]]
+  ],
+  "question": "在四个从未规划过的布景上，按进展的入口顺序能否以更少的物理预演得到不差于原顺序的结果？",
+  "plan": "research/experiments/EXP-20261222-100-mug-guided-order.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

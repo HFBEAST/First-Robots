@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T07:33:11Z",
+  "updated_at": "2026-12-22T07:36:05Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_entry_order",
   "source": "docs/roadmap.md",
@@ -94,17 +94,18 @@
     "EXP-20261222-093-mug-retreat-inputs",
     "EXP-20261222-094-mug-retreat-diagnostics",
     "EXP-20261222-096-mug-paired-retreat",
-    "EXP-20261222-098-mug-first-block-live"
+    "EXP-20261222-098-mug-first-block-live",
+    "EXP-20261222-099-mug-order-replay"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "在干净冻结检出运行 099（离线，数分钟）：四份已记录搜索上比较原顺序、静态间隙与按进展三种入口顺序。有收益再在未见布景实时对照。",
+  "next": "在干净冻结检出运行 100（约 25 分钟，后台，三进程）：四个未规划过的布景上实时对照原顺序与按进展，另有 X358 接线对照。已有产物先检查，禁止重跑。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261222-099-mug-order-replay",
+  "pending_id": "EXP-20261222-100-mug-guided-order",
   "verified": [
     {
       "time": "2026-12-15",
@@ -721,9 +722,16 @@
       "source": "research/reports/EXP-20261222-098-mug-first-block-live.result.json",
       "confidence": "simulated_single_known_counterexample",
       "fact": "杯 X358 实时规划保留首阻诊断：第 12 个标称通过项记录搬运偏移 2 受阻，未归到第 11 项的放回失败。原版与优化版除耗时外与 091、094 逐项一致，实算 256→232，单次耗时 711.5→640.6 秒。两次失败均为低摩擦双倍杯重副本中杯把上连接件碰固定爪。"
+    },
+    {
+      "time": "2026-12-22T07:36:05Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261222-099-mug-order-replay.result.json",
+      "confidence": "offline_in_sample_replay",
+      "fact": "离线回放四份已记录搜索：先试上一档走得最远的轴向，实算 916→509 次（−44.4%，含提前终止），到达同一合格入口。规则由这些记录启发，为样本内收益。静态最小间隙在共享抓点退化为同一数值，未能评估间隙排序。"
     }
   ],
-  "report": "research/reports/20261222-mug-first-block-live.md",
+  "report": "research/reports/20261222-mug-order-replay.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -2721,6 +2729,27 @@
           "research/experiments/EXP-20261222-099-mug-order-replay.md"
         ],
         "open": "运行 099。"
+      },
+      {
+        "local_time": "2026-12-22T16:36:05+09:00",
+        "item": "EXP-20261222-099-mug-order-replay",
+        "status": "completed_pending_human_review",
+        "done": "离线回放四份已记录搜索：先试上一档走得最远的轴向，实算 916→509 次（−44.4%，含提前终止），到达同一合格入口。规则由这些记录启发，为样本内收益。静态最小间隙在共享抓点退化为同一数值，未能评估间隙排序。 86 项输入、3 项产物复核，0 日元。",
+        "evidence": [
+          "research/reports/EXP-20261222-099-mug-order-replay.result.json",
+          "research/reports/20261222-mug-order-replay.md"
+        ],
+        "open": "未见布景实时留出；间隙指标改为入口处与途中平均后重测。"
+      },
+      {
+        "local_time": "2026-12-22T16:36:05+09:00",
+        "item": "100 计划",
+        "status": "planned_not_executed",
+        "done": "冻结按进展规则，杯 Y ±3 mm 与 97°、99° 四个未见布景实时配对，逐入口结果须与顺序无关。",
+        "evidence": [
+          "research/experiments/EXP-20261222-100-mug-guided-order.md"
+        ],
+        "open": "运行 100。"
       }
     ],
     "pending_decisions": [
