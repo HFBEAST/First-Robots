@@ -1,0 +1,11 @@
+{
+  "experiment_id": "EXP-20261222-095-mug-live-retreat",
+  "predecessor": "EXP-20261222-094-mug-retreat-diagnostics",
+  "baseline": "EXP-20261221-090-mug-entry-range",
+  "question": "杯 X352 的实际仿真中，保留首阻诊断的退路提前终止能否减少包括识别在内的规划时间，并完成放盘与独立放回？",
+  "plan": "research/experiments/EXP-20261222-095-mug-live-retreat.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

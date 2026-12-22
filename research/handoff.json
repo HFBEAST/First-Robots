@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T00:14:08Z",
+  "updated_at": "2026-12-22T01:24:40Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_retreat_cost_review",
+  "phase": "w02_live_retreat",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -95,14 +95,14 @@
     "EXP-20261222-094-mug-retreat-diagnostics"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "下一步只在杯 X352 仿真评测中接入 094 的有限提前终止，与原版同条件对照计算次数和包含识别开销的规划耗时。保持所有放行门禁及退路失败证据，核对路径、拒因、放盘和独立取消。不能把偏移 2 写死。若无实际收益或诊断改变，停止扩展并留证。保留间隙择优、101°、未见场景和语言闭环。",
+  "next": "095 只在独立检出运行一次 X352 双对照，先查进程和进度，勿重复派发。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": null,
+  "pending_id": "EXP-20261222-095-mug-live-retreat",
   "verified": [
     {
       "time": "2026-12-15",
@@ -2596,6 +2596,16 @@
           "docs/技术知识库/48-失败退路与提前排除.md"
         ],
         "open": "下一步只在杯 X352 仿真评测中接入 094 的有限提前终止，与原版同条件对照计算次数和包含识别开销的规划耗时。保持所有放行门禁及退路失败证据，核对路径、拒因、放盘和独立取消。不能把偏移 2 写死。若无实际收益或诊断改变，停止扩展并留证。保留间隙择优、101°、未见场景和语言闭环。"
+      },
+      {
+        "local_time": "2026-12-22T10:24:40+09:00",
+        "item": "095 计划",
+        "status": "planned_not_executed",
+        "done": "杯 X352 的实际仿真中，保留首阻诊断的退路提前终止能否减少包括识别在内的规划时间，并完成放盘与独立放回？",
+        "evidence": [
+          "research/experiments/EXP-20261222-095-mug-live-retreat.md"
+        ],
+        "open": "095 只在独立检出运行一次 X352 双对照，先查进程和进度，勿重复派发。"
       }
     ],
     "pending_decisions": [
