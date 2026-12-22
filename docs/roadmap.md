@@ -6,7 +6,28 @@
 
 [已验证到哪一步](status.md) · [首项对照实验草案](../research/experiments/grasp-selection-comparison.plan.md) · [技术知识库](技术知识库/README.md) · [保留方向与恢复条件](backlog.md)
 
-## 12 月 21 日当前优先级 · 先验证拿起后能否安全结束任务
+## 12 月 22 日重排 · 按转职成果与性价比取舍（PD-20261222-20）
+
+**候选主线（待所有者确认）**　可验证的改法建议：做不到时，给出一个小而可行、经接触仿真验证的改动。论文出处、可复用工具和放弃条件见[第 52 篇](技术知识库/52-已有论文与我们的空白.md)。
+
+| 时间 | 做什么 | 看到什么才继续 |
+|---|---|---|
+| W02–W03 · 至 1/3 | 冻结现有规划器。在六个拒绝样本上搜索最小改动，并检查改动周围的余量 | 十分钟内为至少四个给出有效改法，且有人能摆准的余量。做不到就换题 |
+| W04 · 1/4–1/10 | 约 20 个布景对照三种做法：只拒绝、大模型凭常识建议、物理验证后的建议 | 物理验证明显提高建议有效率 |
+| W05 · 1/11–1/17 | 接入操作台，做出“拒绝、建议、照做、完成”的演示。系统检索后决定是否写论文 | 他人能照说明复现 |
+| W06–W07 · 1/18–1/31 | 更新简历与项目页并开始投递。最小 ROS 2 回放 | 面试反馈决定后续重点 |
+| W08–W09 · 2/1–2/14 | 二选一：真机单任务，或用 SO-101 Bench 的任务做外部对照 | 按硬件和投入选一项，不同时做 |
+| W10–W12 · 2/15–3/7 | 保留场景验收、短片、日英讲解、技术报告 | 作品包可离线展示 |
+
+**停止或暂缓**
+
+- 提前终止、入口顺序、插入试探的继续细调。已够用，且推抓与位姿副本早有论文。
+- 夹持余量专题。原定为下一项，但它只提升单个杯子的成功率，拒绝样本正好留给新主线使用。
+- 自造语言语料。改用 RoboAbstention 等已有类别。
+
+同一问题连续两轮没有新结论就停。下方旧排期与历史顺序保留供查，与本节冲突时以本节为准。
+
+## 12 月 21 日优先级（历史）· 先验证拿起后能否安全结束任务
 
 [076](../research/reports/20261220-mug-entry-continuation.md) 的剩余入口未恢复 98°。[080](../research/reports/20261221-mug-staged-reobserve.md) 的分段策略恢复四个已知成功任务，但 [081](../research/reports/20261221-mug-staged-controls.md) 在已知碰撞场景里持杯停止。[082](../research/reports/20261221-mug-retreat-replay.md) 发现同类撤爪干涉在拿起前的首个副本就能预测。[083](../research/reports/20261221-mug-paired-exits.md) 表明双拒次数无法区分已知反例。[084](../research/reports/20261221-mug-dual-route.md) 在原九入口中未找到搬运和放回都通过的方案。[085](../research/reports/20261221-mug-more-distances.md) 在追加间距中完成搬运和独立放回。[086](../research/reports/20261221-mug-single-plan.md) 已完成单次规划等价与计时。[088](../research/reports/20261221-mug-isolated-scenes.md) 六例新策略完成一例，四个位置变体在放回检查受阻。[089](../research/reports/20261221-mug-reuse-audit.md) 关闭复用后六例判断一致。[090](../research/reports/20261221-mug-entry-range.md) 对杯 X352 限量续搜后完成放盘和独立放回。[091](../research/reports/20261221-mug-range-transfer.md) 其余三个位置变体均通过。[092](../research/reports/20261222-mug-retreat-replay-cost.md) 首次离线核对受阻，[093](../research/reports/20261222-mug-retreat-inputs.md) 已隔离诊断差异，直接排除可省 15.1% 实算但遗漏两条搬运诊断。[094](../research/reports/20261222-mug-retreat-diagnostics.md) 保留首阻诊断后四例预演实算减少 11.1%。[095](../research/reports/20261222-mug-live-retreat.md) 实际计时一份原版中断，[096](../research/reports/20261222-mug-paired-retreat.md) 分两批各测一对，杯 X352 规划平均缩短 14.96%。[098](../research/reports/20261222-mug-first-block-live.md) 在杯 X358 实时保留了搬运先受阻的原因。[099](../research/reports/20261222-mug-order-replay.md) 按进展排序离线少算 44.4%，[100](../research/reports/20261222-mug-guided-order.md) 在四个未见布景只少算 8.0%，两例仍无路线，成功入口多贴着候选边缘。静态间隙排序收益很小，停止。所有者 12 月 22 日决定转向按物理条件选路（PD-20261222-19）。[101](../research/reports/20261222-mug-push-probe.md) 发现插入时推开杯子的距离能预告结果，[102–103](../research/reports/20261222-mug-push-first.md) 实时对照后有解布景约 80 秒规划完，103° 首次完成。下一步研究夹持余量，再验证先原范围后延伸的组合，保留自然语言闭环。保留执行、放回、持杯停止和提前拒绝四种结局。保留 12 月 17 日分工及下表历史顺序。
 
