@@ -1,11 +1,13 @@
-"""104-105. When the frozen planner refuses, find a small change a person can make that would let it succeed.
+"""104-106. When the frozen planner refuses, find a small change a person can make that would let it succeed.
 
 Basis: "good excuses" (Goebelbecker et al., ICAPS 2010) and minimum constraint removal (Hauser) look for the
 smallest change that makes an unsolvable task solvable. Here feasibility is the existing contact-physics
 planner with every gate unchanged, and a change only counts if it also holds around itself, because people
 do not place things exactly. The search sees the depth estimate only, never the fixture pose.
 104 stopped when a worker crashed natively (0xC0000409) before any advice was searched. 105 limits each
-worker to one BLAS thread, keeps the fault line, and retries a crashed worker once, counting it.
+worker to one BLAS thread, keeps the fault line, and retries a crashed worker once, counting it. 105 then
+showed 1.5 GB per worker, a third of it an OpenGL context kept after the depth render, and memory aborts.
+106 renders in a throwaway process, checks one entry per imagined scene, and stops a margin test once lost.
 """
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
@@ -13,6 +15,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import pickle
 import re
 import subprocess
 import sys
@@ -58,11 +61,22 @@ def say(change):
     return f"现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请{act}，我就能放进去。这个改法已在仿真中检查过。"
 
 
+def render_apart(*args):
+    """The same depth capture in a process that exits, so its OpenGL context does."""
+    code = ("import pickle, sys; from first_robots.mug_vision import capture_mug_depth as c; "
+            "sys.stdout.buffer.write(pickle.dumps(c(*pickle.load(sys.stdin.buffer))))")
+    child = subprocess.run([sys.executable, "-B", "-X", "utf8", "-c", code], input=pickle.dumps(args), capture_output=True, timeout=300)
+    if child.returncode:
+        raise ValueError(child.stderr.decode("utf8", "replace").strip().splitlines()[-1].split(": ", 1)[-1][:80])
+    return pickle.loads(child.stdout)
+
+
 def feasible(params, scene, command, extra_tiers, top):
     """The frozen planner on an imagined scene, full checks for the best few entries only. Nothing executes."""
     row, rank = {}, first.rank
     try:
-        with patch.object(first, "rank", lambda *a: rank(*a)[:top]):
+        with patch.object(first, "rank", lambda *a: rank(*a)[:top]), \
+                patch.object(planner.transfer, "capture_mug_depth", render_apart):
             first.plan_once(params, scene, command, row, extra_tiers, "push", [])
         return dict(ok=row["decision"] == "ready", decision=row["decision"], s=row["timing"]["wall_s"])
     except Exception as exc:  # Overlapping or unseen scenes are simply not usable changes.
@@ -70,7 +84,8 @@ def feasible(params, scene, command, extra_tiers, top):
 
 
 def complete(params, scene, command, extra_tiers):
-    row = first.measure(params, scene, command, extra_tiers, "push", [])
+    with patch.object(planner.transfer, "capture_mug_depth", render_apart):
+        row = first.measure(params, scene, command, extra_tiers, "push", [])
     keep = {k: row.get(k) for k in ("decision", "feedback", "center_error_mm", "error")}
     if row.get("decision") == "landed":
         keep.update(tray_n=row["actual"]["execution"]["forces_n"]["tray_support_force_n"], put_back=row["cancel"]["placed"],
@@ -110,7 +125,10 @@ def advise(pool, params, seen, command, extra_tiers, rule):
         batch = test(options)
         tried.append(dict(level=level, options=batch))
         for option in [b for b in batch if b["ok"]]:
-            option["around"] = test(around(option["change"], rule))
+            near, option["around"] = around(option["change"], rule), []
+            while near and sum(not n["ok"] for n in option["around"]) <= len(near + option["around"]) - rule["margin_pass"]:
+                option["around"] += test(near[:rule["workers"]])
+                near = near[rule["workers"]:]
             option["margin"] = sum(n["ok"] for n in option["around"])
             if option["margin"] >= rule["margin_pass"]:
                 result.update(advice=option["change"], margin=option["margin"], text=say(option["change"]))
@@ -155,7 +173,12 @@ def run(script, config):
         log.parent.mkdir(parents=True)
         try:
             with ThreadPoolExecutor(max_workers=rule["workers"]) as pool:
-                now = list(pool.map(lambda s: worker("complete", params, s, command, tiers), exp["scenes"].values()))
+                known = exp.get("known_refused", {})
+                for name, (source, tag) in known.items():
+                    old = verified_result(source, [])[1]["rows"][tag] if tag else verified_result(source, [])[1]["facts"][name + ":push"]
+                    require(old["decision"] == "refused", f"{name} was not refused")
+                now = list(pool.map(lambda n: dict(decision="refused", source=known[n][0]) if n in known else
+                                    worker("complete", params, exp["scenes"][n], command, tiers), exp["scenes"]))
                 for (name, scene), before in zip(exp["scenes"].items(), now):
                     row = summary["rows"][name] = dict(scene=scene, before=before)
                     require(not before.get("error"), f"{name}: {before.get('error')}")

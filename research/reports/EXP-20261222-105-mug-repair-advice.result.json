@@ -1,0 +1,507 @@
+{
+  "observations": {
+    "error": "ValueError: yaw_99: exit 3: Fatal Python error: Aborted",
+    "rows": {
+      "cup_y_minus": {
+        "advice": [
+          0,
+          0,
+          -10
+        ],
+        "after": {
+          "center_error_mm": 12.455490494425076,
+          "contact": false,
+          "crashes": [],
+          "decision": "landed",
+          "error": null,
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "put_back": true,
+          "s": 90.74787510000169,
+          "tray_n": 0.49050019589175436
+        },
+        "before": {
+          "center_error_mm": null,
+          "crashes": [
+            "exit 3: Fatal Python error: Aborted"
+          ],
+          "decision": "refused",
+          "error": null,
+          "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+          "s": 457.82154420000006
+        },
+        "margin": 5,
+        "s": 976.3156854999979,
+        "scene": [
+          [
+            0.355,
+            -0.003
+          ],
+          98,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3549427633374409,
+            -0.002748118982775688
+          ],
+          97.7007702209737,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "text": "现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请把杯子顺时针转约 10 度，我就能放进去。这个改法已在仿真中检查过。",
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 99.72059620000073
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 89.14897000000201
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 88.58238839999831
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 103.74087139999756
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -2
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -8
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 4,
+                "ok": true,
+                "s": 98.11974409999675
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 89.36337220000132
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "refused",
+                "ok": false,
+                "s": 189.8073657000059
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "refused",
+                "ok": false,
+                "s": 94.76816829999734
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      10,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      -3,
+                      10,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 114.98701260000234
+                  },
+                  {
+                    "change": [
+                      0,
+                      13,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 116.17211099999986
+                  },
+                  {
+                    "change": [
+                      0,
+                      7,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 90.44176229999721
+                  },
+                  {
+                    "change": [
+                      0,
+                      10,
+                      3
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 98.69179580000491
+                  },
+                  {
+                    "change": [
+                      0,
+                      10,
+                      -3
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  }
+                ],
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "ready",
+                "margin": 3,
+                "ok": true,
+                "s": 113.2748444999961
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 84.26263389999804
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 83.15097380000225
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 81.79177560000244
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -7
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 96.10376969999925
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -13
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 93.80926139999792
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "ready",
+                "margin": 5,
+                "ok": true,
+                "s": 85.98292270000093
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted",
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "worker_error",
+                "error": "exit 3: Fatal Python error: Aborted",
+                "ok": false,
+                "s": 0.0
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "refused",
+                "ok": false,
+                "s": 205.10345419999794
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "refused",
+                "ok": false,
+                "s": 92.69655480000074
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "ready",
+                "ok": true,
+                "s": 100.46739109999908
+              }
+            ]
+          }
+        ]
+      },
+      "yaw_99": {
+        "before": {
+          "crashes": [
+            "exit 3: Fatal Python error: Aborted",
+            "exit 3: Fatal Python error: Aborted"
+          ],
+          "decision": "worker_error",
+          "error": "exit 3: Fatal Python error: Aborted",
+          "ok": false,
+          "s": 0.0
+        },
+        "scene": [
+          [
+            0.355,
+            0
+          ],
+          99,
+          [
+            0.355,
+            -0.12
+          ]
+        ]
+      }
+    },
+    "unfinished": [
+      "yaw_99",
+      "cup_xy",
+      "yaw_101",
+      "yaw_103",
+      "yaw_106",
+      "cup_xy_99"
+    ]
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-105-mug-repair-advice",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "blocked_pending_human_review"
+}

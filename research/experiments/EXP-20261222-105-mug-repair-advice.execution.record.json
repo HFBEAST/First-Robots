@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_repair_advice",
+  "result": {
+    "path": "research/reports/EXP-20261222-105-mug-repair-advice.result.json",
+    "sha256": "sha256:9ccc48f58844f716f00b563f3dd627417952991a4c13cf70cb81d5b5f18cf32d"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-105-mug-repair-advice",
+  "schema_version": "first-robots/experiment-record/v1"
+}
