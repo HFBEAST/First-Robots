@@ -1,0 +1,13 @@
+{
+  "kind": "formal_mug_repair_retry",
+  "result": {
+    "path": "research/reports/EXP-20261223-107-mug-repair-retry.result.json",
+    "sha256": "sha256:d02cbeca1a47dca7c063c1f5eca0debf53a0c85b6b32baf4f1937e9c30b2cc2d"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261223-107-mug-repair-retry",
+  "schema_version": "first-robots/experiment-record/v1"
+}

@@ -1,0 +1,2476 @@
+{
+  "observations": {
+    "confirmed": {
+      "x345_y-5_h106": {
+        "center_error_mm": null,
+        "crashes": [
+          "exit 3 at grasping.py:238 < grasping.py:252",
+          "exit 3 at grasping.py:197 < grasping.py:197"
+        ],
+        "decision": "refused",
+        "error": null,
+        "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 112.11719979999907
+      },
+      "x347_y1_h104": {
+        "center_error_mm": 15.152996722285218,
+        "contact": false,
+        "crashes": [],
+        "decision": "landed",
+        "error": null,
+        "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+        "put_back": true,
+        "s": 65.41537059999973,
+        "tray_n": 0.490500196043427
+      },
+      "x347_y2_h107": {
+        "center_error_mm": null,
+        "crashes": [],
+        "decision": "refused",
+        "error": null,
+        "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 94.33678979999968
+      },
+      "x347_y5_h107": {
+        "center_error_mm": null,
+        "crashes": [
+          "exit 3 at held_prediction.py:51 < held_prediction.py:51"
+        ],
+        "decision": "refused",
+        "error": null,
+        "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 93.98993930000142
+      },
+      "x348_y-5_h97": {
+        "center_error_mm": null,
+        "crashes": [],
+        "decision": "refused",
+        "error": null,
+        "feedback": "有路线通过搬运检查，但放回桌面仍有受阻风险。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 400.523503299999
+      },
+      "x350_y-2_h106": {
+        "center_error_mm": null,
+        "crashes": [
+          "exit 3 at held_prediction.py:51 < held_prediction.py:51"
+        ],
+        "decision": "refused",
+        "error": null,
+        "feedback": "已试的入口没有找到可完成搬运的路线。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 73.55471289999696
+      },
+      "x350_y2_h106": {
+        "center_error_mm": 14.068906410017076,
+        "contact": false,
+        "crashes": [
+          "exit 3 at mug_staged_commit.py:71 < held_prediction.py:55",
+          "exit 3 at mug_staged_commit.py:71 < grasping.py:189"
+        ],
+        "decision": "landed",
+        "error": null,
+        "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+        "put_back": true,
+        "s": 54.53408200000558,
+        "tray_n": 0.4905001965895617
+      },
+      "x353_y2_h96": {
+        "center_error_mm": 17.10929631290393,
+        "contact": false,
+        "crashes": [],
+        "decision": "landed",
+        "error": null,
+        "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+        "put_back": true,
+        "s": 68.36453349999647,
+        "tray_n": 0.49050019622127966
+      },
+      "x354_y2_h96": {
+        "center_error_mm": 17.139662037393016,
+        "contact": false,
+        "crashes": [],
+        "decision": "landed",
+        "error": null,
+        "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+        "put_back": true,
+        "s": 68.69116520000534,
+        "tray_n": 0.49050019621542673
+      },
+      "x355_y-6_h106": {
+        "center_error_mm": null,
+        "crashes": [
+          "exit 3 at mug_staged_commit.py:71 < grasping.py:226"
+        ],
+        "decision": "refused",
+        "error": null,
+        "feedback": "已试的入口没有找到可完成搬运的路线。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 57.6663791999963
+      },
+      "x358_y-2_h104": {
+        "center_error_mm": null,
+        "crashes": [
+          "exit 3 at grasping.py:197 < grasping.py:197"
+        ],
+        "decision": "refused",
+        "error": null,
+        "feedback": "已试的入口没有找到可完成搬运的路线。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 61.494879500001844
+      },
+      "x359_y-6_h96": {
+        "center_error_mm": null,
+        "crashes": [
+          "exit 3 at mug_approach.py:112 < held_prediction.py:55"
+        ],
+        "decision": "refused",
+        "error": null,
+        "feedback": "有路线通过搬运检查，但放回桌面仍有受阻风险。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 417.33339669999987
+      },
+      "x360_y-5_h106": {
+        "center_error_mm": null,
+        "crashes": [
+          "exit 3 at mug_approach.py:112 < held_prediction.py:55"
+        ],
+        "decision": "refused",
+        "error": null,
+        "feedback": "已试的入口没有找到可完成搬运的路线。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 58.419010899997375
+      },
+      "x361_y2_h96": {
+        "center_error_mm": 17.163889580801282,
+        "contact": false,
+        "crashes": [
+          "exit 3 at grasping.py:197 < grasping.py:233",
+          "exit 3 at grasping.py:238 < grasping.py:267"
+        ],
+        "decision": "landed",
+        "error": null,
+        "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+        "put_back": true,
+        "s": 67.37719629999629,
+        "tray_n": 0.49050019623366375
+      },
+      "x362_y2_h106": {
+        "center_error_mm": null,
+        "crashes": [],
+        "decision": "refused",
+        "error": null,
+        "feedback": "已试的入口没有找到可完成搬运的路线。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 59.95523610000237
+      },
+      "x365_y-2_h101": {
+        "center_error_mm": null,
+        "crashes": [],
+        "decision": "refused",
+        "error": null,
+        "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+        "s": 78.42378140000073
+      }
+    },
+    "drawn": {
+      "x345_y-5_h106": [
+        [
+          0.345,
+          -0.005
+        ],
+        106,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x347_y1_h104": [
+        [
+          0.347,
+          0.001
+        ],
+        104,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x347_y2_h107": [
+        [
+          0.347,
+          0.002
+        ],
+        107,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x347_y5_h107": [
+        [
+          0.347,
+          0.005
+        ],
+        107,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x348_y-5_h97": [
+        [
+          0.348,
+          -0.005
+        ],
+        97,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x350_y-2_h106": [
+        [
+          0.35,
+          -0.002
+        ],
+        106,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x350_y2_h106": [
+        [
+          0.35,
+          0.002
+        ],
+        106,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x353_y2_h96": [
+        [
+          0.353,
+          0.002
+        ],
+        96,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x354_y2_h96": [
+        [
+          0.354,
+          0.002
+        ],
+        96,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x355_y-6_h106": [
+        [
+          0.355,
+          -0.006
+        ],
+        106,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x358_y-2_h104": [
+        [
+          0.358,
+          -0.002
+        ],
+        104,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x359_y-6_h96": [
+        [
+          0.359,
+          -0.006
+        ],
+        96,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x360_y-5_h106": [
+        [
+          0.36,
+          -0.005
+        ],
+        106,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x361_y2_h96": [
+        [
+          0.361,
+          0.002
+        ],
+        96,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x362_y2_h106": [
+        [
+          0.362,
+          0.002
+        ],
+        106,
+        [
+          0.355,
+          -0.12
+        ]
+      ],
+      "x365_y-2_h101": [
+        [
+          0.365,
+          -0.002
+        ],
+        101,
+        [
+          0.355,
+          -0.12
+        ]
+      ]
+    },
+    "rows": {
+      "x347_y2_h107": {
+        "advice": null,
+        "fixed_after": {
+          "main": {
+            "center_error_mm": 16.78761254379647,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 63.82737469999847,
+            "tray_n": 0.49050019596733113
+          },
+          "opposite": {
+            "center_error_mm": 12.611421038780799,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 56.376508399996965,
+            "tray_n": 0.49050019586896243
+          }
+        },
+        "fixed_turn": [
+          0,
+          0,
+          -14
+        ],
+        "s": 329.56363739999506,
+        "scene": [
+          [
+            0.347,
+            0.002
+          ],
+          107,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.34696094653793486,
+            0.0022289213409437125
+          ],
+          106.6563860783453,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 41.66126169999916
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.650217499998689
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 25.629428799999005
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 20.294862199996714
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 33.59364729999652
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      10,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 72.10165889999917
+                  },
+                  {
+                    "change": [
+                      -3,
+                      10,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 60.85614780000469
+                  },
+                  {
+                    "change": [
+                      0,
+                      13,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 64.05568800000037
+                  },
+                  {
+                    "change": [
+                      0,
+                      7,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 61.92875189999904
+                  },
+                  {
+                    "change": [
+                      0,
+                      10,
+                      3
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 30.325723399997514
+                  }
+                ],
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 4,
+                "ok": true,
+                "s": 61.23681159999978
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 78.38928779999696
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 68.59546460000274
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 78.23543809999683
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3 at grasping.py:197 < grasping.py:197"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 70.69960400000127
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -7
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 42.98483490000217
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 4,
+                "ok": true,
+                "s": 70.11292669999966
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.5638891000053263
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 21.20611249999638
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 19.216935500000545
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      20,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 66.32790440000099
+                  },
+                  {
+                    "change": [
+                      -3,
+                      20,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 64.60381000000052
+                  },
+                  {
+                    "change": [
+                      0,
+                      23,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 61.96195879999868
+                  },
+                  {
+                    "change": [
+                      0,
+                      17,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 60.51566350000212
+                  },
+                  {
+                    "change": [
+                      0,
+                      20,
+                      3
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 34.41927370000485
+                  }
+                ],
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 4,
+                "ok": true,
+                "s": 58.08443129999796
+              }
+            ]
+          }
+        ]
+      },
+      "x347_y5_h107": {
+        "advice": [
+          0,
+          20,
+          0
+        ],
+        "after": {
+          "main": {
+            "center_error_mm": 7.763772655888525,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 84.2092358000009,
+            "tray_n": 0.490500196199359
+          },
+          "opposite": {
+            "center_error_mm": 17.661603784114696,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 77.09430359999533,
+            "tray_n": 0.4905020032687939
+          }
+        },
+        "fixed_after": {
+          "main": {
+            "center_error_mm": 16.839052679584782,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 81.635758299999,
+            "tray_n": 0.4905001960106643
+          },
+          "opposite": {
+            "center_error_mm": 12.592639326079889,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 74.19433890000073,
+            "tray_n": 0.4905001958803327
+          }
+        },
+        "fixed_turn": [
+          0,
+          0,
+          -14
+        ],
+        "margin": 6,
+        "s": 447.9655685999969,
+        "scene": [
+          [
+            0.347,
+            0.005
+          ],
+          107,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3471529641058145,
+            0.005234424474054672
+          ],
+          106.67326220649933,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "text": "现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请把杯子往机械臂左侧挪约 20 毫米，我就能放进去。这个改法已在仿真中检查过。",
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 48.73968660000537
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 4.288306700000248
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 39.165761800002656
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 25.574196000001393
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 34.970206099998904
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      10,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:51"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 69.81006699999853
+                  },
+                  {
+                    "change": [
+                      -3,
+                      10,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 79.4919469000015
+                  },
+                  {
+                    "change": [
+                      0,
+                      13,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 81.69657250000455
+                  },
+                  {
+                    "change": [
+                      0,
+                      7,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 80.32343489999766
+                  },
+                  {
+                    "change": [
+                      0,
+                      10,
+                      3
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 45.90565909999714
+                  }
+                ],
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 4,
+                "ok": true,
+                "s": 70.94341089999944
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "invalid",
+                    "ok": false,
+                    "s": 0.0,
+                    "why": "IndexError: list index out of range"
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 0,
+                "ok": true,
+                "s": 84.24402369999734
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 4.429637900000671
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [
+                  "exit 3 at held_prediction.py:51 < held_prediction.py:51"
+                ],
+                "decision": "refused",
+                "ok": false,
+                "s": 23.049667600003886
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 25.02717190000112
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 33.634708900004625
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      20,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 99.07824509999773
+                  },
+                  {
+                    "change": [
+                      -3,
+                      20,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 97.83593070000643
+                  },
+                  {
+                    "change": [
+                      0,
+                      23,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 96.64760899999965
+                  },
+                  {
+                    "change": [
+                      0,
+                      17,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 84.63322190000326
+                  },
+                  {
+                    "change": [
+                      0,
+                      20,
+                      3
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 84.38225180000154
+                  },
+                  {
+                    "change": [
+                      0,
+                      20,
+                      -3
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 84.37491269999737
+                  }
+                ],
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 6,
+                "ok": true,
+                "s": 71.21966930000053
+              }
+            ]
+          }
+        ]
+      },
+      "x348_y-5_h97": {
+        "advice": null,
+        "fixed_after": {
+          "main": {
+            "center_error_mm": 17.39529705586011,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 167.95503810000082,
+            "tray_n": 0.490500195717982
+          },
+          "opposite": {
+            "center_error_mm": 12.398032176439418,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 62.10182910000003,
+            "tray_n": 0.4905001959053318
+          }
+        },
+        "fixed_turn": [
+          0,
+          0,
+          -4
+        ],
+        "s": 699.3974340999994,
+        "scene": [
+          [
+            0.348,
+            -0.005
+          ],
+          97,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3482138732317045,
+            -0.004757261941074925
+          ],
+          96.85897203638297,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 91.61180109999987
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3 at mug_staged_commit.py:71 < held_prediction.py:55",
+                      "exit 3 at grasping.py:197 < grasping.py:197",
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:69",
+                      "exit 3 at mug_staged_commit.py:71 < held_prediction.py:55"
+                    ],
+                    "decision": "unknown",
+                    "s": 0.0
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 1,
+                "ok": true,
+                "s": 70.1807684000014
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      5
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 59.95855990000564
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 0,
+                "ok": true,
+                "s": 74.07418889999826
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      -7,
+                      0,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 90.78372329999547
+                  },
+                  {
+                    "change": [
+                      -13,
+                      0,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3 at grasping.py:197 < grasping.py:197",
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:51",
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:51",
+                      "exit 3 at grasping.py:197 < grasping.py:197"
+                    ],
+                    "decision": "unknown",
+                    "s": 0.0
+                  }
+                ],
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 1,
+                "ok": true,
+                "s": 71.52416699999594
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 71.36649519999628
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      10,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:51",
+                      "exit 3 at grasping.py:197 < grasping.py:197"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 99.35841299999447
+                  },
+                  {
+                    "change": [
+                      -3,
+                      10,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 106.47573909999483
+                  },
+                  {
+                    "change": [
+                      0,
+                      13,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3 at grasping.py:197 < grasping.py:197",
+                      "exit 3 at grasping.py:197 < grasping.py:197",
+                      "exit 3 at grasping.py:238 < grasping.py:252",
+                      "exit 3 at mug_approach.py:112 < grasping.py:189"
+                    ],
+                    "decision": "unknown",
+                    "s": 0.0
+                  }
+                ],
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 2,
+                "ok": true,
+                "s": 85.31499459999759
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:69",
+                      "exit 3 at grasping.py:238 < grasping.py:281"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 75.78675049999583
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 1,
+                "ok": true,
+                "s": 72.25719940000272
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 42.81602570000541
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 59.04104029999871
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 51.8873797999986
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "around": [],
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 0,
+                "ok": true,
+                "s": 79.44711870000174
+              }
+            ]
+          }
+        ]
+      },
+      "x350_y-2_h106": {
+        "advice": null,
+        "fixed_after": {
+          "main": {
+            "center_error_mm": 16.8481248198156,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 135.9765019999977,
+            "tray_n": 0.49050019558304714
+          },
+          "opposite": {
+            "center_error_mm": 12.469707158427635,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 124.04963779999525,
+            "tray_n": 0.49050019589274496
+          }
+        },
+        "fixed_turn": [
+          0,
+          0,
+          -13
+        ],
+        "s": 449.8003502000065,
+        "scene": [
+          [
+            0.35,
+            -0.002
+          ],
+          106,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3500732888357002,
+            -0.0017753555358506479
+          ],
+          105.94675672763411,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "IndexError: list index out of range"
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.9119180999987293
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 39.2212295000063
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 23.81970310000179
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 25.352053200003866
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      10,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 33.84199570000055
+                  }
+                ],
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 0,
+                "ok": true,
+                "s": 66.54754039999534
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3 at grasping.py:197 < grasping.py:233",
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:51"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 151.25983799999813
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:69",
+                      "exit 3 at grasping.py:197 < grasping.py:197"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 185.13072970000212
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3 at mug_staged_commit.py:71 < held_prediction.py:55"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 135.65072820000205
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3 at grasping.py:197 < grasping.py:197"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 122.61443690000306
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -7
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 63.51741580000089
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [
+                  "exit 3 at grasping.py:238 < grasping.py:267"
+                ],
+                "decision": "ready",
+                "margin": 4,
+                "ok": true,
+                "s": 81.77105249999295
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 4.502554200000304
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 23.252554799997597
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 28.265150600003835
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      20,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "invalid",
+                    "ok": false,
+                    "s": 0.0,
+                    "why": "IndexError: list index out of range"
+                  }
+                ],
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 0,
+                "ok": true,
+                "s": 75.36146710000321
+              }
+            ]
+          }
+        ]
+      },
+      "x355_y-6_h106": {
+        "advice": null,
+        "fixed_after": {
+          "main": {
+            "center_error_mm": null,
+            "crashes": [],
+            "decision": "refused",
+            "error": null,
+            "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+            "s": 119.02657750000071
+          },
+          "opposite": {
+            "center_error_mm": 12.374435197877867,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 60.590661099995486,
+            "tray_n": 0.4904992030614097
+          }
+        },
+        "fixed_turn": [
+          0,
+          0,
+          -13
+        ],
+        "s": 104.25952810000308,
+        "scene": [
+          [
+            0.355,
+            -0.006
+          ],
+          106,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.35494059065908734,
+            -0.0057714252628577045
+          ],
+          105.81784927639153,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 40.30910199999926
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.5310988999990514
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 38.02929600000061
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 21.806561099998362
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 21.508243800002674
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 62.996937199997774
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.3899387000055867
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 19.92831319999823
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 21.45447110000532
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 48.05854229999386
+              }
+            ]
+          }
+        ]
+      },
+      "x362_y2_h106": {
+        "advice": null,
+        "fixed_after": {
+          "main": {
+            "center_error_mm": 14.404812621855287,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 74.54016119999869,
+            "tray_n": 0.49050019662089095
+          },
+          "opposite": {
+            "center_error_mm": 12.60052727700434,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 53.231372300004296,
+            "tray_n": 0.4905001958837758
+          }
+        },
+        "fixed_turn": [
+          0,
+          0,
+          -13
+        ],
+        "s": 277.05097699999897,
+        "scene": [
+          [
+            0.362,
+            0.002
+          ],
+          106,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.36196328721158305,
+            0.002226503675441638
+          ],
+          105.91946966310648,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 38.42320259999542
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.394603200002166
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      -7,
+                      0,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 19.505112899998494
+                  }
+                ],
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 0,
+                "ok": true,
+                "s": 58.01469250000082
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 19.92235580000124
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 14.130816500000947
+              },
+              {
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 39.13382560000173
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 66.48384400000214
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 66.87145550000423
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 66.62786000000051
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:51",
+                      "exit 3 at held_prediction.py:51 < held_prediction.py:51"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 66.35259680000308
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -7
+                    ],
+                    "crashes": [
+                      "exit 3 at grasping.py:197 < grasping.py:233"
+                    ],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 77.31369590000395
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 4,
+                "ok": true,
+                "s": 67.41957410000032
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.207699300000968
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 35.491028699994786
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 20.934600799999316
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 47.052610699996876
+              }
+            ]
+          }
+        ]
+      },
+      "x365_y-2_h101": {
+        "advice": null,
+        "fixed_after": {
+          "main": {
+            "center_error_mm": 17.48401537762256,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 86.02033120000124,
+            "tray_n": 0.49050019601394573
+          },
+          "opposite": {
+            "center_error_mm": 12.44684317766601,
+            "contact": false,
+            "crashes": [],
+            "decision": "landed",
+            "error": null,
+            "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+            "put_back": true,
+            "s": 73.5075446999981,
+            "tray_n": 0.4905001958968343
+          }
+        },
+        "fixed_turn": [
+          0,
+          0,
+          -8
+        ],
+        "s": 208.75996229999873,
+        "scene": [
+          [
+            0.365,
+            -0.002
+          ],
+          101,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3650610177259398,
+            -0.0017912283707946508
+          ],
+          100.82586493054166,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "IndexError: list index out of range"
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 24.41207480000594
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 19.72344719999819
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 44.0736728999982
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 18.73489890000201
+              },
+              {
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 44.09482470000512
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 93.49691449999955
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "invalid",
+                    "ok": false,
+                    "s": 0.0,
+                    "why": "IndexError: list index out of range"
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 1,
+                "ok": true,
+                "s": 66.17891260000033
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.646812699997099
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 46.21649760000582
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 45.315218700001424
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      20,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3 at mug_staged_commit.py:71 < grasping.py:189",
+                      "exit 3 at grasping.py:197 < grasping.py:197",
+                      "exit 3 at grasping.py:197 < grasping.py:197",
+                      "exit 3 at grasping.py:197 < grasping.py:197"
+                    ],
+                    "decision": "unknown",
+                    "s": 0.0
+                  }
+                ],
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 0,
+                "ok": true,
+                "s": 68.63147279999976
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "totals": {
+      "advised": 1,
+      "beats_rule": false,
+      "contacts": 0,
+      "crashes": 45,
+      "fixed_opposite": 7,
+      "fixed_rule": 6,
+      "go": "change_topic",
+      "meets_bar": false,
+      "opposite": 1,
+      "refused": 7,
+      "success": 1
+    }
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261223-107-mug-repair-retry",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

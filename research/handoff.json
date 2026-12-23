@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T09:51:58Z",
+  "updated_at": "2026-12-23T11:15:04Z",
   "scope": "SO-101 / mug simulation / job portfolio",
-  "phase": "w02_repair_advice",
+  "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
   "confidence": "working_plan",
   "review": "pending_human_review",
@@ -99,17 +99,18 @@
     "EXP-20261222-100-mug-guided-order",
     "EXP-20261222-101-mug-push-probe",
     "EXP-20261222-103-mug-push-audit",
-    "EXP-20261222-106-mug-repair-advice"
+    "EXP-20261222-106-mug-repair-advice",
+    "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "运行 107，只此一次，判据见计划。运行期间由 Claude 持锁。其他 Agent 勿派发。",
+  "next": "先用固定规则“转到 93°”做拒绝、提示、照做、完成的演示，再用半天核对 SO-101 Bench 能否在本机运行。改法搜索已结束，不重试。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
     "preserve_failed_runs"
   ],
   "guide": "research/HANDOFF.md",
-  "pending_id": "EXP-20261223-107-mug-repair-retry",
+  "pending_id": null,
   "verified": [
     {
       "time": "2026-12-15",
@@ -761,9 +762,16 @@
       "source": "research/reports/EXP-20261222-106-mug-repair-advice.result.json",
       "confidence": "deterministic_simulation_seven_refused_scenes_with_worker_crashes",
       "fact": "七个被拒布景中六个得到单一动作改法，加 +2 mm、−2 mm、+2° 摆放偏差后五个完成搬运与独立取消，无接触。十分钟内达标三个（351、348、300 秒），低于预登记的三分之二，不继续。一条建议因已知的逆时针弱点照做后仍被拒。五条有效建议均为顺时针 5°–10°，转后约 91°–94°，未与固定规则对照。132 次检查中 8 次连续崩溃按不可行处理，影响三个未达标布景。"
+    },
+    {
+      "time": "2026-12-23T11:15:04Z",
+      "version": 1,
+      "source": "research/reports/EXP-20261223-107-mug-repair-retry.result.json",
+      "confidence": "deterministic_simulation_seven_seeded_refused_scenes_preregistered_fixed_rule",
+      "fact": "七个由种子抽取的被拒布景：物理搜索十分钟内只给出一条建议并完成（1/7），固定规则“把杯把转到 93°”在主要偏差下完成 6/7、相反偏差 7/7，均无接触，未完成的一次由规划器拒绝。按预登记标准换题。搜索单次转动上限 10°，106°–107° 的布景只能到好用范围边缘。45 次崩溃、4 项未知、5 次未重现的 IndexError，全部按最有利结果算也最多 3/7。"
     }
   ],
-  "report": "research/reports/20261223-mug-repair-advice.md",
+  "report": "research/reports/20261223-mug-repair-retry.md",
   "unverified": [
     "同一真实仿真姿态两种候选都完成",
     "无预登记标准答案时的安全派发",
@@ -778,7 +786,7 @@
     "分步与持杯提示词对未见说法的泛化；无数字无衔接词的复合说法（如“拿起来举高一点”）；持杯状态在真机上的夹持稳定性",
     "持物预测在几何、刚度、时间步、控制增益与观测误差下的漏放；松爪与撤离阶段的预见；平移以外的布景变化（托盘相对位置、杯型、多物体）；下探阶段的接近方向与腕姿；新门禁接入操作台的延迟与采纳。",
     "插入试探对杯把朝向另一侧、其他杯径与爪形的有效性，及与固定位置规则的区别；先原范围后延伸入口的组合；三个拒绝布景的夹持余量，以及拒绝是否过于保守；盘 X349、X361 提前终止的实时诊断。",
-    "改法建议是否优于“把杯把转向约 93°”的固定规则；附近无确认失败即建议的标准；多方向同时摆偏的成功率；MuJoCo 接口层对象登记丢失的触发条件。"
+    "固定规则“转到 93°”在其他托盘位置、杯型和原本可完成的布景上是否有效；MuJoCo 接口层对象登记丢失的触发条件，及偶发 IndexError 是否同源。"
   ],
   "blocked_actions": [
     "未经人工采纳不得将单杯试验策略替换默认圆柱技能、开放自动执行或启用真实设备。",
@@ -2926,6 +2934,16 @@
           "research/reports/20261223-worker-abort-trace.txt"
         ],
         "open": "规避办法未试验。仍等待 PD-20261223-22。"
+      },
+      {
+        "local_time": "2026-12-23T20:15:04+09:00",
+        "item": "EXP-20261223-107-mug-repair-retry",
+        "status": "passed_pending_human_review",
+        "done": "完整运行，go=change_topic：搜索 1/7，固定规则 6/7。按 PD-20261223-22 结束改法搜索。五次 IndexError 单独重跑均未重现，不改判。",
+        "evidence": [
+          "research/reports/20261223-mug-repair-retry.md"
+        ],
+        "open": "演示与 SO-101 Bench 核对。PD-20261223-23 待答复，不阻塞。"
       }
     ],
     "pending_decisions": [
@@ -3113,6 +3131,14 @@
         "default_if_no_answer": "不冻结新实验，不重跑改法搜索，保留现有成果。",
         "decision": "所有者 2026-12-23 在对话中回复“再试一次”。按已说明的条件执行：未见过的布景，崩溃记为未知并补测，附近有确认失败就不建议，对照“转向 93°”的固定规则，十分钟与三分之二不变，只此一次。未达标即换题。",
         "decided_at": "2026-12-23T18:51:58+09:00"
+      },
+      {
+        "id": "PD-20261223-23",
+        "topic": "把“转到 93°”的提示接入操作台",
+        "evidence": "research/reports/20261223-mug-repair-retry.md",
+        "question": "被拒时，操作台是否把“请调整杯把朝向后重新观察”改为给出具体转动方向和角度？",
+        "recommendation": "接入，只改提示文字。人调整后仍重新观察并完整检查，门禁与默认行为不变。",
+        "default_if_no_answer": "产品不变，只在研究演示中使用。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
