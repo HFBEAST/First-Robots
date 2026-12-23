@@ -1,0 +1,154 @@
+{
+  "experiment_id": "EXP-20261223-107-mug-repair-retry",
+  "predecessor": "EXP-20261222-106-mug-repair-advice",
+  "settings": "EXP-20261222-098-mug-first-block-live",
+  "draw": {
+    "seed": 20261223,
+    "count": 16,
+    "x_mm": [
+      345,
+      365
+    ],
+    "y_mm": [
+      -6,
+      6
+    ],
+    "yaw_deg": [
+      96,
+      108
+    ],
+    "tray_xy_m": [
+      0.355,
+      -0.12
+    ],
+    "used": [
+      [
+        355,
+        -3,
+        98
+      ],
+      [
+        355,
+        0,
+        99
+      ],
+      [
+        358,
+        -3,
+        98
+      ],
+      [
+        355,
+        0,
+        101
+      ],
+      [
+        355,
+        0,
+        103
+      ],
+      [
+        355,
+        0,
+        106
+      ],
+      [
+        352,
+        -3,
+        99
+      ],
+      [
+        355,
+        3,
+        98
+      ],
+      [
+        361,
+        0,
+        98
+      ],
+      [
+        349,
+        0,
+        98
+      ],
+      [
+        355,
+        0,
+        96
+      ],
+      [
+        355,
+        0,
+        97
+      ],
+      [
+        355,
+        0,
+        98
+      ],
+      [
+        355,
+        0,
+        100
+      ],
+      [
+        355,
+        0,
+        102
+      ],
+      [
+        355,
+        0,
+        104
+      ],
+      [
+        355,
+        0,
+        105
+      ],
+      [
+        355,
+        0,
+        107
+      ],
+      [
+        355,
+        0,
+        108
+      ]
+    ]
+  },
+  "rule": {
+    "levels": 2,
+    "turn_deg": 5,
+    "shift_mm": 10,
+    "top_entries": 1,
+    "margin_mm": 3,
+    "margin_deg": 3,
+    "limit_s": 600,
+    "workers": 8,
+    "min_refused": 5,
+    "scenes": 7,
+    "tries": 4,
+    "fixed_heading_deg": 93
+  },
+  "placement_errors": {
+    "main": [
+      2,
+      -2,
+      2
+    ],
+    "opposite": [
+      -2,
+      2,
+      -2
+    ]
+  },
+  "question": "在按种子抽取的新布景上，经仿真验证的改法能否在十分钟内为至少三分之二的拒绝布景给出人照做后真能完成的建议，并且比“把杯把转到 93°”的固定规则更有效？",
+  "plan": "research/experiments/EXP-20261223-107-mug-repair-retry.md",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

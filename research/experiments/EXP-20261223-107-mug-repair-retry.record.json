@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261223-107-mug-repair-retry",
+  "kind": "formal_mug_repair_retry",
+  "plan": "research/experiments/EXP-20261223-107-mug-repair-retry.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}
