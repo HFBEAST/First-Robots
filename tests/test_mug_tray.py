@@ -70,6 +70,40 @@ class TrayTests(unittest.TestCase):
         self.assertFalse(s.trace or s.plan)
         self.assertFalse(s.trace)
 
+    def test_refusal_names_a_checked_turn_that_works_when_followed(self):
+        for restriction, words, yaw, part in (("不限", ("顺时针转约 60°", "到 45° 附近", "可以夹杯身"), 48, "杯身"),
+                                              ("杯把", ("逆时针转约 75°", "到 180° 附近", "可以夹杯把"), 177, "杯把")):
+            with self.subTest(restriction=restriction):
+                s = MugSession(None, 105, tray=TrayScene((.355, -.12)), continuous_heading=True, staged=True)
+                s.restriction = restriction
+                r = s.turn(REQUEST)
+                self.assertEqual(r["status"], "blocked")
+                for word in words:
+                    self.assertIn(word, r["message"])
+                self.assertFalse(s.plan or s.trace or r["motion_started"])
+                self.assertEqual([p["passed"] for p in r["previews"]], [False] * len(r["previews"]))
+                self.assertEqual(s.confirm(s.plan)["status"], "stale_confirmation")
+                self.assertEqual(s.turn("重新观察")["status"], "blocked")  # Nothing moved, so nothing is allowed.
+                s.yaw = yaw  # A person follows the advice 3 degrees off.
+                self.assertEqual((s.turn("重新观察")["status"], s.plan.part), ("ready", part))
+
+    def test_model_session_gets_the_same_checked_turn(self):
+        blocked = lambda text, context: dict(text="搬杯|托盘|未提|受阻", eos=True)
+        s = MugSession(blocked, 105, contextual=True, tray=TrayScene((.355, -.12)), continuous_heading=True, staged=True)
+        r = s.turn("请把桌上的杯子放进托盘里。")
+        self.assertEqual(r["status"], "blocked")
+        self.assertIn("顺时针转约 60°", r["message"])
+        self.assertFalse(s.plan or s.trace)
+
+    def test_no_angle_is_named_when_no_usual_heading_passes(self):
+        s = MugSession(None, 105, tray=TrayScene((.355, -.12)), continuous_heading=True)
+        failed = (None, dict(passed=False, reason="forbidden_sampled_penetration:descend"))
+        with patch.object(s, "_candidate", return_value=failed):
+            r = s.turn(REQUEST)
+        self.assertEqual(r["status"], "blocked")
+        self.assertIn("请调整抓法或杯子朝向", r["message"])
+        self.assertNotIn("°", r["message"])
+
     def test_changed_feedback_names_only_differing_estimates(self):
         for angle, tray in ((True, False), (False, True), (True, True)):
             with self.subTest(angle=angle, tray=tray):

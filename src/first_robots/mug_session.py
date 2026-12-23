@@ -14,6 +14,9 @@ TRAY = {"托盘": ("托盘",)}
 CONFIG = Path("config/sim_mug.json")
 MAX_TURNS = 16
 TILE_CLEARANCE_M = .010  # Human-confirmed minimum settled gap to a tray tile, simulation only.
+# Handle headings well inside the ranges where the body and the handle grasp pass (console sweep, 2026-12-23).
+TURN_TARGETS_DEG = (45, 180)
+TURN_SLACK_DEG = 5  # The advice must survive a handle placed this far off.
 # Staged requests carry one step: a distance or a sequencing word means a second step follows.
 STEP = re.compile(r"(?:[0-9]+(?:\.[0-9]+)?|[一二三四五六七八九十两半])\s*(?:毫米|厘米|公分|米|mm|cm|m)"
                   r"|然后|接着|之后|随后|再(?:往|向|把|放|移|抬|举|挪|拿|提)", re.IGNORECASE)
@@ -235,6 +238,23 @@ class MugSession:
                 self.reset()
             return reply("no_space", "盘内剩余空间放不下整个杯底。请挪开盘中物品后重新说明要求。未启动搬运。")
 
+    def _turn_advice(self, row, area, allowed):
+        """Nearest usual heading whose previews pass, else the general wording. Advice never creates a plan."""
+        general = "请调整抓法或杯子朝向。"
+        if not self.continuous_heading or (self.tray and self.tray.tile):
+            return general
+        seen = row["observation"]
+        for turn in sorted(((target - seen["yaw"] + 180) % 360 - 180 for target in TURN_TARGETS_DEG), key=abs):
+            for part in allowed:
+                if all(self._candidate(dict(observation=seen), (seen["yaw"] + turn + slack) % 360,
+                                       tuple(seen["center_xy_m"]), area, part)[0]
+                       for slack in (0, -TURN_SLACK_DEG, TURN_SLACK_DEG)):
+                    way = "逆" if turn > 0 else "顺"
+                    heading = round((seen["yaw"] + turn) % 360)
+                    return (f"请把杯把{way}时针转约 {abs(turn):.0f}°（从上往下看），到 {heading}° 附近，再说“重新观察”。"
+                            f"按这个朝向预演，可以夹{part}。")
+        return general
+
     def _destination(self, plan):
         if plan.zone == "拿起":
             return "只提起并保持夹持，等待下一条指令"
@@ -449,7 +469,8 @@ class MugSession:
                 held = [held_explanation(c["reason"]) for c in row["previews"] if held_explanation(c["reason"])]
                 if held and detail == "未通过预演":
                     detail = "未通过预演（" + "；".join(held) + "）"
-                return reply("blocked", f"夹{'或'.join(allowed)}{detail}。未启动搬运，请调整抓法或杯子朝向。")
+                return reply("blocked", f"夹{'或'.join(allowed)}{detail}。未启动搬运。"
+                             + self._turn_advice(row, self.zone, allowed))
             if self.tray is not None:
                 self.zone = None
             return reply("clarify", "当前建议无法确认，未启动搬运。请明确最终区域和允许的抓法。")
@@ -540,4 +561,5 @@ class MugSession:
         explanations = []
         for check in row["previews"]:
             explanations.append(check["part"] + "抓法" + preview_explanation(check["reason"]))
-        return reply("blocked", "预演受阻，" + "、".join(explanations) + "。未启动搬运，请调整抓法或杯子朝向。")
+        return reply("blocked", "预演受阻，" + "、".join(explanations) + "。未启动搬运。"
+                     + self._turn_advice(row, self.zone, [check["part"] for check in row["previews"]]))

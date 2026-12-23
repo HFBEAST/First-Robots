@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T11:40:43Z",
+  "updated_at": "2026-12-23T13:10:09Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "先用固定规则“转到 93°”做拒绝、提示、照做、完成的演示，再用半天核对 SO-101 Bench 能否在本机运行。改法搜索已结束，不重试。",
+  "next": "用半天核对 SO-101 Bench 能否在本机运行，大文件下载前先征得所有者同意。操作台已能演示“拒绝、提示、照做、完成”，待录短片。改法搜索已结束，不重试。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -2954,6 +2954,17 @@
           "research/reports/20261223-cpu-core-fault.md"
         ],
         "open": "BIOS 更新与处理器保修由所有者处理。"
+      },
+      {
+        "local_time": "2026-12-23T22:10:09+09:00",
+        "item": "PD-20261223-23 console-turn-advice",
+        "status": "done_pending_human_review",
+        "done": "操作台被拒时给出经同一预演核对的转动方向和角度。93° 在操作台 96 次全被拒，改用 45° 与 180°。52 个被拒布景 50 个有提示，摆偏后照做 44 个完成，5 个执行碰撞均在 y ≤ −9 mm，为原有问题。门禁与默认不变。",
+        "evidence": [
+          "research/reports/20261223-console-turn-advice.md",
+          "research/reports/20261223-console-turn-advice.json"
+        ],
+        "open": "y ≤ −9 mm 时预演与执行不一致；Astra 路径未实际调用。"
       }
     ],
     "pending_decisions": [
@@ -3148,7 +3159,10 @@
         "evidence": "research/reports/20261223-mug-repair-retry.md",
         "question": "被拒时，操作台是否把“请调整杯把朝向后重新观察”改为给出具体转动方向和角度？",
         "recommendation": "接入，只改提示文字。人调整后仍重新观察并完整检查，门禁与默认行为不变。",
-        "default_if_no_answer": "产品不变，只在研究演示中使用。"
+        "default_if_no_answer": "产品不变，只在研究演示中使用。",
+        "decision": "所有者 2026-12-23 在对话中回复“接入提示”。范围：操作台被拒时给出具体转动方向和角度，只改提示文字，人调整后仍重新观察并完整检查，门禁与默认行为不变。",
+        "decided_at": "2026-12-23T22:00:50+09:00",
+        "note": "提问时误称操作台与 107 使用同一规划器。操作台用的是两种固定抓法，93° 须先用操作台自己的预演核实，不成立则改用实测角度或不给角度。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
@@ -3212,7 +3226,8 @@
       "PD-20261222-19",
       "PD-20261222-20",
       "PD-20261222-21",
-      "PD-20261223-22"
+      "PD-20261223-22",
+      "PD-20261223-23"
     ]
   }
 }
