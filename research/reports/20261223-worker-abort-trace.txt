@@ -1,0 +1,28 @@
+Worker abort during feasibility checks, diagnosed 2026-12-23. mujoco 3.12.0, Python 3.12.11, Windows 11.
+Two of eight workers aborted within 60 s, eight in parallel. Both show the same last C++ exception and stack.
+
+Last C++ exception: std::runtime_error | pybind11_object_dealloc(): Tried to deallocate unregistered instance!
+
+Native stack at abort, diagnostic handler frames removed:
+    ucrtbase.dll+0xc2139 raise+0x1d9
+    ucrtbase.dll+0xa5261 abort+0x31
+    ucrtbase.dll+0xc218e terminate+0x1e
+    python.exe+0x19d2 ?+0x0
+    KERNELBASE.dll+0x10fac3 UnhandledExceptionFilter+0x1f3
+    ntdll.dll+0x16f93d strncpy+0x316d
+    ntdll.dll+0x127733 _C_specific_handler+0x93
+    ntdll.dll+0x16ab4f _chkstk+0x9f
+    ntdll.dll+0xc6995 RtlWow64GetCurrentMachine+0x655
+    ntdll.dll+0x19f3d RtlRaiseException+0x18d
+    KERNELBASE.dll+0xc56ca RaiseException+0x8a
+    VCRUNTIME140.dll+0x52c7 CxxThrowException+0x97
+    _specs.cp312-win_amd64.pyd+0x85e4 PyInit__specs+0x6554
+    _specs.cp312-win_amd64.pyd+0x1ee28 PyInit__specs+0x1cd98
+    _specs.cp312-win_amd64.pyd+0x1ea67 PyInit__specs+0x1c9d7
+    python312.dll+0x2f155 PyEval_EvalFrameDefault+0x5f15
+
+Python lines at abort in a separate run with faulthandler, four of eight workers, lowest free commit 9493 MB:
+  src/first_robots/mug.py:69  for i, ct in enumerate(data.contact)
+  src/first_robots/mug.py:79  model.geom(g).name
+  src/first_robots/mug.py:80  model.geom(h).name
+  src/first_robots/grasping.py:238  model.opt.timestep
