@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T13:57:02Z",
+  "updated_at": "2026-12-23T14:00:22Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "SO-101 Bench 第 1 级已通过。等待 PD-20261223-26（页面文件）。不等答复也可先做：系统检索拒绝类评测，设计一小组“做不到或说不清”的题；录制操作台“拒绝、提示、照做、完成”短片。",
+  "next": "所有者重启后，核对页面文件生效，再用 so101_bench_smoke.py 跑 4 件物体的场景（--episode 10）与连续三次启动。随后系统检索拒绝类评测，设计一小组“做不到或说不清”的题；录制操作台短片。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -2988,6 +2988,16 @@
           "research/experiments/so101_bench_smoke.py"
         ],
         "open": "PD-20261223-26。"
+      },
+      {
+        "local_time": "2026-12-23T23:00:22+09:00",
+        "item": "page-file-h-32gb",
+        "status": "set_waiting_restart",
+        "done": "设置 H 盘 32 GB 页面文件。只改一个系统设置值，已备份原值与改回脚本。尚未重启，未生效。",
+        "evidence": [
+          "research/reports/20261223-so101-bench-trial.md"
+        ],
+        "open": "重启后重测。"
       }
     ],
     "pending_decisions": [
@@ -3211,7 +3221,9 @@
         "evidence": "research/reports/20261223-so101-bench-trial.md",
         "question": "是否同意在 H 盘增加 32 GB 页面文件（系统设置，可能需要重启，可随时改回）？",
         "recommendation": "同意。C 盘原有设置不变，用来跑 4 件物体的场景。",
-        "default_if_no_answer": "不改系统设置，只用一件物体的场景。"
+        "default_if_no_answer": "不改系统设置，只用一件物体的场景。",
+        "decision": "所有者 2026-12-23 在对话中回复“同意增加”。已在 H 盘设置固定 32 GB 页面文件，C 盘仍由系统管理大小。重启由所有者决定。",
+        "decided_at": "2026-12-23T23:00:22+09:00"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
@@ -3278,7 +3290,8 @@
       "PD-20261223-22",
       "PD-20261223-23",
       "PD-20261223-25",
-      "PD-20261223-24"
+      "PD-20261223-24",
+      "PD-20261223-26"
     ]
   }
 }
