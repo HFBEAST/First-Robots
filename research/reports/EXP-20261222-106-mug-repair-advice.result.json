@@ -1,0 +1,1978 @@
+{
+  "observations": {
+    "rows": {
+      "cup_xy": {
+        "advice": [
+          0,
+          0,
+          -5
+        ],
+        "after": {
+          "center_error_mm": 17.50076691483058,
+          "contact": false,
+          "crashes": [],
+          "decision": "landed",
+          "error": null,
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "put_back": true,
+          "s": 92.32920990000002,
+          "tray_n": 0.4905047399686411
+        },
+        "before": {
+          "decision": "refused",
+          "source": "EXP-20261222-103-mug-push-audit"
+        },
+        "margin": 5,
+        "s": 299.8270032999999,
+        "scene": [
+          [
+            0.358,
+            -0.003
+          ],
+          98,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3581298411999652,
+            -0.002789040139679233
+          ],
+          97.88826712278069,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "text": "现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请把杯子顺时针转约 5 度，我就能放进去。这个改法已在仿真中检查过。",
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 86.56417070000043
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 85.51278050000019
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 97.06236530000024
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -2
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 103.28586459999951
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -8
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 77.18839920000028
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "ready",
+                "margin": 5,
+                "ok": true,
+                "s": 83.24116700000013
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 49.45523570000023
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 80.2083806999999
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 50.9470295000001
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 16.39392449999923
+              },
+              {
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "ok": true,
+                "s": 83.04829570000038
+              }
+            ]
+          }
+        ]
+      },
+      "cup_xy_99": {
+        "advice": [
+          0,
+          10,
+          0
+        ],
+        "after": {
+          "center_error_mm": null,
+          "crashes": [],
+          "decision": "refused",
+          "error": null,
+          "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+          "s": 231.79533679999986
+        },
+        "before": {
+          "center_error_mm": null,
+          "crashes": [],
+          "decision": "refused",
+          "error": null,
+          "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+          "s": 161.47897180000018
+        },
+        "margin": 5,
+        "s": 517.7031686999999,
+        "scene": [
+          [
+            0.352,
+            -0.003
+          ],
+          99,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.35220075735530676,
+            -0.002774479205110425
+          ],
+          98.95347046772683,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "text": "现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请把杯子往机械臂左侧挪约 10 毫米，我就能放进去。这个改法已在仿真中检查过。",
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 96.79705250000006
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 99.1969050000007
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 121.18715599999996
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -2
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 84.86923690000003
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "ready",
+                "margin": 3,
+                "ok": true,
+                "s": 89.81639070000165
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      5
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 28.85395239999889
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 85.13489870000012
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 88.19945430000007
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      5
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 51.987438199999815
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      8
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 30.720013199999812
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 2,
+                "ok": true,
+                "s": 88.10935419999987
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 53.02770749999945
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 18.70770420000008
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 16.779376300000877
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      10,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 90.59084059999986
+                  },
+                  {
+                    "change": [
+                      -3,
+                      10,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 91.72347270000137
+                  },
+                  {
+                    "change": [
+                      0,
+                      13,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 92.38032329999987
+                  },
+                  {
+                    "change": [
+                      0,
+                      7,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 88.2719889
+                  },
+                  {
+                    "change": [
+                      0,
+                      10,
+                      3
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 58.42553279999993
+                  },
+                  {
+                    "change": [
+                      0,
+                      10,
+                      -3
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 91.53660909999962
+                  }
+                ],
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 5,
+                "ok": true,
+                "s": 80.78641140000036
+              }
+            ]
+          }
+        ]
+      },
+      "cup_y_minus": {
+        "advice": [
+          0,
+          0,
+          -5
+        ],
+        "after": {
+          "center_error_mm": 17.4614154434429,
+          "contact": false,
+          "crashes": [],
+          "decision": "landed",
+          "error": null,
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "put_back": true,
+          "s": 81.78103899999951,
+          "tray_n": 0.49050019618863955
+        },
+        "before": {
+          "decision": "refused",
+          "source": "EXP-20261222-100-mug-guided-order"
+        },
+        "margin": 5,
+        "s": 350.6090672,
+        "scene": [
+          [
+            0.355,
+            -0.003
+          ],
+          98,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3549427633374409,
+            -0.002748118982775688
+          ],
+          97.7007702209737,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "text": "现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请把杯子顺时针转约 5 度，我就能放进去。这个改法已在仿真中检查过。",
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 83.39020989999972
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 83.51977599999918
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 85.74751629999992
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -2
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 105.00703879999946
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -8
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 76.05854809999983
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 5,
+                "ok": true,
+                "s": 87.51517989999957
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 50.682947300000706
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "refused",
+                "ok": false,
+                "s": 78.11070560000007
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "refused",
+                "ok": false,
+                "s": 50.2869512999996
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "ready",
+                "ok": true,
+                "s": 101.89229080000041
+              }
+            ]
+          }
+        ]
+      },
+      "yaw_101": {
+        "advice": [
+          0,
+          0,
+          -10
+        ],
+        "after": {
+          "center_error_mm": 17.013830178333933,
+          "contact": false,
+          "crashes": [],
+          "decision": "landed",
+          "error": null,
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "put_back": true,
+          "s": 102.31781059999958,
+          "tray_n": 0.4905001953843637
+        },
+        "before": {
+          "center_error_mm": null,
+          "crashes": [],
+          "decision": "refused",
+          "error": null,
+          "feedback": "杯心位置稍有偏差时，已试路线均未通过完整搬运检查。未启动搬运。请调整杯把朝向后重新观察。",
+          "s": 99.28300560000025
+        },
+        "margin": 6,
+        "s": 701.0134660000003,
+        "scene": [
+          [
+            0.355,
+            0
+          ],
+          101,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.35501152551191706,
+            0.0002353879270251824
+          ],
+          100.79329430974177,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "text": "现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请把杯子顺时针转约 10 度，我就能放进去。这个改法已在仿真中检查过。",
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 95.42417740000019
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 96.55514089999997
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 106.25354510000034
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -2
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 52.977929000000586
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 3,
+                "ok": true,
+                "s": 89.42536189999919
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 24.171046199999182
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 51.05868759999976
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 18.14471760000015
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 49.09204669999963
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      10,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 87.67183829999885
+                  },
+                  {
+                    "change": [
+                      -3,
+                      10,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 80.50059900000088
+                  },
+                  {
+                    "change": [
+                      0,
+                      13,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 87.84205669999938
+                  },
+                  {
+                    "change": [
+                      0,
+                      7,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 51.21217650000108
+                  },
+                  {
+                    "change": [
+                      0,
+                      10,
+                      3
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 56.23645170000054
+                  }
+                ],
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 2,
+                "ok": true,
+                "s": 77.27053689999957
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 86.05111849999957
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 90.06071900000097
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 84.81796120000035
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 91.89713139999913
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -7
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 94.82259329999943
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -13
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 75.11248129999876
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 6,
+                "ok": true,
+                "s": 83.70078040000044
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.4086205000003247
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 52.781256199999916
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 54.17590139999993
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "ok": true,
+                "s": 106.95248709999942
+              }
+            ]
+          }
+        ]
+      },
+      "yaw_103": {
+        "advice": [
+          0,
+          0,
+          -10
+        ],
+        "after": {
+          "center_error_mm": 17.173423785907985,
+          "contact": false,
+          "crashes": [],
+          "decision": "landed",
+          "error": null,
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "put_back": true,
+          "s": 91.26514930000121,
+          "tray_n": 0.49050019622580865
+        },
+        "before": {
+          "decision": "refused",
+          "source": "EXP-20261222-103-mug-push-audit"
+        },
+        "margin": 5,
+        "s": 747.1142810999991,
+        "scene": [
+          [
+            0.355,
+            0
+          ],
+          103,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.35496473757057095,
+            0.00022518094584383919
+          ],
+          102.90293873540604,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "text": "现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请把杯子顺时针转约 10 度，我就能放进去。这个改法已在仿真中检查过。",
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 89.43897909999941
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 82.91906949999975
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 90.89781409999887
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 57.73854130000109
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -2
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 22.23545759999979
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 3,
+                "ok": true,
+                "s": 89.97590479999963
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 26.29536630000075
+              },
+              {
+                "around": [
+                  {
+                    "change": [
+                      -7,
+                      0,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 95.1113830000013
+                  },
+                  {
+                    "change": [
+                      -13,
+                      0,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 92.56205969999974
+                  },
+                  {
+                    "change": [
+                      -10,
+                      3,
+                      0
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 91.35771159999967
+                  },
+                  {
+                    "change": [
+                      -10,
+                      -3,
+                      0
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 98.84442429999945
+                  },
+                  {
+                    "change": [
+                      -10,
+                      0,
+                      3
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 86.63236580000012
+                  },
+                  {
+                    "change": [
+                      -10,
+                      0,
+                      -3
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 51.23753000000033
+                  }
+                ],
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 4,
+                "ok": true,
+                "s": 92.70079699999951
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 57.64026879999983
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 25.95224539999981
+              },
+              {
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 58.415019300000495
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 88.7602910000005
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 98.3062116000001
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -10
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 97.3243308000001
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -7
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 104.98754270000063
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -13
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 78.93152419999933
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 5,
+                "ok": true,
+                "s": 90.17478169999958
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.767068000001018
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 57.33968210000057
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 54.018459599999915
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "ready",
+                "ok": true,
+                "s": 81.65782760000002
+              }
+            ]
+          }
+        ]
+      },
+      "yaw_106": {
+        "advice": null,
+        "before": {
+          "center_error_mm": null,
+          "crashes": [],
+          "decision": "refused",
+          "error": null,
+          "feedback": "已试的入口没有找到可完成搬运的路线。未启动搬运。请调整杯把朝向后重新观察。",
+          "s": 68.6564613999999
+        },
+        "s": 280.5077118999998,
+        "scene": [
+          [
+            0.355,
+            0
+          ],
+          106,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3551544637998352,
+            0.00022081049084721194
+          ],
+          105.92913376447083,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [
+                  "exit 3: Fatal Python error: Aborted"
+                ],
+                "decision": "refused",
+                "ok": false,
+                "s": 50.51934660000006
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.4849921000004542
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 73.19672309999987
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 26.190518499999598
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 26.634830500001044
+              },
+              {
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 53.87948209999922
+              }
+            ]
+          },
+          {
+            "level": 2,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 90.75921969999945
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 92.4623913000014
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -10
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -7
+                    ],
+                    "crashes": [],
+                    "decision": "refused",
+                    "ok": false,
+                    "s": 53.998155000001134
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -10
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 2,
+                "ok": true,
+                "s": 91.3734714000002
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  10
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 3.2990914000001794
+              },
+              {
+                "change": [
+                  -20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 35.716390699999465
+              },
+              {
+                "change": [
+                  20,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 25.666999099999884
+              },
+              {
+                "change": [
+                  0,
+                  -20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "invalid",
+                "ok": false,
+                "s": 0.0,
+                "why": "ValueError: Invalid settled observation scene"
+              },
+              {
+                "change": [
+                  0,
+                  20,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 53.05395440000029
+              }
+            ]
+          }
+        ]
+      },
+      "yaw_99": {
+        "advice": [
+          0,
+          0,
+          -5
+        ],
+        "after": {
+          "center_error_mm": 17.591313956956153,
+          "contact": false,
+          "crashes": [],
+          "decision": "landed",
+          "error": null,
+          "feedback": "已夹住杯身放进托盘，夹爪已撤回。",
+          "put_back": true,
+          "s": 96.0530847,
+          "tray_n": 0.4905001957541006
+        },
+        "before": {
+          "decision": "refused",
+          "source": "EXP-20261222-100-mug-guided-order"
+        },
+        "margin": 5,
+        "s": 348.3105017000007,
+        "scene": [
+          [
+            0.355,
+            0
+          ],
+          99,
+          [
+            0.355,
+            -0.12
+          ]
+        ],
+        "seen": [
+          [
+            0.3553398588033139,
+            0.00025501906521796514
+          ],
+          98.85488677237102,
+          [
+            0.35500824270478976,
+            -0.12000647339094589
+          ]
+        ],
+        "text": "现在这样我没有找到能稳妥放进托盘的办法，还没有启动搬运。请把杯子顺时针转约 5 度，我就能放进去。这个改法已在仿真中检查过。",
+        "tried": [
+          {
+            "level": 1,
+            "options": [
+              {
+                "around": [
+                  {
+                    "change": [
+                      3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 95.12745739999991
+                  },
+                  {
+                    "change": [
+                      -3,
+                      0,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 91.24020490000021
+                  },
+                  {
+                    "change": [
+                      0,
+                      3,
+                      -5
+                    ],
+                    "crashes": [
+                      "exit 3: Fatal Python error: Aborted",
+                      "exit 3: Fatal Python error: Aborted"
+                    ],
+                    "decision": "worker_error",
+                    "error": "exit 3: Fatal Python error: Aborted",
+                    "ok": false,
+                    "s": 0.0
+                  },
+                  {
+                    "change": [
+                      0,
+                      -3,
+                      -5
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 93.13387849999981
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -2
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 92.3844225999992
+                  },
+                  {
+                    "change": [
+                      0,
+                      0,
+                      -8
+                    ],
+                    "crashes": [],
+                    "decision": "ready",
+                    "ok": true,
+                    "s": 76.35109509999984
+                  }
+                ],
+                "change": [
+                  0,
+                  0,
+                  -5
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "margin": 5,
+                "ok": true,
+                "s": 94.98796129999937
+              },
+              {
+                "change": [
+                  0,
+                  0,
+                  5
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 34.15739810000014
+              },
+              {
+                "change": [
+                  -10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 52.40146129999994
+              },
+              {
+                "change": [
+                  10,
+                  0,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 51.04546019999998
+              },
+              {
+                "change": [
+                  0,
+                  -10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "refused",
+                "ok": false,
+                "s": 18.419302999999672
+              },
+              {
+                "change": [
+                  0,
+                  10,
+                  0
+                ],
+                "crashes": [],
+                "decision": "ready",
+                "ok": true,
+                "s": 100.77249579999989
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "totals": {
+      "advised": 6,
+      "contacts": 0,
+      "crashes": 38,
+      "go": false,
+      "refused": 7,
+      "success": 3
+    },
+    "unfinished": []
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261222-106-mug-repair-advice",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}
