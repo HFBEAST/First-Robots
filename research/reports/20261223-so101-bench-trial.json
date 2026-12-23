@@ -1,0 +1,515 @@
+{
+ "date": "2026-12-23",
+ "decision": "PD-20261223-24",
+ "script": "research/experiments/so101_bench_smoke.py",
+ "guard_gib": {
+  "start": 14.0,
+  "stop": 1.5
+ },
+ "notes": {
+  "first": "缺 h5py，isaaclab_rl 未安装",
+  "second": "h5py 3.16 与模拟器自带 HDF5 1.14.6 冲突",
+  "heavy": "4 件物体场景，被内存保护停止",
+  "final": "第 2 次被内存保护停止"
+ },
+ "launches": [
+  {
+   "group": "first",
+   "launch": 1,
+   "passed": false,
+   "checks": {
+    "both_cameras": false,
+    "steps_after_settling": false,
+    "arm_follows_command": false,
+    "clean_finish": false
+   },
+   "exit_code": 0,
+   "timed_out": false,
+   "stopped_for_memory": false,
+   "wall_s": 119.4,
+   "before": {
+    "gpu_mib": 1351,
+    "free_ram_gib": 15.2,
+    "free_commit_gib": 17.81
+   },
+   "peak": {
+    "gpu_mib": 3763,
+    "process_gib": 12.51,
+    "lowest_free_ram_gib": 5.25,
+    "lowest_free_commit_gib": 5.19
+   },
+   "proof": {}
+  },
+  {
+   "group": "second",
+   "launch": 1,
+   "passed": false,
+   "checks": {
+    "both_cameras": false,
+    "steps_after_settling": false,
+    "arm_follows_command": false,
+    "clean_finish": false
+   },
+   "exit_code": 0,
+   "timed_out": false,
+   "stopped_for_memory": false,
+   "wall_s": 16.3,
+   "before": {
+    "gpu_mib": 1394,
+    "free_ram_gib": 15.1,
+    "free_commit_gib": 17.5
+   },
+   "peak": {
+    "gpu_mib": 1927,
+    "process_gib": 8.72,
+    "lowest_free_ram_gib": 9.49,
+    "lowest_free_commit_gib": 9.46
+   },
+   "proof": {}
+  },
+  {
+   "group": "third",
+   "launch": 1,
+   "passed": true,
+   "checks": {
+    "both_cameras": true,
+    "steps_after_settling": true,
+    "arm_follows_command": true,
+    "clean_finish": true
+   },
+   "exit_code": 0,
+   "timed_out": false,
+   "stopped_for_memory": false,
+   "wall_s": 48.3,
+   "before": {
+    "gpu_mib": 1395,
+    "free_ram_gib": 15.3,
+    "free_commit_gib": 17.69
+   },
+   "peak": {
+    "gpu_mib": 6541,
+    "process_gib": 15.68,
+    "lowest_free_ram_gib": 6.58,
+    "lowest_free_commit_gib": 1.95
+   },
+   "proof": {
+    "episode": 0,
+    "instruction": "Place each object in the plastic bin",
+    "objects": [
+     "black tape"
+    ],
+    "images": {
+     "overhead": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       55.31,
+       55.26
+      ],
+      "mean_change": 1.88
+     },
+     "wrist": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       66.25,
+       65.51
+      ],
+      "mean_change": 18.01
+     }
+    },
+    "steps_after_settling": 60,
+    "turned_rad": 0.3,
+    "episode_ended_early": false,
+    "app_ready_s": 18.3,
+    "env_ready_s": 31.7,
+    "sim_s_per_wall_s": 0.267
+   }
+  },
+  {
+   "group": "repeat",
+   "launch": 1,
+   "passed": true,
+   "checks": {
+    "both_cameras": true,
+    "steps_after_settling": true,
+    "arm_follows_command": true,
+    "clean_finish": true
+   },
+   "exit_code": 0,
+   "timed_out": false,
+   "stopped_for_memory": false,
+   "wall_s": 36.3,
+   "before": {
+    "gpu_mib": 1359,
+    "free_ram_gib": 15.3,
+    "free_commit_gib": 17.73
+   },
+   "peak": {
+    "gpu_mib": 6670,
+    "process_gib": 15.84,
+    "lowest_free_ram_gib": 6.6,
+    "lowest_free_commit_gib": 1.85
+   },
+   "proof": {
+    "episode": 0,
+    "instruction": "Place each object in the plastic bin",
+    "objects": [
+     "black tape"
+    ],
+    "images": {
+     "overhead": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       55.26,
+       55.15
+      ],
+      "mean_change": 1.83
+     },
+     "wrist": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       66.25,
+       65.53
+      ],
+      "mean_change": 18.01
+     }
+    },
+    "steps_after_settling": 60,
+    "turned_rad": 0.3,
+    "episode_ended_early": false,
+    "app_ready_s": 15.0,
+    "env_ready_s": 20.4,
+    "sim_s_per_wall_s": 0.276
+   }
+  },
+  {
+   "group": "repeat",
+   "launch": 2,
+   "passed": true,
+   "checks": {
+    "both_cameras": true,
+    "steps_after_settling": true,
+    "arm_follows_command": true,
+    "clean_finish": true
+   },
+   "exit_code": 0,
+   "timed_out": false,
+   "stopped_for_memory": false,
+   "wall_s": 36.1,
+   "before": {
+    "gpu_mib": 1360,
+    "free_ram_gib": 15.3,
+    "free_commit_gib": 17.76
+   },
+   "peak": {
+    "gpu_mib": 6540,
+    "process_gib": 15.95,
+    "lowest_free_ram_gib": 6.45,
+    "lowest_free_commit_gib": 1.77
+   },
+   "proof": {
+    "episode": 0,
+    "instruction": "Place each object in the plastic bin",
+    "objects": [
+     "black tape"
+    ],
+    "images": {
+     "overhead": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       55.26,
+       55.1
+      ],
+      "mean_change": 1.8
+     },
+     "wrist": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       66.25,
+       65.51
+      ],
+      "mean_change": 18.01
+     }
+    },
+    "steps_after_settling": 60,
+    "turned_rad": 0.3,
+    "episode_ended_early": false,
+    "app_ready_s": 14.8,
+    "env_ready_s": 20.2,
+    "sim_s_per_wall_s": 0.267
+   }
+  },
+  {
+   "group": "repeat",
+   "launch": 3,
+   "passed": true,
+   "checks": {
+    "both_cameras": true,
+    "steps_after_settling": true,
+    "arm_follows_command": true,
+    "clean_finish": true
+   },
+   "exit_code": 0,
+   "timed_out": false,
+   "stopped_for_memory": false,
+   "wall_s": 37.2,
+   "before": {
+    "gpu_mib": 1357,
+    "free_ram_gib": 15.3,
+    "free_commit_gib": 17.78
+   },
+   "peak": {
+    "gpu_mib": 6577,
+    "process_gib": 16.05,
+    "lowest_free_ram_gib": 6.54,
+    "lowest_free_commit_gib": 1.75
+   },
+   "proof": {
+    "episode": 0,
+    "instruction": "Place each object in the plastic bin",
+    "objects": [
+     "black tape"
+    ],
+    "images": {
+     "overhead": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       55.25,
+       55.17
+      ],
+      "mean_change": 1.84
+     },
+     "wrist": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       66.25,
+       65.52
+      ],
+      "mean_change": 18.01
+     }
+    },
+    "steps_after_settling": 60,
+    "turned_rad": 0.3,
+    "episode_ended_early": false,
+    "app_ready_s": 14.7,
+    "env_ready_s": 19.9,
+    "sim_s_per_wall_s": 0.25
+   }
+  },
+  {
+   "group": "heavy",
+   "launch": 1,
+   "passed": false,
+   "checks": {
+    "both_cameras": false,
+    "steps_after_settling": false,
+    "arm_follows_command": false,
+    "clean_finish": false
+   },
+   "exit_code": 15,
+   "timed_out": false,
+   "stopped_for_memory": true,
+   "wall_s": 27.4,
+   "before": {
+    "gpu_mib": 1357,
+    "free_ram_gib": 15.0,
+    "free_commit_gib": 17.37
+   },
+   "peak": {
+    "gpu_mib": 6787,
+    "process_gib": 15.95,
+    "lowest_free_ram_gib": 6.23,
+    "lowest_free_commit_gib": 1.29
+   },
+   "proof": {}
+  },
+  {
+   "group": "final",
+   "launch": 1,
+   "passed": true,
+   "checks": {
+    "both_cameras": true,
+    "steps_after_settling": true,
+    "arm_follows_command": true,
+    "clean_finish": true
+   },
+   "exit_code": 0,
+   "timed_out": false,
+   "stopped_for_memory": false,
+   "wall_s": 37.2,
+   "before": {
+    "gpu_mib": 1503,
+    "free_ram_gib": 14.7,
+    "free_commit_gib": 17.09
+   },
+   "peak": {
+    "gpu_mib": 6611,
+    "process_gib": 15.72,
+    "lowest_free_ram_gib": 6.21,
+    "lowest_free_commit_gib": 1.54
+   },
+   "proof": {
+    "episode": 0,
+    "instruction": "Place each object in the plastic bin",
+    "objects": [
+     "black tape"
+    ],
+    "images": {
+     "overhead": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       55.4,
+       55.22
+      ],
+      "mean_change": 1.78
+     },
+     "wrist": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       66.24,
+       65.52
+      ],
+      "mean_change": 18.01
+     }
+    },
+    "steps_after_settling": 60,
+    "turned_rad": 0.3,
+    "episode_ended_early": false,
+    "app_ready_s": 15.0,
+    "env_ready_s": 20.4,
+    "sim_s_per_wall_s": 0.261
+   }
+  },
+  {
+   "group": "final",
+   "launch": 2,
+   "passed": false,
+   "checks": {
+    "both_cameras": false,
+    "steps_after_settling": false,
+    "arm_follows_command": false,
+    "clean_finish": false
+   },
+   "exit_code": 15,
+   "timed_out": false,
+   "stopped_for_memory": true,
+   "wall_s": 30.8,
+   "before": {
+    "gpu_mib": 1463,
+    "free_ram_gib": 15.0,
+    "free_commit_gib": 17.41
+   },
+   "peak": {
+    "gpu_mib": 6673,
+    "process_gib": 15.66,
+    "lowest_free_ram_gib": 6.2,
+    "lowest_free_commit_gib": 1.42
+   },
+   "proof": {}
+  },
+  {
+   "group": "inside",
+   "launch": 1,
+   "passed": true,
+   "checks": {
+    "both_cameras": true,
+    "steps_after_settling": true,
+    "arm_follows_command": true,
+    "clean_finish": true
+   },
+   "exit_code": 0,
+   "timed_out": false,
+   "stopped_for_memory": false,
+   "wall_s": 37.1,
+   "before": {
+    "gpu_mib": 1360,
+    "free_ram_gib": 15.2,
+    "free_commit_gib": 17.6
+   },
+   "peak": {
+    "gpu_mib": 6568,
+    "process_gib": 15.75,
+    "lowest_free_ram_gib": 6.39,
+    "lowest_free_commit_gib": 1.84
+   },
+   "proof": {
+    "episode": 0,
+    "instruction": "Place each object in the plastic bin",
+    "objects": [
+     "black tape"
+    ],
+    "images": {
+     "overhead": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       55.33,
+       55.28
+      ],
+      "mean_change": 1.88
+     },
+     "wrist": {
+      "shape": [
+       480,
+       640,
+       3
+      ],
+      "std": [
+       66.25,
+       65.52
+      ],
+      "mean_change": 18.01
+     }
+    },
+    "steps_after_settling": 60,
+    "turned_rad": 0.3,
+    "episode_ended_early": false,
+    "app_ready_s": 14.9,
+    "env_ready_s": 21.1,
+    "sim_s_per_wall_s": 0.275
+   }
+  }
+ ]
+}

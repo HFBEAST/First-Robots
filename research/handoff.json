@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T13:22:14Z",
+  "updated_at": "2026-12-23T13:57:02Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "Claude 正在试装 SO-101 Bench 第 1 级（research/external/），通过标准见核对记录。其他 Agent 勿重复下载。",
+  "next": "SO-101 Bench 第 1 级已通过。等待 PD-20261223-26（页面文件）。不等答复也可先做：系统检索拒绝类评测，设计一小组“做不到或说不清”的题；录制操作台“拒绝、提示、照做、完成”短片。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -2975,6 +2975,19 @@
           "research/reports/20261223-so101-bench-check.md"
         ],
         "open": "PD-20261223-24。"
+      },
+      {
+        "local_time": "2026-12-23T22:57:02+09:00",
+        "item": "so101-bench-trial",
+        "status": "level1_passed_memory_tight",
+        "done": "安装到 research/external。10 次启动：2 次安装问题，6 次成功，2 次被内存保护停止。连续三次成功一组。没有任务成绩。",
+        "evidence": [
+          "research/reports/20261223-so101-bench-trial.md",
+          "research/reports/20261223-so101-bench-trial.json",
+          "research/configs/so101-bench-requirements.txt",
+          "research/experiments/so101_bench_smoke.py"
+        ],
+        "open": "PD-20261223-26。"
       }
     ],
     "pending_decisions": [
@@ -3191,6 +3204,14 @@
         "question": "外部代码、模拟器与素材放在哪里？",
         "decision": "所有者 2026-12-23 在对话中说：“这个项目相关的就全放这个项目下就行，如果没有其他复用价值的话，git可以忽略”。统一放 research/external/，git 忽略。两个 Agent 沿用。",
         "decided_at": "2026-12-23T22:20:16+09:00"
+      },
+      {
+        "id": "PD-20261223-26",
+        "topic": "加大 Windows 页面文件",
+        "evidence": "research/reports/20261223-so101-bench-trial.md",
+        "question": "是否同意在 H 盘增加 32 GB 页面文件（系统设置，可能需要重启，可随时改回）？",
+        "recommendation": "同意。C 盘原有设置不变，用来跑 4 件物体的场景。",
+        "default_if_no_answer": "不改系统设置，只用一件物体的场景。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
