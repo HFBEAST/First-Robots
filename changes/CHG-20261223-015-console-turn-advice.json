@@ -1,0 +1,87 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261223-015-console-turn-advice",
+  "title": "Checked turn advice when the simulation console refuses a mug task",
+  "started_at": "2026-12-23T13:10:24Z",
+  "ended_at": "2026-12-23T13:11:16Z",
+  "timestamp_scope": "Independent test run of committed code in the clean shared worktree. Implementation, measurements and the browser trial preceded this window.",
+  "code": {
+    "commit": "bccc4f7007833a7c4558a2abf4ca4140b59da5a9",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached bccc4f7 in the shared verification worktree. The development checkout contained unrelated untracked IDE and personal files; nothing there was cleaned."
+  },
+  "scope": {
+    "summary": "Owner decision PD-20261223-23. A refusal names the direction and angle to turn the handle, towards 45 or 180 degrees, only when the existing previews pass there and 5 degrees either side. Otherwise the previous wording stays. No gate, default grasp or execution change.",
+    "paths": [
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_tray.py",
+      "docs/overview.md",
+      "docs/status.md",
+      "docs/roadmap.md",
+      "docs/技术知识库/53-建议怎样才算可靠.md",
+      "research/reports/20261223-console-turn-advice.md",
+      "research/reports/20261223-console-turn-advice.json",
+      "research/handoff.json"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "110 tests, one process per file, including 3 new: advice for free and handle-only requests works when followed 3 degrees off and never creates a plan, no angle when no usual heading passes, same advice in a model session with a stub."
+    },
+    {
+      "kind": "console-measurement",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "first_robots.mug_demo"
+      ],
+      "status": "passed",
+      "detail": "Session class driven directly. 52 refused seeded scenes: 50 advised, 44 completed when followed with placement error, 1 not observable, 5 collided in execution with the cup center at y <= -9 mm. 93 degrees from run 107 refused in 96 of 96 checks and therefore not used."
+    },
+    {
+      "kind": "offline-console-smoke",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "first_robots.mug_demo",
+        "--port",
+        "8791",
+        "--no-browser"
+      ],
+      "status": "passed",
+      "detail": "Development checkout before commit, in-app browser, offline mode. 105 degrees refused with a 60 degree clockwise turn, followed to 48 degrees, observed again, confirmed and placed: 5.19 mm off center, 0.491 N support. No Astra call."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Revert bccc4f7. Only message text and extra previews on refusal are affected. Research planners pinned to run 098 check src hashes and must be rerun from e739f3e."
+  },
+  "links": {
+    "run_ids": [
+      "EXP-20261223-107-mug-repair-retry"
+    ]
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Simulation console wording only. A refusal takes several seconds longer. Previews can pass and execution still collide next to the tray, as before. Not a hardware safety guarantee."
+    ]
+  }
+}
