@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T13:20:16Z",
+  "updated_at": "2026-12-23T13:22:14Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "等待 PD-20261223-24。同意后用半天只试 SO-101 Bench 的模拟器启动与双相机出图，做不到就停。未同意则录制操作台“拒绝、提示、照做、完成”短片。",
+  "next": "Claude 正在试装 SO-101 Bench 第 1 级（research/external/），通过标准见核对记录。其他 Agent 勿重复下载。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -3181,7 +3181,8 @@
         "question": "是否同意下载约 11 GB（Isaac Sim 5.1、PyTorch、基准素材）到项目内 research/external/，并接受 NVIDIA Isaac Sim 许可协议，用半天试运行？",
         "recommendation": "同意，只试模拟器启动与双相机出图，最多半天，做不到就停。",
         "default_if_no_answer": "不下载、不安装，先录制操作台演示短片。",
-        "note": "所有者 2026-12-23 先问该基准的用途，并指定存放位置（PD-20261223-25）。尚未明确同意下载与许可协议。"
+        "decision": "所有者 2026-12-23 在对话中回复“同意试装”：同意下载约 11 GB 到 research/external/，并接受 NVIDIA Isaac Sim 许可协议。只试第 1 级，最多半天，做不到就停。不含动作模型、SAM 3 或付费接口。",
+        "decided_at": "2026-12-23T22:22:14+09:00"
       },
       {
         "id": "PD-20261223-25",
@@ -3255,7 +3256,8 @@
       "PD-20261222-21",
       "PD-20261223-22",
       "PD-20261223-23",
-      "PD-20261223-25"
+      "PD-20261223-25",
+      "PD-20261223-24"
     ]
   }
 }
