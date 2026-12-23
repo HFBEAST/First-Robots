@@ -2,7 +2,7 @@
 
 > **2026-12-23 更正**　下文两处说法不成立，原文保留供追溯。
 > 一、“−2° 和 −8° 却不行”是误读。这两点记录的是进程连续崩溃两次（`worker_error`），没有得到物理结果。106 重测两点都可行，“可行区域并不平整”没有依据。
-> 二、内存不足没有得到支持。106 在内存充足时同样崩溃，核对时五个进程峰值只多占约 4 GB。实际来自 MuJoCo 的 Python 接口层，[调用栈](20261223-worker-abort-trace.txt)。见[106 报告](20261223-mug-repair-advice.md)。
+> 二、内存不足没有得到支持。106 在内存充足时同样崩溃，核对时五个进程峰值只多占约 4 GB。根因是本机一个处理器核心出错（[诊断](20261223-cpu-core-fault.md)），出错位置在 MuJoCo 的 Python 接口层，[调用栈](20261223-worker-abort-trace.txt)。见[106 报告](20261223-mug-repair-advice.md)。
 
 [清单](../runs/EXP-20261222-105-mug-repair-advice.json) · [逐场景记录](../artifacts/EXP-20261222-105-mug-repair-advice/progress.jsonl) · 冻结 `ddf2a1d`
 

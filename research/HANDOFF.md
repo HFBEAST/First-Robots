@@ -24,7 +24,7 @@
 **接手须知**
 
 - 规划器冻结使用 [mug_push_first](protocols/mug_push_first.py) 的 `push` 做法，不再细调。夹持余量专题暂缓。
-- 子进程随机中止来自 MuJoCo 的 Python 接口层，见[调用栈](reports/20261223-worker-abort-trace.txt)，不是内存不足，只能重试。107 另有五次 `IndexError` 单独重跑后消失，原因未知。以后所有非预期异常都要重试并记为未知，不能记为“无效”或“不可行”。
+- **随机崩溃来自本机 6 号性能核，不是软件。** 见[诊断](reports/20261223-cpu-core-fault.md)。启动仿真、测试或操作台前，在同一 PowerShell 执行 `(Get-Process -Id $PID).ProcessorAffinity = 0xFFFCFFF`，子进程会沿用。更新 BIOS 或换处理器后，用 [check_cpu_cores.py](experiments/check_cpu_cores.py) 确认再取消。非预期异常仍须重试并记为未知，不能记为“无效”或“不可行”。
 - 复用 091–096 的旧入口前在同一终端设置 `$env:PYTHONPATH='src;.'`。
 
 ## Claude 与 Codex 互相接替

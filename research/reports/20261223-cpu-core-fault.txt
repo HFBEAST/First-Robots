@@ -1,0 +1,90 @@
+# Same fixed simulation, one job at a time per lane. (lane, round, exit code, decision, error, seconds)
+# Test 1: each lane pinned to one performance core
+('P6', 0, 3, None, None, 20)
+('P5', 0, 0, 'ready', None, 112)
+('P7', 0, 0, 'ready', None, 113)
+('P4', 0, 0, 'ready', None, 114)
+('P0', 0, 0, 'ready', None, 117)
+('P1', 0, 0, 'ready', None, 119)
+('P2', 0, 0, 'ready', None, 125)
+('P3', 0, 0, 'ready', None, 134)
+('P6', 1, 0, 'ready', None, 114)
+('P5', 1, 0, 'ready', None, 111)
+('P7', 1, 0, 'ready', None, 112)
+('P4', 1, 0, 'ready', None, 111)
+('P6', 2, 3, None, None, 91)
+('P0', 1, 0, 'ready', None, 117)
+('P1', 1, 0, 'ready', None, 117)
+('P2', 1, 0, 'ready', None, 123)
+('P6', 3, 3, None, None, 24)
+('P3', 1, 0, 'ready', None, 129)
+('P5', 2, 0, 'ready', None, 113)
+('P7', 2, 0, 'ready', None, 112)
+('P4', 2, 0, 'ready', None, 112)
+('P0', 2, 0, 'ready', None, 113)
+('P1', 2, 0, 'ready', None, 113)
+('P2', 2, 0, 'ready', None, 112)
+('P3', 2, 0, 'ready', None, 118)
+('P4', 3, 0, 'ready', None, 109)
+('P7', 3, 0, 'ready', None, 110)
+('P5', 3, 0, 'ready', None, 110)
+('P0', 3, 0, 'ready', None, 107)
+('P1', 3, 0, 'ready', None, 108)
+('P2', 3, 0, 'ready', None, 108)
+('P3', 3, 0, 'ready', None, 109)
+P0 ['ready', 'ready', 'ready', 'ready']
+P1 ['ready', 'ready', 'ready', 'ready']
+P2 ['ready', 'ready', 'ready', 'ready']
+P3 ['ready', 'ready', 'ready', 'ready']
+P4 ['ready', 'ready', 'ready', 'ready']
+P5 ['ready', 'ready', 'ready', 'ready']
+P6 ['crash', 'ready', 'crash', 'crash']
+P7 ['ready', 'ready', 'ready', 'ready']
+
+# Test 2: F0-F7 may use every core except P6, P6 is the control
+('P6', 0, 3, None, None, 61)
+('P6', 1, 3, None, None, 10)
+('P6', 2, 0, 'invalid', 'IndexError: list index out of range', 2)
+('F5', 0, 0, 'ready', None, 220)
+('F6', 0, 0, 'ready', None, 222)
+('F1', 0, 0, 'ready', None, 222)
+('F3', 0, 0, 'ready', None, 222)
+('F0', 0, 0, 'ready', None, 222)
+('F2', 0, 0, 'ready', None, 222)
+('F7', 0, 0, 'ready', None, 222)
+('F4', 0, 0, 'ready', None, 222)
+('F5', 1, 0, 'ready', None, 219)
+('F6', 1, 0, 'ready', None, 218)
+('F0', 1, 0, 'ready', None, 218)
+('F1', 1, 0, 'ready', None, 219)
+('F3', 1, 0, 'ready', None, 219)
+('F4', 1, 0, 'ready', None, 219)
+('F2', 1, 0, 'ready', None, 219)
+('F7', 1, 0, 'ready', None, 219)
+('F5', 2, 0, 'ready', None, 220)
+('F6', 2, 0, 'ready', None, 220)
+('F0', 2, 0, 'ready', None, 220)
+('F1', 2, 0, 'ready', None, 220)
+('F2', 2, 0, 'ready', None, 220)
+('F4', 2, 0, 'ready', None, 221)
+('F3', 2, 0, 'ready', None, 221)
+('F7', 2, 0, 'ready', None, 222)
+F0 ['ready', 'ready', 'ready']
+F1 ['ready', 'ready', 'ready']
+F2 ['ready', 'ready', 'ready']
+F3 ['ready', 'ready', 'ready']
+F4 ['ready', 'ready', 'ready']
+F5 ['ready', 'ready', 'ready']
+F6 ['ready', 'ready', 'ready']
+F7 ['ready', 'ready', 'ready']
+P6 ['crash', 'crash', 'error:IndexError: list index out of range']
+
+# Test 3: saved check script, one round
+P0 ['ready']
+P1 ['ready']
+P2 ['ready']
+P3 ['ready']
+P4 ['ready']
+P5 ['ready']
+P6 ['ready']
+P7 ['ready']
