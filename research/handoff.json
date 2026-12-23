@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T13:10:09Z",
+  "updated_at": "2026-12-23T13:15:42Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "用半天核对 SO-101 Bench 能否在本机运行，大文件下载前先征得所有者同意。操作台已能演示“拒绝、提示、照做、完成”，待录短片。改法搜索已结束，不重试。",
+  "next": "等待 PD-20261223-24。同意后用半天只试 SO-101 Bench 的模拟器启动与双相机出图，做不到就停。未同意则录制操作台“拒绝、提示、照做、完成”短片。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -2965,6 +2965,16 @@
           "research/reports/20261223-console-turn-advice.json"
         ],
         "open": "y ≤ −9 mm 时预演与执行不一致；Astra 路径未实际调用。"
+      },
+      {
+        "local_time": "2026-12-23T22:15:42+09:00",
+        "item": "so101-bench-check",
+        "status": "read_only_check_done",
+        "done": "核对基准要求、版本、下载量、费用与本机配置。模拟器刚好达到最低配置，24 GB 级的基线评测不承诺。未下载、未安装。",
+        "evidence": [
+          "research/reports/20261223-so101-bench-check.md"
+        ],
+        "open": "PD-20261223-24。"
       }
     ],
     "pending_decisions": [
@@ -3163,6 +3173,14 @@
         "decision": "所有者 2026-12-23 在对话中回复“接入提示”。范围：操作台被拒时给出具体转动方向和角度，只改提示文字，人调整后仍重新观察并完整检查，门禁与默认行为不变。",
         "decided_at": "2026-12-23T22:00:50+09:00",
         "note": "提问时误称操作台与 107 使用同一规划器。操作台用的是两种固定抓法，93° 须先用操作台自己的预演核实，不成立则改用实测角度或不给角度。"
+      },
+      {
+        "id": "PD-20261223-24",
+        "topic": "SO-101 Bench 第 1 级试装",
+        "evidence": "research/reports/20261223-so101-bench-check.md",
+        "question": "是否同意下载约 11 GB（Isaac Sim 5.1、PyTorch、基准素材）到 H 盘，并接受 NVIDIA Isaac Sim 许可协议，用半天试运行？",
+        "recommendation": "同意，只试模拟器启动与双相机出图，最多半天，做不到就停。",
+        "default_if_no_answer": "不下载、不安装，先录制操作台演示短片。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
