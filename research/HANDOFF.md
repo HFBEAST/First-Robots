@@ -37,6 +37,7 @@
 - **研究推送常设授权**　2026-12-20 所有者确认（PD-20261220-17）。本项目后续研究计划、代码、证据、知识和交接按阶段常规推送至 origin/master，跨 Agent 和编号复用，无需逐轮再问。不得混入无关改动。
 - **仿真解释器**：主检出的 `research/.venvs/mrbtp-demo-py312`（Python 3.12.11、mujoco 3.12.0、numpy 2.5.2、experiment-management 0.5.1），正式运行用它的绝对路径。为复现而新建的环境只用于复现报告，并写明差异。
 - **正式运行检出**：共用 Codex 的验证工作树 `~/.codex/worktrees/single-arm-motion-verification/First-Robots`，分离 HEAD。运行前在其中 `git checkout --detach <冻结提交>`；若留有上一轮的未跟踪产物，先逐字节核对与主检出已提交内容一致再移除，不一致就保留现场并停止。该工作树缺失时，用 `git worktree add --detach` 在同一路径重建。运行后把产物复制回主检出，按 LF 规范化核对输入哈希再提交。
+- **存放位置**（2026-12-23 所有者，PD-20261223-25：“这个项目相关的就全放这个项目下就行，如果没有其他复用价值的话，git可以忽略”）：外部代码、模拟器、素材和模型放 `research/external/`，已被 git 忽略。需要的版本、来源和校验值写进报告，方便重新下载。
 - **接手必跑**　根目录 `python -B -X utf8 -m research.protocols.check_handoff`。以共享状态 continuity、已答 decision、当前 next 与实际 Git 为准。遇到冲突保留证据。不要套用旧的 default_if_no_answer。新长期要求当轮同步，并将需要每次显示的决定 ID 加入 continuity.decisions。
 - **额度**　开始、长步骤前、提交前查本代理可见的短周期和周额度及重置时间（Codex 使用 get_usage_limits）。这是账号用量，不能预测某次中断。不可查时明确未知。余量偏低时优先交接，缩短步骤，不开长跑。不要把账号数据写进仓库。Azure 预算另计。
 - **写入锁**　用 `python -B -X utf8 -m research.protocols.work_session status` 跨工作树查询。下文子命令替换 status。确认未占用且核查现场后 `claim --owner Claude --step "当前步骤及恢复点"`（使用实际代理名）。每次有效 10 分钟，写入前或约 5 分钟后用 `renew --ticket 本轮完整票据 --step "剩余步骤"`。票据不入库。每阶段保存证据、未完成项和下一步，提交并推送。暂停或收尾 `release --ticket 本轮完整票据`。

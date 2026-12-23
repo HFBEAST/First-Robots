@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .env
 .env.*
+# Third-party code, simulators, assets and models that can be downloaded again (PD-20261223-25)
+research/external/

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T13:15:42Z",
+  "updated_at": "2026-12-23T13:20:16Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -3178,9 +3178,18 @@
         "id": "PD-20261223-24",
         "topic": "SO-101 Bench 第 1 级试装",
         "evidence": "research/reports/20261223-so101-bench-check.md",
-        "question": "是否同意下载约 11 GB（Isaac Sim 5.1、PyTorch、基准素材）到 H 盘，并接受 NVIDIA Isaac Sim 许可协议，用半天试运行？",
+        "question": "是否同意下载约 11 GB（Isaac Sim 5.1、PyTorch、基准素材）到项目内 research/external/，并接受 NVIDIA Isaac Sim 许可协议，用半天试运行？",
         "recommendation": "同意，只试模拟器启动与双相机出图，最多半天，做不到就停。",
-        "default_if_no_answer": "不下载、不安装，先录制操作台演示短片。"
+        "default_if_no_answer": "不下载、不安装，先录制操作台演示短片。",
+        "note": "所有者 2026-12-23 先问该基准的用途，并指定存放位置（PD-20261223-25）。尚未明确同意下载与许可协议。"
+      },
+      {
+        "id": "PD-20261223-25",
+        "topic": "项目相关文件的存放位置",
+        "evidence": "对话 2026-12-23",
+        "question": "外部代码、模拟器与素材放在哪里？",
+        "decision": "所有者 2026-12-23 在对话中说：“这个项目相关的就全放这个项目下就行，如果没有其他复用价值的话，git可以忽略”。统一放 research/external/，git 忽略。两个 Agent 沿用。",
+        "decided_at": "2026-12-23T22:20:16+09:00"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
@@ -3245,7 +3254,8 @@
       "PD-20261222-20",
       "PD-20261222-21",
       "PD-20261223-22",
-      "PD-20261223-23"
+      "PD-20261223-23",
+      "PD-20261223-25"
     ]
   }
 }
