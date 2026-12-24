@@ -1,0 +1,93 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261224-016-console-tolerant-grasp",
+  "title": "Console grasps in the middle of the tolerated area and recognises known shapes in imperfect depth",
+  "started_at": "2026-12-24T14:15:43Z",
+  "ended_at": "2026-12-24T14:16:36Z",
+  "timestamp_scope": "Independent test run of committed code in the clean shared worktree. Implementation, measurements and the browser trial preceded this window.",
+  "code": {
+    "commit": "d7dc94fd71c42997936225a4720e853c6606a766",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached d7dc94f in the shared verification worktree. The development checkout contained unrelated untracked IDE and personal files; nothing there was cleaned."
+  },
+  "scope": {
+    "summary": "Owner decision PD-20261224-28. Opt-in session mode `tolerant`, switched on by the console only: shifted grasp points, deeper jaw command, and a shape fit for mug and tray with refusals for other mugs, disagreeing cameras, a covered tray and unexplained objects. The command line mode and frozen research protocols keep the old behaviour. Automatic grasp finding is not included.",
+    "paths": [
+      "config/sim_mug.json",
+      "src/first_robots/mug.py",
+      "src/first_robots/mug_demo.py",
+      "src/first_robots/mug_pose.py",
+      "src/first_robots/mug_session.py",
+      "tests/test_mug_demo.py",
+      "tests/test_mug_pose.py",
+      "docs/architecture.md",
+      "docs/overview.md",
+      "docs/status.md",
+      "research/protocols/console_tolerant_check.py",
+      "research/protocols/pose_gate_check.py",
+      "research/reports/20261224-console-tolerant.md",
+      "research/reports/20261224-console-tolerant.json",
+      "research/HANDOFF.md",
+      "research/handoff.json"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "117 tests, one process per file, including 7 new: shapes equal the simulated geoms, clean and imperfect depth, seven refusals, the mode is opt-in, staged lift and place, and a mug 4 mm off on either side."
+    },
+    {
+      "kind": "console-measurement",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "research.protocols.console_tolerant_check",
+        "tray"
+      ],
+      "status": "passed",
+      "detail": "Development checkout before commit, criteria committed first in 99738f8, sets tray, lift and noisy. Same 280 seeded layouts: old 158 finished and 1 failed, shift only 252 and 11, new 256 and 4. The order of two refusal messages was changed afterwards, not the conditions."
+    },
+    {
+      "kind": "offline-console-smoke",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "first_robots.mug_demo",
+        "--port",
+        "8791",
+        "--no-browser"
+      ],
+      "status": "passed",
+      "detail": "Development checkout before commit, in-app browser, offline mode. Refusal at 105 degrees, advice followed to 48 degrees and placed 7.69 mm off center; handle grasp at 180 degrees placed 18.90 mm off; lift, 2 cm up, place 8.54 mm off. One earlier request failed in the browser with ERR_NO_BUFFER_SPACE, cause unknown, not repeated. Azure mode not tried because the login had expired."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Revert d7dc94f, or drop tolerant=True in mug_demo.py. Research planners pinned to run 098 check src hashes and must be rerun from e739f3e."
+  },
+  "links": {
+    "run_ids": []
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Simulation console only, one known mug and tray. The mug lands about 4 mm further off center than before and each look takes about a second longer. Confirmation still needs two identical looks, which a real camera cannot give. Not a hardware safety guarantee."
+    ]
+  }
+}
