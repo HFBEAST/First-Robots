@@ -1,0 +1,407 @@
+[
+ {
+  "trial_id": 25,
+  "instruction": "Place the trimmer between the mouthguard and the pen",
+  "target": "brown trimmer",
+  "referents": [
+   "purple mouthguard",
+   "white pen"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 28.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 5.0
+ },
+ {
+  "trial_id": 26,
+  "instruction": "Place the toy car between the kazoo and the bottle opener",
+  "target": "grey toy car",
+  "referents": [
+   "blue kazoo",
+   "brown bottle opener"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 5.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 27,
+  "instruction": "Place the hose splitter between the black tape and the mouthguard",
+  "target": "hose splitter",
+  "referents": [
+   "black tape",
+   "purple mouthguard"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 9.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 5.0
+ },
+ {
+  "trial_id": 28,
+  "instruction": "Place the harmonica between the pliers and the sponge",
+  "target": "pink harmonica",
+  "referents": [
+   "blue pliers",
+   "green sponge"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 8.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 5.0
+ },
+ {
+  "trial_id": 29,
+  "instruction": "Place the button between the cardboard box and the walkie talkie",
+  "target": "red button",
+  "referents": [
+   "cardboard box",
+   "orange walkie talkie"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 9.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 8.0
+ },
+ {
+  "trial_id": 30,
+  "instruction": "Place the pepper between the lego and the hose splitter",
+  "target": "red pepper",
+  "referents": [
+   "yellow lego",
+   "hose splitter"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 5.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 31,
+  "instruction": "Place the tape between the altoids container and the pen",
+  "target": "red tape",
+  "referents": [
+   "altoids container",
+   "black pen"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 14.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 5.0
+ },
+ {
+  "trial_id": 32,
+  "instruction": "Place the air pump between the walkie talkie and the scissors",
+  "target": "white air pump",
+  "referents": [
+   "orange walkie talkie",
+   "blue scissors"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 7.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 5.0
+ },
+ {
+  "trial_id": 33,
+  "instruction": "Place the die between the bow tie and the clip",
+  "target": "white die",
+  "referents": [
+   "brown bow tie",
+   "green clip"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 19.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 34,
+  "instruction": "Place the toy car between the toy boat and the pepper",
+  "target": "yellow toy car",
+  "referents": [
+   "grey toy boat",
+   "red pepper"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 5.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 70,
+  "instruction": "Place the trimmer between the pill planner and the battery",
+  "target": "black trimmer",
+  "referents": [
+   "white pill planner",
+   "green battery"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 9.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 71,
+  "instruction": "Place the clip between the mouthguard and the juice box",
+  "target": "blue clip",
+  "referents": [
+   "orange mouthguard",
+   "green juice box"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 18.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 72,
+  "instruction": "Place the tape between the blue pen and the red pen",
+  "target": "blue tape",
+  "referents": [
+   "blue pen",
+   "red pen"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 14.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 14.0
+ },
+ {
+  "trial_id": 73,
+  "instruction": "Place the wires between the pacifier and the toy car",
+  "target": "brown wires",
+  "referents": [
+   "purple pacifier",
+   "orange toy car"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 20.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 7.0
+ },
+ {
+  "trial_id": 74,
+  "instruction": "Place the kazoo between the harmonica and the tape",
+  "target": "green kazoo",
+  "referents": [
+   "blue harmonica",
+   "yellow tape"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 7.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 75,
+  "instruction": "Place the sunglasses case between the die and the clip",
+  "target": "green sunglasses case",
+  "referents": [
+   "yellow die",
+   "blue clip"
+  ],
+  "original_has_room": false,
+  "original_has_tight_room": true,
+  "squeezed_by_cm": 5.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 76,
+  "instruction": "Place the bow tie between the camera and the ice cream scoop",
+  "target": "pink bow tie",
+  "referents": [
+   "black camera",
+   "black ice cream scoop"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 7.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 77,
+  "instruction": "Place the bottle opener between the trimmer and the button",
+  "target": "purple bottle opener",
+  "referents": [
+   "black trimmer",
+   "blue button"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 7.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 78,
+  "instruction": "Place the pliers between the spool and the sponge",
+  "target": "red pliers",
+  "referents": [
+   "purple spool",
+   "blue sponge"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 12.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 6.0
+ },
+ {
+  "trial_id": 79,
+  "instruction": "Place the flash drive between the harmonica and the tape",
+  "target": "yellow flash drive",
+  "referents": [
+   "blue harmonica",
+   "yellow tape"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 21.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 115,
+  "instruction": "Place the action figure between the toothbrush and the highlighter",
+  "target": "action figure",
+  "referents": [
+   "purple toothbrush",
+   "blue highlighter"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 10.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 9.0
+ },
+ {
+  "trial_id": 116,
+  "instruction": "Place the controller between the toy fire truck and the playing cards",
+  "target": "blue controller",
+  "referents": [
+   "toy fire truck",
+   "playing cards"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 12.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 10.0
+ },
+ {
+  "trial_id": 117,
+  "instruction": "Place the highlighter between the toy dinosaur and the action figure",
+  "target": "blue highlighter",
+  "referents": [
+   "toy dinosaur",
+   "action figure"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 20.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 118,
+  "instruction": "Place the playing cards between the action figure and the toy fire truck",
+  "target": "playing cards",
+  "referents": [
+   "action figure",
+   "toy fire truck"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 8.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 8.0
+ },
+ {
+  "trial_id": 119,
+  "instruction": "Place the toothbrush between the razor and the highlighter",
+  "target": "purple toothbrush",
+  "referents": [
+   "razor",
+   "blue highlighter"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 13.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 120,
+  "instruction": "Place the razor between the toy monster truck and the controller",
+  "target": "razor",
+  "referents": [
+   "toy monster truck",
+   "blue controller"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 7.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 4.0
+ },
+ {
+  "trial_id": 121,
+  "instruction": "Place the tongs between the controller and the toothbrush",
+  "target": "silver tongs",
+  "referents": [
+   "blue controller",
+   "purple toothbrush"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 11.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 122,
+  "instruction": "Place the toy dinosaur between the razor and the tongs",
+  "target": "toy dinosaur",
+  "referents": [
+   "razor",
+   "silver tongs"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 7.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ },
+ {
+  "trial_id": 123,
+  "instruction": "Place the toy fire truck between the playing cards and the toothbrush",
+  "target": "toy fire truck",
+  "referents": [
+   "playing cards",
+   "purple toothbrush"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 17.0,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": true,
+  "fix_cm": 8.0
+ },
+ {
+  "trial_id": 124,
+  "instruction": "Place the toy monster truck between the toy dinosaur and the action figure",
+  "target": "toy monster truck",
+  "referents": [
+   "toy dinosaur",
+   "action figure"
+  ],
+  "original_has_room": true,
+  "squeezed_by_cm": 13.5,
+  "squeezed_layout_ok": true,
+  "squeezed_has_no_room": false
+ }
+]
