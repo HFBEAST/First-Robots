@@ -19,7 +19,7 @@
 **下一步**
 
 1. “拒绝、提示、照做、完成”已能在操作台现场演示（PD-20261223-23，[验收](reports/20261223-console-turn-advice.md)）。余下是录制短片。不要把 93° 用在操作台，它只对研究规划器有效。
-2. SO-101 Bench 的[第 1 级试装](reports/20261223-so101-bench-trial.md)已通过，环境在 `research/external/`，用 `experiments/so101_bench_smoke.py` 复查，不要重复下载。“放不下”题组 [108](reports/20261224-bench-no-room-astra.md) 与 [109](reports/20261224-bench-no-room-loop.md)都已完成，题目结束，禁止重跑，不开第三轮。批量放置用 `experiments/so101_bench_execute.py`，每 9 次约 30 秒。Azure 登录要用 `az login --scope https://cognitiveservices.azure.com/.default`，只登录管理权限不够。下一步是录制短片。不下载动作模型或 SAM 3。
+2. SO-101 Bench 的[第 1 级试装](reports/20261223-so101-bench-trial.md)已通过，环境在 `research/external/`，用 `experiments/so101_bench_smoke.py` 复查，不要重复下载。“放不下”题组 [108](reports/20261224-bench-no-room-astra.md) 与 [109](reports/20261224-bench-no-room-loop.md)都已完成，题目结束，禁止重跑，不开第三轮。批量放置用 `experiments/so101_bench_execute.py`，每 9 次约 30 秒。Azure 登录要用 `az login --scope https://cognitiveservices.azure.com/.default`，只登录管理权限不够。[演示短片](reports/20261224-refusal-demo.md)已完成，重制用 `protocols/refusal_demo.py render`，不要重跑 `record`。下一步是配合短片的日语讲解。不下载动作模型或 SAM 3。
 
 **接手须知**
 

@@ -21,8 +21,8 @@
 
 **12 月 23 日检查点**　W02–W03 的条件未达到：[106](../research/reports/20261223-mug-repair-advice.md) 七个中三个达标。所有者选择再试最后一次，[107](../research/reports/20261223-mug-repair-retry.md) 搜索 1/7，固定规则“转到 93°”6/7。**改法搜索到此结束，W04 对照实验不启动。** 接下来：
 
-1. ~~用固定规则做“拒绝、提示、照做、完成”的演示~~。[操作台](../research/reports/20261223-console-turn-advice.md)已能现场演示，全程约一分钟。余下是录制短片。
-2. SO-101 Bench：“放不下”题组[两轮](../research/reports/20261224-bench-no-room-loop.md)都已完成，题目结束。结论是程序判断、固定规则给改法、Astra 负责听和说，不再研究改法搜索。下一步录制“拒绝、提示、照做、完成”短片。
+1. ~~用固定规则做“拒绝、提示、照做、完成”的演示~~。[操作台](../research/reports/20261223-console-turn-advice.md)已能现场演示，全程约一分钟。[短片](../research/reports/20261224-refusal-demo.md)已完成，日语和中文各 60 秒。下一步是配合短片的日语讲解。
+2. SO-101 Bench：“放不下”题组[两轮](../research/reports/20261224-bench-no-room-loop.md)都已完成，题目结束。结论是程序判断、固定规则给改法、Astra 负责听和说，不再研究改法搜索。
 
 **停止或暂缓**
 

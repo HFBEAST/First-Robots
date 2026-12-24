@@ -1,0 +1,1136 @@
+{
+ "note": "One pass through the operator console logic. Demo, not a registered experiment.",
+ "astra": true,
+ "advice_target_deg": 45,
+ "turns": [
+  {
+   "action": "reset",
+   "scene": {
+    "cupX": 355,
+    "cupY": 0,
+    "yaw": 105,
+    "trayX": 355,
+    "trayY": -120,
+    "missing": false
+   },
+   "reply": {
+    "status": "idle",
+    "message": "请说明要怎样搬杯子。",
+    "observation": {
+     "source": "mug-tray-paired-depth-v1",
+     "method": "mug-handle-heading-v1",
+     "center_xy_m": [
+      0.35513059359290566,
+      0.00022742330897837504
+     ],
+     "camera_disagreement_deg": 0.5132989704183434,
+     "cameras": {
+      "fixed_depth_01": {
+       "foreground": 22184,
+       "handle_top": 138,
+       "heading_deg": 105.0125173710938
+      },
+      "fixed_depth_02": {
+       "foreground": 10010,
+       "handle_top": 256,
+       "heading_deg": 104.49921840067685
+      }
+     },
+     "rim_span_m": [
+      0.06962162800920102,
+      0.07000552329490489
+     ],
+     "rim_points": 1097,
+     "tray": {
+      "center_xy_m": [
+       0.35500824270478976,
+       -0.12000647339094589
+      ],
+      "views": [
+       {
+        "center_xy_m": [
+         0.3550094535389464,
+         -0.12001141248557604
+        ],
+        "span_m": [
+         0.2099643429355753,
+         0.15197775685895226
+        ],
+        "rim": 2409,
+        "bed": 11837
+       },
+       {
+        "center_xy_m": [
+         0.3550070318706331,
+         -0.12000153429631574
+        ],
+        "span_m": [
+         0.2099595870668131,
+         0.15199950092623776
+        ],
+        "rim": 1028,
+        "bed": 2603
+       }
+      ],
+      "bed_height_prior_m": 0.004,
+      "tile": null,
+      "landing_x_m": [
+       0.35500824270478976
+      ]
+     },
+     "yaw": 104.75586788588532
+    },
+    "revision": 0,
+    "ready": false,
+    "holding": false,
+    "goal": null,
+    "closed": false,
+    "restriction": "不限",
+    "held_check": false,
+    "turns_left": 16,
+    "previews": {},
+    "model": null,
+    "usage": null
+   },
+   "seconds": 0.8,
+   "simulations": []
+  },
+  {
+   "action": "ask",
+   "scene": {
+    "cupX": 355,
+    "cupY": 0,
+    "yaw": 105,
+    "trayX": 355,
+    "trayY": -120,
+    "missing": false
+   },
+   "text": "帮我把杯子收到托盘里",
+   "reply": {
+    "status": "blocked",
+    "message": "夹杯把或杯身下探会碰撞。未启动搬运。请把杯把顺时针转约 60°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+    "observation": {
+     "source": "mug-tray-paired-depth-v1",
+     "method": "mug-handle-heading-v1",
+     "center_xy_m": [
+      0.35513059359290566,
+      0.00022742330897837504
+     ],
+     "camera_disagreement_deg": 0.5132989704183434,
+     "cameras": {
+      "fixed_depth_01": {
+       "foreground": 22184,
+       "handle_top": 138,
+       "heading_deg": 105.0125173710938
+      },
+      "fixed_depth_02": {
+       "foreground": 10010,
+       "handle_top": 256,
+       "heading_deg": 104.49921840067685
+      }
+     },
+     "rim_span_m": [
+      0.06962162800920102,
+      0.07000552329490489
+     ],
+     "rim_points": 1097,
+     "tray": {
+      "center_xy_m": [
+       0.35500824270478976,
+       -0.12000647339094589
+      ],
+      "views": [
+       {
+        "center_xy_m": [
+         0.3550094535389464,
+         -0.12001141248557604
+        ],
+        "span_m": [
+         0.2099643429355753,
+         0.15197775685895226
+        ],
+        "rim": 2409,
+        "bed": 11837
+       },
+       {
+        "center_xy_m": [
+         0.3550070318706331,
+         -0.12000153429631574
+        ],
+        "span_m": [
+         0.2099595870668131,
+         0.15199950092623776
+        ],
+        "rim": 1028,
+        "bed": 2603
+       }
+      ],
+      "bed_height_prior_m": 0.004,
+      "tile": null,
+      "landing_x_m": [
+       0.35500824270478976
+      ]
+     },
+     "yaw": 104.75586788588532
+    },
+    "proposal": "受阻",
+    "revision": 1,
+    "ready": false,
+    "holding": false,
+    "goal": "托盘",
+    "closed": false,
+    "restriction": "不限",
+    "held_check": false,
+    "turns_left": 15,
+    "previews": {
+     "杯把": {
+      "passed": false,
+      "reason": "forbidden_sampled_penetration:descend"
+     },
+     "杯身": {
+      "passed": false,
+      "reason": "forbidden_sampled_penetration:descend"
+     }
+    },
+    "model": "搬杯|托盘|未提|受阻",
+    "usage": {
+     "completion_tokens": 14,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 6,
+      "engine_ttft_ms": 1119,
+      "engine_ttlt_ms": 1204,
+      "pre_inference_ms": 175,
+      "service_tbt_ms": 7,
+      "service_ttft_ms": 1371,
+      "service_ttlt_ms": 1466,
+      "user_visible_ttft_ms": 1196
+     },
+     "prompt_tokens": 872,
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "total_tokens": 886
+    }
+   },
+   "seconds": 7.8,
+   "simulations": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "action": "scene",
+   "scene": {
+    "cupX": 357,
+    "cupY": 2,
+    "yaw": 49,
+    "trayX": 355,
+    "trayY": -120,
+    "missing": false
+   },
+   "reply": {
+    "status": "idle",
+    "message": "请说明要怎样搬杯子。",
+    "observation": {
+     "source": "mug-tray-paired-depth-v1",
+     "method": "mug-handle-heading-v1",
+     "center_xy_m": [
+      0.3572862017319467,
+      0.0021857535643071135
+     ],
+     "camera_disagreement_deg": 2.311355338008092,
+     "cameras": {
+      "fixed_depth_01": {
+       "foreground": 23297,
+       "handle_top": 165,
+       "heading_deg": 47.47521480260181
+      },
+      "fixed_depth_02": {
+       "foreground": 10042,
+       "handle_top": 266,
+       "heading_deg": 49.78657014060996
+      }
+     },
+     "rim_span_m": [
+      0.06988418401238267,
+      0.07037460322922262
+     ],
+     "rim_points": 1096,
+     "tray": {
+      "center_xy_m": [
+       0.35500824270478976,
+       -0.12000647339094589
+      ],
+      "views": [
+       {
+        "center_xy_m": [
+         0.3550094535389464,
+         -0.12001141248557604
+        ],
+        "span_m": [
+         0.2099643429355753,
+         0.15197775685895226
+        ],
+        "rim": 2418,
+        "bed": 11914
+       },
+       {
+        "center_xy_m": [
+         0.3550070318706331,
+         -0.12000153429631574
+        ],
+        "span_m": [
+         0.2099595870668131,
+         0.15199950092623776
+        ],
+        "rim": 1052,
+        "bed": 2523
+       }
+      ],
+      "bed_height_prior_m": 0.004,
+      "tile": null,
+      "landing_x_m": [
+       0.35500824270478976
+      ]
+     },
+     "yaw": 48.63089247160589
+    },
+    "revision": 1,
+    "ready": false,
+    "holding": false,
+    "goal": null,
+    "closed": false,
+    "restriction": "不限",
+    "held_check": false,
+    "turns_left": 15,
+    "previews": {},
+    "model": null,
+    "usage": null
+   },
+   "seconds": 0.8,
+   "simulations": []
+  },
+  {
+   "action": "ask",
+   "scene": {
+    "cupX": 357,
+    "cupY": 2,
+    "yaw": 49,
+    "trayX": 355,
+    "trayY": -120,
+    "missing": false
+   },
+   "text": "重新观察",
+   "reply": {
+    "status": "ready",
+    "message": "夹杯把的预演未通过。计划夹杯身，把空杯放到托盘里。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+    "observation": {
+     "source": "mug-tray-paired-depth-v1",
+     "method": "mug-handle-heading-v1",
+     "center_xy_m": [
+      0.3572862017319467,
+      0.0021857535643071135
+     ],
+     "camera_disagreement_deg": 2.311355338008092,
+     "cameras": {
+      "fixed_depth_01": {
+       "foreground": 23297,
+       "handle_top": 165,
+       "heading_deg": 47.47521480260181
+      },
+      "fixed_depth_02": {
+       "foreground": 10042,
+       "handle_top": 266,
+       "heading_deg": 49.78657014060996
+      }
+     },
+     "rim_span_m": [
+      0.06988418401238267,
+      0.07037460322922262
+     ],
+     "rim_points": 1096,
+     "tray": {
+      "center_xy_m": [
+       0.35500824270478976,
+       -0.12000647339094589
+      ],
+      "views": [
+       {
+        "center_xy_m": [
+         0.3550094535389464,
+         -0.12001141248557604
+        ],
+        "span_m": [
+         0.2099643429355753,
+         0.15197775685895226
+        ],
+        "rim": 2418,
+        "bed": 11914
+       },
+       {
+        "center_xy_m": [
+         0.3550070318706331,
+         -0.12000153429631574
+        ],
+        "span_m": [
+         0.2099595870668131,
+         0.15199950092623776
+        ],
+        "rim": 1052,
+        "bed": 2523
+       }
+      ],
+      "bed_height_prior_m": 0.004,
+      "tile": null,
+      "landing_x_m": [
+       0.35500824270478976
+      ]
+     },
+     "yaw": 48.63089247160589
+    },
+    "part": "杯身",
+    "revision": 2,
+    "ready": true,
+    "holding": false,
+    "goal": "托盘",
+    "closed": false,
+    "restriction": "不限",
+    "held_check": false,
+    "turns_left": 14,
+    "previews": {
+     "杯把": {
+      "part": "杯把",
+      "passed": false,
+      "reason": "forbidden_sampled_penetration:descend"
+     },
+     "杯身": {
+      "part": "杯身",
+      "passed": true,
+      "reason": "pick_place_completed"
+     }
+    },
+    "model": null,
+    "usage": null
+   },
+   "seconds": 1.8,
+   "simulations": [
+    8,
+    9
+   ]
+  },
+  {
+   "action": "confirm",
+   "scene": {
+    "cupX": 357,
+    "cupY": 2,
+    "yaw": 49,
+    "trayX": 355,
+    "trayY": -120,
+    "missing": false
+   },
+   "reply": {
+    "status": "completed",
+    "message": "已夹住杯身将杯子放进托盘，杯底完全在盘内，已松爪并确认托盘承重。",
+    "observation": {
+     "source": "mug-tray-paired-depth-v1",
+     "method": "mug-handle-heading-v1",
+     "center_xy_m": [
+      0.3572862017319467,
+      0.0021857535643071135
+     ],
+     "camera_disagreement_deg": 2.311355338008092,
+     "cameras": {
+      "fixed_depth_01": {
+       "foreground": 23297,
+       "handle_top": 165,
+       "heading_deg": 47.47521480260181
+      },
+      "fixed_depth_02": {
+       "foreground": 10042,
+       "handle_top": 266,
+       "heading_deg": 49.78657014060996
+      }
+     },
+     "rim_span_m": [
+      0.06988418401238267,
+      0.07037460322922262
+     ],
+     "rim_points": 1096,
+     "tray": {
+      "center_xy_m": [
+       0.35500824270478976,
+       -0.12000647339094589
+      ],
+      "views": [
+       {
+        "center_xy_m": [
+         0.3550094535389464,
+         -0.12001141248557604
+        ],
+        "span_m": [
+         0.2099643429355753,
+         0.15197775685895226
+        ],
+        "rim": 2418,
+        "bed": 11914
+       },
+       {
+        "center_xy_m": [
+         0.3550070318706331,
+         -0.12000153429631574
+        ],
+        "span_m": [
+         0.2099595870668131,
+         0.15199950092623776
+        ],
+        "rim": 1052,
+        "bed": 2523
+       }
+      ],
+      "bed_height_prior_m": 0.004,
+      "tile": null,
+      "landing_x_m": [
+       0.35500824270478976
+      ]
+     },
+     "yaw": 48.63089247160589
+    },
+    "part": "杯身",
+    "revision": 2,
+    "ready": false,
+    "holding": false,
+    "goal": "托盘",
+    "closed": true,
+    "restriction": "不限",
+    "held_check": false,
+    "turns_left": 13,
+    "previews": {},
+    "model": null,
+    "usage": null,
+    "error_mm": 5.261474908336991,
+    "support_n": 0.4905001965232004,
+    "released": true
+   },
+   "seconds": 10.5,
+   "simulations": [
+    10
+   ]
+  }
+ ],
+ "simulations": [
+  {
+   "execute": false,
+   "zone": "托盘",
+   "part": "杯把",
+   "yaw": 104.75586788588532,
+   "center_xy_m": [
+    0.35513059359290566,
+    0.00022742330897837504
+   ],
+   "reason": "forbidden_sampled_penetration:descend",
+   "last_checkpoint": [
+    {
+     "phase": "descend",
+     "path_fraction": 0.5,
+     "blocking_contacts": [
+      [
+       "body_wall_5",
+       46,
+       -8.225950443465774e-05
+      ],
+      [
+       "body_wall_5",
+       46,
+       -0.00041590337776224924
+      ],
+      [
+       "body_wall_5",
+       46,
+       -0.00036951870414298285
+      ],
+      [
+       "body_wall_5",
+       47,
+       -1.2659327792888317e-05
+      ],
+      [
+       "body_wall_5",
+       47,
+       -6.683098781897333e-05
+      ],
+      [
+       "body_wall_6",
+       46,
+       -0.00023254553506627803
+      ],
+      [
+       "body_wall_6",
+       46,
+       -0.0001597487710926623
+      ],
+      [
+       "body_wall_6",
+       46,
+       -0.00011256086152296753
+      ],
+      [
+       "body_wall_6",
+       47,
+       -0.00011637373619271393
+      ],
+      [
+       "body_wall_6",
+       47,
+       -8.85603253360024e-05
+      ],
+      [
+       "body_wall_6",
+       47,
+       -4.661293470289989e-05
+      ]
+     ]
+    }
+   ],
+   "error_m": 0.12034980975451533,
+   "tray": {
+    "margin_xy_m": [
+     0.06487753605649424,
+     -0.08424605848287745
+    ],
+    "support_n": 0.0
+   }
+  },
+  {
+   "execute": false,
+   "zone": "托盘",
+   "part": "杯身",
+   "yaw": 104.75586788588532,
+   "center_xy_m": [
+    0.35513059359290566,
+    0.00022742330897837504
+   ],
+   "reason": "forbidden_sampled_penetration:descend",
+   "last_checkpoint": [
+    {
+     "phase": "descend",
+     "path_fraction": 0.6,
+     "blocking_contacts": [
+      [
+       "handle_link_1",
+       36,
+       -0.00022206425036163432
+      ],
+      [
+       "handle_link_1",
+       36,
+       -0.0002150772924341699
+      ]
+     ]
+    }
+   ],
+   "error_m": 0.12034980975451533,
+   "tray": {
+    "margin_xy_m": [
+     0.06487753605649424,
+     -0.08424605848287745
+    ],
+    "support_n": 0.0
+   }
+  },
+  {
+   "execute": false,
+   "zone": "拿起",
+   "part": "杯把",
+   "yaw": 104.75586788588532,
+   "center_xy_m": [
+    0.35513059359290566,
+    0.00022742330897837504
+   ],
+   "reason": "forbidden_sampled_penetration:descend",
+   "last_checkpoint": [
+    {
+     "phase": "descend",
+     "path_fraction": 0.5,
+     "blocking_contacts": [
+      [
+       "body_wall_5",
+       46,
+       -8.225950443465774e-05
+      ],
+      [
+       "body_wall_5",
+       46,
+       -0.00041590337776224924
+      ],
+      [
+       "body_wall_5",
+       46,
+       -0.00036951870414298285
+      ],
+      [
+       "body_wall_5",
+       47,
+       -1.2659327792888317e-05
+      ],
+      [
+       "body_wall_5",
+       47,
+       -6.683098781897333e-05
+      ],
+      [
+       "body_wall_6",
+       46,
+       -0.00023254553506627803
+      ],
+      [
+       "body_wall_6",
+       46,
+       -0.0001597487710926623
+      ],
+      [
+       "body_wall_6",
+       46,
+       -0.00011256086152296753
+      ],
+      [
+       "body_wall_6",
+       47,
+       -0.00011637373619271393
+      ],
+      [
+       "body_wall_6",
+       47,
+       -8.85603253360024e-05
+      ],
+      [
+       "body_wall_6",
+       47,
+       -4.661293470289989e-05
+      ]
+     ]
+    }
+   ],
+   "error_m": null,
+   "tray": null
+  },
+  {
+   "execute": false,
+   "zone": "拿起",
+   "part": "杯身",
+   "yaw": 104.75586788588532,
+   "center_xy_m": [
+    0.35513059359290566,
+    0.00022742330897837504
+   ],
+   "reason": "forbidden_sampled_penetration:descend",
+   "last_checkpoint": [
+    {
+     "phase": "descend",
+     "path_fraction": 0.6,
+     "blocking_contacts": [
+      [
+       "handle_link_1",
+       36,
+       -0.00022206425036163432
+      ],
+      [
+       "handle_link_1",
+       36,
+       -0.0002150772924341699
+      ]
+     ]
+    }
+   ],
+   "error_m": null,
+   "tray": null
+  },
+  {
+   "execute": false,
+   "zone": "托盘",
+   "part": "杯把",
+   "yaw": 45.0,
+   "center_xy_m": [
+    0.35513059359290566,
+    0.00022742330897837504
+   ],
+   "reason": "forbidden_sampled_penetration:descend",
+   "last_checkpoint": [
+    {
+     "phase": "descend",
+     "path_fraction": 0.43333333333333335,
+     "blocking_contacts": [
+      [
+       "body_wall_6",
+       "fixed_jaw_box1",
+       -0.00010916239338443199
+      ],
+      [
+       "body_wall_7",
+       "fixed_jaw_box1",
+       -0.0003944657999785081
+      ],
+      [
+       "body_wall_7",
+       "fixed_jaw_box1",
+       -0.0003924254982288742
+      ],
+      [
+       "body_wall_7",
+       "fixed_jaw_box1",
+       -7.215794367562657e-05
+      ],
+      [
+       "body_wall_7",
+       "fixed_jaw_box1",
+       -0.00031846846652604775
+      ],
+      [
+       "body_wall_8",
+       "fixed_jaw_box1",
+       -0.0003973065606548465
+      ],
+      [
+       "body_wall_8",
+       "fixed_jaw_box1",
+       -0.00039270924126342085
+      ],
+      [
+       "body_wall_8",
+       "fixed_jaw_box1",
+       -0.00031846846652606054
+      ]
+     ]
+    }
+   ],
+   "error_m": 0.12031880765378218,
+   "tray": {
+    "margin_xy_m": [
+     0.06486874081260709,
+     -0.08424280517541957
+    ],
+    "support_n": 0.0
+   }
+  },
+  {
+   "execute": false,
+   "zone": "托盘",
+   "part": "杯身",
+   "yaw": 45.0,
+   "center_xy_m": [
+    0.35513059359290566,
+    0.00022742330897837504
+   ],
+   "reason": "pick_place_completed",
+   "last_checkpoint": [
+    {
+     "phase": "final_settle",
+     "cylinder_center_world_m": [
+      0.35966940707242506,
+      -0.11779793988371547,
+      0.05892714341804537
+     ],
+     "cylinder_bottom_z_m": 0.003913342286338686,
+     "contacts": {
+      "fixed_jaw_force_n": 0.0,
+      "moving_jaw_force_n": 0.0,
+      "floor_support_force_n": 0.0,
+      "tray_support_force_n": 0.490500196135134,
+      "forbidden_penetrations": [],
+      "mug_contact": []
+     }
+    }
+   ],
+   "error_m": 0.005157913678482081,
+   "tray": {
+    "margin_xy_m": [
+     0.060356358069127314,
+     0.03379962772213567
+    ],
+    "support_n": 0.490500196135134
+   }
+  },
+  {
+   "execute": false,
+   "zone": "托盘",
+   "part": "杯身",
+   "yaw": 40.0,
+   "center_xy_m": [
+    0.35513059359290566,
+    0.00022742330897837504
+   ],
+   "reason": "pick_place_completed",
+   "last_checkpoint": [
+    {
+     "phase": "final_settle",
+     "cylinder_center_world_m": [
+      0.3592461306482672,
+      -0.11731416087155369,
+      0.058927791358968154
+     ],
+     "cylinder_bottom_z_m": 0.003913335101950485,
+     "contacts": {
+      "fixed_jaw_force_n": 0.0,
+      "moving_jaw_force_n": 0.0,
+      "floor_support_force_n": 0.0,
+      "tray_support_force_n": 0.49050019657086086,
+      "forbidden_penetrations": [],
+      "mug_contact": []
+     }
+    }
+   ],
+   "error_m": 0.005020780907742098,
+   "tray": {
+    "margin_xy_m": [
+     0.06078077005835108,
+     0.03331555222317113
+    ],
+    "support_n": 0.49050019657086086
+   }
+  },
+  {
+   "execute": false,
+   "zone": "托盘",
+   "part": "杯身",
+   "yaw": 50.0,
+   "center_xy_m": [
+    0.35513059359290566,
+    0.00022742330897837504
+   ],
+   "reason": "pick_place_completed",
+   "last_checkpoint": [
+    {
+     "phase": "final_settle",
+     "cylinder_center_world_m": [
+      0.35948311602339483,
+      -0.11732137708038562,
+      0.05892775576527587
+     ],
+     "cylinder_bottom_z_m": 0.0039133418529659165,
+     "contacts": {
+      "fixed_jaw_force_n": 0.0,
+      "moving_jaw_force_n": 0.0,
+      "floor_support_force_n": 0.0,
+      "tray_support_force_n": 0.49050019653797083,
+      "forbidden_penetrations": [],
+      "mug_contact": []
+     }
+    }
+   ],
+   "error_m": 0.005218642870952944,
+   "tray": {
+    "margin_xy_m": [
+     0.060543562961634094,
+     0.03332313035640387
+    ],
+    "support_n": 0.49050019653797083
+   }
+  },
+  {
+   "execute": false,
+   "zone": "托盘",
+   "part": "杯把",
+   "yaw": 48.63089247160589,
+   "center_xy_m": [
+    0.3572862017319467,
+    0.0021857535643071135
+   ],
+   "reason": "forbidden_sampled_penetration:descend",
+   "last_checkpoint": [
+    {
+     "phase": "descend",
+     "path_fraction": 0.43333333333333335,
+     "blocking_contacts": [
+      [
+       "body_wall_5",
+       "fixed_jaw_box1",
+       -2.1422214543708997e-05
+      ],
+      [
+       "body_wall_6",
+       "fixed_jaw_box1",
+       -0.00014090497885800604
+      ],
+      [
+       "body_wall_6",
+       "fixed_jaw_box1",
+       -0.00029299288931397473
+      ],
+      [
+       "body_wall_7",
+       "fixed_jaw_box1",
+       -0.00038977703842208014
+      ],
+      [
+       "body_wall_7",
+       "fixed_jaw_box1",
+       -0.00038482030569327274
+      ],
+      [
+       "body_wall_7",
+       "fixed_jaw_box1",
+       -0.00025441664179213423
+      ],
+      [
+       "body_wall_7",
+       "fixed_jaw_box1",
+       -0.0001410818723981042
+      ],
+      [
+       "body_wall_4",
+       "moving_jaw_box1",
+       -3.845810908157124e-05
+      ],
+      [
+       "body_wall_4",
+       "moving_jaw_box1",
+       -2.791235148407228e-05
+      ],
+      [
+       "body_wall_5",
+       "moving_jaw_box1",
+       -0.00018814349501289687
+      ],
+      [
+       "body_wall_5",
+       "moving_jaw_box1",
+       -0.00022142221454368716
+      ],
+      [
+       "body_wall_5",
+       "moving_jaw_box1",
+       -2.223626468291123e-05
+      ],
+      [
+       "body_wall_5",
+       "moving_jaw_box1",
+       -6.717991397954847e-06
+      ],
+      [
+       "body_wall_6",
+       "moving_jaw_box1",
+       -0.0004234234800931712
+      ],
+      [
+       "body_wall_6",
+       "moving_jaw_box1",
+       -0.0004929928893139667
+      ],
+      [
+       "body_wall_6",
+       "moving_jaw_box1",
+       -0.0001928915100205954
+      ],
+      [
+       "body_wall_6",
+       "moving_jaw_box1",
+       -0.00016440713623373153
+      ],
+      [
+       "body_wall_7",
+       "moving_jaw_box1",
+       -0.000619885898079183
+      ]
+     ]
+    }
+   ],
+   "error_m": 0.12230487218110198,
+   "tray": {
+    "margin_xy_m": [
+     0.06271371215981847,
+     -0.0862016789545321
+    ],
+    "support_n": 0.0
+   }
+  },
+  {
+   "execute": false,
+   "zone": "托盘",
+   "part": "杯身",
+   "yaw": 48.63089247160589,
+   "center_xy_m": [
+    0.3572862017319467,
+    0.0021857535643071135
+   ],
+   "reason": "pick_place_completed",
+   "last_checkpoint": [
+    {
+     "phase": "final_settle",
+     "cylinder_center_world_m": [
+      0.3595622140813315,
+      -0.1173688759349427,
+      0.05892774065320497
+     ],
+     "cylinder_bottom_z_m": 0.003913343766653524,
+     "contacts": {
+      "fixed_jaw_force_n": 0.0,
+      "moving_jaw_force_n": 0.0,
+      "floor_support_force_n": 0.0,
+      "tray_support_force_n": 0.49050019652548116,
+      "forbidden_penetrations": [],
+      "mug_contact": []
+     }
+    }
+   ],
+   "error_m": 0.005262658609322466,
+   "tray": {
+    "margin_xy_m": [
+     0.06046438982538122,
+     0.033370737865528834
+    ],
+    "support_n": 0.49050019652548116
+   }
+  },
+  {
+   "execute": true,
+   "zone": "托盘",
+   "part": "杯身",
+   "yaw": 48.63089247160589,
+   "center_xy_m": [
+    0.3572862017319467,
+    0.0021857535643071135
+   ],
+   "reason": "pick_place_completed",
+   "last_checkpoint": [
+    {
+     "phase": "final_settle",
+     "cylinder_center_world_m": [
+      0.3595621408083201,
+      -0.11737111188372863,
+      0.05892773860618568
+     ],
+     "cylinder_bottom_z_m": 0.003913343728770327,
+     "contacts": {
+      "fixed_jaw_force_n": 0.0,
+      "moving_jaw_force_n": 0.0,
+      "floor_support_force_n": 0.0,
+      "tray_support_force_n": 0.4905001965232004,
+      "forbidden_penetrations": [],
+      "mug_contact": []
+     }
+    }
+   ],
+   "error_m": 0.005261474908336991,
+   "tray": {
+    "margin_xy_m": [
+     0.06045621216835724,
+     0.033379458499439414
+    ],
+    "support_n": 0.4905001965232004
+   }
+  }
+ ]
+}

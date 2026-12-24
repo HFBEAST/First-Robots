@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T01:32:44Z",
+  "updated_at": "2026-12-24T01:49:43Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "“放不下”题组两轮已结束，不开第三轮。下一步录制“拒绝、提示、照做、完成”短片，用自己的杯子场景。基准素材未注明许可，画面不能公开。",
+  "next": "演示短片已完成。下一步写配合短片的日语讲解，并请懂日语的人检查字幕。杯子靠近托盘时预演与执行不一致的问题仍未修。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -831,9 +831,9 @@
     "docs/技术知识库/53-建议怎样才算可靠.md"
   ],
   "azure_budget": {
-    "time": "2026-12-24T01:32:44Z",
-    "version": 11,
-    "source": "research/reports/20261224-bench-no-room-loop.md",
+    "time": "2026-12-24T01:49:43Z",
+    "version": 12,
+    "source": "research/reports/20261224-refusal-demo.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -854,7 +854,7 @@
       "EXP-20261224-108-bench-no-room",
       "EXP-20261224-109-bench-no-room-loop"
     ],
-    "estimated_jpy": 494.88,
+    "estimated_jpy": 496.08,
     "scope": "已登记合成实验与操作台验收的估算。实际账单、未登记的手动调用未知。按月估算，不设统一请求次数。",
     "product_checks": [
       {
@@ -873,6 +873,15 @@
         "prompt_tokens": 1079,
         "completion_tokens": 38,
         "estimated_jpy": 1.62
+      }
+    ],
+    "demos": [
+      {
+        "source": "research/reports/20261224-refusal-demo.md",
+        "requests": 1,
+        "prompt_tokens": 872,
+        "completion_tokens": 14,
+        "estimated_jpy": 1.2
       }
     ]
   },
@@ -3058,6 +3067,17 @@
           "research/reports/EXP-20261224-109-bench-no-room-loop.result.json"
         ],
         "open": "没有检查夹取与伸手范围。"
+      },
+      {
+        "local_time": "2026-12-24T10:49:43+09:00",
+        "item": "refusal-demo-clip",
+        "status": "completed",
+        "done": "录制“拒绝、提示、照做、完成”短片，日语、中文各 60 秒。Astra 真实调用 1 次，1.20 日元。红圈所标碰撞与预演记录逐点一致。",
+        "evidence": [
+          "research/reports/20261224-refusal-demo.md",
+          "research/reports/20261224-refusal-demo.json"
+        ],
+        "open": "日语字幕未经母语者检查，讲解未写。"
       }
     ],
     "pending_decisions": [
