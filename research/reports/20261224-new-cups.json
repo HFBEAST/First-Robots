@@ -1,0 +1,9867 @@
+{
+ "seed": 20261250,
+ "cups": [
+  {
+   "cup": {
+    "radius": 0.0293,
+    "height": 0.083,
+    "wall": 0.0038,
+    "reach": 0.0611,
+    "bar": [
+     0.0062,
+     0.0118
+    ],
+    "bar_half_height": 0.0334,
+    "mass": 0.097
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       0.015
+      ],
+      "z_m": 0.0457,
+      "close_rad": -0.1
+     },
+     "finished": 39,
+     "failed": 0,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       0.004,
+       0.0
+      ],
+      "z_m": 0.0697,
+      "close_rad": -0.1
+     },
+     "finished": 17,
+     "failed": 3,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 10
+   },
+   "heading_score": {
+    "body": {
+     "-20": 1.0,
+     "-10": 1.0,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 1.0,
+     "30": 1.0,
+     "40": 1.0,
+     "50": 0.8,
+     "60": -0.1,
+     "70": 0.0
+    },
+    "handle": {
+     "160": 0.6,
+     "170": 0.1,
+     "180": 0.0
+    }
+   },
+   "simulated": 1474,
+   "seconds": 179
+  },
+  {
+   "cup": {
+    "radius": 0.0307,
+    "height": 0.108,
+    "wall": 0.0037,
+    "reach": 0.0554,
+    "bar": [
+     0.0063,
+     0.0093
+    ],
+    "bar_half_height": 0.0423,
+    "mass": 0.105
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.015
+      ],
+      "z_m": 0.0864,
+      "close_rad": -0.1
+     },
+     "finished": 46,
+     "failed": 1,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.0
+      ],
+      "z_m": 0.0788,
+      "close_rad": -0.1
+     },
+     "finished": 6,
+     "failed": 1,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 0
+   },
+   "heading_score": {
+    "body": {
+     "-20": 1.0,
+     "-10": 1.0,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 0.7,
+     "30": 0.9,
+     "40": 1.0,
+     "50": 1.0,
+     "60": 0.8,
+     "70": 0.5
+    },
+    "handle": {
+     "140": 0.0,
+     "150": 0.0,
+     "160": -0.2,
+     "170": 0.0
+    }
+   },
+   "simulated": 1484,
+   "seconds": 215
+  },
+  {
+   "cup": {
+    "radius": 0.033,
+    "height": 0.082,
+    "wall": 0.004,
+    "reach": 0.0618,
+    "bar": [
+     0.0084,
+     0.0093
+    ],
+    "bar_half_height": 0.0283,
+    "mass": 0.042
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.019
+      ],
+      "z_m": 0.0656,
+      "close_rad": -0.1
+     },
+     "finished": 41,
+     "failed": 2,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       -0.004
+      ],
+      "z_m": 0.0599,
+      "close_rad": -0.1
+     },
+     "finished": 5,
+     "failed": 0,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 10
+   },
+   "heading_score": {
+    "body": {
+     "-20": 0.2,
+     "-10": 1.0,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 0.6,
+     "30": 1.0,
+     "40": 0.9,
+     "50": 0.7,
+     "60": 0.4,
+     "70": 0.8,
+     "80": -0.1
+    },
+    "handle": {
+     "140": 0.0,
+     "150": 0.0,
+     "160": 0.1,
+     "170": 0.0,
+     "190": 0.2,
+     "200": 0.4
+    }
+   },
+   "simulated": 1514,
+   "seconds": 206
+  },
+  {
+   "cup": {
+    "radius": 0.0363,
+    "height": 0.092,
+    "wall": 0.0035,
+    "reach": 0.0639,
+    "bar": [
+     0.0075,
+     0.0134
+    ],
+    "bar_half_height": 0.0371,
+    "mass": 0.056
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       0.023
+      ],
+      "z_m": 0.0736,
+      "close_rad": -0.1
+     },
+     "finished": 37,
+     "failed": 1,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       0.004
+      ],
+      "z_m": 0.0773,
+      "close_rad": -0.1
+     },
+     "finished": 20,
+     "failed": 1,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 350,
+    "handle": 190
+   },
+   "heading_score": {
+    "body": {
+     "-20": 1.0,
+     "-10": 1.0,
+     "0": 0.6,
+     "10": 0.8,
+     "20": 0.8,
+     "30": 0.8,
+     "40": 1.0,
+     "50": 0.8,
+     "60": 0.8,
+     "70": 0.0,
+     "80": 0.0
+    },
+    "handle": {
+     "150": 0.0,
+     "160": 0.1,
+     "170": 0.5,
+     "180": 0.6,
+     "190": 0.3,
+     "200": 0.5
+    }
+   },
+   "simulated": 1514,
+   "seconds": 199
+  },
+  {
+   "cup": {
+    "radius": 0.0317,
+    "height": 0.113,
+    "wall": 0.0046,
+    "reach": 0.0584,
+    "bar": [
+     0.007,
+     0.01
+    ],
+    "bar_half_height": 0.038,
+    "mass": 0.067
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.015
+      ],
+      "z_m": 0.0622,
+      "close_rad": -0.1
+     },
+     "finished": 39,
+     "failed": 0,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       0.004,
+       -0.004
+      ],
+      "z_m": 0.0825,
+      "close_rad": -0.1
+     },
+     "finished": 20,
+     "failed": 10,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 20
+   },
+   "heading_score": {
+    "body": {
+     "-20": 0.8,
+     "-10": 1.0,
+     "0": 0.8,
+     "10": 1.0,
+     "20": 1.0,
+     "30": 1.0,
+     "40": 0.8,
+     "50": 0.6,
+     "60": 0.7,
+     "70": 0.0,
+     "80": 0.0
+    },
+    "handle": {
+     "150": -0.1,
+     "160": 0.4,
+     "170": 0.0
+    }
+   },
+   "simulated": 1484,
+   "seconds": 221
+  },
+  {
+   "cup": {
+    "radius": 0.0273,
+    "height": 0.107,
+    "wall": 0.0041,
+    "reach": 0.0536,
+    "bar": [
+     0.0053,
+     0.0126
+    ],
+    "bar_half_height": 0.0355,
+    "mass": 0.053
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       0.019
+      ],
+      "z_m": 0.0728,
+      "close_rad": -0.1
+     },
+     "finished": 43,
+     "failed": 1,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.004
+      ],
+      "z_m": 0.0899,
+      "close_rad": -0.1
+     },
+     "finished": 9,
+     "failed": 4,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 20
+   },
+   "heading_score": {
+    "body": {
+     "-20": 0.8,
+     "-10": 1.0,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 1.0,
+     "30": 1.0,
+     "40": 1.0,
+     "50": 1.0,
+     "60": 0.0,
+     "70": 0.3
+    },
+    "handle": {
+     "190": 0.0,
+     "200": 0.1
+    }
+   },
+   "simulated": 1464,
+   "seconds": 225
+  },
+  {
+   "cup": {
+    "radius": 0.0297,
+    "height": 0.083,
+    "wall": 0.0048,
+    "reach": 0.0584,
+    "bar": [
+     0.0056,
+     0.0084
+    ],
+    "bar_half_height": 0.0266,
+    "mass": 0.046
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       0.019
+      ],
+      "z_m": 0.0457,
+      "close_rad": -0.1
+     },
+     "finished": 41,
+     "failed": 2,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 0
+   },
+   "heading_score": {
+    "body": {
+     "-20": 1.0,
+     "-10": 1.0,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 0.8,
+     "30": 0.8,
+     "40": 0.9,
+     "50": 1.0,
+     "60": 0.2,
+     "70": 0.0
+    }
+   },
+   "simulated": 910,
+   "seconds": 179
+  },
+  {
+   "cup": {
+    "radius": 0.0271,
+    "height": 0.08,
+    "wall": 0.0041,
+    "reach": 0.0536,
+    "bar": [
+     0.0061,
+     0.0091
+    ],
+    "bar_half_height": 0.0332,
+    "mass": 0.074
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.015
+      ],
+      "z_m": 0.0544,
+      "close_rad": -0.1
+     },
+     "finished": 40,
+     "failed": 0,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       -0.004
+      ],
+      "z_m": 0.0672,
+      "close_rad": -0.1
+     },
+     "finished": 13,
+     "failed": 1,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 0
+   },
+   "heading_score": {
+    "body": {
+     "-20": 0.6,
+     "-10": 1.0,
+     "0": 1.0,
+     "10": 0.6,
+     "20": 0.5,
+     "30": 0.9,
+     "40": 0.8,
+     "50": 0.8,
+     "60": -0.2,
+     "70": 0.0
+    },
+    "handle": {
+     "150": -0.1,
+     "160": 0.0,
+     "170": 0.0
+    }
+   },
+   "simulated": 1474,
+   "seconds": 215
+  }
+ ],
+ "summary": {
+  "fixed": {
+   "ready": 0,
+   "finished": 0,
+   "failed": 0,
+   "failed_share": 0.0,
+   "bound": 1.0,
+   "layouts": 240,
+   "finished_share": 0.0,
+   "reasons": {}
+  },
+  "scaled": {
+   "ready": 223,
+   "finished": 207,
+   "failed": 16,
+   "failed_share": 0.072,
+   "bound": 0.099,
+   "layouts": 240,
+   "finished_share": 0.863,
+   "reasons": {
+    "forbidden_actual_penetration:close": 5,
+    "forbidden_sampled_penetration:lower": 9,
+    "forbidden_actual_penetration:lift": 1,
+    "forbidden_actual_penetration:transfer": 1
+   }
+  },
+  "found": {
+   "ready": 229,
+   "finished": 218,
+   "failed": 11,
+   "failed_share": 0.048,
+   "bound": 0.072,
+   "layouts": 240,
+   "finished_share": 0.908,
+   "reasons": {
+    "forbidden_sampled_penetration:descend": 1,
+    "forbidden_actual_penetration:lower": 3,
+    "no_opposed_jaw_contact:close": 2,
+    "forbidden_sampled_penetration:lower": 3,
+    "forbidden_actual_penetration:close": 2
+   }
+  },
+  "marks": [
+   true,
+   true,
+   true
+  ],
+  "passed": true
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "cup": 0,
+   "cup_mm": [
+    378.1,
+    -12.6
+   ],
+   "yaw_deg": 73.8,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    0.665,
+    -2.999,
+    -0.817
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": null,
+    "turn": null
+   },
+   "seconds": 11.4
+  },
+  {
+   "seed": 1,
+   "cup": 0,
+   "cup_mm": [
+    374.5,
+    -12.6
+   ],
+   "yaw_deg": 89.1,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.201,
+    -1.122,
+    1.247
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -45
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -80
+   },
+   "seconds": 52.8
+  },
+  {
+   "seed": 2,
+   "cup": 0,
+   "cup_mm": [
+    362.9,
+    -9.6
+   ],
+   "yaw_deg": 112.2,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    2.942,
+    -1.162,
+    -1.027
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -101
+   },
+   "seconds": 30.5
+  },
+  {
+   "seed": 3,
+   "cup": 0,
+   "cup_mm": [
+    385.9,
+    1.0
+   ],
+   "yaw_deg": 90.7,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -3.583,
+    -3.509,
+    0.216
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -46
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -81
+   },
+   "seconds": 40.9
+  },
+  {
+   "seed": 4,
+   "cup": 0,
+   "cup_mm": [
+    375.2,
+    14.3
+   ],
+   "yaw_deg": 58.8,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.317,
+    0.066,
+    -0.041
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -49
+   },
+   "seconds": 40.9
+  },
+  {
+   "seed": 5,
+   "cup": 0,
+   "cup_mm": [
+    363.4,
+    28.6
+   ],
+   "yaw_deg": 43.6,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    -1.29,
+    1.597,
+    -3.361
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 17.1
+  },
+  {
+   "seed": 6,
+   "cup": 0,
+   "cup_mm": [
+    375.5,
+    -9.2
+   ],
+   "yaw_deg": 129.7,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -1.661,
+    0.91,
+    -0.03
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -85
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -120
+   },
+   "seconds": 54.6
+  },
+  {
+   "seed": 7,
+   "cup": 0,
+   "cup_mm": [
+    349.9,
+    4.6
+   ],
+   "yaw_deg": 50.2,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -1.323,
+    -3.832,
+    0.872
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 25.7
+  },
+  {
+   "seed": 8,
+   "cup": 0,
+   "cup_mm": [
+    320.5,
+    7.5
+   ],
+   "yaw_deg": 141.4,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    1.461,
+    0.199,
+    -0.179
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -96
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -131
+   },
+   "seconds": 39.1
+  },
+  {
+   "seed": 9,
+   "cup": 0,
+   "cup_mm": [
+    352.3,
+    6.7
+   ],
+   "yaw_deg": 356.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    3.339,
+    3.484,
+    -0.513
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.7
+  },
+  {
+   "seed": 10,
+   "cup": 0,
+   "cup_mm": [
+    344.2,
+    26.6
+   ],
+   "yaw_deg": 147.8,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.523,
+    3.171,
+    3.872
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -107
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -142
+   },
+   "seconds": 58.0
+  },
+  {
+   "seed": 11,
+   "cup": 0,
+   "cup_mm": [
+    356.8,
+    -1.3
+   ],
+   "yaw_deg": 141.2,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    1.189,
+    -0.5,
+    -0.021
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -96
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -131
+   },
+   "seconds": 53.0
+  },
+  {
+   "seed": 12,
+   "cup": 0,
+   "cup_mm": [
+    365.6,
+    -1.7
+   ],
+   "yaw_deg": 94.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    7.549,
+    -0.617,
+    5.398
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -55
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -90
+   },
+   "seconds": 54.8
+  },
+  {
+   "seed": 13,
+   "cup": 0,
+   "cup_mm": [
+    320.7,
+    2.1
+   ],
+   "yaw_deg": 97.5,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    -3.459,
+    -4.54,
+    0.899
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -53
+   },
+   "found": {
+    "run": null,
+    "turn": null
+   },
+   "seconds": 40.9
+  },
+  {
+   "seed": 14,
+   "cup": 0,
+   "cup_mm": [
+    342.6,
+    13.1
+   ],
+   "yaw_deg": 143.5,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    2.701,
+    -0.387,
+    1.084
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -100
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -135
+   },
+   "seconds": 54.4
+  },
+  {
+   "seed": 15,
+   "cup": 0,
+   "cup_mm": [
+    334.3,
+    -6.5
+   ],
+   "yaw_deg": 140.0,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    1.084,
+    1.13,
+    -0.055
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -95
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -130
+   },
+   "seconds": 54.3
+  },
+  {
+   "seed": 16,
+   "cup": 0,
+   "cup_mm": [
+    358.8,
+    8.5
+   ],
+   "yaw_deg": 150.8,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -3.469,
+    -2.197,
+    0.003
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -106
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -141
+   },
+   "seconds": 39.9
+  },
+  {
+   "seed": 17,
+   "cup": 0,
+   "cup_mm": [
+    378.5,
+    4.5
+   ],
+   "yaw_deg": 130.1,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.447,
+    0.542,
+    -0.374
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -85
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -120
+   },
+   "seconds": 41.5
+  },
+  {
+   "seed": 18,
+   "cup": 0,
+   "cup_mm": [
+    325.6,
+    0.2
+   ],
+   "yaw_deg": 120.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -1.18,
+    -1.064,
+    0.752
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -76
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -111
+   },
+   "seconds": 39.8
+  },
+  {
+   "seed": 19,
+   "cup": 0,
+   "cup_mm": [
+    343.9,
+    -0.7
+   ],
+   "yaw_deg": 21.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    0.336,
+    -0.613,
+    0.143
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.9
+  },
+  {
+   "seed": 20,
+   "cup": 0,
+   "cup_mm": [
+    325.1,
+    29.8
+   ],
+   "yaw_deg": 159.0,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -2.085,
+    -0.668,
+    -0.169
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -114
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -149
+   },
+   "seconds": 46.2
+  },
+  {
+   "seed": 21,
+   "cup": 0,
+   "cup_mm": [
+    363.6,
+    29.4
+   ],
+   "yaw_deg": 181.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -0.108,
+    0.894,
+    0.015
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -136
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -171
+   },
+   "seconds": 34.3
+  },
+  {
+   "seed": 22,
+   "cup": 0,
+   "cup_mm": [
+    362.1,
+    6.0
+   ],
+   "yaw_deg": 157.0,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    2.083,
+    0.018,
+    0.146
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -112
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -147
+   },
+   "seconds": 39.1
+  },
+  {
+   "seed": 23,
+   "cup": 0,
+   "cup_mm": [
+    387.6,
+    -7.7
+   ],
+   "yaw_deg": 184.4,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    0.551,
+    3.197,
+    -0.053
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -139
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -174
+   },
+   "seconds": 38.2
+  },
+  {
+   "seed": 24,
+   "cup": 0,
+   "cup_mm": [
+    326.1,
+    6.8
+   ],
+   "yaw_deg": 175.4,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -3.005,
+    -0.72,
+    -0.037
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -130
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -165
+   },
+   "seconds": 36.4
+  },
+  {
+   "seed": 25,
+   "cup": 0,
+   "cup_mm": [
+    328.7,
+    -4.5
+   ],
+   "yaw_deg": 75.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.037,
+    0.085,
+    0.99
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -31
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -66
+   },
+   "seconds": 32.1
+  },
+  {
+   "seed": 26,
+   "cup": 0,
+   "cup_mm": [
+    355.2,
+    29.0
+   ],
+   "yaw_deg": 140.8,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    5.049,
+    -1.988,
+    0.324
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -96
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -131
+   },
+   "seconds": 27.2
+  },
+  {
+   "seed": 27,
+   "cup": 0,
+   "cup_mm": [
+    378.6,
+    3.3
+   ],
+   "yaw_deg": 50.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.438,
+    -0.304,
+    0.183
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 13.9
+  },
+  {
+   "seed": 28,
+   "cup": 0,
+   "cup_mm": [
+    336.7,
+    8.0
+   ],
+   "yaw_deg": 131.3,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.732,
+    -4.743,
+    0.031
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -86
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -121
+   },
+   "seconds": 26.7
+  },
+  {
+   "seed": 29,
+   "cup": 0,
+   "cup_mm": [
+    342.9,
+    20.2
+   ],
+   "yaw_deg": 73.7,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    0.074,
+    -4.021,
+    0.77
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -29
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -64
+   },
+   "seconds": 29.0
+  },
+  {
+   "seed": 1000,
+   "cup": 1,
+   "cup_mm": [
+    380.6,
+    25.7
+   ],
+   "yaw_deg": 14.2,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    2.035,
+    -1.052,
+    2.436
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 21.5
+  },
+  {
+   "seed": 1001,
+   "cup": 1,
+   "cup_mm": [
+    345.5,
+    25.3
+   ],
+   "yaw_deg": 26.4,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    3.72,
+    0.589,
+    0.279
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.8
+  },
+  {
+   "seed": 1002,
+   "cup": 1,
+   "cup_mm": [
+    342.2,
+    5.9
+   ],
+   "yaw_deg": 10.8,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    2.077,
+    -2.478,
+    0.379
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.3
+  },
+  {
+   "seed": 1003,
+   "cup": 1,
+   "cup_mm": [
+    337.1,
+    13.3
+   ],
+   "yaw_deg": 197.9,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.212,
+    0.122,
+    -0.614
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -152
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 163
+   },
+   "seconds": 45.4
+  },
+  {
+   "seed": 1004,
+   "cup": 1,
+   "cup_mm": [
+    331.1,
+    -4.9
+   ],
+   "yaw_deg": 49.7,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    1.729,
+    0.99,
+    0.496
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.0
+  },
+  {
+   "seed": 1005,
+   "cup": 1,
+   "cup_mm": [
+    334.0,
+    9.3
+   ],
+   "yaw_deg": 188.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    4.375,
+    -2.133,
+    -0.463
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -143
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 172
+   },
+   "seconds": 43.5
+  },
+  {
+   "seed": 1006,
+   "cup": 1,
+   "cup_mm": [
+    336.9,
+    26.7
+   ],
+   "yaw_deg": 190.4,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -1.897,
+    0.245,
+    0.287
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -146
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 169
+   },
+   "seconds": 36.8
+  },
+  {
+   "seed": 1007,
+   "cup": 1,
+   "cup_mm": [
+    327.6,
+    15.4
+   ],
+   "yaw_deg": 180.5,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -0.632,
+    -0.096,
+    -0.367
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -135
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 180
+   },
+   "seconds": 43.0
+  },
+  {
+   "seed": 1008,
+   "cup": 1,
+   "cup_mm": [
+    330.6,
+    10.5
+   ],
+   "yaw_deg": 350.5,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    3.112,
+    3.063,
+    -0.777
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.4
+  },
+  {
+   "seed": 1009,
+   "cup": 1,
+   "cup_mm": [
+    359.5,
+    -4.8
+   ],
+   "yaw_deg": 340.2,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    2.741,
+    -0.253,
+    -0.881
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 21.9
+  },
+  {
+   "seed": 1010,
+   "cup": 1,
+   "cup_mm": [
+    386.2,
+    22.9
+   ],
+   "yaw_deg": 173.2,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    1.711,
+    -2.156,
+    -0.841
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -127
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -172
+   },
+   "seconds": 45.1
+  },
+  {
+   "seed": 1011,
+   "cup": 1,
+   "cup_mm": [
+    376.8,
+    -6.7
+   ],
+   "yaw_deg": 119.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    4.172,
+    -0.189,
+    -0.774
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -74
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -119
+   },
+   "seconds": 45.9
+  },
+  {
+   "seed": 1012,
+   "cup": 1,
+   "cup_mm": [
+    363.1,
+    5.2
+   ],
+   "yaw_deg": 50.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    4.275,
+    -0.814,
+    -0.444
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 14.7
+  },
+  {
+   "seed": 1013,
+   "cup": 1,
+   "cup_mm": [
+    321.1,
+    27.3
+   ],
+   "yaw_deg": 2.8,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    4.5,
+    -0.205,
+    0.02
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.2
+  },
+  {
+   "seed": 1014,
+   "cup": 1,
+   "cup_mm": [
+    349.9,
+    -5.1
+   ],
+   "yaw_deg": 16.5,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    1.853,
+    -0.006,
+    0.92
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.6
+  },
+  {
+   "seed": 1015,
+   "cup": 1,
+   "cup_mm": [
+    379.4,
+    6.7
+   ],
+   "yaw_deg": 10.1,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -1.778,
+    0.374,
+    -0.064
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.4
+  },
+  {
+   "seed": 1016,
+   "cup": 1,
+   "cup_mm": [
+    372.4,
+    -3.9
+   ],
+   "yaw_deg": 152.1,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -2.609,
+    1.262,
+    -0.068
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -107
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -152
+   },
+   "seconds": 45.2
+  },
+  {
+   "seed": 1017,
+   "cup": 1,
+   "cup_mm": [
+    370.8,
+    7.6
+   ],
+   "yaw_deg": 159.1,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -0.078,
+    -0.153,
+    0.56
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -115
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -160
+   },
+   "seconds": 47.1
+  },
+  {
+   "seed": 1018,
+   "cup": 1,
+   "cup_mm": [
+    350.5,
+    -11.2
+   ],
+   "yaw_deg": 66.4,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    1.496,
+    0.077,
+    -0.174
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": null,
+    "turn": null
+   },
+   "seconds": 16.4
+  },
+  {
+   "seed": 1019,
+   "cup": 1,
+   "cup_mm": [
+    366.2,
+    18.7
+   ],
+   "yaw_deg": 17.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    4.049,
+    1.096,
+    0.373
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 22.6
+  },
+  {
+   "seed": 1020,
+   "cup": 1,
+   "cup_mm": [
+    320.9,
+    -4.3
+   ],
+   "yaw_deg": 68.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    2.915,
+    -1.235,
+    2.865
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -26
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:descend"
+    }
+   },
+   "seconds": 25.1
+  },
+  {
+   "seed": 1021,
+   "cup": 1,
+   "cup_mm": [
+    373.7,
+    5.0
+   ],
+   "yaw_deg": 355.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -2.496,
+    -2.693,
+    -0.105
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.2
+  },
+  {
+   "seed": 1022,
+   "cup": 1,
+   "cup_mm": [
+    322.8,
+    -6.5
+   ],
+   "yaw_deg": 16.6,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    3.123,
+    -0.917,
+    -0.359
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.4
+  },
+  {
+   "seed": 1023,
+   "cup": 1,
+   "cup_mm": [
+    362.9,
+    0.5
+   ],
+   "yaw_deg": 353.5,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    4.038,
+    5.102,
+    -113.323
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": 165
+   },
+   "found": {
+    "run": null,
+    "turn": 120
+   },
+   "seconds": 29.3
+  },
+  {
+   "seed": 1024,
+   "cup": 1,
+   "cup_mm": [
+    354.1,
+    -3.2
+   ],
+   "yaw_deg": 351.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.387,
+    -2.071,
+    -0.261
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 14.9
+  },
+  {
+   "seed": 1025,
+   "cup": 1,
+   "cup_mm": [
+    382.1,
+    21.7
+   ],
+   "yaw_deg": 193.5,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -1.423,
+    1.934,
+    0.837
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -149
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 166
+   },
+   "seconds": 37.3
+  },
+  {
+   "seed": 1026,
+   "cup": 1,
+   "cup_mm": [
+    363.3,
+    29.1
+   ],
+   "yaw_deg": 113.7,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.974,
+    0.66,
+    4.219
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -73
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -118
+   },
+   "seconds": 33.8
+  },
+  {
+   "seed": 1027,
+   "cup": 1,
+   "cup_mm": [
+    323.1,
+    -7.8
+   ],
+   "yaw_deg": 164.4,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    4.57,
+    -0.88,
+    0.108
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -120
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -165
+   },
+   "seconds": 31.0
+  },
+  {
+   "seed": 1028,
+   "cup": 1,
+   "cup_mm": [
+    344.1,
+    11.6
+   ],
+   "yaw_deg": 110.5,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    2.357,
+    1.796,
+    2.865
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -68
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -113
+   },
+   "seconds": 31.9
+  },
+  {
+   "seed": 1029,
+   "cup": 1,
+   "cup_mm": [
+    321.8,
+    -5.7
+   ],
+   "yaw_deg": 157.9,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    -1.825,
+    -1.462,
+    0.302
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -113
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -158
+   },
+   "seconds": 30.6
+  },
+  {
+   "seed": 2000,
+   "cup": 2,
+   "cup_mm": [
+    332.0,
+    9.8
+   ],
+   "yaw_deg": 144.3,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    0.371,
+    -2.036,
+    0.258
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -100
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -135
+   },
+   "seconds": 50.0
+  },
+  {
+   "seed": 2001,
+   "cup": 2,
+   "cup_mm": [
+    360.5,
+    10.7
+   ],
+   "yaw_deg": 23.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -3.379,
+    1.368,
+    -0.115
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:lower"
+    }
+   },
+   "seconds": 23.1
+  },
+  {
+   "seed": 2002,
+   "cup": 2,
+   "cup_mm": [
+    326.7,
+    24.1
+   ],
+   "yaw_deg": 187.1,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -1.163,
+    -2.868,
+    -4.899
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -137
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -172
+   },
+   "seconds": 38.3
+  },
+  {
+   "seed": 2003,
+   "cup": 2,
+   "cup_mm": [
+    382.3,
+    2.4
+   ],
+   "yaw_deg": 161.8,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    2.348,
+    2.894,
+    0.384
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -117
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -152
+   },
+   "seconds": 54.8
+  },
+  {
+   "seed": 2004,
+   "cup": 2,
+   "cup_mm": [
+    368.1,
+    -1.3
+   ],
+   "yaw_deg": 79.1,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    0.138,
+    0.345,
+    1.589
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -36
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -71
+   },
+   "seconds": 39.6
+  },
+  {
+   "seed": 2005,
+   "cup": 2,
+   "cup_mm": [
+    332.7,
+    -6.2
+   ],
+   "yaw_deg": 98.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.966,
+    -0.702,
+    3.142
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": -57
+   },
+   "found": {
+    "run": null,
+    "turn": -92
+   },
+   "seconds": 48.1
+  },
+  {
+   "seed": 2006,
+   "cup": 2,
+   "cup_mm": [
+    371.5,
+    7.1
+   ],
+   "yaw_deg": 13.0,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    2.312,
+    0.039,
+    0.051
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.8
+  },
+  {
+   "seed": 2007,
+   "cup": 2,
+   "cup_mm": [
+    336.2,
+    28.4
+   ],
+   "yaw_deg": 180.9,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    1.808,
+    -0.084,
+    -0.349
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -136
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -171
+   },
+   "seconds": 50.9
+  },
+  {
+   "seed": 2008,
+   "cup": 2,
+   "cup_mm": [
+    376.9,
+    6.2
+   ],
+   "yaw_deg": 176.3,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    1.197,
+    -0.71,
+    -0.172
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -131
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -166
+   },
+   "seconds": 50.1
+  },
+  {
+   "seed": 2009,
+   "cup": 2,
+   "cup_mm": [
+    380.8,
+    29.3
+   ],
+   "yaw_deg": 357.5,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    3.003,
+    -0.099,
+    -0.2
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.9
+  },
+  {
+   "seed": 2010,
+   "cup": 2,
+   "cup_mm": [
+    358.2,
+    -2.1
+   ],
+   "yaw_deg": 163.9,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    1.157,
+    1.068,
+    -0.031
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -119
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -154
+   },
+   "seconds": 39.5
+  },
+  {
+   "seed": 2011,
+   "cup": 2,
+   "cup_mm": [
+    337.0,
+    26.8
+   ],
+   "yaw_deg": 62.3,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -1.736,
+    1.448,
+    0.05
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -17
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 28.2
+  },
+  {
+   "seed": 2012,
+   "cup": 2,
+   "cup_mm": [
+    351.8,
+    28.3
+   ],
+   "yaw_deg": 171.8,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.158,
+    4.057,
+    1.201
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -128
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -163
+   },
+   "seconds": 37.9
+  },
+  {
+   "seed": 2013,
+   "cup": 2,
+   "cup_mm": [
+    327.2,
+    20.9
+   ],
+   "yaw_deg": 99.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    0.898,
+    -0.04,
+    -1.229
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -53
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -88
+   },
+   "seconds": 40.0
+  },
+  {
+   "seed": 2014,
+   "cup": 2,
+   "cup_mm": [
+    335.7,
+    26.3
+   ],
+   "yaw_deg": 71.9,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -4.859,
+    -2.071,
+    1.357
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -28
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 41.5
+  },
+  {
+   "seed": 2015,
+   "cup": 2,
+   "cup_mm": [
+    328.6,
+    -1.0
+   ],
+   "yaw_deg": 193.9,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    2.011,
+    1.199,
+    0.156
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -149
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 176
+   },
+   "seconds": 37.2
+  },
+  {
+   "seed": 2016,
+   "cup": 2,
+   "cup_mm": [
+    369.4,
+    8.9
+   ],
+   "yaw_deg": 104.5,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -0.672,
+    2.589,
+    1.635
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -61
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -96
+   },
+   "seconds": 50.4
+  },
+  {
+   "seed": 2017,
+   "cup": 2,
+   "cup_mm": [
+    346.2,
+    18.4
+   ],
+   "yaw_deg": 145.4,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    1.634,
+    -0.102,
+    0.105
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -101
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -136
+   },
+   "seconds": 53.6
+  },
+  {
+   "seed": 2018,
+   "cup": 2,
+   "cup_mm": [
+    353.1,
+    29.0
+   ],
+   "yaw_deg": 40.9,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    2.1,
+    0.807,
+    -0.211
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 22.0
+  },
+  {
+   "seed": 2019,
+   "cup": 2,
+   "cup_mm": [
+    355.2,
+    -4.0
+   ],
+   "yaw_deg": 57.6,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    5.18,
+    2.275,
+    -179.651
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": 167,
+    "unseen": "Invalid settled observation scene"
+   },
+   "found": {
+    "run": null,
+    "turn": 132
+   },
+   "seconds": 43.2
+  },
+  {
+   "seed": 2020,
+   "cup": 2,
+   "cup_mm": [
+    385.5,
+    1.4
+   ],
+   "yaw_deg": 10.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.154,
+    0.547,
+    0.13
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 22.2
+  },
+  {
+   "seed": 2021,
+   "cup": 2,
+   "cup_mm": [
+    334.9,
+    16.6
+   ],
+   "yaw_deg": 120.3,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.363,
+    -0.156,
+    0.335
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -76
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -111
+   },
+   "seconds": 35.9
+  },
+  {
+   "seed": 2022,
+   "cup": 2,
+   "cup_mm": [
+    341.2,
+    -5.5
+   ],
+   "yaw_deg": 51.5,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    0.392,
+    1.136,
+    0.446
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 20.8
+  },
+  {
+   "seed": 2023,
+   "cup": 2,
+   "cup_mm": [
+    358.0,
+    2.8
+   ],
+   "yaw_deg": 54.9,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -0.445,
+    0.363,
+    0.497
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.8
+  },
+  {
+   "seed": 2024,
+   "cup": 2,
+   "cup_mm": [
+    330.9,
+    21.5
+   ],
+   "yaw_deg": 19.1,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    2.692,
+    4.16,
+    0.125
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:close"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 14.2
+  },
+  {
+   "seed": 2025,
+   "cup": 2,
+   "cup_mm": [
+    324.9,
+    0.1
+   ],
+   "yaw_deg": 183.9,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    0.645,
+    -0.221,
+    -0.417
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -138
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -173
+   },
+   "seconds": 24.2
+  },
+  {
+   "seed": 2026,
+   "cup": 2,
+   "cup_mm": [
+    376.2,
+    26.2
+   ],
+   "yaw_deg": 188.6,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    4.17,
+    -2.087,
+    0.491
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯把",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -179
+   },
+   "seconds": 18.2
+  },
+  {
+   "seed": 2027,
+   "cup": 2,
+   "cup_mm": [
+    334.8,
+    5.3
+   ],
+   "yaw_deg": 195.6,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    0.875,
+    -1.216,
+    -0.094
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -151
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 174
+   },
+   "seconds": 24.3
+  },
+  {
+   "seed": 2028,
+   "cup": 2,
+   "cup_mm": [
+    373.6,
+    2.4
+   ],
+   "yaw_deg": 351.7,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    0.907,
+    0.679,
+    -0.063
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 12.9
+  },
+  {
+   "seed": 2029,
+   "cup": 2,
+   "cup_mm": [
+    332.9,
+    9.5
+   ],
+   "yaw_deg": 35.4,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    3.644,
+    0.948,
+    3.186
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 12.8
+  },
+  {
+   "seed": 3000,
+   "cup": 3,
+   "cup_mm": [
+    352.1,
+    29.1
+   ],
+   "yaw_deg": 32.9,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.223,
+    -0.192,
+    0.196
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 25.2
+  },
+  {
+   "seed": 3001,
+   "cup": 3,
+   "cup_mm": [
+    360.9,
+    8.6
+   ],
+   "yaw_deg": 71.5,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    0.301,
+    -2.067,
+    2.432
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -29
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -84
+   },
+   "seconds": 41.7
+  },
+  {
+   "seed": 3002,
+   "cup": 3,
+   "cup_mm": [
+    350.0,
+    19.0
+   ],
+   "yaw_deg": 81.0,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    0.788,
+    3.53,
+    1.838
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:close"
+    },
+    "turn": -38
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "no_opposed_jaw_contact:close"
+    },
+    "turn": -93
+   },
+   "seconds": 38.9
+  },
+  {
+   "seed": 3003,
+   "cup": 3,
+   "cup_mm": [
+    336.3,
+    23.2
+   ],
+   "yaw_deg": 75.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -1.114,
+    1.948,
+    -0.603
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -30
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -85
+   },
+   "seconds": 56.0
+  },
+  {
+   "seed": 3004,
+   "cup": 3,
+   "cup_mm": [
+    348.4,
+    20.1
+   ],
+   "yaw_deg": 70.5,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -2.242,
+    2.721,
+    0.377
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -26
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 40.4
+  },
+  {
+   "seed": 3005,
+   "cup": 3,
+   "cup_mm": [
+    329.0,
+    6.0
+   ],
+   "yaw_deg": 149.5,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    2.104,
+    -1.387,
+    0.113
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -105
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -160
+   },
+   "seconds": 53.5
+  },
+  {
+   "seed": 3006,
+   "cup": 3,
+   "cup_mm": [
+    378.6,
+    7.0
+   ],
+   "yaw_deg": 75.5,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    1.875,
+    -4.381,
+    0.256
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:lift"
+    },
+    "turn": -31
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -86
+   },
+   "seconds": 51.0
+  },
+  {
+   "seed": 3007,
+   "cup": 3,
+   "cup_mm": [
+    333.6,
+    25.8
+   ],
+   "yaw_deg": 187.1,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    0.102,
+    -1.922,
+    -0.86
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -141
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 164
+   },
+   "seconds": 51.0
+  },
+  {
+   "seed": 3008,
+   "cup": 3,
+   "cup_mm": [
+    365.8,
+    12.8
+   ],
+   "yaw_deg": 342.3,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    3.177,
+    -1.129,
+    -0.549
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 25.6
+  },
+  {
+   "seed": 3009,
+   "cup": 3,
+   "cup_mm": [
+    342.9,
+    2.4
+   ],
+   "yaw_deg": 350.5,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -0.035,
+    1.603,
+    -2.456
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.7
+  },
+  {
+   "seed": 3010,
+   "cup": 3,
+   "cup_mm": [
+    384.3,
+    3.3
+   ],
+   "yaw_deg": 63.4,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -2.197,
+    2.298,
+    0.668
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 25.4
+  },
+  {
+   "seed": 3011,
+   "cup": 3,
+   "cup_mm": [
+    364.6,
+    23.3
+   ],
+   "yaw_deg": 152.1,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    4.428,
+    1.496,
+    1.973
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -109
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": 36
+   },
+   "seconds": 53.0
+  },
+  {
+   "seed": 3012,
+   "cup": 3,
+   "cup_mm": [
+    325.8,
+    4.0
+   ],
+   "yaw_deg": 94.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.716,
+    0.275,
+    -0.81
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:close"
+    },
+    "turn": -48
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:close"
+    },
+    "turn": -103
+   },
+   "seconds": 38.7
+  },
+  {
+   "seed": 3013,
+   "cup": 3,
+   "cup_mm": [
+    386.0,
+    23.5
+   ],
+   "yaw_deg": 84.1,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -2.797,
+    0.753,
+    -4.399
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -35
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -90
+   },
+   "seconds": 57.1
+  },
+  {
+   "seed": 3014,
+   "cup": 3,
+   "cup_mm": [
+    339.7,
+    2.6
+   ],
+   "yaw_deg": 57.6,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -2.588,
+    -0.292,
+    0.182
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.5
+  },
+  {
+   "seed": 3015,
+   "cup": 3,
+   "cup_mm": [
+    346.3,
+    13.6
+   ],
+   "yaw_deg": 97.5,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -1.644,
+    1.374,
+    0.272
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -53
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:close"
+    },
+    "turn": -108
+   },
+   "seconds": 39.8
+  },
+  {
+   "seed": 3016,
+   "cup": 3,
+   "cup_mm": [
+    345.0,
+    25.4
+   ],
+   "yaw_deg": 196.9,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    3.879,
+    -1.881,
+    -0.047
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": -152
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 28.6
+  },
+  {
+   "seed": 3017,
+   "cup": 3,
+   "cup_mm": [
+    380.1,
+    0.2
+   ],
+   "yaw_deg": 138.4,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    4.805,
+    -0.535,
+    -0.044
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": -93
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": 52
+   },
+   "seconds": 53.3
+  },
+  {
+   "seed": 3018,
+   "cup": 3,
+   "cup_mm": [
+    361.3,
+    0.1
+   ],
+   "yaw_deg": 157.4,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    2.496,
+    -3.879,
+    0.404
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:transfer"
+    },
+    "turn": -113
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 31.1
+  },
+  {
+   "seed": 3019,
+   "cup": 3,
+   "cup_mm": [
+    337.9,
+    13.6
+   ],
+   "yaw_deg": 18.4,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    4.889,
+    0.599,
+    -0.044
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:close"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "no_opposed_jaw_contact:close"
+    }
+   },
+   "seconds": 20.7
+  },
+  {
+   "seed": 3020,
+   "cup": 3,
+   "cup_mm": [
+    347.1,
+    11.8
+   ],
+   "yaw_deg": 44.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.898,
+    2.469,
+    -1.105
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.7
+  },
+  {
+   "seed": 3021,
+   "cup": 3,
+   "cup_mm": [
+    360.4,
+    20.4
+   ],
+   "yaw_deg": 124.5,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.529,
+    0.702,
+    -0.2
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": -79
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 66
+   },
+   "seconds": 40.4
+  },
+  {
+   "seed": 3022,
+   "cup": 3,
+   "cup_mm": [
+    381.3,
+    1.6
+   ],
+   "yaw_deg": 175.4,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    1.193,
+    1.871,
+    -0.187
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -130
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 31.3
+  },
+  {
+   "seed": 3023,
+   "cup": 3,
+   "cup_mm": [
+    386.9,
+    -0.5
+   ],
+   "yaw_deg": 132.4,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    6.416,
+    2.516,
+    3.721
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:close"
+    },
+    "turn": -91
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": 54
+   },
+   "seconds": 37.4
+  },
+  {
+   "seed": 3024,
+   "cup": 3,
+   "cup_mm": [
+    368.1,
+    25.8
+   ],
+   "yaw_deg": 100.9,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.043,
+    -0.643,
+    -2.46
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -53
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 92
+   },
+   "seconds": 38.5
+  },
+  {
+   "seed": 3025,
+   "cup": 3,
+   "cup_mm": [
+    370.5,
+    14.8
+   ],
+   "yaw_deg": 173.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    4.474,
+    -1.211,
+    0.211
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": -129
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 30.9
+  },
+  {
+   "seed": 3026,
+   "cup": 3,
+   "cup_mm": [
+    353.5,
+    -6.1
+   ],
+   "yaw_deg": 54.4,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -1.211,
+    1.306,
+    -0.499
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.0
+  },
+  {
+   "seed": 3027,
+   "cup": 3,
+   "cup_mm": [
+    356.8,
+    5.3
+   ],
+   "yaw_deg": 58.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    0.158,
+    1.994,
+    0.407
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 17.4
+  },
+  {
+   "seed": 3028,
+   "cup": 3,
+   "cup_mm": [
+    329.1,
+    17.9
+   ],
+   "yaw_deg": 70.5,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.217,
+    -1.117,
+    -0.376
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 19.7
+  },
+  {
+   "seed": 3029,
+   "cup": 3,
+   "cup_mm": [
+    359.5,
+    14.6
+   ],
+   "yaw_deg": 111.1,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    1.167,
+    -1.094,
+    0.651
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": -67
+   },
+   "found": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 78
+   },
+   "seconds": 27.1
+  },
+  {
+   "seed": 4000,
+   "cup": 4,
+   "cup_mm": [
+    336.0,
+    4.2
+   ],
+   "yaw_deg": 27.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.266,
+    -1.78,
+    0.384
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 21.8
+  },
+  {
+   "seed": 4001,
+   "cup": 4,
+   "cup_mm": [
+    361.6,
+    3.1
+   ],
+   "yaw_deg": 199.3,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    1.844,
+    -0.445,
+    -0.074
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -154
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -179
+   },
+   "seconds": 49.0
+  },
+  {
+   "seed": 4002,
+   "cup": 4,
+   "cup_mm": [
+    367.5,
+    7.8
+   ],
+   "yaw_deg": 357.0,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    -5.229,
+    0.397,
+    1.435
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.8
+  },
+  {
+   "seed": 4003,
+   "cup": 4,
+   "cup_mm": [
+    334.4,
+    9.0
+   ],
+   "yaw_deg": 19.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    4.566,
+    0.31,
+    0.259
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.8
+  },
+  {
+   "seed": 4004,
+   "cup": 4,
+   "cup_mm": [
+    340.0,
+    9.3
+   ],
+   "yaw_deg": 353.6,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    0.346,
+    2.247,
+    -0.17
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.4
+  },
+  {
+   "seed": 4005,
+   "cup": 4,
+   "cup_mm": [
+    380.9,
+    -5.5
+   ],
+   "yaw_deg": 352.9,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.569,
+    -1.803,
+    -0.487
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.3
+  },
+  {
+   "seed": 4006,
+   "cup": 4,
+   "cup_mm": [
+    377.8,
+    -1.5
+   ],
+   "yaw_deg": 6.6,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -1.73,
+    1.811,
+    -0.289
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.1
+  },
+  {
+   "seed": 4007,
+   "cup": 4,
+   "cup_mm": [
+    382.7,
+    0.9
+   ],
+   "yaw_deg": 79.4,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    0.738,
+    4.007,
+    8.479
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -43
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -68
+   },
+   "seconds": 50.6
+  },
+  {
+   "seed": 4008,
+   "cup": 4,
+   "cup_mm": [
+    321.5,
+    26.0
+   ],
+   "yaw_deg": 103.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -0.477,
+    -0.047,
+    -2.473
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -56
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -81
+   },
+   "seconds": 38.5
+  },
+  {
+   "seed": 4009,
+   "cup": 4,
+   "cup_mm": [
+    368.2,
+    -5.3
+   ],
+   "yaw_deg": 25.1,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    1.487,
+    6.669,
+    -0.015
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.3
+  },
+  {
+   "seed": 4010,
+   "cup": 4,
+   "cup_mm": [
+    352.4,
+    21.2
+   ],
+   "yaw_deg": 23.2,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    0.36,
+    0.566,
+    -0.022
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.4
+  },
+  {
+   "seed": 4011,
+   "cup": 4,
+   "cup_mm": [
+    346.3,
+    7.1
+   ],
+   "yaw_deg": 191.9,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.75,
+    0.585,
+    5.04
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -152
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -177
+   },
+   "seconds": 50.4
+  },
+  {
+   "seed": 4012,
+   "cup": 4,
+   "cup_mm": [
+    374.7,
+    -2.7
+   ],
+   "yaw_deg": 33.2,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    4.546,
+    0.339,
+    -0.384
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 22.6
+  },
+  {
+   "seed": 4013,
+   "cup": 4,
+   "cup_mm": [
+    360.5,
+    23.9
+   ],
+   "yaw_deg": 179.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.569,
+    0.192,
+    0.397
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -135
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -160
+   },
+   "seconds": 37.8
+  },
+  {
+   "seed": 4014,
+   "cup": 4,
+   "cup_mm": [
+    333.8,
+    4.1
+   ],
+   "yaw_deg": 89.8,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    2.021,
+    1.513,
+    -0.742
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -44
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -69
+   },
+   "seconds": 46.2
+  },
+  {
+   "seed": 4015,
+   "cup": 4,
+   "cup_mm": [
+    337.2,
+    16.7
+   ],
+   "yaw_deg": 134.0,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    6.182,
+    0.12,
+    0.252
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -89
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -114
+   },
+   "seconds": 49.3
+  },
+  {
+   "seed": 4016,
+   "cup": 4,
+   "cup_mm": [
+    388.1,
+    -11.4
+   ],
+   "yaw_deg": 183.5,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    1.188,
+    -0.728,
+    0.78
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -139
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -164
+   },
+   "seconds": 48.4
+  },
+  {
+   "seed": 4017,
+   "cup": 4,
+   "cup_mm": [
+    382.9,
+    -5.7
+   ],
+   "yaw_deg": 144.1,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -1.886,
+    0.255,
+    0.487
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": -100
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -125
+   },
+   "seconds": 47.1
+  },
+  {
+   "seed": 4018,
+   "cup": 4,
+   "cup_mm": [
+    357.6,
+    20.4
+   ],
+   "yaw_deg": 34.6,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    1.77,
+    2.166,
+    0.258
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 22.6
+  },
+  {
+   "seed": 4019,
+   "cup": 4,
+   "cup_mm": [
+    357.5,
+    5.8
+   ],
+   "yaw_deg": 39.2,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    3.07,
+    -1.881,
+    0.292
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 20.8
+  },
+  {
+   "seed": 4020,
+   "cup": 4,
+   "cup_mm": [
+    337.0,
+    3.9
+   ],
+   "yaw_deg": 76.4,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    0.69,
+    -1.814,
+    -0.486
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -31
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -56
+   },
+   "seconds": 34.1
+  },
+  {
+   "seed": 4021,
+   "cup": 4,
+   "cup_mm": [
+    349.0,
+    14.4
+   ],
+   "yaw_deg": 47.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -3.274,
+    -4.067,
+    0.386
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 14.2
+  },
+  {
+   "seed": 4022,
+   "cup": 4,
+   "cup_mm": [
+    350.4,
+    -10.1
+   ],
+   "yaw_deg": 9.8,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.755,
+    1.817,
+    -0.421
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.2
+  },
+  {
+   "seed": 4023,
+   "cup": 4,
+   "cup_mm": [
+    383.3,
+    -2.0
+   ],
+   "yaw_deg": 38.9,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    4.087,
+    -6.537,
+    2.058
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.0
+  },
+  {
+   "seed": 4024,
+   "cup": 4,
+   "cup_mm": [
+    367.0,
+    18.5
+   ],
+   "yaw_deg": 126.8,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    2.222,
+    0.903,
+    -1.417
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -80
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -105
+   },
+   "seconds": 33.0
+  },
+  {
+   "seed": 4025,
+   "cup": 4,
+   "cup_mm": [
+    335.5,
+    6.3
+   ],
+   "yaw_deg": 145.2,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    1.158,
+    -0.549,
+    -0.024
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -100
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -125
+   },
+   "seconds": 35.8
+  },
+  {
+   "seed": 4026,
+   "cup": 4,
+   "cup_mm": [
+    352.2,
+    3.3
+   ],
+   "yaw_deg": 181.9,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    0.62,
+    4.217,
+    0.062
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -137
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -162
+   },
+   "seconds": 34.1
+  },
+  {
+   "seed": 4027,
+   "cup": 4,
+   "cup_mm": [
+    385.1,
+    7.5
+   ],
+   "yaw_deg": 196.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.076,
+    -2.838,
+    -0.27
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -151
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -176
+   },
+   "seconds": 35.3
+  },
+  {
+   "seed": 4028,
+   "cup": 4,
+   "cup_mm": [
+    355.0,
+    -4.2
+   ],
+   "yaw_deg": 139.0,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    0.262,
+    -1.011,
+    -0.102
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -94
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -119
+   },
+   "seconds": 35.1
+  },
+  {
+   "seed": 4029,
+   "cup": 4,
+   "cup_mm": [
+    324.4,
+    -10.3
+   ],
+   "yaw_deg": 27.6,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -0.948,
+    -0.601,
+    -0.026
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.4
+  },
+  {
+   "seed": 5000,
+   "cup": 5,
+   "cup_mm": [
+    374.4,
+    20.6
+   ],
+   "yaw_deg": 54.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.611,
+    -1.256,
+    -0.114
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.1
+  },
+  {
+   "seed": 5001,
+   "cup": 5,
+   "cup_mm": [
+    378.9,
+    -14.1
+   ],
+   "yaw_deg": 107.9,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    0.885,
+    -1.349,
+    -0.588
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -62
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -87
+   },
+   "seconds": 38.7
+  },
+  {
+   "seed": 5002,
+   "cup": 5,
+   "cup_mm": [
+    320.7,
+    9.6
+   ],
+   "yaw_deg": 123.8,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    -0.262,
+    3.441,
+    -2.522
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -76
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -101
+   },
+   "seconds": 38.1
+  },
+  {
+   "seed": 5003,
+   "cup": 5,
+   "cup_mm": [
+    367.9,
+    12.7
+   ],
+   "yaw_deg": 58.1,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    0.876,
+    0.124,
+    0.594
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.1
+  },
+  {
+   "seed": 5004,
+   "cup": 5,
+   "cup_mm": [
+    384.3,
+    29.2
+   ],
+   "yaw_deg": 56.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.527,
+    2.001,
+    0.062
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.6
+  },
+  {
+   "seed": 5005,
+   "cup": 5,
+   "cup_mm": [
+    351.3,
+    -3.2
+   ],
+   "yaw_deg": 81.8,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    2.577,
+    -0.044,
+    -2.13
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -35
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -60
+   },
+   "seconds": 38.9
+  },
+  {
+   "seed": 5006,
+   "cup": 5,
+   "cup_mm": [
+    368.2,
+    -13.4
+   ],
+   "yaw_deg": 4.6,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    2.568,
+    -0.928,
+    0.199
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.4
+  },
+  {
+   "seed": 5007,
+   "cup": 5,
+   "cup_mm": [
+    333.3,
+    4.0
+   ],
+   "yaw_deg": 66.3,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -1.253,
+    1.818,
+    -1.483
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -20
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 39.2
+  },
+  {
+   "seed": 5008,
+   "cup": 5,
+   "cup_mm": [
+    350.2,
+    -6.4
+   ],
+   "yaw_deg": 21.9,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    2.636,
+    -0.616,
+    -0.235
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 25.6
+  },
+  {
+   "seed": 5009,
+   "cup": 5,
+   "cup_mm": [
+    359.9,
+    -1.2
+   ],
+   "yaw_deg": 115.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.664,
+    0.633,
+    0.497
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 64
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -96
+   },
+   "seconds": 36.0
+  },
+  {
+   "seed": 5010,
+   "cup": 5,
+   "cup_mm": [
+    347.5,
+    -8.0
+   ],
+   "yaw_deg": 43.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    0.117,
+    -0.698,
+    1.324
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 20.3
+  },
+  {
+   "seed": 5011,
+   "cup": 5,
+   "cup_mm": [
+    367.8,
+    -3.7
+   ],
+   "yaw_deg": 164.8,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    0.69,
+    -4.17,
+    0.291
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -145
+   },
+   "seconds": 35.1
+  },
+  {
+   "seed": 5012,
+   "cup": 5,
+   "cup_mm": [
+    365.6,
+    27.2
+   ],
+   "yaw_deg": 33.8,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -2.19,
+    -4.658,
+    0.113
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 26.8
+  },
+  {
+   "seed": 5013,
+   "cup": 5,
+   "cup_mm": [
+    326.8,
+    13.2
+   ],
+   "yaw_deg": 358.2,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    4.181,
+    -0.775,
+    0.262
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.1
+  },
+  {
+   "seed": 5014,
+   "cup": 5,
+   "cup_mm": [
+    323.1,
+    -0.4
+   ],
+   "yaw_deg": 46.0,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    2.685,
+    0.346,
+    0.621
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.2
+  },
+  {
+   "seed": 5015,
+   "cup": 5,
+   "cup_mm": [
+    323.6,
+    -1.5
+   ],
+   "yaw_deg": 38.8,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -2.812,
+    -1.403,
+    -0.027
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.9
+  },
+  {
+   "seed": 5016,
+   "cup": 5,
+   "cup_mm": [
+    340.7,
+    22.5
+   ],
+   "yaw_deg": 188.1,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    0.937,
+    -1.044,
+    1.585
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -170
+   },
+   "seconds": 36.1
+  },
+  {
+   "seed": 5017,
+   "cup": 5,
+   "cup_mm": [
+    352.7,
+    9.3
+   ],
+   "yaw_deg": 165.1,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    2.266,
+    -2.031,
+    0.878
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -146
+   },
+   "seconds": 36.8
+  },
+  {
+   "seed": 5018,
+   "cup": 5,
+   "cup_mm": [
+    370.8,
+    8.1
+   ],
+   "yaw_deg": 160.6,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -0.161,
+    -0.485,
+    0.034
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -141
+   },
+   "seconds": 28.2
+  },
+  {
+   "seed": 5019,
+   "cup": 5,
+   "cup_mm": [
+    371.8,
+    -9.4
+   ],
+   "yaw_deg": 347.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    0.005,
+    0.508,
+    -0.583
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.0
+  },
+  {
+   "seed": 5020,
+   "cup": 5,
+   "cup_mm": [
+    376.7,
+    16.5
+   ],
+   "yaw_deg": 86.1,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    2.508,
+    0.431,
+    -2.204
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -39
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -64
+   },
+   "seconds": 30.6
+  },
+  {
+   "seed": 5021,
+   "cup": 5,
+   "cup_mm": [
+    367.3,
+    9.1
+   ],
+   "yaw_deg": 6.5,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    3.607,
+    1.914,
+    0.155
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.1
+  },
+  {
+   "seed": 5022,
+   "cup": 5,
+   "cup_mm": [
+    383.2,
+    -9.1
+   ],
+   "yaw_deg": 36.1,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -4.652,
+    -3.068,
+    0.891
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 18.8
+  },
+  {
+   "seed": 5023,
+   "cup": 5,
+   "cup_mm": [
+    363.3,
+    12.9
+   ],
+   "yaw_deg": 356.8,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -2.176,
+    1.231,
+    -0.181
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 17.5
+  },
+  {
+   "seed": 5024,
+   "cup": 5,
+   "cup_mm": [
+    328.4,
+    -12.9
+   ],
+   "yaw_deg": 133.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.856,
+    0.413,
+    -0.206
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -89
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -114
+   },
+   "seconds": 29.5
+  },
+  {
+   "seed": 5025,
+   "cup": 5,
+   "cup_mm": [
+    320.7,
+    -5.5
+   ],
+   "yaw_deg": 16.3,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    0.412,
+    1.55,
+    0.406
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.6
+  },
+  {
+   "seed": 5026,
+   "cup": 5,
+   "cup_mm": [
+    383.9,
+    16.4
+   ],
+   "yaw_deg": 197.0,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -3.114,
+    -3.824,
+    0.257
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -177
+   },
+   "seconds": 22.5
+  },
+  {
+   "seed": 5027,
+   "cup": 5,
+   "cup_mm": [
+    350.3,
+    20.7
+   ],
+   "yaw_deg": 195.2,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    2.818,
+    -1.279,
+    -2.053
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯把",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": -13
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -173
+   },
+   "seconds": 29.0
+  },
+  {
+   "seed": 5028,
+   "cup": 5,
+   "cup_mm": [
+    322.2,
+    -5.3
+   ],
+   "yaw_deg": 55.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -3.131,
+    2.37,
+    -0.126
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.6
+  },
+  {
+   "seed": 5029,
+   "cup": 5,
+   "cup_mm": [
+    336.0,
+    17.5
+   ],
+   "yaw_deg": 72.4,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -1.379,
+    -0.475,
+    -2.496
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -25
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -50
+   },
+   "seconds": 28.6
+  },
+  {
+   "seed": 6000,
+   "cup": 6,
+   "cup_mm": [
+    362.0,
+    13.7
+   ],
+   "yaw_deg": 35.1,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    0.151,
+    0.243,
+    0.107
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.5
+  },
+  {
+   "seed": 6001,
+   "cup": 6,
+   "cup_mm": [
+    358.1,
+    -4.0
+   ],
+   "yaw_deg": 359.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -1.216,
+    0.98,
+    -0.003
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 16.1
+  },
+  {
+   "seed": 6002,
+   "cup": 6,
+   "cup_mm": [
+    362.9,
+    26.1
+   ],
+   "yaw_deg": 194.7,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -1.716,
+    2.023,
+    0.229
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -150
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 165
+   },
+   "seconds": 51.1
+  },
+  {
+   "seed": 6003,
+   "cup": 6,
+   "cup_mm": [
+    378.8,
+    1.6
+   ],
+   "yaw_deg": 178.9,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    1.364,
+    -1.63,
+    -1.819
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -132
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -177
+   },
+   "seconds": 53.9
+  },
+  {
+   "seed": 6004,
+   "cup": 6,
+   "cup_mm": [
+    339.8,
+    8.7
+   ],
+   "yaw_deg": 351.5,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    1.914,
+    -1.316,
+    4.523
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.8
+  },
+  {
+   "seed": 6005,
+   "cup": 6,
+   "cup_mm": [
+    320.1,
+    -2.5
+   ],
+   "yaw_deg": 74.2,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.065,
+    -0.792,
+    -1.087
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -28
+   },
+   "found": {
+    "run": null,
+    "turn": -73
+   },
+   "seconds": 36.2
+  },
+  {
+   "seed": 6006,
+   "cup": 6,
+   "cup_mm": [
+    376.6,
+    19.9
+   ],
+   "yaw_deg": 43.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    2.432,
+    0.313,
+    0.764
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 23.8
+  },
+  {
+   "seed": 6007,
+   "cup": 6,
+   "cup_mm": [
+    388.2,
+    23.3
+   ],
+   "yaw_deg": 88.1,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    1.731,
+    -0.224,
+    1.201
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -44
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -89
+   },
+   "seconds": 40.0
+  },
+  {
+   "seed": 6008,
+   "cup": 6,
+   "cup_mm": [
+    327.5,
+    19.1
+   ],
+   "yaw_deg": 351.8,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -2.821,
+    3.061,
+    0.389
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.6
+  },
+  {
+   "seed": 6009,
+   "cup": 6,
+   "cup_mm": [
+    328.4,
+    -7.3
+   ],
+   "yaw_deg": 6.6,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    2.552,
+    4.208,
+    0.183
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.7
+  },
+  {
+   "seed": 6010,
+   "cup": 6,
+   "cup_mm": [
+    341.6,
+    17.8
+   ],
+   "yaw_deg": 162.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    3.261,
+    -3.118,
+    -0.223
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -117
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -162
+   },
+   "seconds": 51.6
+  },
+  {
+   "seed": 6011,
+   "cup": 6,
+   "cup_mm": [
+    378.1,
+    3.7
+   ],
+   "yaw_deg": 151.6,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    1.381,
+    1.086,
+    2.077
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -109
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -154
+   },
+   "seconds": 53.5
+  },
+  {
+   "seed": 6012,
+   "cup": 6,
+   "cup_mm": [
+    373.9,
+    14.0
+   ],
+   "yaw_deg": 115.1,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -0.928,
+    2.194,
+    3.796
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -74
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -119
+   },
+   "seconds": 56.4
+  },
+  {
+   "seed": 6013,
+   "cup": 6,
+   "cup_mm": [
+    386.0,
+    4.1
+   ],
+   "yaw_deg": 59.7,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    1.225,
+    1.228,
+    0.316
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -15
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 40.1
+  },
+  {
+   "seed": 6014,
+   "cup": 6,
+   "cup_mm": [
+    357.7,
+    -12.6
+   ],
+   "yaw_deg": 348.5,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    0.125,
+    -0.056,
+    -0.163
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 25.0
+  },
+  {
+   "seed": 6015,
+   "cup": 6,
+   "cup_mm": [
+    342.6,
+    10.6
+   ],
+   "yaw_deg": 73.3,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    3.242,
+    1.167,
+    4.342
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -33
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -78
+   },
+   "seconds": 42.6
+  },
+  {
+   "seed": 6016,
+   "cup": 6,
+   "cup_mm": [
+    341.3,
+    14.0
+   ],
+   "yaw_deg": 156.0,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    0.922,
+    -0.211,
+    0.995
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -112
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -157
+   },
+   "seconds": 54.8
+  },
+  {
+   "seed": 6017,
+   "cup": 6,
+   "cup_mm": [
+    338.6,
+    -2.7
+   ],
+   "yaw_deg": 101.8,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -3.29,
+    0.305,
+    -0.478
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -56
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:lower"
+    },
+    "turn": -101
+   },
+   "seconds": 54.1
+  },
+  {
+   "seed": 6018,
+   "cup": 6,
+   "cup_mm": [
+    352.2,
+    0.6
+   ],
+   "yaw_deg": 137.5,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -3.702,
+    -6.267,
+    -0.063
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -92
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -137
+   },
+   "seconds": 41.2
+  },
+  {
+   "seed": 6019,
+   "cup": 6,
+   "cup_mm": [
+    346.2,
+    -13.8
+   ],
+   "yaw_deg": 144.0,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    3.065,
+    -0.752,
+    -0.31
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -99
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -144
+   },
+   "seconds": 39.7
+  },
+  {
+   "seed": 6020,
+   "cup": 6,
+   "cup_mm": [
+    378.8,
+    3.8
+   ],
+   "yaw_deg": 0.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.862,
+    -1.627,
+    0.244
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 14.9
+  },
+  {
+   "seed": 6021,
+   "cup": 6,
+   "cup_mm": [
+    361.8,
+    12.2
+   ],
+   "yaw_deg": 67.1,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    0.555,
+    1.131,
+    0.348
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -22
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -67
+   },
+   "seconds": 35.5
+  },
+  {
+   "seed": 6022,
+   "cup": 6,
+   "cup_mm": [
+    351.7,
+    27.9
+   ],
+   "yaw_deg": 173.7,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    -5.234,
+    1.335,
+    0.843
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -130
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -175
+   },
+   "seconds": 37.5
+  },
+  {
+   "seed": 6023,
+   "cup": 6,
+   "cup_mm": [
+    320.5,
+    -13.3
+   ],
+   "yaw_deg": 35.8,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    1.487,
+    -2.391,
+    -0.246
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 18.8
+  },
+  {
+   "seed": 6024,
+   "cup": 6,
+   "cup_mm": [
+    374.3,
+    -0.3
+   ],
+   "yaw_deg": 37.2,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    1.128,
+    -1.131,
+    0.535
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 19.1
+  },
+  {
+   "seed": 6025,
+   "cup": 6,
+   "cup_mm": [
+    331.4,
+    -13.6
+   ],
+   "yaw_deg": 134.9,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    2.187,
+    -2.094,
+    -0.162
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -90
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -135
+   },
+   "seconds": 36.8
+  },
+  {
+   "seed": 6026,
+   "cup": 6,
+   "cup_mm": [
+    377.5,
+    -0.8
+   ],
+   "yaw_deg": 11.5,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.971,
+    3.165,
+    -0.212
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 22.2
+  },
+  {
+   "seed": 6027,
+   "cup": 6,
+   "cup_mm": [
+    377.9,
+    -6.3
+   ],
+   "yaw_deg": 196.9,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.425,
+    1.807,
+    0.228
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -152
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 163
+   },
+   "seconds": 29.6
+  },
+  {
+   "seed": 6028,
+   "cup": 6,
+   "cup_mm": [
+    367.7,
+    8.1
+   ],
+   "yaw_deg": 174.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.774,
+    -1.679,
+    -0.065
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -129
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -174
+   },
+   "seconds": 27.2
+  },
+  {
+   "seed": 6029,
+   "cup": 6,
+   "cup_mm": [
+    369.2,
+    27.1
+   ],
+   "yaw_deg": 197.1,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    1.809,
+    0.304,
+    -0.016
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -152
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 163
+   },
+   "seconds": 25.8
+  },
+  {
+   "seed": 7000,
+   "cup": 7,
+   "cup_mm": [
+    338.6,
+    27.6
+   ],
+   "yaw_deg": 136.0,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -3.762,
+    -2.604,
+    0.554
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -92
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -137
+   },
+   "seconds": 46.0
+  },
+  {
+   "seed": 7001,
+   "cup": 7,
+   "cup_mm": [
+    327.4,
+    16.2
+   ],
+   "yaw_deg": 104.3,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    2.254,
+    -1.682,
+    -1.64
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -58
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -103
+   },
+   "seconds": 46.5
+  },
+  {
+   "seed": 7002,
+   "cup": 7,
+   "cup_mm": [
+    364.1,
+    -10.3
+   ],
+   "yaw_deg": 50.6,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -1.047,
+    -1.496,
+    0.332
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 14.4
+  },
+  {
+   "seed": 7003,
+   "cup": 7,
+   "cup_mm": [
+    365.8,
+    -4.6
+   ],
+   "yaw_deg": 173.5,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    1.375,
+    0.054,
+    0.415
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:lower"
+    },
+    "turn": -129
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -174
+   },
+   "seconds": 36.0
+  },
+  {
+   "seed": 7004,
+   "cup": 7,
+   "cup_mm": [
+    349.1,
+    19.5
+   ],
+   "yaw_deg": 161.5,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.174,
+    -0.616,
+    1.001
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -118
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -163
+   },
+   "seconds": 46.8
+  },
+  {
+   "seed": 7005,
+   "cup": 7,
+   "cup_mm": [
+    327.0,
+    18.0
+   ],
+   "yaw_deg": 82.3,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    3.086,
+    0.876,
+    -0.246
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -37
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -82
+   },
+   "seconds": 45.7
+  },
+  {
+   "seed": 7006,
+   "cup": 7,
+   "cup_mm": [
+    379.4,
+    -14.9
+   ],
+   "yaw_deg": 180.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    -1.923,
+    -2.193,
+    -0.1
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": null,
+    "turn": null
+   },
+   "seconds": 7.3
+  },
+  {
+   "seed": 7007,
+   "cup": 7,
+   "cup_mm": [
+    383.6,
+    -10.8
+   ],
+   "yaw_deg": 349.5,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    1.762,
+    -0.197,
+    0.658
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 21.5
+  },
+  {
+   "seed": 7008,
+   "cup": 7,
+   "cup_mm": [
+    365.6,
+    27.0
+   ],
+   "yaw_deg": 183.4,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    2.635,
+    -0.742,
+    -0.177
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -138
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": 177
+   },
+   "seconds": 45.6
+  },
+  {
+   "seed": 7009,
+   "cup": 7,
+   "cup_mm": [
+    349.6,
+    -2.1
+   ],
+   "yaw_deg": 48.4,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    0.193,
+    -2.119,
+    3.571
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 14.1
+  },
+  {
+   "seed": 7010,
+   "cup": 7,
+   "cup_mm": [
+    326.7,
+    -9.3
+   ],
+   "yaw_deg": 92.1,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    3.299,
+    -0.224,
+    1.484
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -49
+   },
+   "found": {
+    "run": null,
+    "turn": -94
+   },
+   "seconds": 35.5
+  },
+  {
+   "seed": 7011,
+   "cup": 7,
+   "cup_mm": [
+    335.8,
+    5.2
+   ],
+   "yaw_deg": 124.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    5.717,
+    -0.765,
+    72.929
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -152
+   },
+   "found": {
+    "run": null,
+    "turn": 163,
+    "unseen": "Invalid settled observation scene"
+   },
+   "seconds": 32.2
+  },
+  {
+   "seed": 7012,
+   "cup": 7,
+   "cup_mm": [
+    373.2,
+    10.0
+   ],
+   "yaw_deg": 77.5,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    -0.791,
+    1.547,
+    -0.672
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -32
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -77
+   },
+   "seconds": 45.0
+  },
+  {
+   "seed": 7013,
+   "cup": 7,
+   "cup_mm": [
+    333.8,
+    5.3
+   ],
+   "yaw_deg": 75.5,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -1.783,
+    -2.667,
+    -0.197
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -30
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -75
+   },
+   "seconds": 36.8
+  },
+  {
+   "seed": 7014,
+   "cup": 7,
+   "cup_mm": [
+    342.2,
+    18.6
+   ],
+   "yaw_deg": 126.0,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    1.811,
+    -2.538,
+    -1.03
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -125
+   },
+   "seconds": 39.3
+  },
+  {
+   "seed": 7015,
+   "cup": 7,
+   "cup_mm": [
+    334.0,
+    14.9
+   ],
+   "yaw_deg": 6.8,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    -0.264,
+    -1.704,
+    0.428
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 21.9
+  },
+  {
+   "seed": 7016,
+   "cup": 7,
+   "cup_mm": [
+    364.2,
+    4.8
+   ],
+   "yaw_deg": 19.4,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -0.232,
+    -1.231,
+    0.574
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 21.9
+  },
+  {
+   "seed": 7017,
+   "cup": 7,
+   "cup_mm": [
+    388.1,
+    -15.4
+   ],
+   "yaw_deg": 16.2,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    -0.58,
+    -2.546,
+    0.333
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 22.6
+  },
+  {
+   "seed": 7018,
+   "cup": 7,
+   "cup_mm": [
+    369.0,
+    -4.3
+   ],
+   "yaw_deg": 30.4,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    4.794,
+    -1.38,
+    2.157
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 24.5
+  },
+  {
+   "seed": 7019,
+   "cup": 7,
+   "cup_mm": [
+    382.5,
+    7.3
+   ],
+   "yaw_deg": 48.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "error": [
+    0.172,
+    -0.152,
+    0.244
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 21.2
+  },
+  {
+   "seed": 7020,
+   "cup": 7,
+   "cup_mm": [
+    347.1,
+    -12.9
+   ],
+   "yaw_deg": 109.9,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "error": [
+    -2.324,
+    1.044,
+    4.694
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_actual_penetration:lower"
+    },
+    "turn": -115
+   },
+   "seconds": 28.2
+  },
+  {
+   "seed": 7021,
+   "cup": 7,
+   "cup_mm": [
+    345.4,
+    7.9
+   ],
+   "yaw_deg": 6.3,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "error": [
+    -2.162,
+    0.181,
+    -0.15
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 14.6
+  },
+  {
+   "seed": 7022,
+   "cup": 7,
+   "cup_mm": [
+    373.3,
+    7.6
+   ],
+   "yaw_deg": 99.2,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    0.733,
+    0.785,
+    -1.192
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -53
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -98
+   },
+   "seconds": 32.1
+  },
+  {
+   "seed": 7023,
+   "cup": 7,
+   "cup_mm": [
+    372.3,
+    -7.3
+   ],
+   "yaw_deg": 81.9,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    -0.319,
+    -1.665,
+    1.442
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -83
+   },
+   "seconds": 29.9
+  },
+  {
+   "seed": 7024,
+   "cup": 7,
+   "cup_mm": [
+    375.4,
+    -12.2
+   ],
+   "yaw_deg": 71.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "error": [
+    2.246,
+    -2.167,
+    2.936
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": null,
+    "turn": null
+   },
+   "seconds": 21.4
+  },
+  {
+   "seed": 7025,
+   "cup": 7,
+   "cup_mm": [
+    360.7,
+    3.4
+   ],
+   "yaw_deg": 107.2,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "error": [
+    -1.01,
+    1.274,
+    -0.528
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -62
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -107
+   },
+   "seconds": 32.1
+  },
+  {
+   "seed": 7026,
+   "cup": 7,
+   "cup_mm": [
+    335.3,
+    -13.2
+   ],
+   "yaw_deg": 50.2,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "error": [
+    1.084,
+    1.99,
+    1.178
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": null,
+    "turn": null
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 15.6
+  },
+  {
+   "seed": 7027,
+   "cup": 7,
+   "cup_mm": [
+    345.7,
+    26.7
+   ],
+   "yaw_deg": 0.3,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    2.999,
+    -0.037,
+    0.518
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 18.8
+  },
+  {
+   "seed": 7028,
+   "cup": 7,
+   "cup_mm": [
+    337.6,
+    0.2
+   ],
+   "yaw_deg": 146.4,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "error": [
+    0.592,
+    -2.451,
+    0.65
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -102
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    },
+    "turn": -147
+   },
+   "seconds": 30.8
+  },
+  {
+   "seed": 7029,
+   "cup": 7,
+   "cup_mm": [
+    385.5,
+    19.8
+   ],
+   "yaw_deg": 8.5,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "error": [
+    5.94,
+    -2.266,
+    -0.312
+   ],
+   "fixed": {
+    "run": null,
+    "turn": null
+   },
+   "scaled": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "found": {
+    "run": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "seconds": 13.5
+  }
+ ]
+}
