@@ -3,7 +3,7 @@
  "predecessor": "EXP-20261224-108-bench-no-room",
  "plan": "research/experiments/EXP-20261224-109-bench-no-room-loop.md",
  "advice": "research/reports/20261224-bench-no-room-loop-advice.json",
- "request_cap": 27,
+ "request_cap": 26,
  "parallel": 4,
  "model": "gpt-6.2-astra",
  "version": "2026-11-17",

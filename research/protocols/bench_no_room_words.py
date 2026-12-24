@@ -71,6 +71,8 @@ def run(script, config):
     for case in exp["cases"]:
         if case["expect"] != "ask":
             row = advice[case["group"]]
+            if row["move"] is None:  # The program found no advice, so there is nothing to explain.
+                continue
             other = next(n for n in case["expect"][1:] if n != row["move"])
             jobs.append((f"explain/{case['key']}", case, dict(result="放不下", move=row["move"], away_from=other, cm=row["away_by_cm"])))
     if len(jobs) != exp["request_cap"]:

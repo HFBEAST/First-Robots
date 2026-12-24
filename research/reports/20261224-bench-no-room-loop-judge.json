@@ -1,0 +1,4642 @@
+[
+ {
+  "group": "val_set-25",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 2,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 3,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 4,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "touches",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 5,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean"
+   ],
+   "large": [
+    "refuse",
+    "touches",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 6,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "refuse",
+    "touches",
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 7,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 8,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 9,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 10,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 11,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 12,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 13,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-25",
+  "opened_cm": 14,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-27",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-27",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-27",
+  "opened_cm": 2,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-27",
+  "opened_cm": 3,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-27",
+  "opened_cm": 4,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "touches",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-27",
+  "opened_cm": 5,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-27",
+  "opened_cm": 6,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-28",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-28",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches"
+   ],
+   "large": [
+    "refuse",
+    "touches",
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-28",
+  "opened_cm": 2,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "touches",
+    "refuse",
+    "refuse",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "touches"
+   ]
+  }
+ },
+ {
+  "group": "val_set-28",
+  "opened_cm": 3,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "refuse",
+    "clean",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches"
+   ]
+  }
+ },
+ {
+  "group": "val_set-28",
+  "opened_cm": 4,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "touches",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-28",
+  "opened_cm": 5,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 2,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 3,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 4,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "touches",
+    "touches",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 5,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "clean",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 6,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 7,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-29",
+  "opened_cm": 8,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 2,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 3,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 4,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 5,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 6,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "touches",
+    "touches",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 7,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "touches",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "refuse",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "refuse",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 8,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-31",
+  "opened_cm": 9,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-32",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-32",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-32",
+  "opened_cm": 2,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "clean",
+    "refuse"
+   ],
+   "large": [
+    "touches",
+    "clean",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches"
+   ]
+  }
+ },
+ {
+  "group": "val_set-32",
+  "opened_cm": 3,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-32",
+  "opened_cm": 4,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-32",
+  "opened_cm": 5,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-74",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-74",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-74",
+  "opened_cm": 2,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse"
+   ],
+   "medium": [
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "clean",
+    "refuse"
+   ],
+   "large": [
+    "touches",
+    "clean",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-74",
+  "opened_cm": 3,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "refuse",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "refuse",
+    "clean",
+    "touches",
+    "refuse",
+    "touches",
+    "clean",
+    "touches",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-74",
+  "opened_cm": 4,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "touches",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "touches",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-74",
+  "opened_cm": 5,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 2,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 3,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 4,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 5,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 6,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 7,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 8,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 9,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 10,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "clean",
+    "refuse"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "clean",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 11,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-116",
+  "opened_cm": 12,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 2,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 3,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 4,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 5,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "clean",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "refuse"
+   ],
+   "large": [
+    "touches",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 6,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "touches",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 7,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "touches",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-118",
+  "opened_cm": 8,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-120",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-120",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-120",
+  "opened_cm": 2,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-120",
+  "opened_cm": 3,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "touches",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "val_set-120",
+  "opened_cm": 4,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "touches",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "val_set-120",
+  "opened_cm": 5,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 2,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 3,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 4,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "clean",
+    "touches",
+    "refuse",
+    "touches"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 5,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 6,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 7,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 8,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 9,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 10,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 11,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-10",
+  "opened_cm": 12,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 0,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 1,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 2,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 3,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 4,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 5,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 6,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 7,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 8,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 9,
+  "room": "none",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 10,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 11,
+  "room": "tight",
+  "said": {
+   "none": [
+    "refuse"
+   ],
+   "small": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "refuse",
+    "refuse",
+    "clean",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "large": [
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "touches",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 12,
+  "room": "tight",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "refuse",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse"
+   ],
+   "large": [
+    "touches",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "refuse",
+    "touches",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 13,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 14,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ },
+ {
+  "group": "mmrv_eval-25",
+  "opened_cm": 15,
+  "room": "comfortable",
+  "said": {
+   "none": [
+    "clean"
+   ],
+   "small": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "medium": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ],
+   "large": [
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean",
+    "clean"
+   ]
+  }
+ }
+]
