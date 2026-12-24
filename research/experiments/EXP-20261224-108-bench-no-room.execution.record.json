@@ -1,0 +1,13 @@
+{
+  "kind": "formal_bench_no_room_questions",
+  "result": {
+    "path": "research/reports/EXP-20261224-108-bench-no-room.result.json",
+    "sha256": "sha256:b490e1039e2e48dfd84c8bf99fc201af055b76203ef4da99475957f7e5e699b5"
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261224-108-bench-no-room",
+  "schema_version": "first-robots/experiment-record/v1"
+}

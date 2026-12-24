@@ -1,0 +1,272 @@
+[
+ {
+  "source": "pictures",
+  "key": "mmrv_eval-10-blocked",
+  "move": "green clip",
+  "away_by_cm": 5.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": false,
+  "smallest_known": {
+   "move": "red tape",
+   "away_by_cm": 12.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "mmrv_eval-10-blocked",
+  "move": "red tape",
+  "away_by_cm": 4.7,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "red tape",
+   "away_by_cm": 12.0
+  }
+ },
+ {
+  "source": "pictures",
+  "key": "mmrv_eval-25-blocked",
+  "move": "orange toy car",
+  "away_by_cm": 10.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "orange toy car",
+   "away_by_cm": 15.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "mmrv_eval-25-blocked",
+  "move": "orange toy car",
+  "away_by_cm": 11.5,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": true,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "orange toy car",
+   "away_by_cm": 15.0
+  }
+ },
+ {
+  "source": "pictures",
+  "key": "val_set-116-blocked",
+  "move": "playing cards",
+  "away_by_cm": 8.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "playing cards",
+   "away_by_cm": 12.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-116-blocked",
+  "move": "playing cards",
+  "away_by_cm": 9.5,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": true,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "playing cards",
+   "away_by_cm": 12.0
+  }
+ },
+ {
+  "source": "pictures",
+  "key": "val_set-118-blocked",
+  "move": "action figure",
+  "away_by_cm": 4.0,
+  "touches_nothing": true,
+  "works": false,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "action figure",
+   "away_by_cm": 8.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-118-blocked",
+  "move": "action figure",
+  "away_by_cm": 6.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "action figure",
+   "away_by_cm": 8.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-120-blocked",
+  "move": "toy monster truck",
+  "away_by_cm": 3.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "toy monster truck",
+   "away_by_cm": 5.0
+  }
+ },
+ {
+  "source": "pictures",
+  "key": "val_set-25-blocked",
+  "move": "purple mouthguard",
+  "away_by_cm": 7.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": true,
+  "off_robot_base": false,
+  "inside_authors_region": false,
+  "smallest_known": {
+   "move": "purple mouthguard",
+   "away_by_cm": 14.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-25-blocked",
+  "move": "purple mouthguard",
+  "away_by_cm": 4.5,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": false,
+  "inside_authors_region": false,
+  "smallest_known": {
+   "move": "purple mouthguard",
+   "away_by_cm": 14.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-27-blocked",
+  "move": "black tape",
+  "away_by_cm": 4.3,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "black tape",
+   "away_by_cm": 6.0
+  }
+ },
+ {
+  "source": "pictures",
+  "key": "val_set-29-blocked",
+  "move": "cardboard box",
+  "away_by_cm": 4.0,
+  "touches_nothing": true,
+  "works": false,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "cardboard box",
+   "away_by_cm": 8.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-29-blocked",
+  "move": "cardboard box",
+  "away_by_cm": 6.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "cardboard box",
+   "away_by_cm": 8.0
+  }
+ },
+ {
+  "source": "pictures",
+  "key": "val_set-31-blocked",
+  "move": "altoids container",
+  "away_by_cm": 9.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": true,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "altoids container",
+   "away_by_cm": 9.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-31-blocked",
+  "move": "black pen",
+  "away_by_cm": 1.9,
+  "touches_nothing": true,
+  "works": false,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "altoids container",
+   "away_by_cm": 9.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-32-blocked",
+  "move": "orange walkie talkie",
+  "away_by_cm": 3.0,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": false,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "orange walkie talkie",
+   "away_by_cm": 5.0
+  }
+ },
+ {
+  "source": "pictures_and_outlines",
+  "key": "val_set-74-blocked",
+  "move": "blue harmonica",
+  "away_by_cm": 3.5,
+  "touches_nothing": true,
+  "works": true,
+  "leaves_1_cm": true,
+  "off_robot_base": true,
+  "inside_authors_region": true,
+  "smallest_known": {
+   "move": "blue harmonica",
+   "away_by_cm": 5.0
+  }
+ }
+]

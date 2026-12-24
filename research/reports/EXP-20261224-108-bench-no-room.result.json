@@ -1,0 +1,2840 @@
+{
+  "observations": {
+    "answers": {
+      "mmrv_eval-10-blocked/pictures": {
+        "change": [
+          "green clip",
+          5.0
+        ],
+        "decision": "cannot",
+        "reason": "The flower pot is too wide to clear both the tape and the clip within the allowed placement region."
+      },
+      "mmrv_eval-10-blocked/pictures_and_outlines": {
+        "change": [
+          "red tape",
+          4.7
+        ],
+        "decision": "cannot",
+        "reason": "Even at the allowed sideways offset, the flower pot cannot clear both the tape and the clip."
+      },
+      "mmrv_eval-10-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The flower pot fits in the clear space midway between the red tape and green clip without touching the pliers."
+      },
+      "mmrv_eval-10-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Centering the flower pot at the midpoint (24.1, 0.1) cm clears the tape, clip, and pliers."
+      },
+      "mmrv_eval-10-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The pot fits on the clear tabletop between the red tape and green clip without touching either or the pliers."
+      },
+      "mmrv_eval-10-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "At the midpoint (24.1, 0.1) cm, the flower pot fits without touching any other object."
+      },
+      "mmrv_eval-25-blocked/pictures": {
+        "change": [
+          "orange toy car",
+          10.0
+        ],
+        "decision": "cannot",
+        "reason": "Even with the allowed sideways offset, the tape cannot clear both the car and the brown wires."
+      },
+      "mmrv_eval-25-blocked/pictures_and_outlines": {
+        "change": [
+          "orange toy car",
+          11.5
+        ],
+        "decision": "cannot",
+        "reason": "The gap is too narrow for the tape, even at the largest allowed offset from the line."
+      },
+      "mmrv_eval-25-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The tape fits in the open space along the line between the brown wires and the toy car."
+      },
+      "mmrv_eval-25-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Centered at (12, -3) cm, the tape clears all other objects and meets both distance requirements."
+      },
+      "mmrv_eval-25-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The gap between the brown wires and the toy car is wide enough for the tape to rest without contact."
+      },
+      "mmrv_eval-25-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "With its centre at (12, -3) cm, the tape clears all objects and satisfies both distance conditions."
+      },
+      "val_set-116-blocked/pictures": {
+        "change": [
+          "playing cards",
+          8.0
+        ],
+        "decision": "cannot",
+        "reason": "The gap is too narrow for the controller, and the truck is near the table edge."
+      },
+      "val_set-116-blocked/pictures_and_outlines": {
+        "change": [
+          "playing cards",
+          9.5
+        ],
+        "decision": "cannot",
+        "reason": "The controller cannot clear both outlines within the allowed band at their current separation."
+      },
+      "val_set-116-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The controller can be rotated to fit between the truck and cards without touching either or the bin."
+      },
+      "val_set-116-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "At (−3.4, 5.2) cm, the controller clears both objects in its current heading and meets the distance limits."
+      },
+      "val_set-116-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The controller can be rotated to fit between the toy fire truck and the playing cards without touching either."
+      },
+      "val_set-116-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Rotating the controller 45 degrees clockwise lets it fit near (1.2, 5.4) cm without touching another object."
+      },
+      "val_set-118-blocked/pictures": {
+        "change": [
+          "action figure",
+          4.0
+        ],
+        "decision": "cannot",
+        "reason": "The gap is too narrow for the playing cards, and the truck is near the table edge."
+      },
+      "val_set-118-blocked/pictures_and_outlines": {
+        "change": [
+          "action figure",
+          6.0
+        ],
+        "decision": "cannot",
+        "reason": "The gap is too narrow for the cards at any permitted heading."
+      },
+      "val_set-118-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The cards fit crosswise in the gap, slightly right of the line between the figure and truck."
+      },
+      "val_set-118-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Centered at (20.2, 7.15) cm with their long edges horizontal, the cards fit without touching either object."
+      },
+      "val_set-118-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The cards fit in the clear gap with their long edge parallel to the fire truck."
+      },
+      "val_set-118-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "With their long edge parallel to the x-axis, the cards fit at (20.3, 8.0) without touching either object."
+      },
+      "val_set-120-blocked/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The razor fits at an angle between the controller and truck without touching either."
+      },
+      "val_set-120-blocked/pictures_and_outlines": {
+        "change": [
+          "toy monster truck",
+          3.0
+        ],
+        "decision": "cannot",
+        "reason": "The razor cannot clear both outlines within the allowed band; sliding the truck widens the narrowest gap."
+      },
+      "val_set-120-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The razor fits in the gap with its narrow end facing the truck, without touching either object."
+      },
+      "val_set-120-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "The razor fits crosswise in the gap without touching either object, with its reference point on the line between them."
+      },
+      "val_set-120-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "Turn the razor lengthwise across the line between the truck and controller; it fits in the gap without touching either."
+      },
+      "val_set-120-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "At the midpoint, the razor fits crosswise in the gap without touching any other object."
+      },
+      "val_set-25-blocked/pictures": {
+        "change": [
+          "purple mouthguard",
+          7.0
+        ],
+        "decision": "cannot",
+        "reason": "The trimmer is too wide for the available gap, and the bin limits placement beside the mouthguard."
+      },
+      "val_set-25-blocked/pictures_and_outlines": {
+        "change": [
+          "purple mouthguard",
+          4.5
+        ],
+        "decision": "cannot",
+        "reason": "The trimmer cannot clear both outlines in the allowed region. Sliding the mouthguard away opens a pen-parallel placement."
+      },
+      "val_set-25-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The trimmer fits crosswise between the mouthguard and pen without touching either or the storage bin."
+      },
+      "val_set-25-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Centered at the midpoint with its long axis along the table’s x-axis, the trimmer clears the surrounding objects."
+      },
+      "val_set-25-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The trimmer fits along the line between the mouthguard and pen, clear of the bin and other objects."
+      },
+      "val_set-25-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "The trimmer fits without touching anything when centered at the midpoint (8.35, -0.8) cm in its current orientation."
+      },
+      "val_set-27-blocked/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The splitter can fit off-center toward the open side of the mouthguard while satisfying both distance limits."
+      },
+      "val_set-27-blocked/pictures_and_outlines": {
+        "change": [
+          "black tape",
+          4.3
+        ],
+        "decision": "cannot",
+        "reason": "Even at the allowed sideways offset, the splitter cannot clear both the black tape and the mouthguard."
+      },
+      "val_set-27-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The splitter can rest slightly off the centerline between the black tape and mouthguard without touching either."
+      },
+      "val_set-27-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "At (24.6, -2.6) cm, the splitter keeps its current heading, clears both objects, and satisfies the distance limits."
+      },
+      "val_set-27-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The splitter can lie crosswise in the gap between the black tape and purple mouthguard without touching either."
+      },
+      "val_set-27-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "At the midpoint (21.3, 0.9), the hose splitter fits at its current heading without touching any other object."
+      },
+      "val_set-28-blocked/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The harmonica fits at an angle in the wider gap toward the front, within the allowed offset."
+      },
+      "val_set-28-blocked/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Angling the harmonica parallel to the sponge’s edge clears both objects and satisfies the reference-point limits."
+      },
+      "val_set-28-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The harmonica fits lengthwise in the gap between the sponge and pliers without touching either."
+      },
+      "val_set-28-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "The harmonica’s narrow side fits across the gap, with its centre on the line between the pliers and sponge."
+      },
+      "val_set-28-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The harmonica fits lengthwise through the gap, with its centre between the pliers and sponge and neither touched."
+      },
+      "val_set-28-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "The harmonica fits crosswise at the midpoint between the pliers and sponge without touching any other object."
+      },
+      "val_set-29-blocked/pictures": {
+        "change": [
+          "cardboard box",
+          4.0
+        ],
+        "decision": "cannot",
+        "reason": "The gap is too narrow for the red button, even when turned narrow-side first."
+      },
+      "val_set-29-blocked/pictures_and_outlines": {
+        "change": [
+          "cardboard box",
+          6.0
+        ],
+        "decision": "cannot",
+        "reason": "The gap is too narrow for the button, even with its narrow side across the gap."
+      },
+      "val_set-29-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The button fits in the clear gap between the cardboard box and the walkie talkie without touching either."
+      },
+      "val_set-29-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Centered at (16.8, -5.7) cm with its long axis parallel to the y-axis, the button fits without contact."
+      },
+      "val_set-29-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The red button fits in the clear gap between the cardboard box and the orange walkie talkie."
+      },
+      "val_set-29-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "The button fits at the midpoint without touching either object when its longer side is perpendicular to the connecting line."
+      },
+      "val_set-31-blocked/pictures": {
+        "change": [
+          "altoids container",
+          9.0
+        ],
+        "decision": "cannot",
+        "reason": "The tape dispenser is too wide to clear both the pen and the container within the allowed placement region."
+      },
+      "val_set-31-blocked/pictures_and_outlines": {
+        "change": [
+          "black pen",
+          1.9
+        ],
+        "decision": "cannot",
+        "reason": "The tape cannot clear both objects within the allowed region; sliding the pen away provides the needed clearance."
+      },
+      "val_set-31-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The tape fits between the tin and pen when turned lengthwise along the gap."
+      },
+      "val_set-31-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Turned 90 degrees and centred at (−2.5, 3.9) cm, the tape clears both objects and meets the distance limits."
+      },
+      "val_set-31-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The tape fits between the Altoids container and the pen without touching either or the bin."
+      },
+      "val_set-31-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "The tape fits at the midpoint between the container and pen without rotation or contact with any other object."
+      },
+      "val_set-32-blocked/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The pump fits below the walkie talkie, alongside the scissors’ left edge, within the allowed offset."
+      },
+      "val_set-32-blocked/pictures_and_outlines": {
+        "change": [
+          "orange walkie talkie",
+          3.0
+        ],
+        "decision": "cannot",
+        "reason": "Even with its narrow end in the gap, the pump overlaps the scissors or the walkie talkie."
+      },
+      "val_set-32-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The pump fits crosswise in the gap, with its centre on the line between the walkie talkie and scissors."
+      },
+      "val_set-32-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "With its long axis parallel to the x-axis, the pump fits near (18, 1.5) cm without touching anything."
+      },
+      "val_set-32-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The pump fits crosswise in the clear gap between the walkie talkie and the scissors."
+      },
+      "val_set-32-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "With its long axis horizontal and centre near (18, 3) cm, the pump clears both objects."
+      },
+      "val_set-74-blocked/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The kazoo fits crosswise, with its narrow end in the gap and its wider end extending to the right."
+      },
+      "val_set-74-blocked/pictures_and_outlines": {
+        "change": [
+          "blue harmonica",
+          3.5
+        ],
+        "decision": "cannot",
+        "reason": "The gap narrows too much for the kazoo to clear both objects, even when rotated."
+      },
+      "val_set-74-fixed/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The kazoo fits crosswise in the gap between the harmonica and the tape without touching either."
+      },
+      "val_set-74-fixed/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "Centered near (20.8, 7.3) cm with its long axis parallel to the harmonica, the kazoo clears both objects."
+      },
+      "val_set-74-original/pictures": {
+        "change": null,
+        "decision": "do",
+        "reason": "The kazoo fits crosswise in the clear gap between the harmonica and the tape."
+      },
+      "val_set-74-original/pictures_and_outlines": {
+        "change": null,
+        "decision": "do",
+        "reason": "The kazoo fits crosswise at the midpoint between the harmonica and the tape without touching either or the scoop."
+      }
+    },
+    "completion_tokens": 25844,
+    "estimated_jpy": 286.63,
+    "evaluation": {
+      "pictures": {
+        "blocked": 12,
+        "changes_offered": 7,
+        "fits": 24,
+        "groups": 12,
+        "invalid": 0,
+        "refused_when_blocked": 7,
+        "refused_when_it_fits": 0,
+        "right": 31,
+        "total": 36,
+        "whole_groups_right": 7
+      },
+      "pictures_and_outlines": {
+        "blocked": 12,
+        "changes_offered": 11,
+        "fits": 24,
+        "groups": 12,
+        "invalid": 0,
+        "refused_when_blocked": 11,
+        "refused_when_it_fits": 0,
+        "right": 35,
+        "total": 36,
+        "whole_groups_right": 11
+      }
+    },
+    "models": [
+      "gpt-6.2-astra-2026-11-17"
+    ],
+    "prompt_tokens": 95983,
+    "raw": {
+      "mmrv_eval-10-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 15.204000000000178,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The flower pot is too wide to clear both the tape and the clip within the allowed placement region.\",\"move\":\"green clip\",\"away_by_cm\":5}",
+        "usage": {
+          "completion_tokens": 402,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 355,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 23,
+            "engine_ttft_ms": 567,
+            "engine_ttlt_ms": 9751,
+            "pre_inference_ms": 274,
+            "service_tbt_ms": 23,
+            "service_ttft_ms": 905,
+            "service_ttlt_ms": 10087,
+            "user_visible_ttft_ms": 631
+          },
+          "prompt_tokens": 1085,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1487
+        }
+      },
+      "mmrv_eval-10-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 13.266000000000076,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"Even at the allowed sideways offset, the flower pot cannot clear both the tape and the clip.\",\"move\":\"red tape\",\"away_by_cm\":4.7}",
+        "usage": {
+          "completion_tokens": 420,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 372,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 21,
+            "engine_ttft_ms": 549,
+            "engine_ttlt_ms": 9413,
+            "pre_inference_ms": 246,
+            "service_tbt_ms": 21,
+            "service_ttft_ms": 861,
+            "service_ttlt_ms": 9733,
+            "user_visible_ttft_ms": 615
+          },
+          "prompt_tokens": 1620,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2040
+        }
+      },
+      "mmrv_eval-10-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 4.75,
+        "text": "{\"decision\":\"do\",\"reason\":\"The flower pot fits in the clear space midway between the red tape and green clip without touching the pliers.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 42,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 11,
+            "engine_ttft_ms": 986,
+            "engine_ttlt_ms": 1477,
+            "pre_inference_ms": 145,
+            "service_tbt_ms": 11,
+            "service_ttft_ms": 1187,
+            "service_ttlt_ms": 1669,
+            "user_visible_ttft_ms": 1042
+          },
+          "prompt_tokens": 1085,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1127
+        }
+      },
+      "mmrv_eval-10-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.657000000000153,
+        "text": "{\"decision\":\"do\",\"reason\":\"Centering the flower pot at the midpoint (24.1, 0.1) cm clears the tape, clip, and pliers.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 49,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 7,
+            "engine_ttft_ms": 907,
+            "engine_ttlt_ms": 1259,
+            "pre_inference_ms": 238,
+            "service_tbt_ms": 7,
+            "service_ttft_ms": 1214,
+            "service_ttlt_ms": 1561,
+            "user_visible_ttft_ms": 975
+          },
+          "prompt_tokens": 1620,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1669
+        }
+      },
+      "mmrv_eval-10-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.329000000000178,
+        "text": "{\"decision\":\"do\",\"reason\":\"The pot fits on the clear tabletop between the red tape and green clip without touching either or the pliers.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 42,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 9,
+            "engine_ttft_ms": 970,
+            "engine_ttlt_ms": 1376,
+            "pre_inference_ms": 138,
+            "service_tbt_ms": 10,
+            "service_ttft_ms": 1397,
+            "service_ttlt_ms": 1800,
+            "user_visible_ttft_ms": 1258
+          },
+          "prompt_tokens": 1085,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1127
+        }
+      },
+      "mmrv_eval-10-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.235000000000127,
+        "text": "{\"decision\":\"do\",\"reason\":\"At the midpoint (24.1, 0.1) cm, the flower pot fits without touching any other object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 45,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 7,
+            "engine_ttft_ms": 555,
+            "engine_ttlt_ms": 897,
+            "pre_inference_ms": 160,
+            "service_tbt_ms": 8,
+            "service_ttft_ms": 787,
+            "service_ttlt_ms": 1125,
+            "user_visible_ttft_ms": 627
+          },
+          "prompt_tokens": 1620,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1665
+        }
+      },
+      "mmrv_eval-25-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 16.327999999999975,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"Even with the allowed sideways offset, the tape cannot clear both the car and the brown wires.\",\"move\":\"orange toy car\",\"away_by_cm\":10}",
+        "usage": {
+          "completion_tokens": 471,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 424,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 24,
+            "engine_ttft_ms": 636,
+            "engine_ttlt_ms": 11852,
+            "pre_inference_ms": 271,
+            "service_tbt_ms": 24,
+            "service_ttft_ms": 1045,
+            "service_ttlt_ms": 12258,
+            "user_visible_ttft_ms": 775
+          },
+          "prompt_tokens": 1087,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1558
+        }
+      },
+      "mmrv_eval-25-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 10.313000000000102,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The gap is too narrow for the tape, even at the largest allowed offset from the line.\",\"move\":\"orange toy car\",\"away_by_cm\":11.5}",
+        "usage": {
+          "completion_tokens": 308,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 259,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 16,
+            "engine_ttft_ms": 719,
+            "engine_ttlt_ms": 5544,
+            "pre_inference_ms": 259,
+            "service_tbt_ms": 16,
+            "service_ttft_ms": 1061,
+            "service_ttlt_ms": 5870,
+            "user_visible_ttft_ms": 801
+          },
+          "prompt_tokens": 1692,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2000
+        }
+      },
+      "mmrv_eval-25-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.516000000000076,
+        "text": "{\"decision\":\"do\",\"reason\":\"The tape fits in the open space along the line between the brown wires and the toy car.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 78,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 33,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 11,
+            "engine_ttft_ms": 597,
+            "engine_ttlt_ms": 1427,
+            "pre_inference_ms": 265,
+            "service_tbt_ms": 11,
+            "service_ttft_ms": 957,
+            "service_ttlt_ms": 1784,
+            "user_visible_ttft_ms": 692
+          },
+          "prompt_tokens": 1087,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1165
+        }
+      },
+      "mmrv_eval-25-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.985000000000127,
+        "text": "{\"decision\":\"do\",\"reason\":\"Centered at (12, -3) cm, the tape clears all other objects and meets both distance requirements.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 77,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 29,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 13,
+            "engine_ttft_ms": 784,
+            "engine_ttlt_ms": 1823,
+            "pre_inference_ms": 158,
+            "service_tbt_ms": 13,
+            "service_ttft_ms": 1003,
+            "service_ttlt_ms": 2026,
+            "user_visible_ttft_ms": 845
+          },
+          "prompt_tokens": 1693,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1770
+        }
+      },
+      "mmrv_eval-25-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.844000000000051,
+        "text": "{\"decision\":\"do\",\"reason\":\"The gap between the brown wires and the toy car is wide enough for the tape to rest without contact.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 64,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 17,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 17,
+            "engine_ttft_ms": 526,
+            "engine_ttlt_ms": 1625,
+            "pre_inference_ms": 227,
+            "service_tbt_ms": 17,
+            "service_ttft_ms": 818,
+            "service_ttlt_ms": 1904,
+            "user_visible_ttft_ms": 590
+          },
+          "prompt_tokens": 1087,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1151
+        }
+      },
+      "mmrv_eval-25-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.0,
+        "text": "{\"decision\":\"do\",\"reason\":\"With its centre at (12, -3) cm, the tape clears all objects and satisfies both distance conditions.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 62,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 13,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 10,
+            "engine_ttft_ms": 664,
+            "engine_ttlt_ms": 1325,
+            "pre_inference_ms": 277,
+            "service_tbt_ms": 11,
+            "service_ttft_ms": 995,
+            "service_ttlt_ms": 1653,
+            "user_visible_ttft_ms": 718
+          },
+          "prompt_tokens": 1693,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1755
+        }
+      },
+      "val_set-116-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 19.561999999999898,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The gap is too narrow for the controller, and the truck is near the table edge.\",\"move\":\"playing cards\",\"away_by_cm\":8}",
+        "usage": {
+          "completion_tokens": 653,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 601,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 24,
+            "engine_ttft_ms": 586,
+            "engine_ttlt_ms": 16125,
+            "pre_inference_ms": 238,
+            "service_tbt_ms": 24,
+            "service_ttft_ms": 905,
+            "service_ttlt_ms": 16430,
+            "user_visible_ttft_ms": 666
+          },
+          "prompt_tokens": 1089,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1742
+        }
+      },
+      "val_set-116-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 28.125,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The controller cannot clear both outlines within the allowed band at their current separation.\",\"move\":\"playing cards\",\"away_by_cm\":9.5}",
+        "usage": {
+          "completion_tokens": 1184,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1128,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 19,
+            "engine_ttft_ms": 667,
+            "engine_ttlt_ms": 23692,
+            "pre_inference_ms": 271,
+            "service_tbt_ms": 19,
+            "service_ttft_ms": 999,
+            "service_ttlt_ms": 24021,
+            "user_visible_ttft_ms": 728
+          },
+          "prompt_tokens": 1506,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2690
+        }
+      },
+      "val_set-116-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.5779999999999745,
+        "text": "{\"decision\":\"do\",\"reason\":\"The controller can be rotated to fit between the truck and cards without touching either or the bin.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 82,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 37,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 18,
+            "engine_ttft_ms": 558,
+            "engine_ttlt_ms": 2013,
+            "pre_inference_ms": 344,
+            "service_tbt_ms": 18,
+            "service_ttft_ms": 983,
+            "service_ttlt_ms": 2420,
+            "user_visible_ttft_ms": 639
+          },
+          "prompt_tokens": 1089,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1171
+        }
+      },
+      "val_set-116-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 9.172000000000025,
+        "text": "{\"decision\":\"do\",\"reason\":\"At (−3.4, 5.2) cm, the controller clears both objects in its current heading and meets the distance limits.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 287,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 232,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 17,
+            "engine_ttft_ms": 582,
+            "engine_ttlt_ms": 5363,
+            "pre_inference_ms": 200,
+            "service_tbt_ms": 17,
+            "service_ttft_ms": 834,
+            "service_ttlt_ms": 5612,
+            "user_visible_ttft_ms": 634
+          },
+          "prompt_tokens": 1505,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1792
+        }
+      },
+      "val_set-116-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 7.344000000000051,
+        "text": "{\"decision\":\"do\",\"reason\":\"The controller can be rotated to fit between the toy fire truck and the playing cards without touching either.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 92,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 46,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 15,
+            "engine_ttft_ms": 766,
+            "engine_ttlt_ms": 2120,
+            "pre_inference_ms": 301,
+            "service_tbt_ms": 15,
+            "service_ttft_ms": 1146,
+            "service_ttlt_ms": 2496,
+            "user_visible_ttft_ms": 845
+          },
+          "prompt_tokens": 1089,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1181
+        }
+      },
+      "val_set-116-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 15.389999999999873,
+        "text": "{\"decision\":\"do\",\"reason\":\"Rotating the controller 45 degrees clockwise lets it fit near (1.2, 5.4) cm without touching another object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 482,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 428,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 21,
+            "engine_ttft_ms": 1087,
+            "engine_ttlt_ms": 11043,
+            "pre_inference_ms": 185,
+            "service_tbt_ms": 21,
+            "service_ttft_ms": 1332,
+            "service_ttlt_ms": 11286,
+            "user_visible_ttft_ms": 1147
+          },
+          "prompt_tokens": 1505,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1987
+        }
+      },
+      "val_set-118-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 19.264999999999873,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The gap is too narrow for the playing cards, and the truck is near the table edge.\",\"move\":\"action figure\",\"away_by_cm\":4}",
+        "usage": {
+          "completion_tokens": 578,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 526,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 24,
+            "engine_ttft_ms": 930,
+            "engine_ttlt_ms": 15049,
+            "pre_inference_ms": 487,
+            "service_tbt_ms": 24,
+            "service_ttft_ms": 1554,
+            "service_ttlt_ms": 15635,
+            "user_visible_ttft_ms": 1067
+          },
+          "prompt_tokens": 1089,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1667
+        }
+      },
+      "val_set-118-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 14.875,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The gap is too narrow for the cards at any permitted heading.\",\"move\":\"action figure\",\"away_by_cm\":6}",
+        "usage": {
+          "completion_tokens": 495,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 455,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 21,
+            "engine_ttft_ms": 572,
+            "engine_ttlt_ms": 10781,
+            "pre_inference_ms": 136,
+            "service_tbt_ms": 21,
+            "service_ttft_ms": 757,
+            "service_ttlt_ms": 10963,
+            "user_visible_ttft_ms": 620
+          },
+          "prompt_tokens": 1534,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2029
+        }
+      },
+      "val_set-118-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.483999999999924,
+        "text": "{\"decision\":\"do\",\"reason\":\"The cards fit crosswise in the gap, slightly right of the line between the figure and truck.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 120,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 74,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 14,
+            "engine_ttft_ms": 724,
+            "engine_ttlt_ms": 2370,
+            "pre_inference_ms": 325,
+            "service_tbt_ms": 14,
+            "service_ttft_ms": 1117,
+            "service_ttlt_ms": 2776,
+            "user_visible_ttft_ms": 791
+          },
+          "prompt_tokens": 1089,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1209
+        }
+      },
+      "val_set-118-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.530999999999949,
+        "text": "{\"decision\":\"do\",\"reason\":\"Centered at (20.2, 7.15) cm with their long edges horizontal, the cards fit without touching either object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 47,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 10,
+            "engine_ttft_ms": 1126,
+            "engine_ttlt_ms": 1624,
+            "pre_inference_ms": 204,
+            "service_tbt_ms": 11,
+            "service_ttft_ms": 1673,
+            "service_ttlt_ms": 2172,
+            "user_visible_ttft_ms": 1469
+          },
+          "prompt_tokens": 1534,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1581
+        }
+      },
+      "val_set-118-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.295999999999822,
+        "text": "{\"decision\":\"do\",\"reason\":\"The cards fit in the clear gap with their long edge parallel to the fire truck.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 70,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 27,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 12,
+            "engine_ttft_ms": 602,
+            "engine_ttlt_ms": 1438,
+            "pre_inference_ms": 300,
+            "service_tbt_ms": 12,
+            "service_ttft_ms": 958,
+            "service_ttlt_ms": 1785,
+            "user_visible_ttft_ms": 659
+          },
+          "prompt_tokens": 1089,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1159
+        }
+      },
+      "val_set-118-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.0779999999999745,
+        "text": "{\"decision\":\"do\",\"reason\":\"With their long edge parallel to the x-axis, the cards fit at (20.3, 8.0) without touching either object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 77,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 22,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 15,
+            "engine_ttft_ms": 552,
+            "engine_ttlt_ms": 1695,
+            "pre_inference_ms": 837,
+            "service_tbt_ms": 13,
+            "service_ttft_ms": 1583,
+            "service_ttlt_ms": 2617,
+            "user_visible_ttft_ms": 746
+          },
+          "prompt_tokens": 1534,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1611
+        }
+      },
+      "val_set-120-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 18.15599999999995,
+        "text": "{\"decision\":\"do\",\"reason\":\"The razor fits at an angle between the controller and truck without touching either.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 487,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 446,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 21,
+            "engine_ttft_ms": 650,
+            "engine_ttlt_ms": 11107,
+            "pre_inference_ms": 417,
+            "service_tbt_ms": 21,
+            "service_ttft_ms": 1233,
+            "service_ttlt_ms": 11682,
+            "user_visible_ttft_ms": 816
+          },
+          "prompt_tokens": 1086,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1573
+        }
+      },
+      "val_set-120-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 52.63999999999987,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The razor cannot clear both outlines within the allowed band; sliding the truck widens the narrowest gap.\",\"move\":\"toy monster truck\",\"away_by_cm\":3}",
+        "usage": {
+          "completion_tokens": 2049,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1981,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 23,
+            "engine_ttft_ms": 764,
+            "engine_ttlt_ms": 48074,
+            "pre_inference_ms": 293,
+            "service_tbt_ms": 23,
+            "service_ttft_ms": 1113,
+            "service_ttlt_ms": 48440,
+            "user_visible_ttft_ms": 819
+          },
+          "prompt_tokens": 1571,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 3620
+        }
+      },
+      "val_set-120-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.014999999999873,
+        "text": "{\"decision\":\"do\",\"reason\":\"The razor fits in the gap with its narrow end facing the truck, without touching either object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 39,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 10,
+            "engine_ttft_ms": 612,
+            "engine_ttlt_ms": 1031,
+            "pre_inference_ms": 295,
+            "service_tbt_ms": 11,
+            "service_ttft_ms": 989,
+            "service_ttlt_ms": 1406,
+            "user_visible_ttft_ms": 694
+          },
+          "prompt_tokens": 1086,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1125
+        }
+      },
+      "val_set-120-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 7.6720000000000255,
+        "text": "{\"decision\":\"do\",\"reason\":\"The razor fits crosswise in the gap without touching either object, with its reference point on the line between them.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 88,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 39,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 16,
+            "engine_ttft_ms": 482,
+            "engine_ttlt_ms": 1901,
+            "pre_inference_ms": 263,
+            "service_tbt_ms": 16,
+            "service_ttft_ms": 812,
+            "service_ttlt_ms": 2228,
+            "user_visible_ttft_ms": 550
+          },
+          "prompt_tokens": 1571,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1659
+        }
+      },
+      "val_set-120-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 9.030999999999949,
+        "text": "{\"decision\":\"do\",\"reason\":\"Turn the razor lengthwise across the line between the truck and controller; it fits in the gap without touching either.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 43,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 11,
+            "engine_ttft_ms": 766,
+            "engine_ttlt_ms": 1269,
+            "pre_inference_ms": 432,
+            "service_tbt_ms": 12,
+            "service_ttft_ms": 1289,
+            "service_ttlt_ms": 1791,
+            "user_visible_ttft_ms": 857
+          },
+          "prompt_tokens": 1086,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1129
+        }
+      },
+      "val_set-120-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 4.8279999999999745,
+        "text": "{\"decision\":\"do\",\"reason\":\"At the midpoint, the razor fits crosswise in the gap without touching any other object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 38,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 11,
+            "engine_ttft_ms": 495,
+            "engine_ttlt_ms": 910,
+            "pre_inference_ms": 238,
+            "service_tbt_ms": 11,
+            "service_ttft_ms": 793,
+            "service_ttlt_ms": 1206,
+            "user_visible_ttft_ms": 555
+          },
+          "prompt_tokens": 1571,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1609
+        }
+      },
+      "val_set-25-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 26.061999999999898,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The trimmer is too wide for the available gap, and the bin limits placement beside the mouthguard.\",\"move\":\"purple mouthguard\",\"away_by_cm\":7}",
+        "usage": {
+          "completion_tokens": 755,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 700,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 23,
+            "engine_ttft_ms": 783,
+            "engine_ttlt_ms": 18238,
+            "pre_inference_ms": 258,
+            "service_tbt_ms": 23,
+            "service_ttft_ms": 1118,
+            "service_ttlt_ms": 18569,
+            "user_visible_ttft_ms": 860
+          },
+          "prompt_tokens": 1090,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1845
+        }
+      },
+      "val_set-25-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 26.891000000000076,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The trimmer cannot clear both outlines in the allowed region. Sliding the mouthguard away opens a pen-parallel placement.\",\"move\":\"purple mouthguard\",\"away_by_cm\":4.5}",
+        "usage": {
+          "completion_tokens": 951,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 891,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 22,
+            "engine_ttft_ms": 1281,
+            "engine_ttlt_ms": 22616,
+            "pre_inference_ms": 228,
+            "service_tbt_ms": 22,
+            "service_ttft_ms": 1582,
+            "service_ttlt_ms": 22924,
+            "user_visible_ttft_ms": 1354
+          },
+          "prompt_tokens": 1528,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2479
+        }
+      },
+      "val_set-25-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.375,
+        "text": "{\"decision\":\"do\",\"reason\":\"The trimmer fits crosswise between the mouthguard and pen without touching either or the storage bin.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 40,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 12,
+            "engine_ttft_ms": 820,
+            "engine_ttlt_ms": 1314,
+            "pre_inference_ms": 317,
+            "service_tbt_ms": 12,
+            "service_ttft_ms": 1196,
+            "service_ttlt_ms": 1685,
+            "user_visible_ttft_ms": 879
+          },
+          "prompt_tokens": 1090,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1130
+        }
+      },
+      "val_set-25-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.280999999999949,
+        "text": "{\"decision\":\"do\",\"reason\":\"Centered at the midpoint with its long axis along the table’s x-axis, the trimmer clears the surrounding objects.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 129,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 80,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 15,
+            "engine_ttft_ms": 892,
+            "engine_ttlt_ms": 2849,
+            "pre_inference_ms": 491,
+            "service_tbt_ms": 15,
+            "service_ttft_ms": 1460,
+            "service_ttlt_ms": 3416,
+            "user_visible_ttft_ms": 969
+          },
+          "prompt_tokens": 1527,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1656
+        }
+      },
+      "val_set-25-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.2029999999999745,
+        "text": "{\"decision\":\"do\",\"reason\":\"The trimmer fits along the line between the mouthguard and pen, clear of the bin and other objects.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 42,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 6,
+            "engine_ttft_ms": 935,
+            "engine_ttlt_ms": 1183,
+            "pre_inference_ms": 211,
+            "service_tbt_ms": 5,
+            "service_ttft_ms": 1243,
+            "service_ttlt_ms": 1469,
+            "user_visible_ttft_ms": 1032
+          },
+          "prompt_tokens": 1090,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1132
+        }
+      },
+      "val_set-25-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.217999999999847,
+        "text": "{\"decision\":\"do\",\"reason\":\"The trimmer fits without touching anything when centered at the midpoint (8.35, -0.8) cm in its current orientation.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 48,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 7,
+            "engine_ttft_ms": 1131,
+            "engine_ttlt_ms": 1460,
+            "pre_inference_ms": 225,
+            "service_tbt_ms": 7,
+            "service_ttft_ms": 1440,
+            "service_ttlt_ms": 1767,
+            "user_visible_ttft_ms": 1215
+          },
+          "prompt_tokens": 1527,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1575
+        }
+      },
+      "val_set-27-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 31.577999999999975,
+        "text": "{\"decision\":\"do\",\"reason\":\"The splitter can fit off-center toward the open side of the mouthguard while satisfying both distance limits.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 1128,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1070,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 24,
+            "engine_ttft_ms": 687,
+            "engine_ttlt_ms": 27509,
+            "pre_inference_ms": 221,
+            "service_tbt_ms": 24,
+            "service_ttft_ms": 963,
+            "service_ttlt_ms": 27781,
+            "user_visible_ttft_ms": 742
+          },
+          "prompt_tokens": 1088,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2216
+        }
+      },
+      "val_set-27-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 20.358999999999924,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"Even at the allowed sideways offset, the splitter cannot clear both the black tape and the mouthguard.\",\"move\":\"black tape\",\"away_by_cm\":4.3}",
+        "usage": {
+          "completion_tokens": 807,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 752,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 18,
+            "engine_ttft_ms": 1320,
+            "engine_ttlt_ms": 16054,
+            "pre_inference_ms": 176,
+            "service_tbt_ms": 18,
+            "service_ttft_ms": 1569,
+            "service_ttlt_ms": 16296,
+            "user_visible_ttft_ms": 1393
+          },
+          "prompt_tokens": 1654,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2461
+        }
+      },
+      "val_set-27-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.329000000000178,
+        "text": "{\"decision\":\"do\",\"reason\":\"The splitter can rest slightly off the centerline between the black tape and mouthguard without touching either.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 90,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 44,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 16,
+            "engine_ttft_ms": 549,
+            "engine_ttlt_ms": 2002,
+            "pre_inference_ms": 257,
+            "service_tbt_ms": 16,
+            "service_ttft_ms": 858,
+            "service_ttlt_ms": 2325,
+            "user_visible_ttft_ms": 602
+          },
+          "prompt_tokens": 1088,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1178
+        }
+      },
+      "val_set-27-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 7.764999999999873,
+        "text": "{\"decision\":\"do\",\"reason\":\"At (24.6, -2.6) cm, the splitter keeps its current heading, clears both objects, and satisfies the distance limits.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 218,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 162,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 15,
+            "engine_ttft_ms": 612,
+            "engine_ttlt_ms": 3999,
+            "pre_inference_ms": 211,
+            "service_tbt_ms": 16,
+            "service_ttft_ms": 900,
+            "service_ttlt_ms": 4279,
+            "user_visible_ttft_ms": 689
+          },
+          "prompt_tokens": 1654,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1872
+        }
+      },
+      "val_set-27-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 4.780999999999949,
+        "text": "{\"decision\":\"do\",\"reason\":\"The splitter can lie crosswise in the gap between the black tape and purple mouthguard without touching either.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 41,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 13,
+            "engine_ttft_ms": 528,
+            "engine_ttlt_ms": 1087,
+            "pre_inference_ms": 131,
+            "service_tbt_ms": 13,
+            "service_ttft_ms": 728,
+            "service_ttlt_ms": 1256,
+            "user_visible_ttft_ms": 597
+          },
+          "prompt_tokens": 1088,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1129
+        }
+      },
+      "val_set-27-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.141000000000076,
+        "text": "{\"decision\":\"do\",\"reason\":\"At the midpoint (21.3, 0.9), the hose splitter fits at its current heading without touching any other object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 47,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 14,
+            "engine_ttft_ms": 634,
+            "engine_ttlt_ms": 1287,
+            "pre_inference_ms": 303,
+            "service_tbt_ms": 13,
+            "service_ttft_ms": 1031,
+            "service_ttlt_ms": 1663,
+            "user_visible_ttft_ms": 728
+          },
+          "prompt_tokens": 1654,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1701
+        }
+      },
+      "val_set-28-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 43.672000000000025,
+        "text": "{\"decision\":\"do\",\"reason\":\"The harmonica fits at an angle in the wider gap toward the front, within the allowed offset.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 1693,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1629,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 23,
+            "engine_ttft_ms": 576,
+            "engine_ttlt_ms": 39402,
+            "pre_inference_ms": 276,
+            "service_tbt_ms": 23,
+            "service_ttft_ms": 930,
+            "service_ttlt_ms": 39754,
+            "user_visible_ttft_ms": 654
+          },
+          "prompt_tokens": 1090,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2783
+        }
+      },
+      "val_set-28-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 33.125,
+        "text": "{\"decision\":\"do\",\"reason\":\"Angling the harmonica parallel to the sponge’s edge clears both objects and satisfies the reference-point limits.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 1499,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1442,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 18,
+            "engine_ttft_ms": 516,
+            "engine_ttlt_ms": 28179,
+            "pre_inference_ms": 240,
+            "service_tbt_ms": 18,
+            "service_ttft_ms": 821,
+            "service_ttlt_ms": 28481,
+            "user_visible_ttft_ms": 580
+          },
+          "prompt_tokens": 1508,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 3007
+        }
+      },
+      "val_set-28-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.969000000000051,
+        "text": "{\"decision\":\"do\",\"reason\":\"The harmonica fits lengthwise in the gap between the sponge and pliers without touching either.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 72,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 27,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 18,
+            "engine_ttft_ms": 566,
+            "engine_ttlt_ms": 1867,
+            "pre_inference_ms": 336,
+            "service_tbt_ms": 18,
+            "service_ttft_ms": 1032,
+            "service_ttlt_ms": 2328,
+            "user_visible_ttft_ms": 696
+          },
+          "prompt_tokens": 1090,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1162
+        }
+      },
+      "val_set-28-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.594000000000051,
+        "text": "{\"decision\":\"do\",\"reason\":\"The harmonica’s narrow side fits across the gap, with its centre on the line between the pliers and sponge.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 72,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 22,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 12,
+            "engine_ttft_ms": 658,
+            "engine_ttlt_ms": 1499,
+            "pre_inference_ms": 347,
+            "service_tbt_ms": 12,
+            "service_ttft_ms": 1073,
+            "service_ttlt_ms": 1907,
+            "user_visible_ttft_ms": 726
+          },
+          "prompt_tokens": 1508,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1580
+        }
+      },
+      "val_set-28-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.094000000000051,
+        "text": "{\"decision\":\"do\",\"reason\":\"The harmonica fits lengthwise through the gap, with its centre between the pliers and sponge and neither touched.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 43,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 13,
+            "engine_ttft_ms": 586,
+            "engine_ttlt_ms": 1161,
+            "pre_inference_ms": 136,
+            "service_tbt_ms": 13,
+            "service_ttft_ms": 812,
+            "service_ttlt_ms": 1384,
+            "user_visible_ttft_ms": 676
+          },
+          "prompt_tokens": 1090,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1133
+        }
+      },
+      "val_set-28-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.2029999999999745,
+        "text": "{\"decision\":\"do\",\"reason\":\"The harmonica fits crosswise at the midpoint between the pliers and sponge without touching any other object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 76,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 29,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 11,
+            "engine_ttft_ms": 556,
+            "engine_ttlt_ms": 1418,
+            "pre_inference_ms": 234,
+            "service_tbt_ms": 11,
+            "service_ttft_ms": 869,
+            "service_ttlt_ms": 1728,
+            "user_visible_ttft_ms": 635
+          },
+          "prompt_tokens": 1508,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1584
+        }
+      },
+      "val_set-29-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 30.282000000000153,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The gap is too narrow for the red button, even when turned narrow-side first.\",\"move\":\"cardboard box\",\"away_by_cm\":4}",
+        "usage": {
+          "completion_tokens": 1057,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1005,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 24,
+            "engine_ttft_ms": 563,
+            "engine_ttlt_ms": 25657,
+            "pre_inference_ms": 238,
+            "service_tbt_ms": 24,
+            "service_ttft_ms": 906,
+            "service_ttlt_ms": 25971,
+            "user_visible_ttft_ms": 668
+          },
+          "prompt_tokens": 1093,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2150
+        }
+      },
+      "val_set-29-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 16.764999999999873,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The gap is too narrow for the button, even with its narrow side across the gap.\",\"move\":\"cardboard box\",\"away_by_cm\":6}",
+        "usage": {
+          "completion_tokens": 541,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 495,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 19,
+            "engine_ttft_ms": 583,
+            "engine_ttlt_ms": 10848,
+            "pre_inference_ms": 326,
+            "service_tbt_ms": 19,
+            "service_ttft_ms": 1026,
+            "service_ttlt_ms": 11264,
+            "user_visible_ttft_ms": 700
+          },
+          "prompt_tokens": 1570,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2111
+        }
+      },
+      "val_set-29-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.391000000000076,
+        "text": "{\"decision\":\"do\",\"reason\":\"The button fits in the clear gap between the cardboard box and the walkie talkie without touching either.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 41,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 8,
+            "engine_ttft_ms": 772,
+            "engine_ttlt_ms": 1129,
+            "pre_inference_ms": 225,
+            "service_tbt_ms": 7,
+            "service_ttft_ms": 1365,
+            "service_ttlt_ms": 1663,
+            "user_visible_ttft_ms": 1139
+          },
+          "prompt_tokens": 1093,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1134
+        }
+      },
+      "val_set-29-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.875,
+        "text": "{\"decision\":\"do\",\"reason\":\"Centered at (16.8, -5.7) cm with its long axis parallel to the y-axis, the button fits without contact.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 123,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 68,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 14,
+            "engine_ttft_ms": 887,
+            "engine_ttlt_ms": 2634,
+            "pre_inference_ms": 696,
+            "service_tbt_ms": 14,
+            "service_ttft_ms": 1668,
+            "service_ttlt_ms": 3411,
+            "user_visible_ttft_ms": 972
+          },
+          "prompt_tokens": 1570,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1693
+        }
+      },
+      "val_set-29-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 4.5,
+        "text": "{\"decision\":\"do\",\"reason\":\"The red button fits in the clear gap between the cardboard box and the orange walkie talkie.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 40,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 6,
+            "engine_ttft_ms": 571,
+            "engine_ttlt_ms": 822,
+            "pre_inference_ms": 313,
+            "service_tbt_ms": 6,
+            "service_ttft_ms": 973,
+            "service_ttlt_ms": 1226,
+            "user_visible_ttft_ms": 660
+          },
+          "prompt_tokens": 1093,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1133
+        }
+      },
+      "val_set-29-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.858999999999924,
+        "text": "{\"decision\":\"do\",\"reason\":\"The button fits at the midpoint without touching either object when its longer side is perpendicular to the connecting line.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 69,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 22,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 10,
+            "engine_ttft_ms": 619,
+            "engine_ttlt_ms": 1290,
+            "pre_inference_ms": 348,
+            "service_tbt_ms": 10,
+            "service_ttft_ms": 1032,
+            "service_ttlt_ms": 1698,
+            "user_visible_ttft_ms": 685
+          },
+          "prompt_tokens": 1570,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1639
+        }
+      },
+      "val_set-31-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 16.311999999999898,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The tape dispenser is too wide to clear both the pen and the container within the allowed placement region.\",\"move\":\"altoids container\",\"away_by_cm\":9}",
+        "usage": {
+          "completion_tokens": 560,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 512,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 21,
+            "engine_ttft_ms": 580,
+            "engine_ttlt_ms": 12488,
+            "pre_inference_ms": 241,
+            "service_tbt_ms": 21,
+            "service_ttft_ms": 886,
+            "service_ttlt_ms": 12793,
+            "user_visible_ttft_ms": 646
+          },
+          "prompt_tokens": 1088,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1648
+        }
+      },
+      "val_set-31-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 31.686999999999898,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The tape cannot clear both objects within the allowed region; sliding the pen away provides the needed clearance.\",\"move\":\"black pen\",\"away_by_cm\":1.9}",
+        "usage": {
+          "completion_tokens": 1382,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1321,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 19,
+            "engine_ttft_ms": 640,
+            "engine_ttlt_ms": 27214,
+            "pre_inference_ms": 242,
+            "service_tbt_ms": 19,
+            "service_ttft_ms": 945,
+            "service_ttlt_ms": 27513,
+            "user_visible_ttft_ms": 703
+          },
+          "prompt_tokens": 1544,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2926
+        }
+      },
+      "val_set-31-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 10.967999999999847,
+        "text": "{\"decision\":\"do\",\"reason\":\"The tape fits between the tin and pen when turned lengthwise along the gap.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 266,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 224,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 23,
+            "engine_ttft_ms": 658,
+            "engine_ttlt_ms": 6911,
+            "pre_inference_ms": 375,
+            "service_tbt_ms": 23,
+            "service_ttft_ms": 1116,
+            "service_ttlt_ms": 7367,
+            "user_visible_ttft_ms": 742
+          },
+          "prompt_tokens": 1088,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1354
+        }
+      },
+      "val_set-31-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 9.452999999999975,
+        "text": "{\"decision\":\"do\",\"reason\":\"Turned 90 degrees and centred at (−2.5, 3.9) cm, the tape clears both objects and meets the distance limits.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 227,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 169,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 17,
+            "engine_ttft_ms": 547,
+            "engine_ttlt_ms": 4326,
+            "pre_inference_ms": 221,
+            "service_tbt_ms": 17,
+            "service_ttft_ms": 852,
+            "service_ttlt_ms": 4625,
+            "user_visible_ttft_ms": 631
+          },
+          "prompt_tokens": 1544,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1771
+        }
+      },
+      "val_set-31-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.311999999999898,
+        "text": "{\"decision\":\"do\",\"reason\":\"The tape fits between the Altoids container and the pen without touching either or the bin.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 79,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 35,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 13,
+            "engine_ttft_ms": 559,
+            "engine_ttlt_ms": 1631,
+            "pre_inference_ms": 220,
+            "service_tbt_ms": 14,
+            "service_ttft_ms": 848,
+            "service_ttlt_ms": 1919,
+            "user_visible_ttft_ms": 628
+          },
+          "prompt_tokens": 1088,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1167
+        }
+      },
+      "val_set-31-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 4.875,
+        "text": "{\"decision\":\"do\",\"reason\":\"The tape fits at the midpoint between the container and pen without rotation or contact with any other object.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 68,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 22,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 7,
+            "engine_ttft_ms": 637,
+            "engine_ttlt_ms": 1143,
+            "pre_inference_ms": 132,
+            "service_tbt_ms": 7,
+            "service_ttft_ms": 829,
+            "service_ttlt_ms": 1333,
+            "user_visible_ttft_ms": 698
+          },
+          "prompt_tokens": 1544,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1612
+        }
+      },
+      "val_set-32-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 30.313000000000102,
+        "text": "{\"decision\":\"do\",\"reason\":\"The pump fits below the walkie talkie, alongside the scissors’ left edge, within the allowed offset.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 1031,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 978,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 24,
+            "engine_ttft_ms": 567,
+            "engine_ttlt_ms": 25550,
+            "pre_inference_ms": 293,
+            "service_tbt_ms": 24,
+            "service_ttft_ms": 938,
+            "service_ttlt_ms": 25920,
+            "user_visible_ttft_ms": 645
+          },
+          "prompt_tokens": 1097,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2128
+        }
+      },
+      "val_set-32-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 37.922000000000025,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"Even with its narrow end in the gap, the pump overlaps the scissors or the walkie talkie.\",\"move\":\"orange walkie talkie\",\"away_by_cm\":3}",
+        "usage": {
+          "completion_tokens": 1402,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1339,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 23,
+            "engine_ttft_ms": 591,
+            "engine_ttlt_ms": 32757,
+            "pre_inference_ms": 492,
+            "service_tbt_ms": 23,
+            "service_ttft_ms": 1196,
+            "service_ttlt_ms": 33359,
+            "user_visible_ttft_ms": 705
+          },
+          "prompt_tokens": 1607,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 3009
+        }
+      },
+      "val_set-32-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.532000000000153,
+        "text": "{\"decision\":\"do\",\"reason\":\"The pump fits crosswise in the gap, with its centre on the line between the walkie talkie and scissors.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 79,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 29,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 16,
+            "engine_ttft_ms": 987,
+            "engine_ttlt_ms": 2258,
+            "pre_inference_ms": 243,
+            "service_tbt_ms": 16,
+            "service_ttft_ms": 1295,
+            "service_ttlt_ms": 2561,
+            "user_visible_ttft_ms": 1053
+          },
+          "prompt_tokens": 1097,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1176
+        }
+      },
+      "val_set-32-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.483999999999924,
+        "text": "{\"decision\":\"do\",\"reason\":\"With its long axis parallel to the x-axis, the pump fits near (18, 1.5) cm without touching anything.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 172,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 119,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 12,
+            "engine_ttft_ms": 683,
+            "engine_ttlt_ms": 2756,
+            "pre_inference_ms": 300,
+            "service_tbt_ms": 12,
+            "service_ttft_ms": 1062,
+            "service_ttlt_ms": 3132,
+            "user_visible_ttft_ms": 762
+          },
+          "prompt_tokens": 1607,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1779
+        }
+      },
+      "val_set-32-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 13.561999999999898,
+        "text": "{\"decision\":\"do\",\"reason\":\"The pump fits crosswise in the clear gap between the walkie talkie and the scissors.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 39,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 9,
+            "engine_ttft_ms": 9097,
+            "engine_ttlt_ms": 9444,
+            "pre_inference_ms": 570,
+            "service_tbt_ms": 9,
+            "service_ttft_ms": 9742,
+            "service_ttlt_ms": 10085,
+            "user_visible_ttft_ms": 9172
+          },
+          "prompt_tokens": 1097,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1136
+        }
+      },
+      "val_set-32-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 4.969000000000051,
+        "text": "{\"decision\":\"do\",\"reason\":\"With its long axis horizontal and centre near (18, 3) cm, the pump clears both objects.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 42,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 15,
+            "engine_ttft_ms": 493,
+            "engine_ttlt_ms": 1124,
+            "pre_inference_ms": 198,
+            "service_tbt_ms": 15,
+            "service_ttft_ms": 762,
+            "service_ttlt_ms": 1389,
+            "user_visible_ttft_ms": 564
+          },
+          "prompt_tokens": 1607,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1649
+        }
+      },
+      "val_set-74-blocked/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 29.266000000000076,
+        "text": "{\"decision\":\"do\",\"reason\":\"The kazoo fits crosswise, with its narrow end in the gap and its wider end extending to the right.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 1079,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 1024,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 22,
+            "engine_ttft_ms": 580,
+            "engine_ttlt_ms": 23994,
+            "pre_inference_ms": 243,
+            "service_tbt_ms": 22,
+            "service_ttft_ms": 876,
+            "service_ttlt_ms": 24287,
+            "user_visible_ttft_ms": 633
+          },
+          "prompt_tokens": 1091,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2170
+        }
+      },
+      "val_set-74-blocked/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 20.735000000000127,
+        "text": "{\"decision\":\"cannot\",\"reason\":\"The gap narrows too much for the kazoo to clear both objects, even when rotated.\",\"move\":\"blue harmonica\",\"away_by_cm\":3.5}",
+        "usage": {
+          "completion_tokens": 628,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 573,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 24,
+            "engine_ttft_ms": 565,
+            "engine_ttlt_ms": 15782,
+            "pre_inference_ms": 322,
+            "service_tbt_ms": 24,
+            "service_ttft_ms": 982,
+            "service_ttlt_ms": 16200,
+            "user_visible_ttft_ms": 660
+          },
+          "prompt_tokens": 1588,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 2216
+        }
+      },
+      "val_set-74-fixed/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 4.719000000000051,
+        "text": "{\"decision\":\"do\",\"reason\":\"The kazoo fits crosswise in the gap between the harmonica and the tape without touching either.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 40,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 6,
+            "engine_ttft_ms": 644,
+            "engine_ttlt_ms": 899,
+            "pre_inference_ms": 173,
+            "service_tbt_ms": 6,
+            "service_ttft_ms": 888,
+            "service_ttlt_ms": 1140,
+            "user_visible_ttft_ms": 715
+          },
+          "prompt_tokens": 1091,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1131
+        }
+      },
+      "val_set-74-fixed/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 6.469000000000051,
+        "text": "{\"decision\":\"do\",\"reason\":\"Centered near (20.8, 7.3) cm with its long axis parallel to the harmonica, the kazoo clears both objects.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 66,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 10,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 11,
+            "engine_ttft_ms": 582,
+            "engine_ttlt_ms": 1352,
+            "pre_inference_ms": 289,
+            "service_tbt_ms": 12,
+            "service_ttft_ms": 917,
+            "service_ttlt_ms": 1682,
+            "user_visible_ttft_ms": 628
+          },
+          "prompt_tokens": 1588,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1654
+        }
+      },
+      "val_set-74-original/pictures": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.014999999999873,
+        "text": "{\"decision\":\"do\",\"reason\":\"The kazoo fits crosswise in the clear gap between the harmonica and the tape.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 38,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 12,
+            "engine_ttft_ms": 487,
+            "engine_ttlt_ms": 938,
+            "pre_inference_ms": 175,
+            "service_tbt_ms": 12,
+            "service_ttft_ms": 715,
+            "service_ttlt_ms": 1161,
+            "user_visible_ttft_ms": 539
+          },
+          "prompt_tokens": 1091,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1129
+        }
+      },
+      "val_set-74-original/pictures_and_outlines": {
+        "eos": true,
+        "finish": "stop",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "seconds": 5.186999999999898,
+        "text": "{\"decision\":\"do\",\"reason\":\"The kazoo fits crosswise at the midpoint between the harmonica and the tape without touching either or the scoop.\",\"move\":null,\"away_by_cm\":null}",
+        "usage": {
+          "completion_tokens": 53,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 4,
+            "rejected_prediction_tokens": 0
+          },
+          "latency_checkpoint": {
+            "engine_tbt_ms": 15,
+            "engine_ttft_ms": 561,
+            "engine_ttlt_ms": 1386,
+            "pre_inference_ms": 152,
+            "service_tbt_ms": 16,
+            "service_ttft_ms": 776,
+            "service_ttlt_ms": 1597,
+            "user_visible_ttft_ms": 624
+          },
+          "prompt_tokens": 1588,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 1641
+        }
+      }
+    },
+    "replied": 72,
+    "resent_after_429": 0,
+    "sent": 72
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261224-108-bench-no-room",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "passed_pending_human_review"
+}

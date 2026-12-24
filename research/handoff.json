@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T00:44:31Z",
+  "updated_at": "2026-12-24T01:03:30Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "运行已冻结的 EXP-20261224-108-bench-no-room：72 次 Astra 请求，需要有效的 Azure CLI 登录和本机的 research/external/runs/no_room_round1 画面。之后用 so101_bench_changes.py 检验改法，按计划中的判定表处理。",
+  "next": "“放不下”题组第二轮，也是最后一轮：程序按带误差的轮廓判断并搜索改法，与 Astra 在 108 中自己的改法比较，都在仿真里按挪偏 1 厘米执行。先冻结计划。停止条件见 research/reports/20261224-bench-no-room-astra.md。之后录制操作台短片。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -831,9 +831,9 @@
     "docs/技术知识库/53-建议怎样才算可靠.md"
   ],
   "azure_budget": {
-    "time": "2026-12-16T15:25:00Z",
-    "version": 9,
-    "source": "research/reports/20261216-mug-staged-prompt-fix.md",
+    "time": "2026-12-24T01:03:30Z",
+    "version": 10,
+    "source": "research/reports/20261224-bench-no-room-astra.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -850,9 +850,10 @@
       "EXP-20261216-038-mug-heading-session",
       "EXP-20261216-039-mug-heading-replan",
       "EXP-20261216-041-mug-staged-astra",
-      "EXP-20261216-042-mug-staged-prompt-fix"
+      "EXP-20261216-042-mug-staged-prompt-fix",
+      "EXP-20261224-108-bench-no-room"
     ],
-    "estimated_jpy": 194.9,
+    "estimated_jpy": 483.15,
     "scope": "已登记合成实验与操作台验收的估算。实际账单、未登记的手动调用未知。按月估算，不设统一请求次数。",
     "product_checks": [
       {
@@ -862,6 +863,15 @@
         "prompt_tokens": 1582,
         "completion_tokens": 26,
         "estimated_jpy": 2.18
+      }
+    ],
+    "rehearsals": [
+      {
+        "run": "EXP-20261224-108-bench-no-room",
+        "requests": 1,
+        "prompt_tokens": 1079,
+        "completion_tokens": 38,
+        "estimated_jpy": 1.62
       }
     ]
   },
@@ -3022,6 +3032,18 @@
           "research/reports/20261224-bench-no-room-labels.json"
         ],
         "open": "Azure 登录过期，等待所有者登录后运行。"
+      },
+      {
+        "local_time": "2026-12-24T10:03:30+09:00",
+        "item": "bench-no-room-astra",
+        "status": "completed",
+        "done": "108 完成，72 次请求，286.63 日元。放不下的 12 题看图认出 7，加轮廓认出 11，无误拒。改法有效 5 与 10，留出 1 厘米的 2 与 3。按写定的判定进入第二轮。",
+        "evidence": [
+          "research/reports/20261224-bench-no-room-astra.md",
+          "research/reports/EXP-20261224-108-bench-no-room.result.json",
+          "research/reports/20261224-bench-no-room-changes.json"
+        ],
+        "open": "轮廓为仿真真值，差别 p = 0.125。"
       }
     ],
     "pending_decisions": [

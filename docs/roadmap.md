@@ -22,7 +22,7 @@
 **12 月 23 日检查点**　W02–W03 的条件未达到：[106](../research/reports/20261223-mug-repair-advice.md) 七个中三个达标。所有者选择再试最后一次，[107](../research/reports/20261223-mug-repair-retry.md) 搜索 1/7，固定规则“转到 93°”6/7。**改法搜索到此结束，W04 对照实验不启动。** 接下来：
 
 1. ~~用固定规则做“拒绝、提示、照做、完成”的演示~~。[操作台](../research/reports/20261223-console-turn-advice.md)已能现场演示，全程约一分钟。余下是录制短片。
-2. SO-101 Bench：[第 1 级试装](../research/reports/20261223-so101-bench-trial.md)通过，内存问题已解决。正在做[“放不下”题组](../research/reports/20261224-bench-no-room-plan.md)第一轮，最多两轮，停止条件见该文。
+2. SO-101 Bench：“放不下”题组[第一轮](../research/reports/20261224-bench-no-room-astra.md)完成，结论是主要缺测量。第二轮也是最后一轮：程序判断并给改法，Astra 负责听懂和说明，改法在仿真里执行。程序的改法不比 Astra 自己的好就停止。
 
 **停止或暂缓**
 

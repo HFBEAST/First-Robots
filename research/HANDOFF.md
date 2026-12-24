@@ -19,7 +19,7 @@
 **下一步**
 
 1. “拒绝、提示、照做、完成”已能在操作台现场演示（PD-20261223-23，[验收](reports/20261223-console-turn-advice.md)）。余下是录制短片。不要把 93° 用在操作台，它只对研究规划器有效。
-2. SO-101 Bench 的[第 1 级试装](reports/20261223-so101-bench-trial.md)已通过，环境在 `research/external/`，用 `experiments/so101_bench_smoke.py` 复查，不要重复下载。H 盘 32 GB 页面文件已生效，4 件物体的场景可以运行。接着做[“放不下”题组](reports/20261224-bench-no-room-plan.md)第一轮。不下载动作模型或 SAM 3。
+2. SO-101 Bench 的[第 1 级试装](reports/20261223-so101-bench-trial.md)已通过，环境在 `research/external/`，用 `experiments/so101_bench_smoke.py` 复查，不要重复下载。“放不下”题组[第一轮 108](reports/20261224-bench-no-room-astra.md)已完成，禁止重跑。接着做第二轮，也是最后一轮，做法与停止条件见该报告末尾。Azure 登录要用 `az login --scope https://cognitiveservices.azure.com/.default`，只登录管理权限不够。不下载动作模型或 SAM 3。
 
 **接手须知**
 

@@ -33,11 +33,13 @@ def test(job):
     at = slide({n: tuple(p) for n, p in question["poses"].items()}, move, other, cm)
     shape = scene.outline(move, at[move])
     free = (scene.clear(move, at, rules.NO_TOUCH_M, [n for n in scene.shapes if n != move])
-            and scene.L._footprints_clear(shape, scene.bin, rules.NO_TOUCH_M)
-            and not scene.L._footprint_overlaps_polygon(shape, scene.base, scene.L._piece_aabb(scene.base)))
+            and scene.L._footprints_clear(shape, scene.bin, rules.NO_TOUCH_M))
+    # Not part of "works": the plan asks only about other objects, and the model never got the base outline.
+    off_base = not scene.L._footprint_overlaps_polygon(shape, scene.base, scene.L._piece_aabb(scene.base))
     fits = free and any(scene.fit(at, rules.NO_TOUCH_M, g) for g in (rules.COARSE, rules.FINE))
     return dict(key=question["key"], move=move, away_by_cm=cm, touches_nothing=bool(free), works=bool(fits),
-                leaves_1_cm=bool(fits and scene.fit(at, rules.COMFORT_M)), inside_authors_region=bool(scene.allowed(move, at[move])),
+                leaves_1_cm=bool(fits and scene.fit(at, rules.COMFORT_M)), off_robot_base=bool(off_base),
+                inside_authors_region=bool(scene.allowed(move, at[move])),
                 smallest_known=question["fix"])
 
 
@@ -63,7 +65,7 @@ def main() -> None:
     args.out.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     for name in dict.fromkeys(r["source"] for r in rows):
         mine = [r for r in rows if r["source"] == name]
-        print(name, len(mine), "changes;", *(f"{k} {sum(r[k] for r in mine)}" for k in ("touches_nothing", "works", "leaves_1_cm", "inside_authors_region")))
+        print(name, len(mine), "changes;", *(f"{k} {sum(r[k] for r in mine)}" for k in ("touches_nothing", "works", "leaves_1_cm", "off_robot_base", "inside_authors_region")))
 
 
 if __name__ == "__main__":

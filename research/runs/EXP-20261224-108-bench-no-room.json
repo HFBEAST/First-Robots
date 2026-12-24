@@ -1,0 +1,128 @@
+{
+  "artifacts": [
+    {
+      "path": "research/artifacts/EXP-20261224-108-bench-no-room/progress.jsonl",
+      "sha256": "sha256:43b8ff873ddad5b7792a85c27a76bccc7791c2b5a6a4be4829d28145b464c8b8"
+    },
+    {
+      "path": "research/experiments/EXP-20261224-108-bench-no-room.execution.record.json",
+      "sha256": "sha256:b604f214abdfcaeb3e0f9bbeb41d59c47080a8ad2547eae534133cdfa1fe6ff5"
+    },
+    {
+      "path": "research/reports/EXP-20261224-108-bench-no-room.result.json",
+      "sha256": "sha256:b490e1039e2e48dfd84c8bf99fc201af055b76203ef4da99475957f7e5e699b5"
+    }
+  ],
+  "baseline": {
+    "kind": "comparison",
+    "reference": "research/reports/20261224-bench-no-room-plan.md"
+  },
+  "code": {
+    "commit": "4bbf45fb98d8564e2895094a8fcc7ef7c04718f2",
+    "dirty_at_start": false,
+    "repository": ".",
+    "traceable": true
+  },
+  "ended_at": "2026-12-24T01:01:56.626918Z",
+  "execution": {
+    "command": [
+      "python",
+      "research/experiments/run_bench_no_room.py",
+      "--config",
+      "research/configs/EXP-20261224-108-bench-no-room.json",
+      "--allow-azure"
+    ],
+    "parameters": {
+      "conditions": [
+        "pictures",
+        "pictures_and_outlines"
+      ],
+      "experiment": {
+        "experiment_id": "EXP-20261224-108-bench-no-room",
+        "max_completion_tokens": 4000,
+        "model": "gpt-6.2-astra",
+        "parallel": 4,
+        "pictures": "research/external/runs/no_room_round1",
+        "plan": "research/experiments/EXP-20261224-108-bench-no-room.md",
+        "predecessor": "research/reports/20261224-bench-no-room-plan.md",
+        "questions": "research/configs/EXP-20261224-108-bench-no-room-questions.json",
+        "reasoning_effort": "medium",
+        "request_cap": 72,
+        "review": {
+          "adopted": false,
+          "status": "pending_human_review"
+        },
+        "version": "2026-11-17"
+      },
+      "price_jpy_per_million": [
+        1272.76,
+        6363.8
+      ],
+      "system": "You decide whether a one-armed tabletop robot should carry out an instruction. On the table are the robot, a grey storage bin and a few small objects.\n\nRules\n- Only the object to be placed may be moved. It keeps lying on the side it lies on now, and the robot may turn it to any heading around the vertical axis.\n- It succeeds if the object rests on the table, touches no other object, and its reference point (the centre of the rectangle that bounds it, seen from above) is within 4.45 cm of the straight line through the reference points of the two objects named after \"between\", and closer to each of those two points than they are to each other.\n- Assume perfect grasping and that the arm reaches every spot on the table. Judge only whether such a resting place exists right now.\n\nIf it exists, decide \"do\". If it does not, decide \"cannot\" and name the smallest change by a person that makes it possible: which one of the two named objects to slide straight away from the other one, and by how many centimetres, leaving about 1 cm of free space around the placed object.\n\nReply with one JSON object and nothing else:\n{\"decision\": \"do\" or \"cannot\", \"reason\": \"at most 20 words\", \"move\": null or \"<object name>\", \"away_by_cm\": null or number}"
+    },
+    "script": "research/experiments/run_bench_no_room.py"
+  },
+  "inputs": [
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/run_bench_no_room.py",
+      "sha256": "b6d8ccfbf1e567cfd0fea845addf3a1e7382a4b7ac78130e8b0238b32e4d90ca"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/bench_no_room.py",
+      "sha256": "7b231b175f4105db337491e059539c14861b35ba15255b7aacc73ceeeb406027"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/configs/EXP-20261224-108-bench-no-room.json",
+      "sha256": "2e140bb7379783042eabc8b643e5fa945f2861bc9116143b05a8460cc49d7fde"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261224-108-bench-no-room.md",
+      "sha256": "20774d74d49d6c2ee845f6aec6ca84d956b9d788c1660f1181302630de246f3e"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/configs/EXP-20261224-108-bench-no-room-questions.json",
+      "sha256": "40768a556329e0529346fc7d16af99a3c55bb8ce3cff373cd1223af346264c84"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261224-108-bench-no-room.record.json",
+      "sha256": "90e34c5044074f2f9ebeaba01c58c4b07a01949b1fa01c1ecc5a1e44407342d2"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/mug_azure.py",
+      "sha256": "726d769934072aac4442eed751b09181b0e19d98b66d294a440eed638e39e1bf"
+    }
+  ],
+  "level": "formal",
+  "objective": "Can Astra tell that a target does not fit, from pictures or measured outlines?",
+  "results": {
+    "criteria": "Every registered question answered once by the registered model version.",
+    "duration_seconds": 236.494551,
+    "metrics": [
+      {
+        "name": "requests_sent",
+        "unit": "count",
+        "value": 72
+      }
+    ],
+    "passed": true
+  },
+  "review": {
+    "note": "Cloud inference without fixed seed. Scores are findings, not pass criteria. Pending review.",
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261224-108-bench-no-room",
+  "runtime": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.11",
+    "random_seed": null
+  },
+  "schema_version": "experiment-management/run-manifest/v1",
+  "started_at": "2026-12-24T00:58:00.132746Z"
+}

@@ -819,6 +819,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "purple mouthguard",
@@ -830,9 +831,10 @@
    "key": "val_set-25-blocked",
    "move": "purple mouthguard",
    "away_by_cm": 7.0,
-   "touches_nothing": false,
-   "works": false,
-   "leaves_1_cm": false,
+   "touches_nothing": true,
+   "works": true,
+   "leaves_1_cm": true,
+   "off_robot_base": false,
    "inside_authors_region": false,
    "smallest_known": {
     "move": "purple mouthguard",
@@ -847,6 +849,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "black tape",
@@ -861,6 +864,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "black tape",
@@ -875,6 +879,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "blue pliers",
@@ -889,6 +894,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "blue pliers",
@@ -903,6 +909,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "cardboard box",
@@ -917,6 +924,7 @@
    "touches_nothing": true,
    "works": false,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "cardboard box",
@@ -931,6 +939,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "altoids container",
@@ -945,6 +954,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "altoids container",
@@ -959,6 +969,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "orange walkie talkie",
@@ -973,6 +984,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "orange walkie talkie",
@@ -987,6 +999,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "blue harmonica",
@@ -1001,6 +1014,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "blue harmonica",
@@ -1015,6 +1029,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "playing cards",
@@ -1029,6 +1044,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "playing cards",
@@ -1043,6 +1059,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "action figure",
@@ -1057,6 +1074,7 @@
    "touches_nothing": true,
    "works": false,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "action figure",
@@ -1071,6 +1089,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "toy monster truck",
@@ -1085,6 +1104,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "toy monster truck",
@@ -1099,6 +1119,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "red tape",
@@ -1113,6 +1134,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "red tape",
@@ -1127,6 +1149,7 @@
    "touches_nothing": true,
    "works": true,
    "leaves_1_cm": true,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "orange toy car",
@@ -1141,6 +1164,7 @@
    "touches_nothing": true,
    "works": false,
    "leaves_1_cm": false,
+   "off_robot_base": true,
    "inside_authors_region": true,
    "smallest_known": {
     "move": "orange toy car",
