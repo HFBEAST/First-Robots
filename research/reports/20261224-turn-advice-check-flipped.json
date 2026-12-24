@@ -1,0 +1,2148 @@
+{
+ "seed": 20261225,
+ "summary": {
+  "layouts": 80,
+  "overlapping_draws_rejected": 23,
+  "first": {
+   "blocked": 76,
+   "ready": 4
+  },
+  "advised": 76,
+  "after_advice": {
+   "completed": 40,
+   "blocked": 2,
+   "holding": 33,
+   "unobserved": 1
+  },
+  "without_advice": {
+   "holding": 3,
+   "failed": 1
+  },
+  "confirmed_runs": 77,
+  "failed_runs": 1
+ },
+ "rows": [
+  {
+   "cup_mm": [
+    382.4,
+    25.9
+   ],
+   "yaw_deg": 149.6,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 34.87,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 30°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 30,
+   "placed": [
+    379.4,
+    28.9,
+    175.6
+   ],
+   "placed_gap_mm": 37.65,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    341.5,
+    8.3
+   ],
+   "yaw_deg": 94.7,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 17.04,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 49°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -49,
+   "placed": [
+    344.5,
+    5.300000000000001,
+    49.7
+   ],
+   "placed_gap_mm": 14.04,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    351.6,
+    -5.5
+   ],
+   "yaw_deg": 72.7,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 3.34,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 27°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -27,
+   "placed": [
+    348.6,
+    -8.5,
+    49.7
+   ],
+   "placed_gap_mm": 0.24,
+   "again": "blocked"
+  },
+  {
+   "cup_mm": [
+    347.7,
+    29.5
+   ],
+   "yaw_deg": 102.2,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 38.32,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 57°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -57,
+   "placed": [
+    350.7,
+    26.5,
+    41.2
+   ],
+   "placed_gap_mm": 35.27,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    388.8,
+    1.6
+   ],
+   "yaw_deg": 74.9,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 10.59,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 30°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -30,
+   "placed": [
+    391.8,
+    -1.4,
+    48.900000000000006
+   ],
+   "placed_gap_mm": 7.37,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    376.4,
+    20.4
+   ],
+   "yaw_deg": 90.3,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 29.38,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 45°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -45,
+   "placed": [
+    379.4,
+    17.4,
+    41.3
+   ],
+   "placed_gap_mm": 26.18,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    384.0,
+    19.6
+   ],
+   "yaw_deg": 126.0,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 28.31,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法持物预测显示夹紧时可能碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 54°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 54,
+   "placed": [
+    387.0,
+    16.6,
+    184.0
+   ],
+   "placed_gap_mm": 25.36,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    351.4,
+    2.8
+   ],
+   "yaw_deg": 127.6,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 11.5,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法夹紧路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 53°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 53,
+   "placed": [
+    354.4,
+    -0.20000000000000018,
+    184.6
+   ],
+   "placed_gap_mm": 8.54,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    338.1,
+    28.8
+   ],
+   "yaw_deg": 139.6,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "gap_mm": 37.54,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 94°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -94,
+   "placed": [
+    335.1,
+    31.8,
+    49.599999999999994
+   ],
+   "placed_gap_mm": 40.54,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    341.1,
+    -0.5
+   ],
+   "yaw_deg": 73.6,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "gap_mm": 8.4,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 28°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -28,
+   "placed": [
+    338.1,
+    -3.5,
+    41.599999999999994
+   ],
+   "placed_gap_mm": 5.29,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    370.0,
+    11.6
+   ],
+   "yaw_deg": 90.3,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 20.58,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 45°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -45,
+   "placed": [
+    367.0,
+    8.6,
+    49.3
+   ],
+   "placed_gap_mm": 17.35,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    328.4,
+    4.3
+   ],
+   "yaw_deg": 119.8,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 13.28,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 74°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -74,
+   "placed": [
+    331.4,
+    7.3,
+    49.8
+   ],
+   "placed_gap_mm": 16.04,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    373.3,
+    6.1
+   ],
+   "yaw_deg": 135.1,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 15.09,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 45°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 45,
+   "placed": [
+    370.3,
+    3.0999999999999996,
+    184.1
+   ],
+   "placed_gap_mm": 11.86,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    374.1,
+    17.1
+   ],
+   "yaw_deg": 99.8,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 25.83,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 55°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -55,
+   "placed": [
+    377.1,
+    20.1,
+    40.8
+   ],
+   "placed_gap_mm": 28.86,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    388.3,
+    14.0
+   ],
+   "yaw_deg": 67.9,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 22.7,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 23°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -23,
+   "placed": [
+    391.3,
+    17.0,
+    40.900000000000006
+   ],
+   "placed_gap_mm": 25.76,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    358.1,
+    -5.7
+   ],
+   "yaw_deg": 65.2,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "gap_mm": 3.03,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 20°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -20,
+   "placed": [
+    355.1,
+    -8.7,
+    41.2
+   ],
+   "placed_gap_mm": 0.07,
+   "again": "blocked"
+  },
+  {
+   "cup_mm": [
+    368.6,
+    19.3
+   ],
+   "yaw_deg": 75.0,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 28.3,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 30°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -30,
+   "placed": [
+    371.6,
+    22.3,
+    41.0
+   ],
+   "placed_gap_mm": 31.06,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    387.0,
+    13.6
+   ],
+   "yaw_deg": 91.8,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 22.47,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 47°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -47,
+   "placed": [
+    390.0,
+    16.6,
+    40.8
+   ],
+   "placed_gap_mm": 25.36,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    328.2,
+    -3.5
+   ],
+   "yaw_deg": 148.7,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 5.4,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 104°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -104,
+   "placed": [
+    331.2,
+    -6.5,
+    48.69999999999999
+   ],
+   "placed_gap_mm": 2.28,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    370.0,
+    -7.0
+   ],
+   "yaw_deg": 83.7,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 1.71,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 38°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -38,
+   "placed": [
+    367.0,
+    -4.0,
+    49.7
+   ],
+   "placed_gap_mm": 4.74,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    373.7,
+    -6.3
+   ],
+   "yaw_deg": 73.1,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "gap_mm": 2.57,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 28°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -28,
+   "placed": [
+    370.7,
+    -3.3,
+    41.099999999999994
+   ],
+   "placed_gap_mm": 5.47,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    387.4,
+    15.4
+   ],
+   "yaw_deg": 96.4,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 24.1,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 51°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -51,
+   "placed": [
+    390.4,
+    18.4,
+    49.400000000000006
+   ],
+   "placed_gap_mm": 27.15,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    389.6,
+    13.8
+   ],
+   "yaw_deg": 76.0,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 22.72,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 31°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -31,
+   "placed": [
+    392.6,
+    10.8,
+    41.0
+   ],
+   "placed_gap_mm": 19.56,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    382.3,
+    3.0
+   ],
+   "yaw_deg": 148.0,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 11.86,
+   "first": "ready",
+   "message": "计划夹杯把，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    336.1,
+    0.3
+   ],
+   "yaw_deg": 137.9,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 9.11,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 93°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -93,
+   "placed": [
+    333.1,
+    -2.7,
+    48.900000000000006
+   ],
+   "placed_gap_mm": 6.07,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    381.9,
+    7.9
+   ],
+   "yaw_deg": 111.1,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 16.61,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 66°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -66,
+   "placed": [
+    378.9,
+    10.9,
+    41.099999999999994
+   ],
+   "placed_gap_mm": 19.67,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    387.6,
+    7.8
+   ],
+   "yaw_deg": 127.8,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 16.5,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法持物预测显示夹紧时可能碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 52°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 52,
+   "placed": [
+    390.6,
+    10.8,
+    183.8
+   ],
+   "placed_gap_mm": 19.57,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    379.0,
+    22.7
+   ],
+   "yaw_deg": 73.3,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 31.58,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 28°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -28,
+   "placed": [
+    382.0,
+    25.7,
+    49.3
+   ],
+   "placed_gap_mm": 34.45,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    347.9,
+    19.0
+   ],
+   "yaw_deg": 93.2,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 27.8,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 48°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -48,
+   "placed": [
+    350.9,
+    22.0,
+    49.2
+   ],
+   "placed_gap_mm": 30.76,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    385.6,
+    27.0
+   ],
+   "yaw_deg": 126.0,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 35.71,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法夹紧路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 54°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 54,
+   "placed": [
+    382.6,
+    30.0,
+    176.0
+   ],
+   "placed_gap_mm": 38.76,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    350.9,
+    23.8
+   ],
+   "yaw_deg": 66.4,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 32.5,
+   "first": "ready",
+   "message": "夹杯把的预演未通过。计划夹杯身，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    376.7,
+    19.0
+   ],
+   "yaw_deg": 97.1,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 27.7,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 52°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -52,
+   "placed": [
+    379.7,
+    16.0,
+    49.099999999999994
+   ],
+   "placed_gap_mm": 24.76,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    325.6,
+    7.7
+   ],
+   "yaw_deg": 135.8,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 16.64,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 91°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -91,
+   "placed": [
+    328.6,
+    4.7,
+    40.80000000000001
+   ],
+   "placed_gap_mm": 13.46,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    383.8,
+    22.4
+   ],
+   "yaw_deg": 93.4,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 31.19,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 48°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -48,
+   "placed": [
+    386.8,
+    19.4,
+    41.400000000000006
+   ],
+   "placed_gap_mm": 28.18,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    354.4,
+    2.4
+   ],
+   "yaw_deg": 145.2,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 11.14,
+   "first": "ready",
+   "message": "计划夹杯把，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+   "done": "failed",
+   "reason": "held_contact_predicted:close"
+  },
+  {
+   "cup_mm": [
+    341.7,
+    6.9
+   ],
+   "yaw_deg": 128.8,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 15.61,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法夹紧路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 84°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -84,
+   "placed": [
+    344.7,
+    3.9000000000000004,
+    48.80000000000001
+   ],
+   "placed_gap_mm": 12.67,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    366.5,
+    2.2
+   ],
+   "yaw_deg": 77.5,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "gap_mm": 11.03,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 32°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -32,
+   "placed": [
+    363.5,
+    -0.7999999999999998,
+    41.5
+   ],
+   "placed_gap_mm": 7.98,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    375.4,
+    7.4
+   ],
+   "yaw_deg": 115.1,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 16.13,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 65°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 65,
+   "placed": [
+    372.4,
+    4.4,
+    184.1
+   ],
+   "placed_gap_mm": 13.16,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    346.3,
+    27.3
+   ],
+   "yaw_deg": 138.1,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "gap_mm": 36.1,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 93°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -93,
+   "placed": [
+    343.3,
+    30.3,
+    49.099999999999994
+   ],
+   "placed_gap_mm": 39.06,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    384.3,
+    8.6
+   ],
+   "yaw_deg": 147.1,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "gap_mm": 17.41,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 33°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 33,
+   "placed": [
+    381.3,
+    5.6,
+    176.1
+   ],
+   "placed_gap_mm": 14.37,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    355.5,
+    5.9
+   ],
+   "yaw_deg": 149.8,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "gap_mm": 14.88,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 30°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 30,
+   "placed": [
+    352.5,
+    8.9,
+    183.8
+   ],
+   "placed_gap_mm": 17.67,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    335.9,
+    5.3
+   ],
+   "yaw_deg": 139.8,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "gap_mm": 14.04,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 95°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -95,
+   "placed": [
+    332.9,
+    8.3,
+    48.80000000000001
+   ],
+   "placed_gap_mm": 17.07,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    333.8,
+    -3.8
+   ],
+   "yaw_deg": 94.5,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 4.95,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 49°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -49,
+   "placed": [
+    330.8,
+    -6.8,
+    49.5
+   ],
+   "placed_gap_mm": 1.95,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    371.9,
+    20.3
+   ],
+   "yaw_deg": 120.1,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "gap_mm": 29.29,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 60°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 60,
+   "placed": [
+    368.9,
+    23.3,
+    184.1
+   ],
+   "placed_gap_mm": 32.06,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    347.7,
+    -2.1
+   ],
+   "yaw_deg": 127.4,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 6.6,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法持物预测显示夹紧时可能碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 82°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -82,
+   "placed": [
+    350.7,
+    -5.1,
+    41.400000000000006
+   ],
+   "placed_gap_mm": 3.68,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    379.2,
+    16.5
+   ],
+   "yaw_deg": 127.4,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 25.2,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法夹紧路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 53°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 53,
+   "placed": [
+    382.2,
+    19.5,
+    184.4
+   ],
+   "placed_gap_mm": 28.25,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    376.5,
+    16.3
+   ],
+   "yaw_deg": 77.5,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 25.13,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 32°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -32,
+   "placed": [
+    379.5,
+    13.3,
+    41.5
+   ],
+   "placed_gap_mm": 22.08,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    370.1,
+    1.8
+   ],
+   "yaw_deg": 117.6,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 10.64,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 62°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 62,
+   "placed": [
+    373.1,
+    4.8,
+    175.6
+   ],
+   "placed_gap_mm": 13.55,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    356.0,
+    21.2
+   ],
+   "yaw_deg": 119.9,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 30.19,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 60°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 60,
+   "placed": [
+    359.0,
+    18.2,
+    183.9
+   ],
+   "placed_gap_mm": 26.97,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    334.5,
+    7.9
+   ],
+   "yaw_deg": 81.2,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 16.61,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 36°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -36,
+   "placed": [
+    331.5,
+    10.9,
+    41.2
+   ],
+   "placed_gap_mm": 19.67,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    338.2,
+    17.2
+   ],
+   "yaw_deg": 146.8,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "gap_mm": 26.0,
+   "first": "ready",
+   "message": "计划夹杯把，只提起并保持夹持，等待下一条指令。预演通过，尚未搬运。输入“确认执行”、修改要求或取消。",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    364.7,
+    -2.3
+   ],
+   "yaw_deg": 110.4,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 6.42,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 65°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -65,
+   "placed": [
+    367.7,
+    0.7000000000000002,
+    41.400000000000006
+   ],
+   "placed_gap_mm": 9.48,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    368.4,
+    26.1
+   ],
+   "yaw_deg": 129.1,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 34.81,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法持物预测显示夹紧时可能碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 51°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 51,
+   "placed": [
+    371.4,
+    29.1,
+    184.1
+   ],
+   "placed_gap_mm": 37.86,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    376.2,
+    8.2
+   ],
+   "yaw_deg": 69.9,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 16.93,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 25°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -25,
+   "placed": [
+    379.2,
+    11.2,
+    48.900000000000006
+   ],
+   "placed_gap_mm": 19.97,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    383.2,
+    29.0
+   ],
+   "yaw_deg": 102.8,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 37.85,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 58°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -58,
+   "placed": [
+    386.2,
+    26.0,
+    40.8
+   ],
+   "placed_gap_mm": 34.76,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    378.0,
+    6.0
+   ],
+   "yaw_deg": 94.2,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 14.76,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 49°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -49,
+   "placed": [
+    381.0,
+    9.0,
+    41.2
+   ],
+   "placed_gap_mm": 17.77,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    371.6,
+    18.0
+   ],
+   "yaw_deg": 111.9,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 26.7,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 67°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -67,
+   "placed": [
+    368.6,
+    21.0,
+    40.900000000000006
+   ],
+   "placed_gap_mm": 29.76,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    350.0,
+    -5.7
+   ],
+   "yaw_deg": 138.4,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 3.09,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 42°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 42,
+   "placed": [
+    353.0,
+    -2.7,
+    176.4
+   ],
+   "placed_gap_mm": 6.08,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    369.9,
+    1.6
+   ],
+   "yaw_deg": 114.7,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 10.32,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 65°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 65,
+   "placed": [
+    366.9,
+    4.6,
+    175.7
+   ],
+   "placed_gap_mm": 13.35,
+   "again": "unobserved"
+  },
+  {
+   "cup_mm": [
+    383.9,
+    14.0
+   ],
+   "yaw_deg": 106.1,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 22.92,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 61°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -61,
+   "placed": [
+    386.9,
+    17.0,
+    49.099999999999994
+   ],
+   "placed_gap_mm": 25.76,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    362.5,
+    23.5
+   ],
+   "yaw_deg": 121.8,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 32.37,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 58°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 58,
+   "placed": [
+    359.5,
+    26.5,
+    175.8
+   ],
+   "placed_gap_mm": 35.26,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    373.9,
+    4.0
+   ],
+   "yaw_deg": 80.8,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 12.71,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 36°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -36,
+   "placed": [
+    376.9,
+    7.0,
+    48.8
+   ],
+   "placed_gap_mm": 15.77,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    355.4,
+    8.1
+   ],
+   "yaw_deg": 68.9,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "gap_mm": 16.81,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 24°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -24,
+   "placed": [
+    352.4,
+    5.1,
+    40.900000000000006
+   ],
+   "placed_gap_mm": 13.86,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    370.8,
+    26.6
+   ],
+   "yaw_deg": 99.2,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 35.31,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 54°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -54,
+   "placed": [
+    367.8,
+    23.6,
+    49.2
+   ],
+   "placed_gap_mm": 32.36,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    382.4,
+    3.1
+   ],
+   "yaw_deg": 112.1,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "gap_mm": 11.8,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 67°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -67,
+   "placed": [
+    379.4,
+    0.10000000000000009,
+    41.099999999999994
+   ],
+   "placed_gap_mm": 8.87,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    360.4,
+    -6.0
+   ],
+   "yaw_deg": 70.0,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "gap_mm": 2.73,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 25°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -25,
+   "placed": [
+    363.4,
+    -3.0,
+    49.0
+   ],
+   "placed_gap_mm": 5.76,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    329.3,
+    -1.3
+   ],
+   "yaw_deg": 69.1,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 7.41,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 24°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -24,
+   "placed": [
+    332.3,
+    1.7,
+    41.099999999999994
+   ],
+   "placed_gap_mm": 10.47,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    379.7,
+    1.9
+   ],
+   "yaw_deg": 136.9,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 10.77,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 43°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 43,
+   "placed": [
+    376.7,
+    4.9,
+    175.9
+   ],
+   "placed_gap_mm": 13.66,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    361.6,
+    -5.9
+   ],
+   "yaw_deg": 79.6,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 2.84,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 34°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -34,
+   "placed": [
+    364.6,
+    -2.9000000000000004,
+    49.599999999999994
+   ],
+   "placed_gap_mm": 5.84,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    368.0,
+    20.1
+   ],
+   "yaw_deg": 113.5,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 28.8,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 67°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 67,
+   "placed": [
+    371.0,
+    23.1,
+    176.5
+   ],
+   "placed_gap_mm": 31.88,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    338.0,
+    5.8
+   ],
+   "yaw_deg": 80.8,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "gap_mm": 14.51,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 36°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -36,
+   "placed": [
+    335.0,
+    8.8,
+    40.8
+   ],
+   "placed_gap_mm": 17.56,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    360.9,
+    17.9
+   ],
+   "yaw_deg": 72.7,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 26.74,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 27°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -27,
+   "placed": [
+    357.9,
+    14.899999999999999,
+    49.7
+   ],
+   "placed_gap_mm": 23.64,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    343.3,
+    15.7
+   ],
+   "yaw_deg": 115.0,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "gap_mm": 24.43,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 70°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -70,
+   "placed": [
+    340.3,
+    12.7,
+    49.0
+   ],
+   "placed_gap_mm": 21.46,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    359.4,
+    21.9
+   ],
+   "yaw_deg": 89.5,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 30.86,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 44°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -44,
+   "placed": [
+    362.4,
+    18.9,
+    41.5
+   ],
+   "placed_gap_mm": 27.68,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    335.5,
+    13.1
+   ],
+   "yaw_deg": 77.2,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "gap_mm": 21.95,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 32°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -32,
+   "placed": [
+    338.5,
+    16.1,
+    41.2
+   ],
+   "placed_gap_mm": 24.87,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    345.1,
+    21.1
+   ],
+   "yaw_deg": 133.3,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 29.98,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法夹紧路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 88°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -88,
+   "placed": [
+    348.1,
+    18.1,
+    49.30000000000001
+   ],
+   "placed_gap_mm": 26.85,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    354.3,
+    12.0
+   ],
+   "yaw_deg": 137.9,
+   "held_check": true,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "gap_mm": 20.81,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探时仿真发生碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 42°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。",
+   "turn_deg": 42,
+   "placed": [
+    351.3,
+    15.0,
+    183.9
+   ],
+   "placed_gap_mm": 23.77,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    372.4,
+    24.3
+   ],
+   "yaw_deg": 109.1,
+   "held_check": false,
+   "ask": "把带把手的杯子放到托盘里",
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "gap_mm": 33.06,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 64°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -64,
+   "placed": [
+    369.4,
+    21.3,
+    41.099999999999994
+   ],
+   "placed_gap_mm": 30.07,
+   "again": "ready",
+   "done": "completed",
+   "reason": "pick_place_completed"
+  },
+  {
+   "cup_mm": [
+    344.3,
+    8.0
+   ],
+   "yaw_deg": 114.2,
+   "held_check": true,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "gap_mm": 16.71,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 69°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -69,
+   "placed": [
+    347.3,
+    5.0,
+    49.2
+   ],
+   "placed_gap_mm": 13.76,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  },
+  {
+   "cup_mm": [
+    322.6,
+    19.6
+   ],
+   "yaw_deg": 120.4,
+   "held_check": false,
+   "ask": "把杯子拿起来",
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "gap_mm": 28.57,
+   "first": "blocked",
+   "message": "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 75°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。",
+   "turn_deg": -75,
+   "placed": [
+    325.6,
+    16.6,
+    41.400000000000006
+   ],
+   "placed_gap_mm": 25.38,
+   "again": "ready",
+   "done": "holding",
+   "reason": "held"
+  }
+ ]
+}

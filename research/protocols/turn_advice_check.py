@@ -4,6 +4,7 @@ Written before the run, after diagnosing the five old failures as overlapping la
 - expected: no run that was confirmed after a passing preview touches anything it should not (0 failures)
 - expected: at least 90 % of the refused layouts get a turning advice
 - a single confirmed run that fails means the preview is still not trustworthy, and is reported as such
+Added after the first run, which had one failure: --flip repeats the same 80 layouts with the other precheck.
 Same sampler as before otherwise: 80 layouts, both prechecks, half tray and half lift only, person 3 mm and 4 degrees off.
 """
 from collections import Counter
@@ -12,11 +13,12 @@ import json
 from pathlib import Path
 import random
 import re
+import sys
 
 import mujoco
 import numpy as np
 
-SEED, COUNT, WORKERS = 20261225, 80, 9
+SEED, COUNT, WORKERS = 20261225, 80, 14
 TRAY = (.355, -.120)
 OUT = Path(__file__).resolve().parents[2] / "research/reports/20261224-turn-advice-check.json"
 ASK = "把带把手的杯子放到托盘里", "把杯子拿起来"
@@ -74,6 +76,10 @@ def run(row):
 
 if __name__ == "__main__":
     layouts, rejected = draw()
+    flip = "--flip" in sys.argv
+    if flip:
+        layouts = [dict(r, held_check=not r["held_check"]) for r in layouts]
+        OUT = OUT.with_name(OUT.stem + "-flipped.json")
     with ProcessPoolExecutor(WORKERS) as pool:
         rows = list(pool.map(run, layouts))
     refused = [r for r in rows if r["first"] == "blocked"]
