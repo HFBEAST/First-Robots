@@ -1,0 +1,3372 @@
+{
+ "seed": 20261231,
+ "summary": {
+  "now": {
+   "layouts": 120,
+   "ready": 117,
+   "finished": 115,
+   "failed": [
+    "forbidden_actual_penetration:descend",
+    "forbidden_sampled_penetration:descend"
+   ],
+   "ready_at_first_look": 69,
+   "unseen": 0
+  },
+  "centred": {
+   "layouts": 120,
+   "ready": 119,
+   "finished": 118,
+   "failed": [
+    "forbidden_sampled_penetration:descend"
+   ],
+   "ready_at_first_look": 69,
+   "unseen": 0
+  }
+ },
+ "rows": [
+  {
+   "cup_mm": [
+    338.2,
+    1.1
+   ],
+   "yaw_deg": 91.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": -46,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -46,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    356.9,
+    17.5
+   ],
+   "yaw_deg": 352.7,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    324.2,
+    20.7
+   ],
+   "yaw_deg": 41.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    321.6,
+    7.8
+   ],
+   "yaw_deg": 105.2,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": -60,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -60,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    331.5,
+    1.2
+   ],
+   "yaw_deg": 359.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    379.1,
+    -5.4
+   ],
+   "yaw_deg": 148.2,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": 32,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 32,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    377.8,
+    -4.0
+   ],
+   "yaw_deg": 161.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 18,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    321.4,
+    12.3
+   ],
+   "yaw_deg": 167.9,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -123,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -123,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    353.7,
+    10.2
+   ],
+   "yaw_deg": 117.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": 63,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 63,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    360.0,
+    17.9
+   ],
+   "yaw_deg": 64.5,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    341.5,
+    23.2
+   ],
+   "yaw_deg": 111.0,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -66,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -66,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    331.5,
+    24.0
+   ],
+   "yaw_deg": 131.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -86,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -86,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    371.8,
+    -6.0
+   ],
+   "yaw_deg": 183.2,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    354.3,
+    20.0
+   ],
+   "yaw_deg": 90.8,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": -45,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -45,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    389.8,
+    6.4
+   ],
+   "yaw_deg": 102.0,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -57,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -57,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    342.5,
+    22.9
+   ],
+   "yaw_deg": 48.9,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    338.7,
+    0.7
+   ],
+   "yaw_deg": 196.3,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": -152,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -152,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    355.4,
+    4.2
+   ],
+   "yaw_deg": 161.5,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    332.4,
+    21.3
+   ],
+   "yaw_deg": 138.1,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -93,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -93,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    366.4,
+    -6.1
+   ],
+   "yaw_deg": 183.3,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    340.0,
+    23.7
+   ],
+   "yaw_deg": 26.3,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    379.8,
+    -1.2
+   ],
+   "yaw_deg": 9.2,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    360.3,
+    17.9
+   ],
+   "yaw_deg": 50.9,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    323.7,
+    -7.1
+   ],
+   "yaw_deg": 37.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    365.5,
+    17.3
+   ],
+   "yaw_deg": 58.8,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    370.4,
+    6.3
+   ],
+   "yaw_deg": 124.4,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": 56,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 56,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    336.6,
+    26.8
+   ],
+   "yaw_deg": 43.0,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    384.8,
+    17.3
+   ],
+   "yaw_deg": 358.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    349.6,
+    21.2
+   ],
+   "yaw_deg": 187.7,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    382.1,
+    -5.7
+   ],
+   "yaw_deg": 118.4,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": 62,
+    "plan": {
+     "part": "杯把",
+     "done": false,
+     "reason": "forbidden_actual_penetration:descend"
+    }
+   },
+   "centred": {
+    "turn": 62,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    343.2,
+    18.8
+   ],
+   "yaw_deg": 345.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    344.4,
+    21.5
+   ],
+   "yaw_deg": 139.7,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": -95,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -95,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    372.6,
+    9.9
+   ],
+   "yaw_deg": 16.2,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    351.9,
+    22.9
+   ],
+   "yaw_deg": 38.2,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    367.5,
+    14.5
+   ],
+   "yaw_deg": 70.6,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": -25,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -25,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    357.2,
+    2.8
+   ],
+   "yaw_deg": 176.1,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    368.6,
+    19.7
+   ],
+   "yaw_deg": 54.5,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    353.2,
+    -7.5
+   ],
+   "yaw_deg": 147.3,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": 33,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 33,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    370.0,
+    26.1
+   ],
+   "yaw_deg": 139.7,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": 41,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 41,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    369.4,
+    -4.8
+   ],
+   "yaw_deg": 341.1,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    351.1,
+    -1.8
+   ],
+   "yaw_deg": 50.1,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    383.7,
+    2.9
+   ],
+   "yaw_deg": 20.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    383.3,
+    13.3
+   ],
+   "yaw_deg": 132.4,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": 48,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 48,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    359.0,
+    1.5
+   ],
+   "yaw_deg": 35.4,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    336.3,
+    3.0
+   ],
+   "yaw_deg": 193.8,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -149,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -149,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    368.1,
+    17.8
+   ],
+   "yaw_deg": 102.2,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -57,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -57,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    389.0,
+    11.4
+   ],
+   "yaw_deg": 188.6,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -144,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    328.9,
+    16.7
+   ],
+   "yaw_deg": 15.4,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    366.6,
+    9.9
+   ],
+   "yaw_deg": 177.6,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    342.2,
+    -4.4
+   ],
+   "yaw_deg": 194.3,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -149,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -149,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    354.4,
+    12.7
+   ],
+   "yaw_deg": 94.5,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -49,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -49,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    367.7,
+    10.3
+   ],
+   "yaw_deg": 359.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    368.9,
+    6.6
+   ],
+   "yaw_deg": 78.9,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -34,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -34,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    363.4,
+    20.8
+   ],
+   "yaw_deg": 51.1,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    387.1,
+    -2.2
+   ],
+   "yaw_deg": 87.6,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": -42,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -42,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    331.0,
+    -8.7
+   ],
+   "yaw_deg": 135.3,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": null
+   },
+   "centred": {
+    "turn": -90,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    353.5,
+    3.4
+   ],
+   "yaw_deg": 88.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -43,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -43,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    328.2,
+    12.4
+   ],
+   "yaw_deg": 187.5,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -143,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -143,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    338.7,
+    19.6
+   ],
+   "yaw_deg": 342.7,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    340.0,
+    29.0
+   ],
+   "yaw_deg": 133.7,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -89,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -89,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    341.0,
+    14.3
+   ],
+   "yaw_deg": 152.8,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": -108,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -108,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    359.2,
+    2.6
+   ],
+   "yaw_deg": 32.9,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    379.8,
+    -2.2
+   ],
+   "yaw_deg": 345.5,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    385.3,
+    -7.2
+   ],
+   "yaw_deg": 128.2,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": -83,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 52,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    380.9,
+    27.4
+   ],
+   "yaw_deg": 36.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    336.4,
+    11.8
+   ],
+   "yaw_deg": 341.5,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    363.9,
+    -1.1
+   ],
+   "yaw_deg": 175.3,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    353.3,
+    -5.3
+   ],
+   "yaw_deg": 189.4,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    380.3,
+    2.9
+   ],
+   "yaw_deg": 351.9,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    377.9,
+    20.4
+   ],
+   "yaw_deg": 2.4,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    378.5,
+    14.7
+   ],
+   "yaw_deg": 74.8,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -30,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -30,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    334.6,
+    10.6
+   ],
+   "yaw_deg": 90.7,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -45,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -45,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    320.9,
+    22.4
+   ],
+   "yaw_deg": 154.1,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -109,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -109,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    372.0,
+    28.4
+   ],
+   "yaw_deg": 36.0,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    329.1,
+    -3.7
+   ],
+   "yaw_deg": 20.4,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    369.1,
+    10.8
+   ],
+   "yaw_deg": 186.3,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    332.2,
+    24.5
+   ],
+   "yaw_deg": 118.4,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -73,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -73,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    331.2,
+    27.1
+   ],
+   "yaw_deg": 161.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -116,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -116,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    323.7,
+    12.5
+   ],
+   "yaw_deg": 63.4,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    350.2,
+    11.6
+   ],
+   "yaw_deg": 24.1,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    378.9,
+    -1.7
+   ],
+   "yaw_deg": 169.0,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    349.4,
+    28.2
+   ],
+   "yaw_deg": 65.7,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    331.1,
+    12.7
+   ],
+   "yaw_deg": 158.7,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -114,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -114,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    368.4,
+    0.0
+   ],
+   "yaw_deg": 5.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    355.6,
+    2.3
+   ],
+   "yaw_deg": 72.1,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": -27,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -27,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    321.5,
+    18.3
+   ],
+   "yaw_deg": 148.3,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -103,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -103,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    322.3,
+    -3.0
+   ],
+   "yaw_deg": 69.5,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": -24,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -24,
+    "plan": null
+   }
+  },
+  {
+   "cup_mm": [
+    326.3,
+    29.3
+   ],
+   "yaw_deg": 72.1,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": -27,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -27,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    362.7,
+    28.6
+   ],
+   "yaw_deg": 354.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    362.7,
+    -1.9
+   ],
+   "yaw_deg": 187.3,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    332.4,
+    -6.1
+   ],
+   "yaw_deg": 100.4,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": -55,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -55,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    377.9,
+    9.0
+   ],
+   "yaw_deg": 6.9,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    332.3,
+    -8.0
+   ],
+   "yaw_deg": 162.7,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -117,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -117,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    334.5,
+    4.2
+   ],
+   "yaw_deg": 198.7,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": -154,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -154,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    331.0,
+    8.2
+   ],
+   "yaw_deg": 351.2,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    367.9,
+    20.4
+   ],
+   "yaw_deg": 8.7,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    340.0,
+    8.4
+   ],
+   "yaw_deg": 126.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -82,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -82,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    337.2,
+    23.2
+   ],
+   "yaw_deg": 38.7,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    325.9,
+    9.1
+   ],
+   "yaw_deg": 84.5,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -39,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -39,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    366.8,
+    -7.1
+   ],
+   "yaw_deg": 35.3,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    336.6,
+    21.0
+   ],
+   "yaw_deg": 17.3,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    376.7,
+    -3.9
+   ],
+   "yaw_deg": 350.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    362.1,
+    17.3
+   ],
+   "yaw_deg": 90.9,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": -46,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": -46,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    354.9,
+    -3.3
+   ],
+   "yaw_deg": 151.9,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": 28,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 28,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    371.9,
+    2.8
+   ],
+   "yaw_deg": 9.5,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    367.8,
+    28.9
+   ],
+   "yaw_deg": 43.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    388.6,
+    21.9
+   ],
+   "yaw_deg": 51.4,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    387.9,
+    28.8
+   ],
+   "yaw_deg": 68.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:descend"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": false,
+     "reason": "forbidden_sampled_penetration:descend"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    324.4,
+    6.1
+   ],
+   "yaw_deg": 343.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    336.5,
+    1.2
+   ],
+   "yaw_deg": 13.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    336.4,
+    1.8
+   ],
+   "yaw_deg": 353.6,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    321.4,
+    1.3
+   ],
+   "yaw_deg": 199.7,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": -155,
+    "plan": null
+   },
+   "centred": {
+    "turn": -155,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    351.7,
+    20.3
+   ],
+   "yaw_deg": 26.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    338.0,
+    4.6
+   ],
+   "yaw_deg": 349.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    380.1,
+    10.0
+   ],
+   "yaw_deg": 53.8,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    382.9,
+    17.8
+   ],
+   "yaw_deg": 147.3,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": 33,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": 33,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    382.9,
+    20.4
+   ],
+   "yaw_deg": 9.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    375.0,
+    2.9
+   ],
+   "yaw_deg": 188.1,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯把",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    344.9,
+    18.2
+   ],
+   "yaw_deg": 25.1,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "now": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   },
+   "centred": {
+    "turn": null,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  },
+  {
+   "cup_mm": [
+    336.7,
+    -8.6
+   ],
+   "yaw_deg": 67.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "now": {
+    "turn": null,
+    "plan": null
+   },
+   "centred": {
+    "turn": -23,
+    "plan": {
+     "part": "杯身",
+     "done": true,
+     "reason": "pick_place_completed"
+    }
+   }
+  }
+ ]
+}

@@ -18,6 +18,7 @@
 
 **下一步**
 
+0. **当前方向（PD-20261224-27）**：2 月 8 日前以研究为主，不做简历、讲稿、短片。[相机误差两轮](reports/20261224-camera-error-trust.md)已结束，禁止重跑，不开第三轮。下一题：换杯型，让机器人自己找容错范围的中间，再与固定夹取点比。挪动后的夹取点和抗噪识别只在 `protocols/trust_centred.py` 与 `protocols/depth_noise.py`，操作台未改，采纳须所有者确认。
 1. “拒绝、提示、照做、完成”已能在操作台现场演示（PD-20261223-23，[验收](reports/20261223-console-turn-advice.md)）。余下是录制短片。不要把 93° 用在操作台，它只对研究规划器有效。
 2. SO-101 Bench 的[第 1 级试装](reports/20261223-so101-bench-trial.md)已通过，环境在 `research/external/`，用 `experiments/so101_bench_smoke.py` 复查，不要重复下载。“放不下”题组 [108](reports/20261224-bench-no-room-astra.md) 与 [109](reports/20261224-bench-no-room-loop.md)都已完成，题目结束，禁止重跑，不开第三轮。批量放置用 `experiments/so101_bench_execute.py`，每 9 次约 30 秒。Azure 登录要用 `az login --scope https://cognitiveservices.azure.com/.default`，只登录管理权限不够。[演示短片](reports/20261224-refusal-demo.md)已完成，重制用 `protocols/refusal_demo.py render`，不要重跑 `record`。下一步二选一，见 `handoff.json` 的 `next`。不下载动作模型或 SAM 3。
 
