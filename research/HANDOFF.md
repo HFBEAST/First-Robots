@@ -19,12 +19,12 @@
 **下一步**
 
 1. “拒绝、提示、照做、完成”已能在操作台现场演示（PD-20261223-23，[验收](reports/20261223-console-turn-advice.md)）。余下是录制短片。不要把 93° 用在操作台，它只对研究规划器有效。
-2. SO-101 Bench 的[第 1 级试装](reports/20261223-so101-bench-trial.md)已通过，环境在 `research/external/`，用 `experiments/so101_bench_smoke.py` 复查，不要重复下载。“放不下”题组 [108](reports/20261224-bench-no-room-astra.md) 与 [109](reports/20261224-bench-no-room-loop.md)都已完成，题目结束，禁止重跑，不开第三轮。批量放置用 `experiments/so101_bench_execute.py`，每 9 次约 30 秒。Azure 登录要用 `az login --scope https://cognitiveservices.azure.com/.default`，只登录管理权限不够。[演示短片](reports/20261224-refusal-demo.md)已完成，重制用 `protocols/refusal_demo.py render`，不要重跑 `record`。下一步是配合短片的日语讲解。不下载动作模型或 SAM 3。
+2. SO-101 Bench 的[第 1 级试装](reports/20261223-so101-bench-trial.md)已通过，环境在 `research/external/`，用 `experiments/so101_bench_smoke.py` 复查，不要重复下载。“放不下”题组 [108](reports/20261224-bench-no-room-astra.md) 与 [109](reports/20261224-bench-no-room-loop.md)都已完成，题目结束，禁止重跑，不开第三轮。批量放置用 `experiments/so101_bench_execute.py`，每 9 次约 30 秒。Azure 登录要用 `az login --scope https://cognitiveservices.azure.com/.default`，只登录管理权限不够。[演示短片](reports/20261224-refusal-demo.md)已完成，重制用 `protocols/refusal_demo.py render`，不要重跑 `record`。下一步二选一，见 `handoff.json` 的 `next`。不下载动作模型或 SAM 3。
 
 **接手须知**
 
 - 098 以后的研究规划器会核对 `src/` 哈希。操作台提示改了 `mug_session.py`，需要重跑这些规划器时，在验证工作树检出 `e739f3e`。
-- 操作台已知问题：杯心 y ≤ −9 mm、靠近托盘时，预演通过后执行仍可能碰撞，与朝向无关。演示时避开，未修。
+- 操作台仍可手动设成杯子压着托盘边（杯心 y ≤ −9 mm），这种布景不成立，执行会在第 0 秒停止。演示时避开。[诊断](reports/20261224-near-tray-diagnosis.md)。抽布景先用 `protocols/turn_advice_check.py` 的 `gap_mm` 排除重叠。
 - 规划器冻结使用 [mug_push_first](protocols/mug_push_first.py) 的 `push` 做法，不再细调。夹持余量专题暂缓。
 - **随机崩溃来自本机 6 号性能核，不是软件。** 见[诊断](reports/20261223-cpu-core-fault.md)。启动仿真、测试或操作台前，在同一 PowerShell 执行 `(Get-Process -Id $PID).ProcessorAffinity = 0xFFFCFFF`，子进程会沿用。更新 BIOS 或换处理器后，用 [check_cpu_cores.py](experiments/check_cpu_cores.py) 确认再取消。非预期异常仍须重试并记为未知，不能记为“无效”或“不可行”。
 - 复用 091–096 的旧入口前在同一终端设置 `$env:PYTHONPATH='src;.'`。

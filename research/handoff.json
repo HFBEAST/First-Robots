@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T01:49:43Z",
+  "updated_at": "2026-12-24T02:20:41Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "演示短片已完成。下一步写配合短片的日语讲解，并请懂日语的人检查字幕。杯子靠近托盘时预演与执行不一致的问题仍未修。",
+  "next": "二选一，待所有者选择：给深度相机加上公开的噪声模型，测“看不准时说能做还可不可信”；或写配合短片的日语讲解。靠近托盘的碰撞已查清是布景重叠，题目结束，不再加轮次。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -3078,6 +3078,18 @@
           "research/reports/20261224-refusal-demo.json"
         ],
         "open": "日语字幕未经母语者检查，讲解未写。"
+      },
+      {
+        "local_time": "2026-12-24T11:20:41+09:00",
+        "item": "near-tray-diagnosis",
+        "status": "completed",
+        "done": "更正：12 月 23 日 5 次执行失败都是杯盘重叠的布景，第 0 秒停止。80 个合理布景重做，76 拒绝、76 有提示、73 照做后完成。各朝向 170 个布景中 79 个说能做，76 完成、1 碰撞、2 停住，未达事先条件，不提议改默认。短片片尾已换数字。",
+        "evidence": [
+          "research/reports/20261224-near-tray-diagnosis.md",
+          "research/reports/20261224-turn-advice-check.json",
+          "research/reports/20261224-preview-margin-check.json"
+        ],
+        "open": "深度噪声从未测过。操作台没有拦截重叠布景。"
       }
     ],
     "pending_decisions": [
