@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T00:15:55Z",
+  "updated_at": "2026-12-24T00:44:31Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "“放不下”题组第一轮：渲染 14 组 42 题，用仿真核对标签，再让 Astra 在两种条件下作答。停止条件见 research/reports/20261224-bench-no-room-plan.md。之后录制操作台短片。",
+  "next": "运行已冻结的 EXP-20261224-108-bench-no-room：72 次 Astra 请求，需要有效的 Azure CLI 登录和本机的 research/external/runs/no_room_round1 画面。之后用 so101_bench_changes.py 检验改法，按计划中的判定表处理。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -3011,6 +3011,17 @@
           "research/experiments/so101_bench_no_room.py"
         ],
         "open": "仿真核对与模型作答。"
+      },
+      {
+        "local_time": "2026-12-24T09:44:31+09:00",
+        "item": "bench-no-room-freeze",
+        "status": "frozen",
+        "done": "12 组 36 题在仿真中全部核对一致，108 的题目、画面指纹、判定表已冻结。",
+        "evidence": [
+          "research/experiments/EXP-20261224-108-bench-no-room.md",
+          "research/reports/20261224-bench-no-room-labels.json"
+        ],
+        "open": "Azure 登录过期，等待所有者登录后运行。"
       }
     ],
     "pending_decisions": [

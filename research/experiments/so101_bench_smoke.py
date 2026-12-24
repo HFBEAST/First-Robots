@@ -46,11 +46,10 @@ def judge(proof: dict) -> dict[str, bool]:
     }
 
 
-def child(out: Path, index: int) -> None:
-    started = time.monotonic()
+def start_app():
     from isaaclab.app import AppLauncher
 
-    app = AppLauncher(
+    return AppLauncher(
         headless=True,
         enable_cameras=True,
         experience="isaaclab.python.rendering.kit",
@@ -59,6 +58,11 @@ def child(out: Path, index: int) -> None:
         f"--/app/extensions/registryCacheFull={(CACHE / 'exts').as_posix()} "
         f"--/rtx-transient/resourcemanager/localTextureCachePath={(CACHE / 'textures').as_posix()}",
     ).app
+
+
+def child(out: Path, index: int) -> None:
+    started = time.monotonic()
+    app = start_app()
     app_ready = time.monotonic() - started
 
     import gymnasium as gym
@@ -153,7 +157,8 @@ def gpu_used_mib() -> int:
     return int(shown.stdout.split()[0])
 
 
-def launch(out: Path, index: int, limit_s: int) -> dict:
+def supervise(command: list[str], out: Path, limit_s: int) -> dict:
+    """Run one simulator process off core 6, stop it if memory runs out, and report the peaks."""
     import psutil
 
     out.mkdir(parents=True, exist_ok=False)
@@ -177,7 +182,7 @@ def launch(out: Path, index: int, limit_s: int) -> dict:
     stopped_for_memory = threading.Event()
     with (out / "console.log").open("w", encoding="utf-8") as log:
         process = subprocess.Popen(
-            [sys.executable, "-X", "faulthandler", __file__, "--child", "--out", str(out), "--episode", str(index)],
+            [sys.executable, "-X", "faulthandler", *command],
             stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env, cwd=out,
         )
 
@@ -211,20 +216,33 @@ def launch(out: Path, index: int, limit_s: int) -> dict:
             process.wait()
         done.set()
         watcher.join()
-    file = out / "proof.json"
-    proof = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
-    checks = judge(proof)
     return {
-        "passed": bool(proof) and all(checks.values()) and not timed_out,
-        "checks": checks,
         "exit_code": process.returncode,
         "timed_out": timed_out,
         "stopped_for_memory": stopped_for_memory.is_set(),
         "wall_s": round(time.monotonic() - started, 1),
         "before": base,
         "peak": peak,
-        "proof": proof,
     }
+
+
+def launch(out: Path, index: int, limit_s: int) -> dict:
+    ran = supervise([__file__, "--child", "--out", str(out), "--episode", str(index)], out, limit_s)
+    file = out / "proof.json"
+    proof = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    checks = judge(proof)
+    return {"passed": bool(proof) and all(checks.values()) and not ran["timed_out"], "checks": checks, **ran, "proof": proof}
+
+
+def protect_owner() -> None:
+    """Keep this process tree off the faulty core and refuse to start without spare memory."""
+    import psutil
+
+    me = psutil.Process()
+    me.cpu_affinity([c for c in me.cpu_affinity() if c not in BAD_CPUS])
+    free = free_commit_gib()
+    if free < START_COMMIT_GIB:
+        raise SystemExit(f"NOT STARTED: {free} GiB of commit memory free, {START_COMMIT_GIB} needed. Close large programs.")
 
 
 def main() -> None:
@@ -238,14 +256,8 @@ def main() -> None:
     if args.child:
         child(args.out, args.episode)
         return
-    import psutil
-
-    me = psutil.Process()
-    me.cpu_affinity([c for c in me.cpu_affinity() if c not in BAD_CPUS])
+    protect_owner()
     args.out.mkdir(parents=True, exist_ok=True)
-    free = free_commit_gib()
-    if free < START_COMMIT_GIB:
-        raise SystemExit(f"NOT STARTED: {free} GiB of commit memory free, {START_COMMIT_GIB} needed. Close large programs.")
     rows = []
     for number in range(1, args.launches + 1):
         rows.append(launch(args.out.resolve() / f"launch{number}", args.episode, args.limit_s))
