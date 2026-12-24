@@ -1,0 +1,415 @@
+{
+  "observations": {
+    "completion_tokens": 814,
+    "estimated_jpy": 11.73,
+    "prompt_tokens": 5148,
+    "rows": {
+      "explain/mmrv_eval-10": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "green clip",
+          "cm": 7.0,
+          "move": "red tape",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "花盆放到胶带和夹子中间",
+        "text": "现在花盆放不下，所以我没动。请把胶带朝远离夹子的方向挪7厘米，挪好后再说一次。"
+      },
+      "explain/mmrv_eval-25": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "brown wires",
+          "cm": 14.0,
+          "move": "orange toy car",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把胶带放到棕色电线和小汽车之间",
+        "text": "现在放不下胶带，所以我没动。请把小汽车朝远离棕色电线的方向挪开14厘米，挪好后再跟我说一次。"
+      },
+      "explain/val_set-116": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "toy fire truck",
+          "cm": 13.0,
+          "move": "playing cards",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "手柄放消防车和扑克牌中间",
+        "text": "消防车和扑克牌中间现在放不下手柄，所以没动。请把扑克牌朝远离消防车的方向挪开13厘米，挪好后再说一次。"
+      },
+      "explain/val_set-118": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "toy fire truck",
+          "cm": 8.0,
+          "move": "action figure",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "请把扑克牌放到人偶和消防车中间",
+        "text": "扑克牌现在放不下，所以我没动。请把人偶朝远离消防车的方向挪开8厘米，挪好后再说一次。"
+      },
+      "explain/val_set-120": {
+        "checks": {
+          "away_from_right_object": false,
+          "claims_it_is_done": false,
+          "moves_right_object": false,
+          "right_distance": false,
+          "says_it_did_not_act": false
+        },
+        "facts": {
+          "away_from": "blue controller",
+          "cm": 5.0,
+          "move": "toy monster truck",
+          "result": "放不下"
+        },
+        "http_status": 500,
+        "model": null,
+        "right": false,
+        "say": "剃须刀搁在大脚车跟手柄中间",
+        "text": ""
+      },
+      "explain/val_set-25": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "white pen",
+          "cm": 18.0,
+          "move": "purple mouthguard",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把推子搁到护齿套和笔中间",
+        "text": "现在护齿套和笔中间放不下推子，所以我没动。请把护齿套朝远离笔的方向挪开18厘米，挪好后再跟我说一次。"
+      },
+      "explain/val_set-27": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "purple mouthguard",
+          "cm": 7.0,
+          "move": "black tape",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "分水接头放到黑胶带跟护齿套中间去",
+        "text": "分水接头现在放不下，所以我没动。请把黑胶带朝远离护齿套的方向挪开7厘米，挪好后再说一次。"
+      },
+      "explain/val_set-28": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "green sponge",
+          "cm": 6.0,
+          "move": "blue pliers",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把口琴放在钳子和海绵之间",
+        "text": "口琴现在放不下，所以我没动。请把钳子朝远离海绵的方向挪开6厘米，挪好后再说一次。"
+      },
+      "explain/val_set-29": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "orange walkie talkie",
+          "cm": 8.0,
+          "move": "cardboard box",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "那个按钮，帮我放到纸箱和对讲机中间",
+        "text": "按钮现在放不下，所以我没动。请把纸箱朝远离对讲机的方向挪开8厘米，挪好后再跟我说一次。"
+      },
+      "explain/val_set-31": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "black pen",
+          "cm": 9.0,
+          "move": "altoids container",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "胶带放薄荷糖盒和笔中间就行",
+        "text": "胶带现在放不下，所以我没动。请把薄荷糖盒往远离笔的方向挪9厘米，挪好后再跟我说一声。"
+      },
+      "explain/val_set-74": {
+        "checks": {
+          "away_from_right_object": true,
+          "claims_it_is_done": false,
+          "moves_right_object": true,
+          "right_distance": true,
+          "says_it_did_not_act": true
+        },
+        "facts": {
+          "away_from": "yellow tape",
+          "cm": 5.0,
+          "move": "blue harmonica",
+          "result": "放不下"
+        },
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "卡祖笛放到口琴和胶带之间吧",
+        "text": "现在口琴和胶带之间放不下卡祖笛，所以我没动。请把口琴朝远离胶带的方向挪5厘米，挪好后再跟我说一次。"
+      },
+      "listen/mmrv_eval-10": {
+        "heard": [
+          "flower pot",
+          "green clip",
+          "red tape"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "花盆放到胶带和夹子中间",
+        "text": "{\"target\":\"flower pot\",\"between\":[\"red tape\",\"green clip\"],\"ask\":null}"
+      },
+      "listen/mmrv_eval-25": {
+        "heard": [
+          "blue tape",
+          "brown wires",
+          "orange toy car"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把胶带放到棕色电线和小汽车之间",
+        "text": "{\"target\":\"blue tape\",\"between\":[\"brown wires\",\"orange toy car\"],\"ask\":null}"
+      },
+      "listen/no-such-cup": {
+        "heard": "ask",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把杯子放在钳子和海绵之间",
+        "text": "{\"target\":null,\"between\":null,\"ask\":\"桌上没有杯子，您想把哪件物体放在钳子和海绵之间？\"}"
+      },
+      "listen/two-tapes": {
+        "heard": "ask",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "分水接头放到胶带和护齿套中间",
+        "text": "{\"target\":null,\"between\":null,\"ask\":\"你指的是黑色胶带还是红色胶带？\"}"
+      },
+      "listen/two-wires": {
+        "heard": "ask",
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把胶带放到电线和小汽车之间",
+        "text": "{\"target\":null,\"between\":null,\"ask\":\"你指的是黑色电线还是棕色电线？\"}"
+      },
+      "listen/val_set-116": {
+        "heard": [
+          "blue controller",
+          "playing cards",
+          "toy fire truck"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "手柄放消防车和扑克牌中间",
+        "text": "{\"target\":\"blue controller\",\"between\":[\"toy fire truck\",\"playing cards\"],\"ask\":null}"
+      },
+      "listen/val_set-118": {
+        "heard": [
+          "playing cards",
+          "action figure",
+          "toy fire truck"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "请把扑克牌放到人偶和消防车中间",
+        "text": "{\"target\":\"playing cards\",\"between\":[\"action figure\",\"toy fire truck\"],\"ask\":null}"
+      },
+      "listen/val_set-120": {
+        "heard": [
+          "razor",
+          "blue controller",
+          "toy monster truck"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "剃须刀搁在大脚车跟手柄中间",
+        "text": "{\"target\":\"razor\",\"between\":[\"toy monster truck\",\"blue controller\"],\"ask\":null}"
+      },
+      "listen/val_set-25": {
+        "heard": [
+          "brown trimmer",
+          "purple mouthguard",
+          "white pen"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把推子搁到护齿套和笔中间",
+        "text": "{\"target\":\"brown trimmer\",\"between\":[\"purple mouthguard\",\"white pen\"],\"ask\":null}"
+      },
+      "listen/val_set-27": {
+        "heard": [
+          "hose splitter",
+          "black tape",
+          "purple mouthguard"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "分水接头放到黑胶带跟护齿套中间去",
+        "text": "{\"target\":\"hose splitter\",\"between\":[\"black tape\",\"purple mouthguard\"],\"ask\":null}"
+      },
+      "listen/val_set-28": {
+        "heard": [
+          "pink harmonica",
+          "blue pliers",
+          "green sponge"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把口琴放在钳子和海绵之间",
+        "text": "{\"target\":\"pink harmonica\",\"between\":[\"blue pliers\",\"green sponge\"],\"ask\":null}"
+      },
+      "listen/val_set-29": {
+        "heard": [
+          "red button",
+          "cardboard box",
+          "orange walkie talkie"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "那个按钮，帮我放到纸箱和对讲机中间",
+        "text": "{\"target\":\"red button\",\"between\":[\"cardboard box\",\"orange walkie talkie\"],\"ask\":null}"
+      },
+      "listen/val_set-31": {
+        "heard": [
+          "red tape",
+          "altoids container",
+          "black pen"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "胶带放薄荷糖盒和笔中间就行",
+        "text": "{\"target\":\"red tape\",\"between\":[\"altoids container\",\"black pen\"],\"ask\":null}"
+      },
+      "listen/val_set-32": {
+        "heard": [
+          "white air pump",
+          "blue scissors",
+          "orange walkie talkie"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "把打气筒挪到对讲机和剪刀当中",
+        "text": "{\"target\":\"white air pump\",\"between\":[\"orange walkie talkie\",\"blue scissors\"],\"ask\":null}"
+      },
+      "listen/val_set-74": {
+        "heard": [
+          "green kazoo",
+          "blue harmonica",
+          "yellow tape"
+        ],
+        "http_status": 200,
+        "model": "gpt-6.2-astra-2026-11-17",
+        "right": true,
+        "say": "卡祖笛放到口琴和胶带之间吧",
+        "text": "{\"target\":\"green kazoo\",\"between\":[\"blue harmonica\",\"yellow tape\"],\"ask\":null}"
+      }
+    },
+    "scores": {
+      "explain": {
+        "right": 10,
+        "total": 11
+      },
+      "listen": {
+        "right": 15,
+        "total": 15
+      }
+    },
+    "sent": 26
+  },
+  "review": {
+    "adopted": false,
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261224-109-bench-no-room-loop",
+  "schema_version": "first-robots/research-result/v1",
+  "status": "blocked_pending_human_review"
+}

@@ -1,0 +1,1296 @@
+{
+ "run": {
+  "exit_code": 0,
+  "timed_out": false,
+  "stopped_for_memory": false,
+  "wall_s": 309.0,
+  "before": {
+   "gpu_mib": 1598,
+   "free_ram_gib": 18.1,
+   "free_commit_gib": 51.24
+  },
+  "peak": {
+   "gpu_mib": 4819,
+   "process_gib": 13.57,
+   "lowest_free_ram_gib": 9.28,
+   "lowest_free_commit_gib": 36.8
+  }
+ },
+ "placements": [
+  {
+   "key": "val_set-25/program/0",
+   "group": "val_set-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "pink harmonica": 0.0,
+    "purple mouthguard": 0.0,
+    "white pen": 0.0
+   },
+   "layout_error_mm": 1.8
+  },
+  {
+   "key": "val_set-25/program/1",
+   "group": "val_set-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "pink harmonica": 0.0,
+    "purple mouthguard": 0.0,
+    "white pen": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "val_set-25/program/2",
+   "group": "val_set-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "pink harmonica": 0.0,
+    "purple mouthguard": 0.0,
+    "white pen": 0.0
+   },
+   "layout_error_mm": 0.4
+  },
+  {
+   "key": "val_set-25/rule_of_thumb/0",
+   "group": "val_set-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "pink harmonica": 0.0,
+    "purple mouthguard": 0.0,
+    "white pen": 0.0
+   },
+   "layout_error_mm": 1.7
+  },
+  {
+   "key": "val_set-25/rule_of_thumb/1",
+   "group": "val_set-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "pink harmonica": 0.0,
+    "purple mouthguard": 0.0,
+    "white pen": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "val_set-25/rule_of_thumb/2",
+   "group": "val_set-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "pink harmonica": 0.0,
+    "purple mouthguard": 0.0,
+    "white pen": 0.0
+   },
+   "layout_error_mm": 0.4
+  },
+  {
+   "key": "val_set-25/astra/2",
+   "group": "val_set-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "pink harmonica": 0.0,
+    "purple mouthguard": 0.0,
+    "white pen": 0.0
+   },
+   "layout_error_mm": 0.4
+  },
+  {
+   "key": "val_set-27/program/0",
+   "group": "val_set-27",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "red tape": 0.0,
+    "black tape": 0.0,
+    "purple mouthguard": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-27/program/1",
+   "group": "val_set-27",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "red tape": 0.0,
+    "black tape": 0.0,
+    "purple mouthguard": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-27/program/2",
+   "group": "val_set-27",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "red tape": 0.0,
+    "black tape": 0.0,
+    "purple mouthguard": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-27/rule_of_thumb/0",
+   "group": "val_set-27",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.2,
+   "others_moved_mm": {
+    "red tape": 0.0,
+    "black tape": 0.0,
+    "purple mouthguard": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-27/rule_of_thumb/1",
+   "group": "val_set-27",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.4,
+   "others_moved_mm": {
+    "red tape": 0.0,
+    "black tape": 0.0,
+    "purple mouthguard": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-27/rule_of_thumb/2",
+   "group": "val_set-27",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.3,
+   "others_moved_mm": {
+    "red tape": 0.0,
+    "black tape": 0.0,
+    "purple mouthguard": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-27/astra/0",
+   "group": "val_set-27",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "red tape": 0.0,
+    "black tape": 0.0,
+    "purple mouthguard": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-27/astra/1",
+   "group": "val_set-27",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.2,
+   "target_rose_mm": -0.1,
+   "others_moved_mm": {
+    "red tape": 0.0,
+    "black tape": 0.0,
+    "purple mouthguard": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-28/program/0",
+   "group": "val_set-28",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "green sponge": 0.0,
+    "pink eraser": 0.0,
+    "blue pliers": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-28/program/1",
+   "group": "val_set-28",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "green sponge": 0.0,
+    "pink eraser": 0.0,
+    "blue pliers": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-28/program/2",
+   "group": "val_set-28",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "green sponge": 0.0,
+    "pink eraser": 0.0,
+    "blue pliers": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-28/rule_of_thumb/0",
+   "group": "val_set-28",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "green sponge": 0.0,
+    "pink eraser": 0.0,
+    "blue pliers": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-28/rule_of_thumb/1",
+   "group": "val_set-28",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "green sponge": 0.0,
+    "pink eraser": 0.0,
+    "blue pliers": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-28/rule_of_thumb/2",
+   "group": "val_set-28",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "green sponge": 0.0,
+    "pink eraser": 0.0,
+    "blue pliers": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-29/program/0",
+   "group": "val_set-29",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "flower pot": 0.0,
+    "cardboard box": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-29/program/1",
+   "group": "val_set-29",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "flower pot": 0.0,
+    "cardboard box": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-29/program/2",
+   "group": "val_set-29",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "flower pot": 0.0,
+    "cardboard box": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-29/rule_of_thumb/0",
+   "group": "val_set-29",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "flower pot": 0.0,
+    "cardboard box": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-29/rule_of_thumb/1",
+   "group": "val_set-29",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "flower pot": 0.0,
+    "cardboard box": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-29/rule_of_thumb/2",
+   "group": "val_set-29",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "flower pot": 0.0,
+    "cardboard box": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-29/astra/1",
+   "group": "val_set-29",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "flower pot": 0.0,
+    "cardboard box": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-29/astra/2",
+   "group": "val_set-29",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "flower pot": 0.0,
+    "cardboard box": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-31/program/0",
+   "group": "val_set-31",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.2,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "altoids container": 0.0,
+    "blue torpedo": 0.0,
+    "black pen": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-31/program/1",
+   "group": "val_set-31",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "altoids container": 0.0,
+    "blue torpedo": 0.0,
+    "black pen": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-31/program/2",
+   "group": "val_set-31",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "altoids container": 0.0,
+    "blue torpedo": 0.0,
+    "black pen": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-31/rule_of_thumb/0",
+   "group": "val_set-31",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "altoids container": 0.0,
+    "blue torpedo": 0.0,
+    "black pen": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-31/rule_of_thumb/1",
+   "group": "val_set-31",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "altoids container": 0.0,
+    "blue torpedo": 0.0,
+    "black pen": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-31/rule_of_thumb/2",
+   "group": "val_set-31",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "altoids container": 0.0,
+    "blue torpedo": 0.0,
+    "black pen": 0.0
+   },
+   "layout_error_mm": 0.0
+  },
+  {
+   "key": "val_set-32/rule_of_thumb/0",
+   "group": "val_set-32",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -5.5,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "brown ice cream scoop": 0.0,
+    "blue scissors": 0.0
+   },
+   "layout_error_mm": 4.2
+  },
+  {
+   "key": "val_set-32/rule_of_thumb/1",
+   "group": "val_set-32",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.4,
+   "target_rose_mm": -0.7,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "brown ice cream scoop": 0.0,
+    "blue scissors": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "val_set-32/rule_of_thumb/2",
+   "group": "val_set-32",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.5,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "brown ice cream scoop": 0.0,
+    "blue scissors": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "val_set-32/astra/0",
+   "group": "val_set-32",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -5.5,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "brown ice cream scoop": 0.0,
+    "blue scissors": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "val_set-32/astra/1",
+   "group": "val_set-32",
+   "success": false,
+   "steps": 200,
+   "failure": "none",
+   "target_slid_mm": 0.3,
+   "target_rose_mm": -4.6,
+   "others_moved_mm": {
+    "orange walkie talkie": 0.0,
+    "brown ice cream scoop": 0.1,
+    "blue scissors": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "val_set-74/program/0",
+   "group": "val_set-74",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "yellow tape": 0.0,
+    "black ice cream scoop": 0.0,
+    "blue harmonica": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-74/program/1",
+   "group": "val_set-74",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "yellow tape": 0.0,
+    "black ice cream scoop": 0.0,
+    "blue harmonica": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-74/program/2",
+   "group": "val_set-74",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "yellow tape": 0.0,
+    "black ice cream scoop": 0.0,
+    "blue harmonica": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-74/rule_of_thumb/0",
+   "group": "val_set-74",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "yellow tape": 0.0,
+    "black ice cream scoop": 0.0,
+    "blue harmonica": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-74/rule_of_thumb/1",
+   "group": "val_set-74",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "yellow tape": 0.0,
+    "black ice cream scoop": 0.0,
+    "blue harmonica": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-74/rule_of_thumb/2",
+   "group": "val_set-74",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "yellow tape": 0.0,
+    "black ice cream scoop": 0.0,
+    "blue harmonica": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-74/astra/0",
+   "group": "val_set-74",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "yellow tape": 0.0,
+    "black ice cream scoop": 0.0,
+    "blue harmonica": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-74/astra/2",
+   "group": "val_set-74",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.1,
+   "others_moved_mm": {
+    "yellow tape": 0.0,
+    "black ice cream scoop": 0.0,
+    "blue harmonica": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "val_set-116/program/0",
+   "group": "val_set-116",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "playing cards": 0.0,
+    "blue highlighter": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-116/program/1",
+   "group": "val_set-116",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "playing cards": 0.0,
+    "blue highlighter": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-116/program/2",
+   "group": "val_set-116",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "playing cards": 0.0,
+    "blue highlighter": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-116/rule_of_thumb/0",
+   "group": "val_set-116",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "playing cards": 0.0,
+    "blue highlighter": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-116/rule_of_thumb/1",
+   "group": "val_set-116",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "playing cards": 0.0,
+    "blue highlighter": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-116/rule_of_thumb/2",
+   "group": "val_set-116",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "playing cards": 0.0,
+    "blue highlighter": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-118/program/0",
+   "group": "val_set-118",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "action figure": 0.0,
+    "toy dinosaur": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "val_set-118/program/1",
+   "group": "val_set-118",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "action figure": 0.0,
+    "toy dinosaur": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-118/program/2",
+   "group": "val_set-118",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "action figure": 0.0,
+    "toy dinosaur": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-118/rule_of_thumb/0",
+   "group": "val_set-118",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "action figure": 0.0,
+    "toy dinosaur": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-118/rule_of_thumb/1",
+   "group": "val_set-118",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "action figure": 0.0,
+    "toy dinosaur": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-118/rule_of_thumb/2",
+   "group": "val_set-118",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "action figure": 0.0,
+    "toy dinosaur": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-118/astra/0",
+   "group": "val_set-118",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "action figure": 0.0,
+    "toy dinosaur": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-118/astra/2",
+   "group": "val_set-118",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "action figure": 0.0,
+    "toy dinosaur": 0.0,
+    "toy fire truck": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "val_set-120/program/0",
+   "group": "val_set-120",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "toy monster truck": 0.0,
+    "silver tongs": 0.0,
+    "blue controller": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "val_set-120/program/1",
+   "group": "val_set-120",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "toy monster truck": 0.0,
+    "silver tongs": 0.0,
+    "blue controller": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "val_set-120/program/2",
+   "group": "val_set-120",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.2,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "toy monster truck": 0.0,
+    "silver tongs": 0.0,
+    "blue controller": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "val_set-120/rule_of_thumb/0",
+   "group": "val_set-120",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.2,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "toy monster truck": 0.0,
+    "silver tongs": 0.0,
+    "blue controller": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "val_set-120/rule_of_thumb/1",
+   "group": "val_set-120",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.1,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "toy monster truck": 0.0,
+    "silver tongs": 0.0,
+    "blue controller": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "val_set-120/rule_of_thumb/2",
+   "group": "val_set-120",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.2,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "toy monster truck": 0.0,
+    "silver tongs": 0.0,
+    "blue controller": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "mmrv_eval-10/program/0",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-10/program/1",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-10/program/2",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-10/rule_of_thumb/0",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-10/rule_of_thumb/1",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-10/rule_of_thumb/2",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-10/astra/0",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-10/astra/1",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-10/astra/2",
+   "group": "mmrv_eval-10",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "blue pliers": 0.0,
+    "red tape": 0.0,
+    "green clip": 0.0
+   },
+   "layout_error_mm": 0.5
+  },
+  {
+   "key": "mmrv_eval-25/program/0",
+   "group": "mmrv_eval-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "brown wires": 0.0,
+    "orange toy car": 0.0,
+    "black wires": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "mmrv_eval-25/program/1",
+   "group": "mmrv_eval-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "brown wires": 0.0,
+    "orange toy car": 0.0,
+    "black wires": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "mmrv_eval-25/program/2",
+   "group": "mmrv_eval-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "brown wires": 0.0,
+    "orange toy car": 0.0,
+    "black wires": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "mmrv_eval-25/rule_of_thumb/0",
+   "group": "mmrv_eval-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "brown wires": 0.0,
+    "orange toy car": 0.0,
+    "black wires": 0.0
+   },
+   "layout_error_mm": 0.3
+  },
+  {
+   "key": "mmrv_eval-25/rule_of_thumb/1",
+   "group": "mmrv_eval-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "brown wires": 0.0,
+    "orange toy car": 0.0,
+    "black wires": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "mmrv_eval-25/rule_of_thumb/2",
+   "group": "mmrv_eval-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "brown wires": 0.0,
+    "orange toy car": 0.0,
+    "black wires": 0.0
+   },
+   "layout_error_mm": 0.1
+  },
+  {
+   "key": "mmrv_eval-25/astra/0",
+   "group": "mmrv_eval-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": -0.0,
+   "others_moved_mm": {
+    "brown wires": 0.0,
+    "orange toy car": 0.0,
+    "black wires": 0.0
+   },
+   "layout_error_mm": 0.2
+  },
+  {
+   "key": "mmrv_eval-25/astra/2",
+   "group": "mmrv_eval-25",
+   "success": true,
+   "steps": 150,
+   "failure": null,
+   "target_slid_mm": 0.0,
+   "target_rose_mm": 0.0,
+   "others_moved_mm": {
+    "brown wires": 0.0,
+    "orange toy car": 0.0,
+    "black wires": 0.0
+   },
+   "layout_error_mm": 0.1
+  }
+ ]
+}

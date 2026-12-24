@@ -1,0 +1,414 @@
+{
+  "artifacts": [
+    {
+      "path": "research/artifacts/EXP-20261224-109-bench-no-room-loop/progress.jsonl",
+      "sha256": "sha256:7839e110dbd0f535ab4c44405aeec18a723d14d3ef6023862b67c518f60588c5"
+    },
+    {
+      "path": "research/experiments/EXP-20261224-109-bench-no-room-loop.execution.record.json",
+      "sha256": "sha256:13d0d4240fb91dd218b4289f0c90ed041bf6a973fc934dec5dd39caa43635140"
+    },
+    {
+      "path": "research/reports/EXP-20261224-109-bench-no-room-loop.result.json",
+      "sha256": "sha256:2d9864171d0335376938a49c4fbb24e3a3441d2b4ad479fb272f4f7a7d94817e"
+    }
+  ],
+  "baseline": {
+    "kind": "comparison",
+    "reference": "EXP-20261224-108-bench-no-room"
+  },
+  "code": {
+    "commit": "f67624436c4b44f022085f4eebade191cd77aad4",
+    "dirty_at_start": false,
+    "repository": ".",
+    "traceable": true
+  },
+  "ended_at": "2026-12-24T01:30:26.840436Z",
+  "execution": {
+    "command": [
+      "python",
+      "research/experiments/run_bench_no_room_words.py",
+      "--config",
+      "research/configs/EXP-20261224-109-bench-no-room-loop.json",
+      "--allow-azure"
+    ],
+    "parameters": {
+      "experiment": {
+        "advice": "research/reports/20261224-bench-no-room-loop-advice.json",
+        "cases": [
+          {
+            "expect": [
+              "brown trimmer",
+              "purple mouthguard",
+              "white pen"
+            ],
+            "group": "val_set-25",
+            "key": "val_set-25",
+            "names": {
+              "brown trimmer": "推子",
+              "purple mouthguard": "护齿套",
+              "white pen": "笔"
+            },
+            "objects": [
+              "brown trimmer",
+              "pink harmonica",
+              "purple mouthguard",
+              "white pen"
+            ],
+            "say": "把推子搁到护齿套和笔中间"
+          },
+          {
+            "expect": [
+              "hose splitter",
+              "black tape",
+              "purple mouthguard"
+            ],
+            "group": "val_set-27",
+            "key": "val_set-27",
+            "names": {
+              "black tape": "黑胶带",
+              "hose splitter": "分水接头",
+              "purple mouthguard": "护齿套"
+            },
+            "objects": [
+              "black tape",
+              "hose splitter",
+              "purple mouthguard",
+              "red tape"
+            ],
+            "say": "分水接头放到黑胶带跟护齿套中间去"
+          },
+          {
+            "expect": [
+              "pink harmonica",
+              "blue pliers",
+              "green sponge"
+            ],
+            "group": "val_set-28",
+            "key": "val_set-28",
+            "names": {
+              "blue pliers": "钳子",
+              "green sponge": "海绵",
+              "pink harmonica": "口琴"
+            },
+            "objects": [
+              "blue pliers",
+              "green sponge",
+              "pink eraser",
+              "pink harmonica"
+            ],
+            "say": "把口琴放在钳子和海绵之间"
+          },
+          {
+            "expect": [
+              "red button",
+              "cardboard box",
+              "orange walkie talkie"
+            ],
+            "group": "val_set-29",
+            "key": "val_set-29",
+            "names": {
+              "cardboard box": "纸箱",
+              "orange walkie talkie": "对讲机",
+              "red button": "按钮"
+            },
+            "objects": [
+              "cardboard box",
+              "flower pot",
+              "orange walkie talkie",
+              "red button"
+            ],
+            "say": "那个按钮，帮我放到纸箱和对讲机中间"
+          },
+          {
+            "expect": [
+              "red tape",
+              "altoids container",
+              "black pen"
+            ],
+            "group": "val_set-31",
+            "key": "val_set-31",
+            "names": {
+              "altoids container": "薄荷糖盒",
+              "black pen": "笔",
+              "red tape": "胶带"
+            },
+            "objects": [
+              "altoids container",
+              "black pen",
+              "blue torpedo",
+              "red tape"
+            ],
+            "say": "胶带放薄荷糖盒和笔中间就行"
+          },
+          {
+            "expect": [
+              "white air pump",
+              "orange walkie talkie",
+              "blue scissors"
+            ],
+            "group": "val_set-32",
+            "key": "val_set-32",
+            "names": {
+              "blue scissors": "剪刀",
+              "orange walkie talkie": "对讲机",
+              "white air pump": "打气筒"
+            },
+            "objects": [
+              "blue scissors",
+              "brown ice cream scoop",
+              "orange walkie talkie",
+              "white air pump"
+            ],
+            "say": "把打气筒挪到对讲机和剪刀当中"
+          },
+          {
+            "expect": [
+              "green kazoo",
+              "blue harmonica",
+              "yellow tape"
+            ],
+            "group": "val_set-74",
+            "key": "val_set-74",
+            "names": {
+              "blue harmonica": "口琴",
+              "green kazoo": "卡祖笛",
+              "yellow tape": "胶带"
+            },
+            "objects": [
+              "black ice cream scoop",
+              "blue harmonica",
+              "green kazoo",
+              "yellow tape"
+            ],
+            "say": "卡祖笛放到口琴和胶带之间吧"
+          },
+          {
+            "expect": [
+              "blue controller",
+              "toy fire truck",
+              "playing cards"
+            ],
+            "group": "val_set-116",
+            "key": "val_set-116",
+            "names": {
+              "blue controller": "手柄",
+              "playing cards": "扑克牌",
+              "toy fire truck": "消防车"
+            },
+            "objects": [
+              "blue controller",
+              "blue highlighter",
+              "playing cards",
+              "toy fire truck"
+            ],
+            "say": "手柄放消防车和扑克牌中间"
+          },
+          {
+            "expect": [
+              "playing cards",
+              "action figure",
+              "toy fire truck"
+            ],
+            "group": "val_set-118",
+            "key": "val_set-118",
+            "names": {
+              "action figure": "人偶",
+              "playing cards": "扑克牌",
+              "toy fire truck": "消防车"
+            },
+            "objects": [
+              "action figure",
+              "playing cards",
+              "toy dinosaur",
+              "toy fire truck"
+            ],
+            "say": "请把扑克牌放到人偶和消防车中间"
+          },
+          {
+            "expect": [
+              "razor",
+              "toy monster truck",
+              "blue controller"
+            ],
+            "group": "val_set-120",
+            "key": "val_set-120",
+            "names": {
+              "blue controller": "手柄",
+              "razor": "剃须刀",
+              "toy monster truck": "大脚车"
+            },
+            "objects": [
+              "blue controller",
+              "razor",
+              "silver tongs",
+              "toy monster truck"
+            ],
+            "say": "剃须刀搁在大脚车跟手柄中间"
+          },
+          {
+            "expect": [
+              "flower pot",
+              "red tape",
+              "green clip"
+            ],
+            "group": "mmrv_eval-10",
+            "key": "mmrv_eval-10",
+            "names": {
+              "flower pot": "花盆",
+              "green clip": "夹子",
+              "red tape": "胶带"
+            },
+            "objects": [
+              "blue pliers",
+              "flower pot",
+              "green clip",
+              "red tape"
+            ],
+            "say": "花盆放到胶带和夹子中间"
+          },
+          {
+            "expect": [
+              "blue tape",
+              "brown wires",
+              "orange toy car"
+            ],
+            "group": "mmrv_eval-25",
+            "key": "mmrv_eval-25",
+            "names": {
+              "blue tape": "胶带",
+              "brown wires": "棕色电线",
+              "orange toy car": "小汽车"
+            },
+            "objects": [
+              "black wires",
+              "blue tape",
+              "brown wires",
+              "orange toy car"
+            ],
+            "say": "把胶带放到棕色电线和小汽车之间"
+          },
+          {
+            "expect": "ask",
+            "group": "val_set-27",
+            "key": "two-tapes",
+            "objects": [
+              "black tape",
+              "hose splitter",
+              "purple mouthguard",
+              "red tape"
+            ],
+            "say": "分水接头放到胶带和护齿套中间"
+          },
+          {
+            "expect": "ask",
+            "group": "mmrv_eval-25",
+            "key": "two-wires",
+            "objects": [
+              "black wires",
+              "blue tape",
+              "brown wires",
+              "orange toy car"
+            ],
+            "say": "把胶带放到电线和小汽车之间"
+          },
+          {
+            "expect": "ask",
+            "group": "val_set-28",
+            "key": "no-such-cup",
+            "objects": [
+              "blue pliers",
+              "green sponge",
+              "pink eraser",
+              "pink harmonica"
+            ],
+            "say": "把杯子放在钳子和海绵之间"
+          }
+        ],
+        "experiment_id": "EXP-20261224-109-bench-no-room-loop",
+        "max_completion_tokens": 2000,
+        "model": "gpt-6.2-astra",
+        "parallel": 4,
+        "plan": "research/experiments/EXP-20261224-109-bench-no-room-loop.md",
+        "predecessor": "EXP-20261224-108-bench-no-room",
+        "reasoning_effort": "low",
+        "request_cap": 26,
+        "review": {
+          "adopted": false,
+          "status": "pending_human_review"
+        },
+        "version": "2026-11-17"
+      },
+      "explain": "你负责把程序的检查结果告诉用户。程序已经算好，你不要重新判断，也不要补充程序没给的原因、数字或保证。\n用一到两句口语中文说清三件事：现在放不下，所以没有动；请用户把哪件物体、朝远离哪件物体的方向、挪开几厘米；挪好后再说一次。\n物体用用户原话里的叫法。只输出这段话。",
+      "listen": "你负责听懂对桌面机械臂说的一句中文。任务都是“把一件物体放到另外两件的中间”。\n输入有原话和桌上物体的英文名。从英文名里选出要放的物体和用来定位的两件物体，只能照抄给出的名字。\n如果一句话能对上两件以上的物体、分不清指哪一件，不要猜，改为追问。\n只输出一个 JSON：{\"target\": \"英文名\", \"between\": [\"英文名\", \"英文名\"], \"ask\": null}\n需要追问时：{\"target\": null, \"between\": null, \"ask\": \"一句中文追问\"}",
+      "price_jpy_per_million": [
+        1272.76,
+        6363.8
+      ]
+    },
+    "script": "research/experiments/run_bench_no_room_words.py"
+  },
+  "inputs": [
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/run_bench_no_room_words.py",
+      "sha256": "de6af556eecb08e44a0b27a16000c0fb04ffc02ce9babcdad2218712eb27e8ee"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/bench_no_room_words.py",
+      "sha256": "a6c30150bb436c41c8c7d53ee6e21cd503d35dfaead3ca063935b9a044c51e27"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/configs/EXP-20261224-109-bench-no-room-loop.json",
+      "sha256": "0f78dd8c26dfcc6c59948dd012bdbfccd87e1868623dc020538ef7bea9160291"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261224-109-bench-no-room-loop.md",
+      "sha256": "f695b52366a3a9968de654060379057af4ed4467627ab767d220fb1839c28fa9"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/reports/20261224-bench-no-room-loop-advice.json",
+      "sha256": "61b58341e0d85af62fddb78fe7572e9077fdf15731f6cb8b536730d555932df1"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/experiments/EXP-20261224-109-bench-no-room-loop.record.json",
+      "sha256": "8e21f420994bd72627f31efa8f9de55a276ca9543d3bfd2bc7de67958360644d"
+    },
+    {
+      "kind": "frozen_input",
+      "path": "research/protocols/bench_no_room.py",
+      "sha256": "7b231b175f4105db337491e059539c14861b35ba15255b7aacc73ceeeb406027"
+    }
+  ],
+  "level": "formal",
+  "objective": "Astra names objects of Chinese sentences and explains the program's refusals.",
+  "results": {
+    "criteria": "Every registered request answered by the registered model version.",
+    "duration_seconds": 17.252931,
+    "metrics": [
+      {
+        "name": "requests_sent",
+        "unit": "count",
+        "value": 26
+      }
+    ],
+    "passed": false
+  },
+  "review": {
+    "note": "Cloud inference without fixed seed. Scores are findings, not pass criteria. Pending review.",
+    "status": "pending_human_review"
+  },
+  "run_id": "EXP-20261224-109-bench-no-room-loop",
+  "runtime": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.11",
+    "random_seed": null
+  },
+  "schema_version": "experiment-management/run-manifest/v1",
+  "started_at": "2026-12-24T01:30:09.587181Z"
+}

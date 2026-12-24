@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T01:03:30Z",
+  "updated_at": "2026-12-24T01:32:44Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "“放不下”题组第二轮，也是最后一轮：程序按带误差的轮廓判断并搜索改法，与 Astra 在 108 中自己的改法比较，都在仿真里按挪偏 1 厘米执行。先冻结计划。停止条件见 research/reports/20261224-bench-no-room-astra.md。之后录制操作台短片。",
+  "next": "“放不下”题组两轮已结束，不开第三轮。下一步录制“拒绝、提示、照做、完成”短片，用自己的杯子场景。基准素材未注明许可，画面不能公开。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -831,9 +831,9 @@
     "docs/技术知识库/53-建议怎样才算可靠.md"
   ],
   "azure_budget": {
-    "time": "2026-12-24T01:03:30Z",
-    "version": 10,
-    "source": "research/reports/20261224-bench-no-room-astra.md",
+    "time": "2026-12-24T01:32:44Z",
+    "version": 11,
+    "source": "research/reports/20261224-bench-no-room-loop.md",
     "confidence": "public_retail_estimate_only",
     "period": "2026-12",
     "monthly_reference_jpy": 20000,
@@ -851,9 +851,10 @@
       "EXP-20261216-039-mug-heading-replan",
       "EXP-20261216-041-mug-staged-astra",
       "EXP-20261216-042-mug-staged-prompt-fix",
-      "EXP-20261224-108-bench-no-room"
+      "EXP-20261224-108-bench-no-room",
+      "EXP-20261224-109-bench-no-room-loop"
     ],
-    "estimated_jpy": 483.15,
+    "estimated_jpy": 494.88,
     "scope": "已登记合成实验与操作台验收的估算。实际账单、未登记的手动调用未知。按月估算，不设统一请求次数。",
     "product_checks": [
       {
@@ -3044,6 +3045,19 @@
           "research/reports/20261224-bench-no-room-changes.json"
         ],
         "open": "轮廓为仿真真值，差别 p = 0.125。"
+      },
+      {
+        "local_time": "2026-12-24T10:32:44+09:00",
+        "item": "bench-no-room-loop",
+        "status": "completed",
+        "done": "109 完成。仿真执行 85 次：固定规则 36/36，程序搜索 33/36，Astra 15/36。按写定的判定改用固定规则，停止搜索研究。中档误差下碰到率 2.3%，略超 2%。语言部分 25/26，1 次服务器 500 未重发，11.73 日元。",
+        "evidence": [
+          "research/reports/20261224-bench-no-room-loop.md",
+          "research/reports/20261224-bench-no-room-loop-sim.json",
+          "research/reports/20261224-bench-no-room-loop-judge.json",
+          "research/reports/EXP-20261224-109-bench-no-room-loop.result.json"
+        ],
+        "open": "没有检查夹取与伸手范围。"
       }
     ],
     "pending_decisions": [
