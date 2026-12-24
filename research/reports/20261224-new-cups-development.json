@@ -1,0 +1,597 @@
+{
+ "note": "Development cups for grasp_finder.py, seeds 20261240 and 20261241. Not a test.",
+ "cups": [
+  {
+   "cup": {
+    "radius": 0.035,
+    "height": 0.11,
+    "wall": 0.004,
+    "reach": 0.067,
+    "bar": [
+     0.009,
+     0.014
+    ],
+    "bar_half_height": 0.046,
+    "mass": 0.05
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       0.019
+      ],
+      "z_m": 0.0748,
+      "close_rad": -0.1
+     },
+     "finished": 39,
+     "failed": 0,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       0.004,
+       0.0
+      ],
+      "z_m": 0.0924,
+      "close_rad": -0.1
+     },
+     "finished": 30,
+     "failed": 0,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 20,
+    "handle": 190
+   },
+   "heading_score": {
+    "body": {
+     "-20": 1.0,
+     "-10": 0.9,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 0.9,
+     "30": 1.0,
+     "40": 1.0,
+     "50": 0.9,
+     "60": 1.0,
+     "70": 0.0,
+     "80": 0.0
+    },
+    "handle": {
+     "150": 0.0,
+     "160": 0.1,
+     "170": 0.9,
+     "180": 1.0,
+     "190": 1.0,
+     "200": 1.0
+    }
+   },
+   "simulated": 1514,
+   "seconds": 227,
+   "compared": [
+    {
+     "part": "body",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.002,
+      0.019
+     ],
+     "z_m": 0.075,
+     "finished": 48,
+     "failed": 1,
+     "refused": 11
+    },
+    {
+     "part": "body",
+     "way": "found",
+     "xy_offset_m": [
+      0.0,
+      0.019
+     ],
+     "z_m": 0.0748,
+     "finished": 48,
+     "failed": 2,
+     "refused": 10
+    },
+    {
+     "part": "handle",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.0,
+      0.0
+     ],
+     "z_m": 0.08,
+     "finished": 24,
+     "failed": 1,
+     "refused": 35
+    },
+    {
+     "part": "handle",
+     "way": "found",
+     "xy_offset_m": [
+      0.004,
+      0.0
+     ],
+     "z_m": 0.0924,
+     "finished": 41,
+     "failed": 1,
+     "refused": 18
+    }
+   ]
+  },
+  {
+   "cup": {
+    "radius": 0.0359,
+    "height": 0.113,
+    "wall": 0.0037,
+    "reach": 0.0645,
+    "bar": [
+     0.0062,
+     0.0132
+    ],
+    "bar_half_height": 0.0453,
+    "mass": 0.106
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.019
+      ],
+      "z_m": 0.0768,
+      "close_rad": -0.1
+     },
+     "finished": 42,
+     "failed": 0,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       0.0
+      ],
+      "z_m": 0.0949,
+      "close_rad": -0.1
+     },
+     "finished": 7,
+     "failed": 5,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 10
+   },
+   "heading_score": {
+    "body": {
+     "-20": 1.0,
+     "-10": 0.5,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 0.9,
+     "30": 0.8,
+     "40": 0.8,
+     "50": 1.0,
+     "60": 1.0,
+     "70": 0.0,
+     "80": 0.0
+    },
+    "handle": {
+     "150": -0.1,
+     "160": -0.3,
+     "170": -0.4,
+     "180": 0.0,
+     "190": 0.0
+    }
+   },
+   "simulated": 1504,
+   "seconds": 172,
+   "compared": [
+    {
+     "part": "body",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.002,
+      0.019
+     ],
+     "z_m": 0.077,
+     "finished": 46,
+     "failed": 2,
+     "refused": 12
+    },
+    {
+     "part": "body",
+     "way": "found",
+     "xy_offset_m": [
+      -0.004,
+      0.019
+     ],
+     "z_m": 0.0768,
+     "finished": 53,
+     "failed": 1,
+     "refused": 6
+    },
+    {
+     "part": "handle",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.0,
+      0.0
+     ],
+     "z_m": 0.0822,
+     "finished": 2,
+     "failed": 2,
+     "refused": 56
+    },
+    {
+     "part": "handle",
+     "way": "found",
+     "xy_offset_m": [
+      0.0,
+      0.0
+     ],
+     "z_m": 0.0949,
+     "finished": 11,
+     "failed": 3,
+     "refused": 46
+    }
+   ]
+  },
+  {
+   "cup": {
+    "radius": 0.0338,
+    "height": 0.098,
+    "wall": 0.003,
+    "reach": 0.0604,
+    "bar": [
+     0.0051,
+     0.0119
+    ],
+    "bar_half_height": 0.0375,
+    "mass": 0.109
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.023
+      ],
+      "z_m": 0.0666,
+      "close_rad": -0.1
+     },
+     "finished": 42,
+     "failed": 0,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.004
+      ],
+      "z_m": 0.0823,
+      "close_rad": -0.1
+     },
+     "finished": 9,
+     "failed": 3,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 30
+   },
+   "heading_score": {
+    "body": {
+     "-20": 0.7,
+     "-10": 0.9,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 1.0,
+     "30": 1.0,
+     "40": 1.0,
+     "50": 1.0,
+     "60": 1.0,
+     "70": 0.6,
+     "80": 0.0
+    },
+    "handle": {
+     "160": 0.0,
+     "170": 0.4,
+     "180": 0.1
+    }
+   },
+   "simulated": 1484,
+   "seconds": 172,
+   "compared": [
+    {
+     "part": "body",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.002,
+      0.019
+     ],
+     "z_m": 0.0668,
+     "finished": 45,
+     "failed": 2,
+     "refused": 13
+    },
+    {
+     "part": "body",
+     "way": "found",
+     "xy_offset_m": [
+      -0.004,
+      0.023
+     ],
+     "z_m": 0.0666,
+     "finished": 51,
+     "failed": 0,
+     "refused": 9
+    },
+    {
+     "part": "handle",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.0,
+      0.0
+     ],
+     "z_m": 0.0713,
+     "finished": 0,
+     "failed": 2,
+     "refused": 58
+    },
+    {
+     "part": "handle",
+     "way": "found",
+     "xy_offset_m": [
+      -0.004,
+      0.004
+     ],
+     "z_m": 0.0823,
+     "finished": 13,
+     "failed": 9,
+     "refused": 38
+    }
+   ]
+  },
+  {
+   "cup": {
+    "radius": 0.0292,
+    "height": 0.081,
+    "wall": 0.003,
+    "reach": 0.0575,
+    "bar": [
+     0.0071,
+     0.0129
+    ],
+    "bar_half_height": 0.0275,
+    "mass": 0.083
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       0.015
+      ],
+      "z_m": 0.0648,
+      "close_rad": -0.1
+     },
+     "finished": 46,
+     "failed": 2,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       0.004,
+       0.008
+      ],
+      "z_m": 0.0591,
+      "close_rad": -0.1
+     },
+     "finished": 3,
+     "failed": 1,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 20
+   },
+   "heading_score": {
+    "body": {
+     "-20": 0.8,
+     "-10": 0.6,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 1.0,
+     "30": 0.8,
+     "40": 1.0,
+     "50": 1.0,
+     "60": 0.4,
+     "70": 0.2
+    },
+    "handle": {
+     "140": 0.0,
+     "150": 0.1,
+     "160": -0.1
+    }
+   },
+   "simulated": 1474,
+   "seconds": 170,
+   "compared": [
+    {
+     "part": "body",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.002,
+      0.019
+     ],
+     "z_m": 0.0552,
+     "finished": 43,
+     "failed": 5,
+     "refused": 12
+    },
+    {
+     "part": "body",
+     "way": "found",
+     "xy_offset_m": [
+      -0.004,
+      0.015
+     ],
+     "z_m": 0.0648,
+     "finished": 55,
+     "failed": 2,
+     "refused": 3
+    },
+    {
+     "part": "handle",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.0,
+      0.0
+     ],
+     "z_m": 0.0589,
+     "finished": 10,
+     "failed": 4,
+     "refused": 46
+    },
+    {
+     "part": "handle",
+     "way": "found",
+     "xy_offset_m": [
+      0.004,
+      0.008
+     ],
+     "z_m": 0.0591,
+     "finished": 4,
+     "failed": 2,
+     "refused": 54
+    }
+   ]
+  },
+  {
+   "cup": {
+    "radius": 0.028,
+    "height": 0.098,
+    "wall": 0.0044,
+    "reach": 0.0595,
+    "bar": [
+     0.0076,
+     0.0067
+    ],
+    "bar_half_height": 0.0396,
+    "mass": 0.111
+   },
+   "grasp": {
+    "body": {
+     "style": {
+      "xy_offset_m": [
+       0.0,
+       0.019
+      ],
+      "z_m": 0.0539,
+      "close_rad": -0.1
+     },
+     "finished": 38,
+     "failed": 0,
+     "scenes": 48
+    },
+    "handle": {
+     "style": {
+      "xy_offset_m": [
+       -0.004,
+       -0.008
+      ],
+      "z_m": 0.0823,
+      "close_rad": -0.1
+     },
+     "finished": 6,
+     "failed": 1,
+     "scenes": 48
+    }
+   },
+   "advice_deg": {
+    "body": 10
+   },
+   "heading_score": {
+    "body": {
+     "-20": 1.0,
+     "-10": 1.0,
+     "0": 1.0,
+     "10": 1.0,
+     "20": 0.9,
+     "30": 1.0,
+     "40": 1.0,
+     "50": 1.0,
+     "60": 0.0,
+     "70": 0.0
+    },
+    "handle": {
+     "140": 0.0,
+     "150": 0.0,
+     "160": 0.0,
+     "170": 0.0,
+     "190": 0.3,
+     "200": -0.2
+    }
+   },
+   "simulated": 1504,
+   "seconds": 172,
+   "compared": [
+    {
+     "part": "body",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.002,
+      0.019
+     ],
+     "z_m": 0.0668,
+     "finished": 44,
+     "failed": 3,
+     "refused": 13
+    },
+    {
+     "part": "body",
+     "way": "found",
+     "xy_offset_m": [
+      0.0,
+      0.019
+     ],
+     "z_m": 0.0539,
+     "finished": 42,
+     "failed": 4,
+     "refused": 14
+    },
+    {
+     "part": "handle",
+     "way": "scaled",
+     "xy_offset_m": [
+      0.0,
+      0.0
+     ],
+     "z_m": 0.0713,
+     "finished": 0,
+     "failed": 1,
+     "refused": 59
+    },
+    {
+     "part": "handle",
+     "way": "found",
+     "xy_offset_m": [
+      -0.004,
+      -0.008
+     ],
+     "z_m": 0.0823,
+     "finished": 6,
+     "failed": 5,
+     "refused": 49
+    }
+   ]
+  }
+ ]
+}

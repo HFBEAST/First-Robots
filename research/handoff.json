@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "换杯型：机器人用仿真自己找出每种杯子的容错范围，把夹取点放到中间，再与固定夹取点比较。先查可复用的公开杯子模型和论文。最多两轮。相机误差两轮已结束（research/reports/20261224-camera-error-trust.md），不要重跑。操作台未改，是否采纳等换杯型结果出来后再问所有者一次。简历、讲稿、短片等到 2 月 8 日之后（PD-20261224-27）。",
+  "next": "换杯型第一轮 new_cups_check 已冻结并在后台运行：八只随机新杯子，自动找夹取点（grasp_finder）对比简单比例规则和操作台现状。结果写入 research/reports/20261224-new-cups.json，出来前不要重跑。最多两轮。若自动方法赢不了简单规则，就推荐简单规则。简历、讲稿、短片等到 2 月 8 日之后（PD-20261224-27）。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
