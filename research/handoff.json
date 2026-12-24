@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T07:19:47Z",
+  "updated_at": "2026-12-24T14:15:34Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "换杯型一轮达标并结束，不要重跑（research/reports/20261224-new-cups.md）：8 只新杯子，自动寻找完成 218/240、失败 4.8%，简单规则 207/240、失败 7.2%，操作台现状 0。下一题：桌上加干扰物，先查论文和现有代码，最多两轮。是否把新夹取方式用到操作台见 PD-20261224-28，只问一次。简历、讲稿、短片等到 2 月 8 日之后（PD-20261224-27）。",
+  "next": "新夹取方式已用到操作台（PD-20261224-28，research/reports/20261224-console-tolerant.md），对比不要重跑。下一题：桌上加干扰物，先查论文和现有代码，最多两轮。标准：桌上有别的物体时，说“能做”的失败仍不超过 10%。操作台识别现在遇到多余物体会直接拒绝，需要在研究侧先认出并避开。Azure 登录已过期，大模型模式待所有者重新 az login 后补一次实测。简历、讲稿、短片等到 2 月 8 日之后（PD-20261224-27）。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -3097,6 +3097,12 @@
         "item": "new-cups",
         "status": "completed",
         "done": "8 只新杯子 240 布景：自动寻找 218 完成、11 失败；简单规则 207、16；操作台现状 0。三条标准全过。配对 20 对 9，p=0.06。现状为 0 已核实：原杯子同脚本 17/30，合拢指令按原杯子定死。"
+      },
+      {
+        "local_time": "2026-12-24T23:15:34+09:00",
+        "item": "console-tolerant",
+        "status": "completed",
+        "done": "CHG-016。同批 280 布景：旧 158 完成 1 失败，只挪 252 与 11，新 256 与 4，三项标准达到。产品测试 117、研究 128 全过。网页离线实测放盘、夹杯把、分步持杯均完成。Azure 登录过期，未测大模型模式。"
       }
     ],
     "pending_decisions": [
@@ -3337,7 +3343,9 @@
         "topic": "新夹取方式是否用到操作台",
         "evidence": "research/reports/20261224-new-cups.md",
         "question": "是否把挪到中间的夹取点、更深的夹爪合拢指令和抗噪识别用到操作台？原杯子在相机偏约 2 mm 时失败从 31% 降到 8.7%。",
-        "default_if_no_answer": "操作台保持现状，新做法只留在 research/protocols。"
+        "default_if_no_answer": "操作台保持现状，新做法只留在 research/protocols。",
+        "decision": "所有者 2026-12-24 在对话中点选“用到操作台”。范围：操作台采用挪到中间的夹取点、更深的夹爪合拢指令和抗噪识别。命令行 mug 与冻结研究脚本保持原样。不含自动寻找夹取点。",
+        "decided_at": "2026-12-24T22:58+09:00"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",

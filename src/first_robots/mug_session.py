@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import mug
 from . import mug_hold
+from .mug_pose import estimate_pose
 from .mug_vision import capture_mug_depth, estimate_handle_heading, estimate_mug
 
 PARTS = {"杯把": "handle", "杯身": "body"}
@@ -115,9 +116,11 @@ class MugSession:
 
     def __init__(self, infer, yaw=180, *, vision=False, contextual=False, tray=None,
                  heading_compensation=None, tile_clearance_m=TILE_CLEARANCE_M, continuous_heading=False, staged=False,
-                 held_check=False):
+                 held_check=False, tolerant=False):
         if staged and (tray is None or not continuous_heading or tray.tile is not None):
             raise ValueError("分步操作仅用于连续朝向、无盘内障碍物的单杯场景。")
+        if tolerant and (tray is None or not continuous_heading or tray.tile is not None):
+            raise ValueError("容错抓取仅用于连续朝向、无盘内障碍物的单杯场景。")
         self.staged = staged
         self.held = self.pick = None
         if continuous_heading:
@@ -137,6 +140,10 @@ class MugSession:
         self.vision = vision or contextual or tray is not None
         self.config = json.loads(CONFIG.read_text(encoding="utf-8"))
         self.task = json.loads(Path(self.config["task"]).read_text(encoding="utf-8"))
+        # Owner decision PD-20261224-28, console only: grasp in the middle of what each part tolerates, fit known shapes.
+        self.tolerant = bool(tolerant)
+        if self.tolerant:
+            self.config["fixture"].update(self.config["tolerant_grasp"])
         # Owner opt-in PD-20261217-12: perturbed-dynamics precheck in gripping phases. Off by default.
         self.held_check = bool(held_check)
         if self.held_check:
@@ -157,14 +164,15 @@ class MugSession:
     def observe(self):
         xy = self.config["fixture"]["source_xy_m"]
         if self.tray is not None:
+            estimate = estimate_pose if self.tolerant else estimate_handle_heading
             if self.staged and self.tray.xy_m is None:
-                observation = estimate_handle_heading(capture_mug_depth(self.task, xy, self.yaw))
+                observation = estimate(capture_mug_depth(self.task, xy, self.yaw))
                 observation["yaw"] = observation.pop("heading_deg")
                 return observation
             scene = dict(self.task, tray_xy_m=self.tray.xy_m, tile=self.tray.tile)
             pairs = capture_mug_depth(scene, xy, self.yaw)
             if self.continuous_heading:
-                observation = estimate_handle_heading(pairs, with_tray=True)
+                observation = estimate(pairs, with_tray=True)
                 observation["yaw"] = observation.pop("heading_deg")
                 return observation
             return estimate_mug(pairs, with_tray=True)

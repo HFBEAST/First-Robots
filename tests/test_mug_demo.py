@@ -107,7 +107,7 @@ class DemoTests(unittest.TestCase):
         self.assertNotEqual(frames[0]["image"], frames[-1]["image"])
         self.assertGreater(max(f["height_mm"] for f in frames), frames[0]["height_mm"])
         self.assertTrue(all(a["seconds"] < b["seconds"] for a, b in zip(frames, frames[1:])))
-        control = MugSession(None, 30, tray=TrayScene((.355, -.12)), continuous_heading=True)
+        control = MugSession(None, 30, tray=TrayScene((.355, -.12)), continuous_heading=True, tolerant=True)
         self.assertEqual(control.turn(TEXT)["status"], "ready")
         self.assertTrue(control.confirm(control.plan)["completed"])
         self.assertEqual(self.demo.session.trace.keys(), control.trace.keys())

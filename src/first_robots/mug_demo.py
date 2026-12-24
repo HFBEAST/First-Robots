@@ -126,7 +126,7 @@ class Demo:
                 raise ValueError("持物预测开关只能是开或关。")
             # The precheck is fixed per session so a confirmed plan is always executed under the same check.
             self.session = MugSession(self.infer if use_ai else None, pose[1], contextual=use_ai,
-                                      tray=TrayScene(pose[2]), continuous_heading=True, staged=True, held_check=held)
+                                      tray=TrayScene(pose[2]), continuous_heading=True, staged=True, held_check=held, tolerant=True)
             self.pose = self.shown = None
         elif not self.token or self.token != req.get("token"):
             raise ValueError("页面状态已过期。请重置场景后重新发出指令。")

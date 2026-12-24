@@ -141,7 +141,7 @@ def configure(base, yaw, part, fixture, *, model=None):
     style = fixture[part]
     task["closed_gripper_command_rad"] = style["close_rad"]
     theta = math.radians(yaw)
-    offset = np.array(style["xy_offset_m"])
+    offset = np.array(style["xy_offset_m"], dtype=float)
     if part == "handle":
         offset += HANDLE_OFFSET * np.array([math.cos(theta), math.sin(theta)])
     for phase in ("pregrasp", "grasp", "lift", "transfer", "place"):
