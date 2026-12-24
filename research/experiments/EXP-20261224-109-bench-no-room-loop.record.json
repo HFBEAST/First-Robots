@@ -1,0 +1,11 @@
+{
+  "schema_version": "first-robots/experiment-record/v1",
+  "run_id": "EXP-20261224-109-bench-no-room-loop",
+  "kind": "formal_bench_no_room_loop",
+  "plan": "research/experiments/EXP-20261224-109-bench-no-room-loop.md",
+  "state": "planned_not_executed",
+  "review": {
+    "status": "pending_human_review",
+    "adopted": false
+  }
+}

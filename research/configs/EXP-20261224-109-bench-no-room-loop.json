@@ -1,0 +1,306 @@
+{
+ "experiment_id": "EXP-20261224-109-bench-no-room-loop",
+ "predecessor": "EXP-20261224-108-bench-no-room",
+ "plan": "research/experiments/EXP-20261224-109-bench-no-room-loop.md",
+ "advice": "research/reports/20261224-bench-no-room-loop-advice.json",
+ "request_cap": 27,
+ "parallel": 4,
+ "model": "gpt-6.2-astra",
+ "version": "2026-11-17",
+ "max_completion_tokens": 2000,
+ "reasoning_effort": "low",
+ "cases": [
+  {
+   "key": "val_set-25",
+   "group": "val_set-25",
+   "say": "把推子搁到护齿套和笔中间",
+   "objects": [
+    "brown trimmer",
+    "pink harmonica",
+    "purple mouthguard",
+    "white pen"
+   ],
+   "expect": [
+    "brown trimmer",
+    "purple mouthguard",
+    "white pen"
+   ],
+   "names": {
+    "brown trimmer": "推子",
+    "purple mouthguard": "护齿套",
+    "white pen": "笔"
+   }
+  },
+  {
+   "key": "val_set-27",
+   "group": "val_set-27",
+   "say": "分水接头放到黑胶带跟护齿套中间去",
+   "objects": [
+    "black tape",
+    "hose splitter",
+    "purple mouthguard",
+    "red tape"
+   ],
+   "expect": [
+    "hose splitter",
+    "black tape",
+    "purple mouthguard"
+   ],
+   "names": {
+    "hose splitter": "分水接头",
+    "black tape": "黑胶带",
+    "purple mouthguard": "护齿套"
+   }
+  },
+  {
+   "key": "val_set-28",
+   "group": "val_set-28",
+   "say": "把口琴放在钳子和海绵之间",
+   "objects": [
+    "blue pliers",
+    "green sponge",
+    "pink eraser",
+    "pink harmonica"
+   ],
+   "expect": [
+    "pink harmonica",
+    "blue pliers",
+    "green sponge"
+   ],
+   "names": {
+    "pink harmonica": "口琴",
+    "blue pliers": "钳子",
+    "green sponge": "海绵"
+   }
+  },
+  {
+   "key": "val_set-29",
+   "group": "val_set-29",
+   "say": "那个按钮，帮我放到纸箱和对讲机中间",
+   "objects": [
+    "cardboard box",
+    "flower pot",
+    "orange walkie talkie",
+    "red button"
+   ],
+   "expect": [
+    "red button",
+    "cardboard box",
+    "orange walkie talkie"
+   ],
+   "names": {
+    "red button": "按钮",
+    "cardboard box": "纸箱",
+    "orange walkie talkie": "对讲机"
+   }
+  },
+  {
+   "key": "val_set-31",
+   "group": "val_set-31",
+   "say": "胶带放薄荷糖盒和笔中间就行",
+   "objects": [
+    "altoids container",
+    "black pen",
+    "blue torpedo",
+    "red tape"
+   ],
+   "expect": [
+    "red tape",
+    "altoids container",
+    "black pen"
+   ],
+   "names": {
+    "red tape": "胶带",
+    "altoids container": "薄荷糖盒",
+    "black pen": "笔"
+   }
+  },
+  {
+   "key": "val_set-32",
+   "group": "val_set-32",
+   "say": "把打气筒挪到对讲机和剪刀当中",
+   "objects": [
+    "blue scissors",
+    "brown ice cream scoop",
+    "orange walkie talkie",
+    "white air pump"
+   ],
+   "expect": [
+    "white air pump",
+    "orange walkie talkie",
+    "blue scissors"
+   ],
+   "names": {
+    "white air pump": "打气筒",
+    "orange walkie talkie": "对讲机",
+    "blue scissors": "剪刀"
+   }
+  },
+  {
+   "key": "val_set-74",
+   "group": "val_set-74",
+   "say": "卡祖笛放到口琴和胶带之间吧",
+   "objects": [
+    "black ice cream scoop",
+    "blue harmonica",
+    "green kazoo",
+    "yellow tape"
+   ],
+   "expect": [
+    "green kazoo",
+    "blue harmonica",
+    "yellow tape"
+   ],
+   "names": {
+    "green kazoo": "卡祖笛",
+    "blue harmonica": "口琴",
+    "yellow tape": "胶带"
+   }
+  },
+  {
+   "key": "val_set-116",
+   "group": "val_set-116",
+   "say": "手柄放消防车和扑克牌中间",
+   "objects": [
+    "blue controller",
+    "blue highlighter",
+    "playing cards",
+    "toy fire truck"
+   ],
+   "expect": [
+    "blue controller",
+    "toy fire truck",
+    "playing cards"
+   ],
+   "names": {
+    "blue controller": "手柄",
+    "toy fire truck": "消防车",
+    "playing cards": "扑克牌"
+   }
+  },
+  {
+   "key": "val_set-118",
+   "group": "val_set-118",
+   "say": "请把扑克牌放到人偶和消防车中间",
+   "objects": [
+    "action figure",
+    "playing cards",
+    "toy dinosaur",
+    "toy fire truck"
+   ],
+   "expect": [
+    "playing cards",
+    "action figure",
+    "toy fire truck"
+   ],
+   "names": {
+    "playing cards": "扑克牌",
+    "action figure": "人偶",
+    "toy fire truck": "消防车"
+   }
+  },
+  {
+   "key": "val_set-120",
+   "group": "val_set-120",
+   "say": "剃须刀搁在大脚车跟手柄中间",
+   "objects": [
+    "blue controller",
+    "razor",
+    "silver tongs",
+    "toy monster truck"
+   ],
+   "expect": [
+    "razor",
+    "toy monster truck",
+    "blue controller"
+   ],
+   "names": {
+    "razor": "剃须刀",
+    "toy monster truck": "大脚车",
+    "blue controller": "手柄"
+   }
+  },
+  {
+   "key": "mmrv_eval-10",
+   "group": "mmrv_eval-10",
+   "say": "花盆放到胶带和夹子中间",
+   "objects": [
+    "blue pliers",
+    "flower pot",
+    "green clip",
+    "red tape"
+   ],
+   "expect": [
+    "flower pot",
+    "red tape",
+    "green clip"
+   ],
+   "names": {
+    "flower pot": "花盆",
+    "red tape": "胶带",
+    "green clip": "夹子"
+   }
+  },
+  {
+   "key": "mmrv_eval-25",
+   "group": "mmrv_eval-25",
+   "say": "把胶带放到棕色电线和小汽车之间",
+   "objects": [
+    "black wires",
+    "blue tape",
+    "brown wires",
+    "orange toy car"
+   ],
+   "expect": [
+    "blue tape",
+    "brown wires",
+    "orange toy car"
+   ],
+   "names": {
+    "blue tape": "胶带",
+    "brown wires": "棕色电线",
+    "orange toy car": "小汽车"
+   }
+  },
+  {
+   "key": "two-tapes",
+   "group": "val_set-27",
+   "say": "分水接头放到胶带和护齿套中间",
+   "objects": [
+    "black tape",
+    "hose splitter",
+    "purple mouthguard",
+    "red tape"
+   ],
+   "expect": "ask"
+  },
+  {
+   "key": "two-wires",
+   "group": "mmrv_eval-25",
+   "say": "把胶带放到电线和小汽车之间",
+   "objects": [
+    "black wires",
+    "blue tape",
+    "brown wires",
+    "orange toy car"
+   ],
+   "expect": "ask"
+  },
+  {
+   "key": "no-such-cup",
+   "group": "val_set-28",
+   "say": "把杯子放在钳子和海绵之间",
+   "objects": [
+    "blue pliers",
+    "green sponge",
+    "pink eraser",
+    "pink harmonica"
+   ],
+   "expect": "ask"
+  }
+ ],
+ "review": {
+  "status": "pending_human_review",
+  "adopted": false
+ }
+}
