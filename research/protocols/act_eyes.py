@@ -74,14 +74,14 @@ class Eyes:
         self.renderer.close()
 
 
-def harmless(rng, pose, path):
+def harmless(rng, pose, path, tray):
     """Up to four things as in the clutter checks, without those that this demonstration would touch."""
     from research.protocols import clutter
 
     things = clutter.draw_things(rng, rng.randint(0, 4), list(pose))
     if not things:
         return []
-    model, data, _ = table((pose[0] / 1000, pose[1] / 1000), pose[2], things)
+    model, data, _ = table((pose[0] / 1000, pose[1] / 1000), pose[2], things, tray)
     name, hit = {model.geom(f"thing_{k}").id: k for k in range(len(things))}, set()
     for q in path:
         data.qpos[:] = q
@@ -94,21 +94,18 @@ def pictures(job):
     """Pictures of some demonstrations, each with its own small camera error and, if asked for, its own things."""
     data_name, episodes, seed, clutter = job
     d = np.load(OUT / f"{data_name}.npz")
-    model, data, _ = table()
-    home, eyes, out = (model.cam_pos.copy(), model.cam_quat.copy()), Eyes(model), []
+    out = []
     for e in episodes:
         first, paint = d["ends"][e - 1] if e else 0, np.random.default_rng([seed, e, 1])
-        if clutter:
-            things = harmless(random.Random(f"{seed}-{e}"), d["pose"][e], d["qpos"][first:d["ends"][e]])
-            eyes.close()
-            model, data, _ = table(things=things, colours=[paint.uniform(.05, .95, 3) for _ in things])
-            eyes = Eyes(model)
-        move(model, draw_shift(np.random.default_rng([seed, e])), home)
+        things = harmless(random.Random(f"{seed}-{e}"), d["pose"][e], d["qpos"][first:d["ends"][e]], d["tray"][e]) if clutter else []
+        model, data, _ = table(things=things, tray=d["tray"][e], colours=[paint.uniform(.05, .95, 3) for _ in things],
+                               shift=draw_shift(np.random.default_rng([seed, e])))
+        eyes = Eyes(model)
         for q in d["qpos"][first:d["ends"][e]:EVERY]:
             data.qpos[:] = q
             mujoco.mj_forward(model, data)
             out.append(eyes(data))
-    eyes.close()
+        eyes.close()
     return np.stack(out)
 
 
@@ -118,7 +115,7 @@ if __name__ == "__main__":
     count = len(d["ends"])
     first = np.r_[0, d["ends"][:-1]]
     with ProcessPoolExecutor(10) as pool:
-        got = list(pool.map(pictures, [(name, list(map(int, part)), 1, clutter) for part in np.array_split(np.arange(count), 40)]))
+        got = list(pool.map(pictures, [(name, list(map(int, part)), 1, clutter) for part in np.array_split(np.arange(count), 60)]))
     at = np.concatenate([np.arange(a, b, EVERY) for a, b in zip(first, d["ends"])])
     seen = np.concatenate(got)
     assert len(at) == len(seen)

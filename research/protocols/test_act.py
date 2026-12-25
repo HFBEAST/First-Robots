@@ -74,10 +74,13 @@ class ActTests(unittest.TestCase):
                 tried.append((turn, len(things), part))
                 return good(turn, [min(t)[0] for t in things], part), None
             return lambda *_: run
+        self.enterContext(patch.object(ac, "passed_by", lambda *_: {0}))
         with patch.object(ac, "runner", runner(lambda turn, left, part: 5 not in left)):
-            self.assertEqual(ac.advise("policy", "x", seen), dict(turn=0., take=[1], part="杯身"))
+            self.assertEqual(ac.advise("policy", "x", seen), dict(turn=0., take=[1], part="杯身", only_confusing=1))
         with patch.object(ac, "runner", runner(lambda turn, left, part: abs(turn - 80) <= 6 and 0 not in left and part == "杯把")):
-            self.assertEqual(ac.advise("policy", "x", seen), dict(turn=80., take=[0], part="杯把"))
+            self.assertEqual(ac.advise("policy", "x", seen), dict(turn=80., take=[0], part="杯把", only_confusing=0))
+        with patch.object(ac, "runner", runner(lambda turn, left, part: 5 not in left)):
+            self.assertEqual(ac.advise("clear", "x", seen)["take"], [0, 1, 2])
         with patch.object(ac, "runner", runner(lambda *_: False)):
             self.assertIsNone(ac.advise("policy", "x", seen))
         self.assertIn((0., 0, "杯把"), tried)
