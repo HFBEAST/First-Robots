@@ -9,6 +9,9 @@ const statuses = {idle:'等待指令', ready:'等待确认', changed:'场景已�
   no_plan:'没有可执行计划', expired:'会话已结束', error:'操作中断', holding:'持杯中'};
 const phases = {fixture_settle:['初始稳定',-1],pregrasp:['接近杯子',0],descend:['下探',0],close:['夹紧',1],
   lift:['抬升',2],transfer:['移动杯子',3],lower:['放下',4],release:['松爪',4],retreat:['退回',5],final_settle:['检查承重',5]};
+// Where a new thing appears: the first one stands between the arm and the mug.
+const spots=[{x:235,y:0,h:100},{x:300,y:160,h:60},{x:450,y:120,h:80},{x:200,y:170,h:50}];
+let things=[], limits;
 let token, holding=false, busy=false, ready=false, closed=false, view='wide', dirty=false, sceneState, lastPrompt;
 const ai = () => $('mode').value === 'astra';
 const heldCheck = () => $('check').value === 'held';
@@ -16,7 +19,37 @@ const show = (id, text) => $(id).textContent=text;
 function scene(){
   const s = {missing:$('missing').checked};
   for (const key of Object.keys(initial)) s[key]=$(key).valueAsNumber;
+  s.things=things.map(t=>({kind:t.kind,x:t.x,y:t.y,h:t.h}));
   return s;
+}
+function drawThings(take=[]){
+  $('things').replaceChildren();
+  things.forEach((t,n)=>{
+    const row=document.createElement('div');
+    row.className='thing'+(take.includes(n)?' named':'');
+    const name=document.createElement('b');
+    name.textContent=(n+1)+' '+(t.kind==='box'?'盒子':'圆罐');
+    row.append(name);
+    for(const [key,label] of [['x','X'],['y','Y'],['h','高']]){
+      const wrap=document.createElement('label'),el=document.createElement('input');
+      el.type='number';el.step=1;[el.min,el.max]=limits.fields[key];el.value=t[key];
+      el.setAttribute('aria-label','第 '+(n+1)+' 件'+label);
+      el.oninput=()=>{dirty=true;$('confirm').disabled=true;t[key]=el.valueAsNumber;};
+      el.onchange=()=>send('scene');
+      wrap.append(label,el);row.append(wrap);
+    }
+    const drop=document.createElement('button');
+    drop.textContent='拿走';drop.setAttribute('aria-label','拿走第 '+(n+1)+' 件');
+    drop.onclick=()=>{things.splice(n,1);drawThings();dirty=true;send('scene');};
+    row.append(drop);
+    $('things').append(row);
+  });
+  show('thingNote',take.length?'标红的是要拿走的':'');
+}
+function add(kind){
+  if(things.length>=limits.most) return;
+  const spot=spots.find(p=>!things.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<60))||spots[0];
+  things.push({kind,...spot});drawThings();dirty=true;send('scene');
 }
 function lock(){
   all('button,select,input,textarea').forEach(el=>el.disabled=busy || closed);
@@ -28,6 +61,7 @@ function lock(){
   $('confirm').disabled=busy || closed || !ready || dirty || draft;
   if(ready) show('confirm',draft?'请先分析修改或清空输入':$('confirm').dataset.label);
   $('cancel').disabled=busy || closed || !token;
+  if(limits && things.length>=limits.most) $('addBox').disabled=$('addCan').disabled=true;
   if ($('missing').checked) all('#trayFields input,#flip').forEach(el=>el.disabled=true);
 }
 function change(key,value){
@@ -94,6 +128,7 @@ function observe(obs){
   show('cup',obs?xy(obs.center_xy_m):'—');
   show('angle',obs?obs.yaw.toFixed(2)+'°':'—');
   show('tray',obs?.tray?xy(obs.tray.center_xy_m):'—');
+  show('others',!obs?'—':obs.things?.length?obs.things.length+' 件，最高 '+(Math.max(...obs.things.map(t=>t.height_m))*100).toFixed(0)+' cm':'没有');
   show('views',obs?'两路角差 '+obs.camera_disagreement_deg.toFixed(2)+'° · 坐标 mm':'未取得成对观测');
   $('angle').title=obs?Object.values(obs.cameras).map(v=>v.heading_deg.toFixed(3)+'°').join(' / '):'';
 }
@@ -153,6 +188,7 @@ function update(event,action,text){
   show('phase',action==='confirm' && event.status==='completed'?'已完成':title);
   if(event.observation || ['reset','scene'].includes(action) || event.status==='unobserved') observe(event.observation);
   if(action!=='confirm' || event.status==='changed') preview(event.previews);
+  if(action!=='confirm' && !holding) drawThings(event.take);
   show('limit','抓法'+(event.restriction==='不限'?'不限':'仅限'+event.restriction));
   if(event.held_check!==undefined) $('check').value=event.held_check?'held':'frozen';
   const model=event.proposal && !['invalid','expired'].includes(event.status)?'Astra 建议 · '+event.proposal:event.ready?'本地预演 · '+event.part:title;
@@ -189,6 +225,8 @@ async function send(action){
       $(key).reportValidity();notice('请检查坐标','输入值不在场景范围内。',true);return;
     }
   }
+  const wrong=[...all('#things input')].find(el=>!Number.isFinite(el.valueAsNumber)||!el.checkValidity());
+  if(wrong){wrong.reportValidity();notice('请检查坐标','输入值不在场景范围内。',true);return;}
   const pose=scene();
   if(action==='scene' && sceneState===JSON.stringify(pose)){dirty=false;lock();}
   if(action==='confirm' && (!ready||dirty||$('text').value.trim()||sceneState!==JSON.stringify(pose))) return;
@@ -230,7 +268,7 @@ async function send(action){
 }
 function reset(){
   for(const [k,v] of Object.entries(initial))change(k,v);
-  $('missing').checked=false;
+  $('missing').checked=false;things=[];drawThings();
   $('history').replaceChildren();lastPrompt=null;ready=false;closed=false;holding=false;
   $('last').hidden=true;
   $('text').placeholder='例如，把桌上的杯子放到托盘里。';
@@ -240,7 +278,9 @@ async function init(){
   busy=true;lock();
   const config=await (await fetch('/config')).json();
   if(!config.build){notice('服务版本过旧','请重新运行 start-demo.cmd 打开新版操作台。',true);return;}
-  setup(config.fields);
+  setup(config.fields);limits=config.things;
+  $('addBox').onclick=()=>add('box');
+  $('addCan').onclick=()=>add('can');
   if(!config.astra){$('mode').value='local';$('mode').options[0].disabled=true;}
   $('command').onsubmit=e=>{e.preventDefault();send('ask');};
   $('text').oninput=lock;

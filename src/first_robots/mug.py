@@ -22,6 +22,11 @@ def scene(path, task, yaw, *, scene_spec=None):
     spec = scene_spec if scene_spec is not None else mujoco.MjSpec.from_file(str(path))
     if task.get("tray_xy_m") is not None:
         tray.add_tray(spec, task["tray_xy_m"], task.get("tile"))
+    for k, (kind, x, y, z, a, b, c, turn) in enumerate(task.get("things", ())):  # Fixed solids on the table, half sizes in m.
+        g = spec.worldbody.add_geom()
+        g.name, g.pos, g.quat = f"thing_{k}", [x, y, z], [math.cos(turn / 2), 0, 0, math.sin(turn / 2)]
+        g.type = mujoco.mjtGeom.mjGEOM_BOX if kind == "box" else mujoco.mjtGeom.mjGEOM_CYLINDER
+        g.size, g.rgba = ([a, b, c] if kind == "box" else [a, c, 0]), [.86, .67, .22, 1]
     obj = spec.worldbody.add_body()
     obj.name = "task_cylinder"
     obj.pos = task["cylinder"]["initial_center_world_m"]

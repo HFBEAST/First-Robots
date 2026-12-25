@@ -29,6 +29,7 @@
 <div><h3><i class="blue"></i> 带把杯</h3><div id="cupFields"></div></div>
 <div><div class="row"><h3><i class="green"></i> 托盘</h3><span class="stretch"></span><label class="small"><input id="missing" type="checkbox"> 移除托盘</label></div><div id="trayFields"></div></div>
 </div>
+<div class="things"><div class="row"><h3><i class="sand"></i> 桌上其他东西</h3><span class="muted" id="thingNote"></span><span class="stretch"></span><button id="addBox">＋ 盒子</button><button id="addCan">＋ 圆罐</button></div><div id="things"></div></div>
 <div class="row presets"><span>快速布景</span><button data-yaw="30">30°</button><button data-yaw="90">90°</button><button data-yaw="180">180°</button><button id="flip">托盘换侧</button></div>
 </section>
 </div>
@@ -45,7 +46,7 @@
 <div class="row"><h2>判断依据</h2><span class="stretch"></span><span class="badge" id="badge">等待观测</span></div>
 <div id="evidence">
 <div class="row"><h3 id="sensorTitle">双深度观测</h3><span class="stretch"></span><span id="views" class="muted"></span></div>
-<dl><div><dt>杯把朝向</dt><dd id="angle">—</dd></div><div><dt>杯心 XY</dt><dd id="cup">—</dd></div><div><dt>盘心 XY</dt><dd id="tray">—</dd></div></dl>
+<dl><div><dt>杯把朝向</dt><dd id="angle">—</dd></div><div><dt>杯心 XY</dt><dd id="cup">—</dd></div><div><dt>盘心 XY</dt><dd id="tray">—</dd></div><div><dt>其他东西</dt><dd id="others">—</dd></div></dl>
 </div>
 <div class="row"><h3>物理预演</h3><span class="stretch"></span><span id="limit" class="muted">抓法不限</span><select id="check" aria-label="夹持阶段预检" title="夹持阶段（夹紧、抬升、移动、放下）的碰撞预检。切换会重置会话。"><option value="frozen">原预检</option><option value="held">持物预测（可选）</option></select></div>
 <div class="previews"><div>夹杯身<span id="body">待预演</span></div><div>夹杯把<span id="handle">待预演</span></div></div>
@@ -55,5 +56,5 @@
 </section>
 </div>
 </main>
-<footer>MuJoCo · 单只空杯与托盘　 /　仅仿真，无真机连接。修改布景会撤回待执行计划，执行期间不能中断。</footer>
+<footer>MuJoCo · 单只空杯、托盘与桌上其他东西　 /　仅仿真，无真机连接。修改布景会撤回待执行计划，执行期间不能中断。</footer>
 </body></html>

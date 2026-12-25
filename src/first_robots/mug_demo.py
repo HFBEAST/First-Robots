@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 import mujoco
 from PIL import Image
 
-from . import mug
+from . import mug, mug_things
 from .mug_astra import HELD_SYSTEM, MODEL, STAGED_SYSTEM, VERSION, astra_inference
 from .mug_session import MAX_TURNS, MugSession, TrayScene
 
@@ -28,6 +28,9 @@ WEB = Path(__file__).with_name("demo")
 # Bounds for the scene editor in mm and degrees, not reachability limits.
 FIELDS = {"cupX": (220, 470), "cupY": (-180, 180), "yaw": (0, 359.999),
           "trayX": (210, 550), "trayY": (-240, 240)}
+THING_FIELDS = {"x": (150, 500), "y": (-280, 280), "h": (30, 120)}
+FOOTPRINT = {"box": (.020, .025), "can": (.025, .025)}  # Half sizes in m.
+MAX_THINGS = 4
 
 
 def fixture(values):
@@ -40,6 +43,28 @@ def fixture(values):
     cup = [values["cupX"] / 1000, values["cupY"] / 1000]
     tray = None if values["missing"] else (values["trayX"] / 1000, values["trayY"] / 1000)
     return cup, values["yaw"], tray
+
+
+def solids(rows):
+    """The other things on the simulated table, from the scene editor."""
+    if type(rows) is not list or len(rows) > MAX_THINGS:
+        raise ValueError(f"桌上最多放 {MAX_THINGS} 件其他东西。")
+    out = []
+    for n, row in enumerate(rows, 1):
+        if type(row) is not dict or row.get("kind") not in FOOTPRINT:
+            raise ValueError(f"第 {n} 件东西的种类无效。")
+        for key, (low, high) in THING_FIELDS.items():
+            if type(row.get(key)) not in (int, float) or not low <= row[key] <= high:
+                raise ValueError(f"第 {n} 件东西的{'高度' if key == 'h' else key.upper()} 须在 {low} 与 {high} 之间。")
+        x, y, half = row["x"] / 1000, row["y"] / 1000, row["h"] / 2000
+        out.append((row["kind"], x, y, half, *FOOTPRINT[row["kind"]], half, 0.))
+    return tuple(out)
+
+
+def named(session):
+    """Indices of the simulated things that the advice asks to take away. Only for the picture and the editor."""
+    take = [session.seen[k] for k in session.advice["take"]] if session.advice else []
+    return [n for n, solid in enumerate(session.things) if any(mug_things.covers(cells, solid) for cells in take)]
 
 
 def camera(view):
@@ -66,10 +91,12 @@ def scene_image(session, cam):
     if session.held is not None:
         with mujoco.Renderer(session.held.model, height=400, width=640) as renderer:
             return image(renderer, session.held, cam)
-    task = dict(session.task, tray_xy_m=session.tray.xy_m)
+    task = dict(session.task, tray_xy_m=session.tray.xy_m, things=session.things)
     xy = session.config["fixture"]["source_xy_m"]
     task["cylinder"] = dict(task["cylinder"], initial_center_world_m=[*xy, task["cylinder"]["initial_center_world_m"][2]])
     model, data = mug.scene(task["model"], task, session.yaw)
+    for n in named(session):
+        model.geom(f"thing_{n}").rgba = [.86, .20, .15, 1]
     with mujoco.Renderer(model, height=400, width=640) as renderer:
         return image(renderer, data, cam)
 
@@ -112,7 +139,7 @@ class Demo:
         action = req.get("action")
         if action not in ("reset", "scene", "ask", "cancel", "confirm"):
             raise ValueError("未知操作。")
-        pose = fixture(req["scene"])
+        pose = (*fixture(req["scene"]), solids(req["scene"].get("things", [])))
         cam = camera(req.get("view"))
         speed = req.get("speed", 1)
         if speed not in (1, 2, 3):
@@ -126,7 +153,7 @@ class Demo:
                 raise ValueError("持物预测开关只能是开或关。")
             # The precheck is fixed per session so a confirmed plan is always executed under the same check.
             self.session = MugSession(self.infer if use_ai else None, pose[1], contextual=use_ai,
-                                      tray=TrayScene(pose[2]), continuous_heading=True, staged=True, held_check=held, tolerant=True)
+                                      tray=TrayScene(pose[2]), continuous_heading=True, staged=True, held_check=held, tolerant=True, clutter=True)
             self.pose = self.shown = None
         elif not self.token or self.token != req.get("token"):
             raise ValueError("页面状态已过期。请重置场景后重新发出指令。")
@@ -145,7 +172,8 @@ class Demo:
         withdrawn = edited and self.shown is not None
         if edited:
             self.pose = pose
-            s.config["fixture"]["source_xy_m"], s.yaw, s.tray.xy_m = pose
+            s.config["fixture"]["source_xy_m"], s.yaw, s.tray.xy_m, s.things = pose
+            s.advice = None
             if withdrawn:
                 self.shown = s.plan = None
                 s.last_status = "changed"
@@ -189,6 +217,8 @@ class Demo:
             if text == "确认执行":
                 raise ValueError("请使用当前计划的确认执行按钮。")
             row = s.turn(text)
+            if named(s):
+                send(dict(image=scene_image(s, cam)))
         self.shown = s.plan
         if self.shown and s.turns >= MAX_TURNS:
             self.shown = s.plan = None
@@ -200,7 +230,7 @@ class Demo:
         result.update(token=self.token, revision=s.revision, ready=self.shown is not None,
                       holding=s.held is not None and not s.closed, goal=self.shown.zone if self.shown else row.get("goal", row.get("zone")),
                       closed=s.closed or s.turns >= MAX_TURNS, restriction=s.restriction, held_check=s.held_check,
-                      turns_left=MAX_TURNS - s.turns, previews=previews, model=row.get("model", {}).get("text"),
+                      turns_left=MAX_TURNS - s.turns, take=named(s), previews=previews, model=row.get("model", {}).get("text"),
                       usage=row.get("model", {}).get("usage"))
         report = row.get("report")
         if s.held is not None and not s.closed:
@@ -228,7 +258,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if self.path == "/config":
             self.headers_for("application/json")
-            self.wfile.write(json.dumps(dict(astra=bool(self.server.demo.infer), fields=FIELDS, build=self.server.build)).encode())
+            self.wfile.write(json.dumps(dict(astra=bool(self.server.demo.infer), fields=FIELDS, build=self.server.build,
+                                             things=dict(fields=THING_FIELDS, most=MAX_THINGS))).encode())
             return
         files = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                  "/style.css": ("style.css", "text/css")}

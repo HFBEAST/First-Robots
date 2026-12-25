@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T00:40:17Z",
+  "updated_at": "2026-12-25T01:24:59Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -3358,14 +3358,17 @@
         "topic": "认出杂物并说出该挪开哪一件，是否用到操作台",
         "evidence": "research/reports/20261225-clutter.md",
         "question": "操作台现在看到别的东西就请人全拿走。要不要改成能避开就避开，避不开才说出该挪开哪一件？",
-        "default_if_no_answer": "操作台保持现状，新做法只留在 research/protocols。"
+        "default_if_no_answer": "操作台保持现状，新做法只留在 research/protocols。",
+        "decision": "所有者 2026-12-25 在对话中点选“先用到操作台”。范围：操作台认出杯子和托盘以外的东西，能避开就避开，避不开才说出该挪开哪几件、要不要转杯子。命令行 mug 与冻结研究脚本保持原样。",
+        "decided_at": "2026-12-25T10:24:59+09:00"
       },
       {
         "id": "PD-20261225-30",
         "topic": "W06–W08 做什么",
         "evidence": "docs/roadmap.md",
         "question": "要不要用自己的仿真生成示范，训练一个公开结构的小型动作模型，让它在做不到时也说出该挪开什么？需要下载软件包，只在本机显卡上训练。",
-        "default_if_no_answer": "不下载，不使用动作模型，先做不需要新软件的研究。"
+        "default_if_no_answer": "不下载，不使用动作模型，先做不需要新软件的研究。",
+        "note": "所有者 2026-12-25 选择先做 PD-20261225-29，本项尚未答复，完成 29 后再提。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
