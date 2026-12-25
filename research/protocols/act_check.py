@@ -9,6 +9,11 @@ table, and the same policy moves the arm in every way:
   touched   the policy itself is previewed on the table as seen; the console's advice code names the things it would touch
   clear     the same previews, but whenever the policy cannot do it as it is, everything has to go
   policy    the same previews, but every choice of things is tried, so that a thing which only confuses the policy can be named too
+Four more with all seen things painted over in the policy's pictures (act_erase), while they stay solid in every preview:
+  erased_blind    like direct, no preview
+  erased_planner  like planner
+  erased          like touched: what the policy would still hit is named. A thing that only confuses it needs no person any more
+  erased_every    like policy
 Things have a random colour. A preview does not know it and shows plain sand-coloured columns. A preview of the policy counts only
 when VARIANTS runs pass: one of the table as seen, the others with random colours, cameras a little off and the mug a little off.
 """
@@ -29,6 +34,7 @@ from research.protocols import act_demos as ad, act_model as am
 
 ROUNDS, VARIANTS = 3, 3
 WAYS = "planner", "touched", "clear", "policy"
+ERASED = "erased_planner", "erased", "erased_every"
 OUT = Path(__file__).resolve().parents[2] / "research/reports"
 
 
@@ -84,30 +90,33 @@ def view(row, pose, things, calibration, k):
 def runner(way, name, seen):
     """run(part, turn, things) -> (passed, trace) in the scene as seen, for mug_things.advise."""
     from first_robots import mug_things
-    from research.protocols import act_eyes, clutter as c
+    from research.protocols import act_erase, act_eyes, clutter as c
 
-    tried = seen.setdefault("tried", {})  # The ways that preview the policy share their previews.
+    tried = seen.setdefault("tried", {})  # The ways that preview the same thing share their previews.
+    planned = way in ("planner", "erased_planner")
 
     def run(part, turn, things):
-        key = way == "planner", part, turn, tuple(map(id, things))
+        key = planned, way in ERASED and not planned and bool(things), part, turn, tuple(map(id, things))
         if key not in tried:
             tried[key] = preview(part, turn, things)
         return tried[key]
 
     def preview(part, turn, things):
         (solids, owner), heading = mug_things.columns(things), (seen["yaw"] + turn) % 360
-        if way == "planner":
+        if planned:
             r = c.run_plan(seen, solids, part, turn)
         else:
-            told = (tuple(seen["center_xy_m"]), heading)
-            r = am.rollout(am.policy(name), told, part, told, solids, seen["tray_xy_m"])
+            told, path = (tuple(seen["center_xy_m"]), heading), None
+            wipe = lambda: act_erase.Wipe(told, solids, seen["tray_xy_m"], path) if way in ERASED and solids else None
+            r = am.rollout(am.policy(name), told, part, told, solids, seen["tray_xy_m"], wipe=wipe())
+            path = r["trace"]["qpos"]
             for k in range(1, VARIANTS):
                 if not r["ok"]:
                     break
                 rng = np.random.default_rng(k)  # The same variants for every candidate.
                 paint, off = rng.uniform(.05, .95, (len(things) + 1, 3)), rng.normal(0, .0015, 2)
                 r = am.rollout(am.policy(name), told, part, ((told[0][0] + off[0], told[0][1] + off[1]), heading + rng.normal(0, 1.5)), solids,
-                               seen["tray_xy_m"], colours=[paint[o] for o in owner], shift=act_eyes.draw_shift(rng))
+                               seen["tray_xy_m"], colours=[paint[o] for o in owner], shift=act_eyes.draw_shift(rng), wipe=wipe())
         return r["ok"], r["trace"]
     return run
 
@@ -132,7 +141,7 @@ def advise(way, name, seen):
     from first_robots.mug_session import TURN_SLACK_DEG
 
     preview = runner(way, name, seen)
-    if way in ("planner", "touched"):
+    if way in ("planner", "touched", "erased_planner", "erased"):
         return mug_things.advise(preview, lambda turn, trace: passed_by(seen, turn, trace), seen["things"], ad.PARTS, turns(seen), TURN_SLACK_DEG)
     # A policy with eyes can be put off by a thing it never touches, so which contacts happen does not tell what to take away.
     # Try every choice, fewest changes first; taking away goes before turning.
@@ -156,17 +165,26 @@ def advise(way, name, seen):
     return None
 
 
-def act(name, seen, part, pose, things, colours, shift):
-    """The real run: the policy sees the real table with real colours through slightly displaced cameras."""
-    r = am.rollout(am.policy(name), (tuple(seen["center_xy_m"]), seen["yaw"]), part, ((pose[0] / 1000, pose[1] / 1000), pose[2]), tuple(things),
-                   colours=[colours[tuple(t)] for t in things], shift=shift)
+def act(name, seen, part, pose, things, colours, shift, erase=False):
+    """The real run: the policy sees the real table with real colours through slightly displaced cameras. With `erase` the seen things
+    are painted over, with the mug where one preview had it at that moment."""
+    from first_robots import mug_things
+    from research.protocols import act_erase
+
+    told, wipe = (tuple(seen["center_xy_m"]), seen["yaw"]), None
+    if erase and seen["things"]:
+        solids = mug_things.columns(seen["things"])[0]
+        path = am.rollout(am.policy(name), told, part, told, solids, seen["tray_xy_m"], wipe=act_erase.Wipe(told, solids, seen["tray_xy_m"]))
+        wipe = act_erase.Wipe(told, solids, seen["tray_xy_m"], path["trace"]["qpos"])
+    r = am.rollout(am.policy(name), told, part, ((pose[0] / 1000, pose[1] / 1000), pose[2]), tuple(things),
+                   colours=[colours[tuple(t)] for t in things], shift=shift, wipe=wipe)
     return dict(part=part, ok=r["ok"], reason=r["reason"], contact=r["contact"], tick=r["tick"])
 
 
 def run(job):
     from research.protocols import clutter as c, clutter_check as cc, depth_noise as dn
 
-    name, data, row = job
+    name, data, row, *ways = job
     things = c.draw_things(random.Random(row["seed"]), row["count"], row["pose"]) if row["count"] else []
     calibration, begin = dn.draw_calibration(np.random.default_rng([row["seed"], 0]), .002, .2), time.perf_counter()
     out, paint = dict(row, things=things, ways={}), np.random.default_rng([row["seed"], 99])
@@ -179,19 +197,21 @@ def run(job):
     part = nearest(data, first)
     done = {}  # The policy and the simulator are deterministic: same table, same grasp, same run.
 
-    def once(seen, part, pose, left, k):
-        key = (k, part, tuple(pose), tuple(map(tuple, left)))
+    def once(seen, part, pose, left, k, erase=False):
+        key = (k, part, tuple(pose), tuple(map(tuple, left)), erase)
         if key not in done:
-            done[key] = act(name, seen, part, pose, left, colours, shift)
+            done[key] = act(name, seen, part, pose, left, colours, shift, erase)
         return done[key]
 
     out["direct"], out["familiar"] = once(first, part, row["pose"], things, 0), familiar(name, row["pose"], things, list(colours.values()), shift)
-    for way in WAYS:
+    if any(way in ERASED for way in ways):
+        out["erased_blind"] = once(first, part, row["pose"], things, 0, True)
+    for way in ways or WAYS:
         pose, left, seen, log = row["pose"], things, first, dict(steps=[], taken=0, turned=0)
         for k in range(ROUNDS + 1):
             go = next((p for p in ad.PARTS if runner(way, name, seen)(p, 0., seen["things"])[0]), None)
             if go:
-                log.update(end="ran", run=once(seen, go, pose, left, k))
+                log.update(end="ran", run=once(seen, go, pose, left, k, way in ERASED))
                 break
             if k == ROUNDS:
                 log["end"] = "still refused"
@@ -217,7 +237,7 @@ def run(job):
     return dict(out, wall_s=round(time.perf_counter() - begin, 1))
 
 
-def summary(rows):
+def summary(rows, ways=WAYS):
     from research.protocols.clutter_check import above
 
     looked = [r for r in rows if "unseen" not in r]
@@ -226,7 +246,7 @@ def summary(rows):
     sure = [r["direct"]["ok"] for r in looked if r["familiar"]]
     out = dict(layouts=len(rows), unseen=len(rows) - len(looked), direct_failed=share(direct.count(False), len(direct)),
                familiar_failed=share(sure.count(False), len(sure)), familiar_refused_what_direct_can_do=sum(r["direct"]["ok"] and not r["familiar"] for r in looked))
-    for way in WAYS:
+    for way in ways:
         log = [r["ways"][way] for r in looked]
         ran = [g["run"] for g in log if g["end"] == "ran"]
         now, asked = [g for g in log if not g["steps"] and g["end"] == "ran"], [g for g in log if g["steps"] or g["end"] != "ran"]
@@ -236,6 +256,8 @@ def summary(rows):
             done_in_the_end=sum(g["end"] == "ran" and g["run"]["ok"] for g in log), taken=sum(g["taken"] for g in log), turned=sum(g["turned"] for g in log),
             only_confusing=sum(g.get("only_confusing", 0) for g in log), ends=dict(Counter(g["end"] for g in log)), touched_a_thing=sum(any(n.startswith("thing_") for n in r["contact"]) for r in ran),
             lost_to=dict(Counter((r["reason"] + " " + " ".join(sorted({n.split("_")[0] for n in r["contact"]}))).strip() for r in ran if not r["ok"])))
+    if "policy" not in ways:
+        return out
     out["refused_by_policy_preview_what_direct_can_do"] = sum(r["direct"]["ok"] and bool(r["ways"]["policy"]["steps"] or r["ways"]["policy"]["end"] != "ran") for r in looked)
     out["think_s"] = float(np.median([r["ways"]["policy"].get("think_s", 0) for r in looked if r["ways"]["policy"]["steps"]] or [0]))
     return out

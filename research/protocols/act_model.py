@@ -145,9 +145,10 @@ def policy(name):
     return chunk
 
 
-def rollout(act, told, part, world, things=(), tray=TRAY, colours=None, shift=None):
+def rollout(act, told, part, world, things=(), tray=TRAY, colours=None, shift=None, wipe=None):
     """The policy is told where the mug is; the simulated `world` = (xy in m, yaw) can differ. A policy with eyes gets pictures of
-    that world instead, with `colours` of the things and a camera `shift`. Same contact rules and final checks as the planner.
+    that world instead, with `colours` of the things and a camera `shift`, and changed by `wipe` (act_erase.Wipe) if there is one. Same
+    contact rules and final checks as the planner.
     Returns dict(ok, reason, contact, touched, trace, tick)."""
     from first_robots import grasping, mug, tray as tray_model
     from research.protocols import act_eyes
@@ -166,8 +167,9 @@ def rollout(act, told, part, world, things=(), tray=TRAY, colours=None, shift=No
         return hits or (["limits"] if not np.isfinite(data.qpos).all() or any(w.number for w in data.warning) else None)
 
     def finish(ok, reason, hits=(), tick=TICKS):
-        if eyes:
-            eyes.close()
+        for looker in (eyes, wipe):
+            if looker:
+                looker.close()
         names = sorted({str(n) for h in hits if h != "limits" for n in h[:2]})
         return dict(ok=ok, reason=reason, contact=names, touched=[n for n in names if n.startswith("thing_")], tick=tick, trace=dict(qpos=np.array(qpos)))
 
@@ -178,7 +180,10 @@ def rollout(act, told, part, world, things=(), tray=TRAY, colours=None, shift=No
     before = data.ctrl.copy()
     for tick in range(TICKS):
         if tick % CHUNK == 0:
-            plan = act(data.qpos[:6].copy(), row, *([eyes(data)] if eyes else []))
+            seen = [eyes(data)] if eyes else []
+            if wipe:
+                seen = [wipe(seen[0], data.qpos, len(qpos) - 1)]
+            plan = act(data.qpos[:6].copy(), row, *seen)
         for k in range(TICK):
             hits = step(before + (k + 1) / TICK * (plan[tick % CHUNK] - before))
             if hits:
