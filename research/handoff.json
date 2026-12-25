@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T01:24:59Z",
+  "updated_at": "2026-12-25T01:44:34Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "干扰物题一轮达标结束（research/reports/20261225-clutter.md），不要重跑。等所有者在 PD-20261225-29（用到操作台）和 PD-20261225-30（学习型动作模型）中选下一步。未答复前不改操作台，不下载。Azure 登录已过期，大模型模式待所有者重新 az login 后补一次实测。简历、讲稿、短片等到 2 月 8 日之后（PD-20261224-27）。",
+  "next": "操作台已能避开桌上其他东西并点名（PD-20261225-29，research/reports/20261225-console-clutter.md，CHG-017），两组验收不要重跑。下一步等所有者答复 PD-20261225-30（用自己的仿真示范训练小型动作模型），未答复前不下载，下载前先报大小与许可。Azure 登录已过期，大模型模式待所有者重新 az login 后补一次实测。简历、讲稿、短片等到 2 月 8 日之后（PD-20261224-27）。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -3109,6 +3109,12 @@
         "item": "clutter-round1",
         "status": "completed",
         "done": "标准先提交（1f0f2a6）。160 新布景：说能做 150 失败 10，照第一次建议完成 105/123，对照 58。10 次失败均与杂物无关。差距主要来自一次说全，动手总次数 148 对 157。0 日元。"
+      },
+      {
+        "local_time": "2026-12-25T10:44:34+09:00",
+        "item": "console-clutter",
+        "status": "completed",
+        "done": "CHG-017。标准先提交（334e2e7）。空桌 60：前后都是 58 完成 0 失败。有 1–4 件东西 80 个：以前 78 完成 1 失败、拿走 200/200，现在 77 与 1、拿走 42/200，动手 234 对 76 次，未碰到任何一件。三项标准达到。网页离线实测通过。大模型模式未实测。0 日元。"
       }
     ],
     "pending_decisions": [
@@ -3360,7 +3366,8 @@
         "question": "操作台现在看到别的东西就请人全拿走。要不要改成能避开就避开，避不开才说出该挪开哪一件？",
         "default_if_no_answer": "操作台保持现状，新做法只留在 research/protocols。",
         "decision": "所有者 2026-12-25 在对话中点选“先用到操作台”。范围：操作台认出杯子和托盘以外的东西，能避开就避开，避不开才说出该挪开哪几件、要不要转杯子。命令行 mug 与冻结研究脚本保持原样。",
-        "decided_at": "2026-12-25T10:24:59+09:00"
+        "decided_at": "2026-12-25T10:24:59+09:00",
+        "result": "research/reports/20261225-console-clutter.md"
       },
       {
         "id": "PD-20261225-30",

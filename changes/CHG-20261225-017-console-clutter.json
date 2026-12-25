@@ -1,0 +1,100 @@
+{
+  "schema_version": "experiment-management/change-manifest/v1",
+  "change_id": "CHG-20261225-017-console-clutter",
+  "title": "Console plans around other things on the table and names the ones to take away",
+  "started_at": "2026-12-25T01:43:58Z",
+  "ended_at": "2026-12-25T01:45:00Z",
+  "timestamp_scope": "Independent test run of committed code in the clean shared worktree. Implementation, measurements and the browser trial preceded this window.",
+  "code": {
+    "commit": "2a21c1bd19d3932f691e39a65427c5b312c5a416",
+    "traceable": true,
+    "dirty_at_start": false,
+    "capture_context": "Clean detached 2a21c1b in the shared verification worktree. The development checkout contained unrelated untracked IDE and personal files; nothing there was cleaned."
+  },
+  "scope": {
+    "summary": "Owner decision PD-20261225-29. Opt-in session mode `clutter`, needs `tolerant`, switched on by the console only: raised points that the known mug and tray do not explain become fixed solids in the contact preview, and when no grasp passes the console names the fewest things to take away and whether to turn the mug, after a full preview. The page can place up to four boxes and cans. The command line mode and frozen research protocols keep the old behaviour.",
+    "paths": [
+      "src/first_robots/mug.py",
+      "src/first_robots/mug_demo.py",
+      "src/first_robots/mug_session.py",
+      "src/first_robots/mug_things.py",
+      "src/first_robots/demo/app.js",
+      "src/first_robots/demo/index.html",
+      "src/first_robots/demo/style.css",
+      "tests/test_mug_demo.py",
+      "tests/test_mug_things.py",
+      "docs/architecture.md",
+      "docs/overview.md",
+      "docs/status.md",
+      "docs/roadmap.md",
+      "research/protocols/console_things_check.py",
+      "research/reports/20261225-console-clutter.md",
+      "research/reports/20261225-console-things-clear.json",
+      "research/reports/20261225-console-things-things.json",
+      "research/reports/20261225-console-things.jpg",
+      "research/HANDOFF.md",
+      "research/handoff.json"
+    ]
+  },
+  "verification": [
+    {
+      "kind": "simulation-behavior",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "status": "passed",
+      "detail": "127 tests, one process per file and per new test, including 10 new: a clear table looks the same, planning around a thing, naming only the blocker, plan withdrawn when things change, previews while holding, refusals with reasons, input bounds, red mark in the console, unchanged model input."
+    },
+    {
+      "kind": "console-measurement",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "research.protocols.console_things_check",
+        "things",
+        "80",
+        "20261300",
+        "--keep"
+      ],
+      "status": "passed",
+      "detail": "Limits committed first in 334e2e7, sets clear (60) and things (80). Clear tables: 58 finished and 0 failed in both versions. With 1 to 4 things: old 78 finished and 1 failed with 200 of 200 things taken away, new 77 and 1 with 42 taken away, no contact with a thing. Later edits touched only the count shown on the page."
+    },
+    {
+      "kind": "offline-console-smoke",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "first_robots.mug_demo",
+        "--port",
+        "8791",
+        "--no-browser"
+      ],
+      "status": "passed",
+      "detail": "In-app browser, offline mode, no browser errors. One of two things named and taken away, placed 7.55 mm off center; box plus 45 degree turn named together, followed, placed 7.69 mm off; while holding, a move into a box refused, then 2 cm up and placed 8.54 mm off; overlapping box refused with the reason. Azure mode not tried because the login had expired."
+    }
+  ],
+  "risk": {
+    "level": "low",
+    "rollback": "Drop clutter=True in mug_demo.py to refuse every other thing again, or revert 334e2e7 and 2a21c1b. Research planners pinned to run 098 check src hashes and must be rerun from e739f3e."
+  },
+  "links": {
+    "run_ids": []
+  },
+  "review": {
+    "status": "pending_human_review",
+    "scope": [
+      "Simulation console only, exact virtual cameras, one known mug and tray, fixed boxes and cans. Things hidden from the cameras are not guessed, and a thing that hides the tray floor is refused without being named. One failure in 80 has a 95 % upper bound of about 5.8 %. Not a hardware safety guarantee."
+    ]
+  }
+}
