@@ -85,6 +85,18 @@ class ActTests(unittest.TestCase):
             self.assertIsNone(ac.advise("policy", "x", seen))
         self.assertIn((0., 0, "杯把"), tried)
 
+    def test_limits_compare_the_ways_on_the_same_tables(self):
+        def row(planner, touched, clear, policy, hands=(1, 1, 4, 2)):
+            """1 finished, 0 failed, None never ran."""
+            return dict(ways={w: dict(end="no advice" if v is None else "ran", run=dict(ok=bool(v)), taken=n, turned=0)
+                              for w, v, n in zip(ac.WAYS, (planner, touched, clear, policy), hands)})
+        got = ac.limits([row(0, None, 1, 1)] * 8 + [dict(unseen="x"), row(1, 1, 1, 1)])
+        self.assertEqual([v["met"] for v in got.values()], [True, True, True])
+        first, second, third = got.values()
+        self.assertEqual((first["only_first"], first["only_second"], second["both"], third["hands_clear"]), (8, 0, 1, 36))
+        got = ac.limits([row(0, 1, 1, 0)] * 8 + [row(1, 1, 1, 1)])
+        self.assertEqual([v["met"] for v in got.values()], [False, False, False])
+
 
 if __name__ == "__main__":
     unittest.main()
