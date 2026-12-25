@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T14:15:34Z",
+  "updated_at": "2026-12-25T00:40:17Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -103,7 +103,7 @@
     "EXP-20261223-107-mug-repair-retry"
   ],
   "known_baseline": "EXP-20261214-009-height-paired-repeat",
-  "next": "新夹取方式已用到操作台（PD-20261224-28，research/reports/20261224-console-tolerant.md），对比不要重跑。下一题：桌上加干扰物，先查论文和现有代码，最多两轮。标准：桌上有别的物体时，说“能做”的失败仍不超过 10%。操作台识别现在遇到多余物体会直接拒绝，需要在研究侧先认出并避开。Azure 登录已过期，大模型模式待所有者重新 az login 后补一次实测。简历、讲稿、短片等到 2 月 8 日之后（PD-20261224-27）。",
+  "next": "干扰物题一轮达标结束（research/reports/20261225-clutter.md），不要重跑。等所有者在 PD-20261225-29（用到操作台）和 PD-20261225-30（学习型动作模型）中选下一步。未答复前不改操作台，不下载。Azure 登录已过期，大模型模式待所有者重新 az login 后补一次实测。简历、讲稿、短片等到 2 月 8 日之后（PD-20261224-27）。",
   "limits": [
     "simulation_only",
     "no_automatic_adoption",
@@ -3103,6 +3103,12 @@
         "item": "console-tolerant",
         "status": "completed",
         "done": "CHG-016。同批 280 布景：旧 158 完成 1 失败，只挪 252 与 11，新 256 与 4，三项标准达到。产品测试 117、研究 128 全过。网页离线实测放盘、夹杯把、分步持杯均完成。Azure 登录过期，未测大模型模式。"
+      },
+      {
+        "local_time": "2026-12-25T09:40:17+09:00",
+        "item": "clutter-round1",
+        "status": "completed",
+        "done": "标准先提交（1f0f2a6）。160 新布景：说能做 150 失败 10，照第一次建议完成 105/123，对照 58。10 次失败均与杂物无关。差距主要来自一次说全，动手总次数 148 对 157。0 日元。"
       }
     ],
     "pending_decisions": [
@@ -3346,6 +3352,20 @@
         "default_if_no_answer": "操作台保持现状，新做法只留在 research/protocols。",
         "decision": "所有者 2026-12-24 在对话中点选“用到操作台”。范围：操作台采用挪到中间的夹取点、更深的夹爪合拢指令和抗噪识别。命令行 mug 与冻结研究脚本保持原样。不含自动寻找夹取点。",
         "decided_at": "2026-12-24T22:58+09:00"
+      },
+      {
+        "id": "PD-20261225-29",
+        "topic": "认出杂物并说出该挪开哪一件，是否用到操作台",
+        "evidence": "research/reports/20261225-clutter.md",
+        "question": "操作台现在看到别的东西就请人全拿走。要不要改成能避开就避开，避不开才说出该挪开哪一件？",
+        "default_if_no_answer": "操作台保持现状，新做法只留在 research/protocols。"
+      },
+      {
+        "id": "PD-20261225-30",
+        "topic": "W06–W08 做什么",
+        "evidence": "docs/roadmap.md",
+        "question": "要不要用自己的仿真生成示范，训练一个公开结构的小型动作模型，让它在做不到时也说出该挪开什么？需要下载软件包，只在本机显卡上训练。",
+        "default_if_no_answer": "不下载，不使用动作模型，先做不需要新软件的研究。"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
