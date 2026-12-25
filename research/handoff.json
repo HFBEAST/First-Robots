@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25T09:01:31Z",
+  "updated_at": "2026-12-25T09:40:14Z",
   "scope": "SO-101 / mug simulation / job portfolio",
   "phase": "w02_demo_and_benchmark_check",
   "source": "docs/roadmap.md",
@@ -3401,6 +3401,15 @@
         "default_if_no_answer": "不做，另选题目。",
         "decision": "所有者 2026-12-25 在对话中回复“开始下一轮”。范围：沿用上一轮的模型和仿真，画面里抹掉干扰物，说之前仍先预演。不下载、不重新训练、不改操作台，仅仿真。",
         "decided_at": "2026-12-25T16:44:17+09:00"
+      },
+      {
+        "id": "PD-20261225-32",
+        "topic": "W06–W08 外部对照",
+        "evidence": "research/reports/20261225-act-erase.md",
+        "question": "要不要下载公开动作模型 SmolVLA（LIBERO 版，1.22 GB，Apache-2.0）和公开基准 LIBERO（代码 MIT，数据 CC BY 4.0），在本机试半天？",
+        "default_if_no_answer": "不下载，不做外部对照，另选题目。",
+        "decision": "所有者 2026-12-25 在对话中回复“同意下载，开始”。范围：上述模型、基准和它们的运行环境，共约 5–8 GB，放在项目文件夹里，只用本机，不用云端。最多试半天，装不起来或没加杂物的原题成功率太低就停。其他模型、演示数据集或明显更大的下载另问。",
+        "decided_at": "2026-12-25T18:40:14+09:00"
       }
     ],
     "principle": "以第一目标（可演示、可讲清、可复现的面试作品）为核心；犹豫时重新评估，可调整顺序或范围并记录理由。",
