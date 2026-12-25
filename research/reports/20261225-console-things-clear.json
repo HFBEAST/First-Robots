@@ -1,0 +1,2923 @@
+{
+ "seed": 20261300,
+ "summary": {
+  "old": {
+   "layouts": 60,
+   "done": 58,
+   "failed": 0,
+   "refused": 2,
+   "did_not_notice": 0,
+   "hit_a_thing": 0,
+   "first_ready": 32,
+   "done_after_at_most_one": 58,
+   "things_there": 0,
+   "taken": 0,
+   "turned": 28,
+   "why": {
+    "这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 forbidden_sampled_@放进托盘": 1,
+    "这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 forbidden_actual_p@放进托盘": 1
+   }
+  },
+  "new": {
+   "layouts": 60,
+   "done": 58,
+   "failed": 0,
+   "refused": 2,
+   "did_not_notice": 0,
+   "hit_a_thing": 0,
+   "first_ready": 32,
+   "done_after_at_most_one": 58,
+   "things_there": 0,
+   "taken": 0,
+   "turned": 28,
+   "why": {
+    "这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 forbidden_sampled_@放进托盘": 1,
+    "这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 forbidden_actual_p@放进托盘": 1
+   }
+  },
+  "old then new": {
+   "done / done": 58,
+   "refused / refused": 2
+  }
+ },
+ "layouts": [
+  {
+   "n": 0,
+   "xy": [
+    343.2,
+    -3.4
+   ],
+   "yaw": 34.8,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 1,
+   "xy": [
+    346.0,
+    17.7
+   ],
+   "yaw": 6.0,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 2,
+   "xy": [
+    344.3,
+    21.5
+   ],
+   "yaw": 354.8,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 3,
+   "xy": [
+    335.6,
+    15.0
+   ],
+   "yaw": 94.8,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 4,
+   "xy": [
+    349.4,
+    19.0
+   ],
+   "yaw": 118.3,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 5,
+   "xy": [
+    366.9,
+    3.7
+   ],
+   "yaw": 349.5,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 6,
+   "xy": [
+    341.9,
+    8.9
+   ],
+   "yaw": 153.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 7,
+   "xy": [
+    369.9,
+    -2.6
+   ],
+   "yaw": 23.9,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 8,
+   "xy": [
+    357.7,
+    22.8
+   ],
+   "yaw": 33.4,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 9,
+   "xy": [
+    356.2,
+    16.8
+   ],
+   "yaw": 58.1,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 10,
+   "xy": [
+    359.1,
+    17.2
+   ],
+   "yaw": 91.1,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 11,
+   "xy": [
+    383.9,
+    12.7
+   ],
+   "yaw": 0.3,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 12,
+   "xy": [
+    384.3,
+    3.3
+   ],
+   "yaw": 20.9,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 13,
+   "xy": [
+    348.6,
+    18.9
+   ],
+   "yaw": 110.6,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 14,
+   "xy": [
+    350.1,
+    5.4
+   ],
+   "yaw": 100.1,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 15,
+   "xy": [
+    323.4,
+    15.2
+   ],
+   "yaw": 107.8,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 16,
+   "xy": [
+    325.6,
+    -8.7
+   ],
+   "yaw": 24.5,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 17,
+   "xy": [
+    377.9,
+    2.0
+   ],
+   "yaw": 110.1,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 18,
+   "xy": [
+    333.3,
+    2.7
+   ],
+   "yaw": 139.5,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 19,
+   "xy": [
+    344.8,
+    -3.6
+   ],
+   "yaw": 347.7,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 20,
+   "xy": [
+    338.0,
+    -3.0
+   ],
+   "yaw": 76.9,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 21,
+   "xy": [
+    335.4,
+    23.3
+   ],
+   "yaw": 346.5,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 22,
+   "xy": [
+    333.6,
+    26.0
+   ],
+   "yaw": 19.6,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 23,
+   "xy": [
+    340.2,
+    2.5
+   ],
+   "yaw": 144.2,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 24,
+   "xy": [
+    338.8,
+    21.4
+   ],
+   "yaw": 51.8,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 25,
+   "xy": [
+    344.5,
+    10.7
+   ],
+   "yaw": 92.7,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 26,
+   "xy": [
+    369.9,
+    -2.7
+   ],
+   "yaw": 173.3,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 27,
+   "xy": [
+    322.9,
+    10.3
+   ],
+   "yaw": 146.4,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 28,
+   "xy": [
+    342.3,
+    24.6
+   ],
+   "yaw": 7.4,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 29,
+   "xy": [
+    343.1,
+    7.1
+   ],
+   "yaw": 75.6,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 30,
+   "xy": [
+    325.0,
+    2.7
+   ],
+   "yaw": 125.6,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 31,
+   "xy": [
+    376.2,
+    0.2
+   ],
+   "yaw": 17.8,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 32,
+   "xy": [
+    324.6,
+    15.7
+   ],
+   "yaw": 9.1,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 33,
+   "xy": [
+    355.5,
+    3.5
+   ],
+   "yaw": 42.7,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 34,
+   "xy": [
+    324.6,
+    25.4
+   ],
+   "yaw": 124.2,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 35,
+   "xy": [
+    331.5,
+    3.0
+   ],
+   "yaw": 44.0,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 36,
+   "xy": [
+    327.2,
+    13.9
+   ],
+   "yaw": 72.3,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 37,
+   "xy": [
+    344.9,
+    3.1
+   ],
+   "yaw": 92.8,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 38,
+   "xy": [
+    320.6,
+    6.2
+   ],
+   "yaw": 138.6,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 39,
+   "xy": [
+    374.5,
+    21.0
+   ],
+   "yaw": 58.8,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 40,
+   "xy": [
+    333.5,
+    20.6
+   ],
+   "yaw": 359.9,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 41,
+   "xy": [
+    327.0,
+    17.8
+   ],
+   "yaw": 69.3,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 42,
+   "xy": [
+    372.0,
+    17.5
+   ],
+   "yaw": 137.2,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 43,
+   "xy": [
+    356.0,
+    20.5
+   ],
+   "yaw": 49.2,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 44,
+   "xy": [
+    345.9,
+    10.4
+   ],
+   "yaw": 17.7,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 45,
+   "xy": [
+    364.7,
+    14.5
+   ],
+   "yaw": 188.2,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 46,
+   "xy": [
+    359.2,
+    29.5
+   ],
+   "yaw": 123.0,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 47,
+   "xy": [
+    329.8,
+    8.5
+   ],
+   "yaw": 8.3,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "lift": true,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 48,
+   "xy": [
+    347.8,
+    7.6
+   ],
+   "yaw": 127.7,
+   "off": [
+    3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 49,
+   "xy": [
+    365.0,
+    -0.4
+   ],
+   "yaw": 352.9,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 50,
+   "xy": [
+    323.2,
+    4.5
+   ],
+   "yaw": 341.0,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 51,
+   "xy": [
+    342.2,
+    -0.5
+   ],
+   "yaw": 47.4,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 52,
+   "xy": [
+    330.1,
+    19.3
+   ],
+   "yaw": 152.3,
+   "off": [
+    3,
+    -3,
+    -4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 53,
+   "xy": [
+    321.6,
+    13.7
+   ],
+   "yaw": 192.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 54,
+   "xy": [
+    373.3,
+    24.4
+   ],
+   "yaw": 143.7,
+   "off": [
+    3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 55,
+   "xy": [
+    323.8,
+    22.0
+   ],
+   "yaw": 110.4,
+   "off": [
+    -3,
+    -3,
+    4
+   ],
+   "lift": false,
+   "then": "放回原位",
+   "things": []
+  },
+  {
+   "n": 56,
+   "xy": [
+    334.0,
+    17.6
+   ],
+   "yaw": 98.9,
+   "off": [
+    3,
+    3,
+    4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 57,
+   "xy": [
+    359.4,
+    -1.1
+   ],
+   "yaw": 54.6,
+   "off": [
+    -3,
+    -3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 58,
+   "xy": [
+    378.1,
+    -1.7
+   ],
+   "yaw": 184.9,
+   "off": [
+    -3,
+    3,
+    -4
+   ],
+   "lift": false,
+   "then": "放进托盘",
+   "things": []
+  },
+  {
+   "n": 59,
+   "xy": [
+    345.4,
+    -1.1
+   ],
+   "yaw": 164.8,
+   "off": [
+    -3,
+    3,
+    4
+   ],
+   "lift": true,
+   "then": "放进托盘",
+   "things": []
+  }
+ ],
+ "rows": [
+  {
+   "n": 0,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.1,
+   "seconds": 14.0
+  },
+  {
+   "n": 0,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.1,
+   "seconds": 14.0
+  },
+  {
+   "n": 1,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.3,
+   "seconds": 15.0
+  },
+  {
+   "n": 1,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.3,
+   "seconds": 15.1
+  },
+  {
+   "n": 2,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.9,
+   "seconds": 14.3
+  },
+  {
+   "n": 2,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.9,
+   "seconds": 15.4
+  },
+  {
+   "n": 3,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 50°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.2,
+   "seconds": 27.6
+  },
+  {
+   "n": 3,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 50°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.2,
+   "seconds": 27.7
+  },
+  {
+   "n": 4,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 62°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。"
+   ],
+   "first": "blocked",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 27.6,
+   "seconds": 25.6
+  },
+  {
+   "n": 4,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 62°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。"
+   ],
+   "first": "blocked",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 27.6,
+   "seconds": 25.5
+  },
+  {
+   "n": 5,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.5,
+   "seconds": 14.8
+  },
+  {
+   "n": 5,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.5,
+   "seconds": 15.0
+  },
+  {
+   "n": 6,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法移动杯子路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 108°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.0,
+   "seconds": 28.9
+  },
+  {
+   "n": 6,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法移动杯子路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 108°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.0,
+   "seconds": 28.0
+  },
+  {
+   "n": 7,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 12.6,
+   "seconds": 14.3
+  },
+  {
+   "n": 7,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 12.6,
+   "seconds": 14.0
+  },
+  {
+   "n": 8,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.7,
+   "seconds": 15.1
+  },
+  {
+   "n": 8,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.7,
+   "seconds": 15.4
+  },
+  {
+   "n": 9,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.2,
+   "seconds": 15.0
+  },
+  {
+   "n": 9,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.2,
+   "seconds": 15.4
+  },
+  {
+   "n": 10,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 46°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.8,
+   "seconds": 27.1
+  },
+  {
+   "n": 10,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 46°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.8,
+   "seconds": 26.4
+  },
+  {
+   "n": 11,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.8,
+   "seconds": 13.3
+  },
+  {
+   "n": 11,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.8,
+   "seconds": 14.3
+  },
+  {
+   "n": 12,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.6,
+   "seconds": 13.3
+  },
+  {
+   "n": 12,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.6,
+   "seconds": 13.5
+  },
+  {
+   "n": 13,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 66°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.4,
+   "seconds": 26.0
+  },
+  {
+   "n": 13,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 66°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.4,
+   "seconds": 26.5
+  },
+  {
+   "n": 14,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 55°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.3,
+   "seconds": 23.1
+  },
+  {
+   "n": 14,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 55°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.3,
+   "seconds": 24.3
+  },
+  {
+   "n": 15,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 63°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.2,
+   "seconds": 29.0
+  },
+  {
+   "n": 15,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 63°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.2,
+   "seconds": 27.3
+  },
+  {
+   "n": 16,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 12.6,
+   "seconds": 14.1
+  },
+  {
+   "n": 16,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 12.6,
+   "seconds": 16.0
+  },
+  {
+   "n": 17,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 65°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.7,
+   "seconds": 22.7
+  },
+  {
+   "n": 17,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 65°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.7,
+   "seconds": 22.4
+  },
+  {
+   "n": 18,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法移动杯子路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 95°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 19.9,
+   "seconds": 24.3
+  },
+  {
+   "n": 18,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法移动杯子路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 95°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 19.9,
+   "seconds": 26.8
+  },
+  {
+   "n": 19,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.6,
+   "seconds": 13.4
+  },
+  {
+   "n": 19,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.6,
+   "seconds": 13.2
+  },
+  {
+   "n": 20,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 32°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.3,
+   "seconds": 22.1
+  },
+  {
+   "n": 20,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 32°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.3,
+   "seconds": 22.6
+  },
+  {
+   "n": 21,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.5,
+   "seconds": 13.6
+  },
+  {
+   "n": 21,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.5,
+   "seconds": 14.0
+  },
+  {
+   "n": 22,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.5,
+   "seconds": 15.1
+  },
+  {
+   "n": 22,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.5,
+   "seconds": 15.0
+  },
+  {
+   "n": 23,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯把",
+   "end": "refused",
+   "why": "这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 forbidden_sampled_penetration:transfer",
+   "step": "放进托盘",
+   "seconds": 11.6
+  },
+  {
+   "n": 23,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯把",
+   "end": "refused",
+   "why": "这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 forbidden_sampled_penetration:transfer",
+   "step": "放进托盘",
+   "seconds": 10.8
+  },
+  {
+   "n": 24,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.4,
+   "seconds": 12.7
+  },
+  {
+   "n": 24,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.4,
+   "seconds": 12.5
+  },
+  {
+   "n": 25,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 48°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.1,
+   "seconds": 25.0
+  },
+  {
+   "n": 25,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 48°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.1,
+   "seconds": 25.5
+  },
+  {
+   "n": 26,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯把",
+   "end": "refused",
+   "why": "这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 forbidden_actual_penetration:release",
+   "step": "放进托盘",
+   "seconds": 11.1
+  },
+  {
+   "n": 26,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯把",
+   "end": "refused",
+   "why": "这一步预演未通过，仍在持杯。请缩短距离或更换目标。原因 forbidden_actual_penetration:release",
+   "step": "放进托盘",
+   "seconds": 11.0
+  },
+  {
+   "n": 27,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 101°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.1,
+   "seconds": 26.7
+  },
+  {
+   "n": 27,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 101°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.1,
+   "seconds": 27.2
+  },
+  {
+   "n": 28,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.2,
+   "seconds": 13.2
+  },
+  {
+   "n": 28,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.2,
+   "seconds": 13.1
+  },
+  {
+   "n": 29,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 31°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 10.0,
+   "seconds": 21.9
+  },
+  {
+   "n": 29,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 31°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 10.0,
+   "seconds": 21.7
+  },
+  {
+   "n": 30,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 81°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.9,
+   "seconds": 27.0
+  },
+  {
+   "n": 30,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 81°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.9,
+   "seconds": 27.8
+  },
+  {
+   "n": 31,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.5,
+   "seconds": 13.1
+  },
+  {
+   "n": 31,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.5,
+   "seconds": 13.5
+  },
+  {
+   "n": 32,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.5,
+   "seconds": 14.2
+  },
+  {
+   "n": 32,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.5,
+   "seconds": 14.0
+  },
+  {
+   "n": 33,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.6,
+   "seconds": 11.9
+  },
+  {
+   "n": 33,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.6,
+   "seconds": 13.0
+  },
+  {
+   "n": 34,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 79°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.6,
+   "seconds": 27.7
+  },
+  {
+   "n": 34,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 79°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.6,
+   "seconds": 27.5
+  },
+  {
+   "n": 35,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.6,
+   "seconds": 13.8
+  },
+  {
+   "n": 35,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.6,
+   "seconds": 14.3
+  },
+  {
+   "n": 36,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 27°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.5,
+   "seconds": 25.8
+  },
+  {
+   "n": 36,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 27°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.5,
+   "seconds": 26.1
+  },
+  {
+   "n": 37,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 48°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.7,
+   "seconds": 25.0
+  },
+  {
+   "n": 37,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 48°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.7,
+   "seconds": 26.5
+  },
+  {
+   "n": 38,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 94°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.1,
+   "seconds": 20.7
+  },
+  {
+   "n": 38,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 94°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.1,
+   "seconds": 21.4
+  },
+  {
+   "n": 39,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.3,
+   "seconds": 12.6
+  },
+  {
+   "n": 39,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.3,
+   "seconds": 12.7
+  },
+  {
+   "n": 40,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.2,
+   "seconds": 14.2
+  },
+  {
+   "n": 40,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.1,
+   "seconds": 14.4
+  },
+  {
+   "n": 41,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 24°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.1,
+   "seconds": 19.8
+  },
+  {
+   "n": 41,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 24°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.1,
+   "seconds": 20.5
+  },
+  {
+   "n": 42,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法移动杯子路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 43°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。"
+   ],
+   "first": "blocked",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 15.6,
+   "seconds": 22.1
+  },
+  {
+   "n": 42,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法移动杯子路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 43°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。"
+   ],
+   "first": "blocked",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 15.6,
+   "seconds": 22.2
+  },
+  {
+   "n": 43,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.5,
+   "seconds": 13.6
+  },
+  {
+   "n": 43,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.5,
+   "seconds": 15.0
+  },
+  {
+   "n": 44,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.0,
+   "seconds": 12.8
+  },
+  {
+   "n": 44,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.0,
+   "seconds": 13.9
+  },
+  {
+   "n": 45,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 10.5,
+   "seconds": 11.2
+  },
+  {
+   "n": 45,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 10.5,
+   "seconds": 11.8
+  },
+  {
+   "n": 46,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 57°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。"
+   ],
+   "first": "blocked",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 19.6,
+   "seconds": 21.2
+  },
+  {
+   "n": 46,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 57°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。"
+   ],
+   "first": "blocked",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 19.6,
+   "seconds": 22.4
+  },
+  {
+   "n": 47,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.1,
+   "seconds": 13.5
+  },
+  {
+   "n": 47,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 9.1,
+   "seconds": 13.2
+  },
+  {
+   "n": 48,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法夹紧路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 83°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 13.1,
+   "seconds": 25.0
+  },
+  {
+   "n": 48,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法夹紧路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 83°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 13.1,
+   "seconds": 25.1
+  },
+  {
+   "n": 49,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 16.3,
+   "seconds": 12.7
+  },
+  {
+   "n": 49,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 16.3,
+   "seconds": 13.2
+  },
+  {
+   "n": 50,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 14.7,
+   "seconds": 12.8
+  },
+  {
+   "n": 50,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 14.7,
+   "seconds": 14.3
+  },
+  {
+   "n": 51,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.7,
+   "seconds": 13.6
+  },
+  {
+   "n": 51,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 7.7,
+   "seconds": 13.8
+  },
+  {
+   "n": 52,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 107°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.9,
+   "seconds": 23.3
+  },
+  {
+   "n": 52,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 107°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.9,
+   "seconds": 23.4
+  },
+  {
+   "n": 53,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 148°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.9,
+   "seconds": 21.3
+  },
+  {
+   "n": 53,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 148°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.9,
+   "seconds": 20.8
+  },
+  {
+   "n": 54,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法移动杯子路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 36°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。"
+   ],
+   "first": "blocked",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 18.5,
+   "seconds": 20.9
+  },
+  {
+   "n": 54,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法移动杯子路径预检有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把逆时针转约 36°（从上往下看），到 180° 附近，再说“重新观察”。按这个朝向预演，可以夹杯把。"
+   ],
+   "first": "blocked",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 18.5,
+   "seconds": 20.7
+  },
+  {
+   "n": 55,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 65°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.5,
+   "seconds": 21.6
+  },
+  {
+   "n": 55,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 65°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.5,
+   "seconds": 21.3
+  },
+  {
+   "n": 56,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 54°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 10.6,
+   "seconds": 18.5
+  },
+  {
+   "n": 56,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法下探路径有碰撞、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 54°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 10.6,
+   "seconds": 18.2
+  },
+  {
+   "n": 57,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 18.3,
+   "seconds": 11.9
+  },
+  {
+   "n": 57,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 18.3,
+   "seconds": 12.3
+  },
+  {
+   "n": 58,
+   "way": "new",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 10.6,
+   "seconds": 11.8
+  },
+  {
+   "n": 58,
+   "way": "old",
+   "lift": false,
+   "there": 0,
+   "taken": 0,
+   "turned": 0,
+   "rounds": 0,
+   "said": [],
+   "first": "ready",
+   "part": "杯把",
+   "end": "done",
+   "off_mm": 10.6,
+   "seconds": 10.5
+  },
+  {
+   "n": 59,
+   "way": "new",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 120°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.8,
+   "seconds": 14.6
+  },
+  {
+   "n": 59,
+   "way": "old",
+   "lift": true,
+   "there": 0,
+   "taken": 0,
+   "turned": 1,
+   "rounds": 1,
+   "said": [
+    "预演受阻，杯把抓法endpoint_preflight_blocked:descend、杯身抓法下探路径有碰撞。未启动搬运。请把杯把顺时针转约 120°（从上往下看），到 45° 附近，再说“重新观察”。按这个朝向预演，可以夹杯身。"
+   ],
+   "first": "blocked",
+   "part": "杯身",
+   "end": "done",
+   "off_mm": 8.8,
+   "seconds": 13.4
+  }
+ ]
+}

@@ -128,7 +128,8 @@ function observe(obs){
   show('cup',obs?xy(obs.center_xy_m):'—');
   show('angle',obs?obs.yaw.toFixed(2)+'°':'—');
   show('tray',obs?.tray?xy(obs.tray.center_xy_m):'—');
-  show('others',!obs?'—':obs.things?.length?obs.things.length+' 件，最高 '+(Math.max(...obs.things.map(t=>t.height_m))*100).toFixed(0)+' cm':'没有');
+  show('others',!obs?'—':obs.things?.length?obs.things.length+' 件':'没有');
+  $('others').title=(obs?.things||[]).map(t=>xy(t.center_xy_m)+'，高 '+(t.height_m*100).toFixed(0)+' cm').join(' / ');
   show('views',obs?'两路角差 '+obs.camera_disagreement_deg.toFixed(2)+'° · 坐标 mm':'未取得成对观测');
   $('angle').title=obs?Object.values(obs.cameras).map(v=>v.heading_deg.toFixed(3)+'°').join(' / '):'';
 }
