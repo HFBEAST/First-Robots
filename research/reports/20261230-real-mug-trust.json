@@ -1,0 +1,217 @@
+{
+ "cup": {
+  "radius": 0.0475,
+  "height": 0.135,
+  "wall": 0.005,
+  "reach": 0.0825,
+  "bar": [
+   0.005,
+   0.0075
+  ],
+  "bar_half_height": 0.046,
+  "mass": 0.3,
+  "bar_center": 0.073
+ },
+ "styles": [
+  {
+   "xy_offset_m": [
+    -0.008,
+    0.03
+   ],
+   "z_m": 0.085,
+   "close_rad": -0.1,
+   "open_rad": 1.7,
+   "travel_z_m": 0.16
+  },
+  {
+   "xy_offset_m": [
+    0,
+    0.03
+   ],
+   "z_m": 0.085,
+   "close_rad": -0.1,
+   "open_rad": 1.7,
+   "travel_z_m": 0.16
+  },
+  {
+   "xy_offset_m": [
+    0,
+    0.035
+   ],
+   "z_m": 0.085,
+   "close_rad": -0.1,
+   "open_rad": 1.7,
+   "travel_z_m": 0.16
+  },
+  {
+   "xy_offset_m": [
+    -0.004,
+    0.0325
+   ],
+   "z_m": 0.085,
+   "close_rad": -0.1,
+   "open_rad": 1.7,
+   "travel_z_m": 0.16
+  }
+ ],
+ "choose": [
+  {
+   "finished": 16,
+   "failed": 13,
+   "refused": 21,
+   "reasons": {}
+  },
+  {
+   "finished": 19,
+   "failed": 11,
+   "refused": 20,
+   "reasons": {}
+  },
+  {
+   "finished": 20,
+   "failed": 13,
+   "refused": 17,
+   "reasons": {}
+  },
+  {
+   "finished": 23,
+   "failed": 12,
+   "refused": 15,
+   "reasons": {}
+  }
+ ],
+ "best": 3,
+ "test": {
+  "exact place": {
+   "finished": 75,
+   "failed": 0,
+   "refused": 25,
+   "reasons": {}
+  },
+  "real error": {
+   "finished": 42,
+   "failed": 28,
+   "refused": 30,
+   "reasons": {}
+  }
+ },
+ "seconds": 80,
+ "compare": {
+  "wide mug, half the error": {
+   "finished": 51,
+   "failed": 21,
+   "refused": 28,
+   "reasons": {
+    "failed placement_postcondition_failed": 1,
+    "refused forbidden_actual_penetration:retreat": 28,
+    "failed forbidden_actual_penetration:retreat": 19,
+    "failed forbidden_sampled_penetration:lower": 1
+   }
+  },
+  "70 mm mug, exact place": {
+   "finished": 78,
+   "failed": 0,
+   "refused": 22,
+   "reasons": {
+    "refused forbidden_actual_penetration:lower": 11,
+    "refused forbidden_actual_penetration": 2,
+    "refused forbidden_actual_penetration:release": 6,
+    "refused forbidden_sampled_penetration:transfer": 3
+   }
+  },
+  "70 mm mug, real error": {
+   "finished": 64,
+   "failed": 15,
+   "refused": 21,
+   "reasons": {
+    "failed forbidden_actual_penetration:release": 1,
+    "refused forbidden_actual_penetration:lower": 9,
+    "failed forbidden_actual_penetration:lift": 1,
+    "failed forbidden_actual_penetration:close": 2,
+    "failed forbidden_actual_penetration:descend": 2,
+    "refused forbidden_actual_penetration": 3,
+    "failed forbidden_sampled_penetration:lower": 7,
+    "refused forbidden_sampled_penetration:transfer": 4,
+    "failed forbidden_actual_penetration:lower": 1,
+    "failed no_opposed_jaw_contact:lift": 1,
+    "refused forbidden_actual_penetration:release": 5
+   }
+  }
+ },
+ "last_style": {
+  "xy_offset_m": [
+   -0.004,
+   0.0325
+  ],
+  "z_m": 0.085,
+  "close_rad": -0.1,
+  "open_rad": 1.7,
+  "travel_z_m": 0.16,
+  "land_shift_m": [
+   -0.015,
+   -0.004
+  ]
+ },
+ "last": {
+  "exact place": {
+   "finished": 96,
+   "failed": 0,
+   "refused": 4,
+   "reasons": {
+    "refused forbidden_actual_penetration:retreat": 4
+   }
+  },
+  "half the error": {
+   "finished": 75,
+   "failed": 17,
+   "refused": 8,
+   "reasons": {
+    "failed forbidden_actual_penetration:retreat": 12,
+    "refused forbidden_actual_penetration:retreat": 8,
+    "failed forbidden_sampled_penetration:lower": 3,
+    "failed forbidden_actual_penetration:release": 1,
+    "failed placement_postcondition_failed": 1
+   }
+  },
+  "real error": {
+   "finished": 65,
+   "failed": 28,
+   "refused": 7,
+   "reasons": {
+    "failed forbidden_actual_penetration:retreat": 18,
+    "failed placement_postcondition_failed": 2,
+    "refused forbidden_actual_penetration:retreat": 7,
+    "failed forbidden_sampled_penetration:lower": 1,
+    "failed forbidden_actual_penetration:release": 1,
+    "failed forbidden_actual_penetration:transfer": 1,
+    "failed forbidden_actual_penetration:lower": 4,
+    "failed object_not_lifted:lift": 1
+   }
+  }
+ },
+ "photos": {
+  "new place": {
+   "finished": 51,
+   "failed": 7,
+   "refused": 2,
+   "reasons": {
+    "failed forbidden_actual_penetration:retreat": 5,
+    "failed forbidden_sampled_penetration:lower": 2,
+    "refused forbidden_actual_penetration:retreat": 2
+   }
+  },
+  "pushed": {
+   "finished": 42,
+   "failed": 15,
+   "refused": 3,
+   "reasons": {
+    "failed forbidden_actual_penetration:lift": 1,
+    "refused forbidden_actual_penetration:retreat": 3,
+    "failed forbidden_actual_penetration:transfer": 4,
+    "failed forbidden_actual_penetration:retreat": 8,
+    "failed no_opposed_jaw_contact:transfer": 1,
+    "failed placement_postcondition_failed": 1
+   }
+  }
+ }
+}
