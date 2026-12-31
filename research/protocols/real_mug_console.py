@@ -108,12 +108,12 @@ def cut_out(name, seen):
 
 def model_look(name, seen, astra, send):
     """What Astra says about this photo and how much of it may be used, or why it could not be asked. Never stops the page."""
-    kept = REAL / name / f"{name}-astra.json"
+    kept, sent = REAL / name / f"{name}-astra.json", REAL / name / f"{name}-sent.png"
     try:
-        picture, cut = cut_out(name, seen)
+        old = json.loads(kept.read_text(encoding="utf-8")) if kept.is_file() else None
+        picture, cut = (sent.read_bytes(), old["cut"]) if old and sent.is_file() else cut_out(name, seen)      # what was sent stays as it was
         send(dict(step="model", sent=jpeg(Image.open(BytesIO(picture)).convert("RGB"))))
-        if kept.is_file():
-            old = json.loads(kept.read_text(encoding="utf-8"))
+        if old:
             return dict(ask_astra.check(ask_astra.parse(old["text"], old["cut"]), old["cut"], seen), text=old["text"], again=True)
         told = ask_astra.ask(picture, cut, seen, astra)
         kept.write_text(json.dumps(dict(told, cut=cut, at=time.strftime("%Y-%m-%dT%H:%M:%S")), ensure_ascii=False, indent=1), encoding="utf-8")

@@ -90,9 +90,14 @@ class PageTests(unittest.TestCase):
         from PIL import Image
         png = BytesIO()
         Image.new("RGB", (4, 4)).save(png, "PNG")
-        table, out = console.Table(random.Random(1), astra=astra), []
+        table, out, self.cuts = console.Table(random.Random(1), astra=astra), [], 0
+
+        def cut_out(name, seen):
+            self.cuts += 1
+            (real / name / f"{name}-sent.png").write_bytes(png.getvalue())
+            return png.getvalue(), CUT
         with mock.patch.object(console, "REAL", real), mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "marked", lambda *a, **k: "jpg"), \
-                mock.patch.object(console, "see", lambda name: dict(SEEN, handle_deg=depth, **(change or {}))), mock.patch.object(console, "cut_out", lambda n, s: (png.getvalue(), CUT)), \
+                mock.patch.object(console, "see", lambda name: dict(SEEN, handle_deg=depth, **(change or {}))), mock.patch.object(console, "cut_out", cut_out), \
                 mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=True, kind="take", way=pw.WAYS[0], turn=0, tried=1, why="", target=None)):
             for _ in range(req.pop("times", 1)):
                 table.handle(dict(action="look", photo="a", **req), out.append)
@@ -130,7 +135,7 @@ class PageTests(unittest.TestCase):
 
     def test_sent_once_and_only_when_wanted(self):
         self.look(said(140.), times=3)
-        self.assertEqual(len(self.sent), 1)
+        self.assertEqual((len(self.sent), self.cuts), (1, 1))                          # nor is the picture that was sent made anew
         self.look(said(140.), 140., model=False)
         self.assertEqual(self.sent, [])
 

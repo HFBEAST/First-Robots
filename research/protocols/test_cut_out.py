@@ -46,6 +46,24 @@ class CutOutTests(unittest.TestCase):
             middle = self.handle - [told["left"], told["top"]]
             self.assertGreater(np.abs(small[middle[1], middle[0]].astype(int) - co.GREY).max(), 15)          # the mug is there
 
+    def test_the_handle_stays_and_a_light_spot_beside_it_goes(self):
+        seen = dict(SEEN, y=195.)                                              # at the edge of the paper, the handle over the table
+        at = lambda points: np.round(co.on_photo(points, COLOUR)).astype(np.int32)
+        empty, photo = self.scene(mug=False), self.scene(mug=False)
+        handle, spot = at([(60, 150, 40), (60, 131, 40)]), at([(102, 134, 0)])[0]
+        cv2.line(photo, tuple(map(int, handle[0])), tuple(map(int, handle[1])), (190, 200, 205), 16)
+        cv2.circle(photo, tuple(map(int, spot)), 6, (230, 230, 230), -1)
+        cv2.fillConvexPoly(photo, cv2.convexHull(at(co.reach(seen, 0))), (150, 150, 150))
+        sheet = co.filled(photo.shape[:2], co.on_photo(PAPER, COLOUR))
+        inside = co.filled(photo.shape[:2], co.on_photo(co.reach(seen, 4), COLOUR))
+        for x, y in (handle[1], spot):                                         # both lie beside the paper, where a handle can be
+            self.assertEqual((sheet[y, x], inside[y, x]), (0, 255))
+        picture, told = co.cut(photo, empty, seen)
+        look = lambda p: picture[int((p[1] - told["top"]) * co.SCALE), int((p[0] - told["left"]) * co.SCALE)].astype(int)
+        self.assertGreater(np.abs(look(handle[1]) - co.GREY).max(), 40)
+        low = int((spot[1] - told["top"]) * co.SCALE)
+        self.assertTrue(low >= picture.shape[0] or np.abs(look(spot) - co.GREY).max() <= 3)
+
     def test_nothing_is_made_when_the_paper_is_not_found(self):
         bare = self.scene(mug=False, paper=False)
         with self.assertRaisesRegex(ValueError, "no paper"):

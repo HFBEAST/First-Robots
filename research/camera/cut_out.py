@@ -4,7 +4,8 @@
 Decision PD-20261231-40: nothing but the paper and the mug, the room cut away. Runs in the camera's own Python.
 1. The paper is the large bright area without colour or pattern. When a mat covers it, its outline comes from the picture of the empty table.
 2. Outside the paper the mug is kept, and of the rest only what is light, differs from the empty table and lies where the handle can be: the
-   handles of both mugs are light, the chair and the bag beside the table are dark.
+   handles of both mugs are light, the chair and the bag beside the table are dark. It must also hang on the mug: on 31 December 2026 a few
+   spots of light on the wooden table passed the first three tests and were sent.
 Prints JSON: left, top and scale (photo px = picture px / scale + left, top), and share, the part of the photo that is still to be seen.
 No paper found, or too much of the photo left: an error, and no picture.
 """
@@ -81,6 +82,13 @@ def reach(seen, grow):
     return np.r_[ring(r + handle + grow, 8), ring(r + handle + grow, h)] if grow else np.r_[ring(r, 0), ring(r, h)]
 
 
+def joined(pieces, body):
+    """The pieces that hang on the mug, as its handle does. A light spot on the table beside it does not. Up to 10 px may be missing in between:
+    a light handle does not show against the white edge of the paper. If more is missing, the end of the handle is lost, not its direction."""
+    _, label = cv2.connectedComponents(cv2.dilate(pieces | body, np.ones((11, 11), np.uint8)))
+    return np.where(np.isin(label, np.unique(label[body > 0])), pieces, 0).astype(np.uint8)
+
+
 def cut(photo, empty, seen):
     sheet, turn, size = paper(photo, seen), flat_map(photo, empty), photo.shape[:2]
     if sheet is None and turn is not None:
@@ -91,7 +99,7 @@ def cut(photo, empty, seen):
     body = filled(size, on_photo(reach(seen, 0), seen["colour"]))
     keep = sheet | body
     if turn is not None:
-        keep |= filled(size, on_photo(reach(seen, 4), seen["colour"])) & changed(photo, empty, turn)
+        keep |= joined(filled(size, on_photo(reach(seen, 4), seen["colour"])) & changed(photo, empty, turn), body)
     share = float((keep > 0).mean())
     if not LEAST < share < MOST:
         raise ValueError(f"paper and mug take {share:.0%} of the photo, not between {LEAST:.0%} and {MOST:.0%}")
