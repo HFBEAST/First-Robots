@@ -32,11 +32,12 @@ from research.protocols.real_mug import spare_core
 
 ROOT = Path(__file__).resolve().parents[2]
 REAL = ROOT / "research/external/real"
-EMPTY = REAL / "empty1"
 WEB = Path(__file__).with_name("real_mug_page")
 SIZE = (960, 540)
 TRAY_HALF = (105, 76)
 RADIUS, HEIGHT = 39., 87.
+TURNED, RAISED = 3., 5.                    # degrees, mm: photos up to 2.6 degrees and 1.9 mm from the empty picture were recognised rightly
+BARE = .95                                 # least share of bare table under the mug's area and the tray, for a picture of the empty table
 
 
 def camera_python():
@@ -48,14 +49,29 @@ def camera_python():
     return path
 
 
-def photos():
-    """Every picture taken so far, newest first, without those of the empty table."""
+def taken(empty):
+    """(time, name) of every complete picture, oldest first: those of the empty table that may be used, or all the others."""
     rows = []
     for folder in REAL.iterdir() if REAL.is_dir() else ():
         n = folder.name
-        if folder.is_dir() and not n.startswith("empty") and all((folder / f"{n}-{k}").is_file() for k in ("ir.npy", "depth.npy", "colour.png")):
-            rows.append((json.loads((folder / f"{n}.json").read_text(encoding="utf-8")).get("at", "") if (folder / f"{n}.json").is_file() else "", n))
-    return [dict(name=n, at=at.replace("T", " ")[5:16]) for at, n in sorted(rows, reverse=True)]
+        if folder.is_dir() and n.startswith("empty") == empty and all((folder / f"{n}-{k}").is_file() for k in ("ir.npy", "depth.npy", "colour.png")):
+            note = json.loads((folder / f"{n}.json").read_text(encoding="utf-8")) if (folder / f"{n}.json").is_file() else {}
+            if "refused" not in note:
+                rows.append((note.get("at", ""), n))
+    return sorted(rows)
+
+
+def photos():
+    """Every picture taken so far, newest first, without those of the empty table."""
+    return [dict(name=n, at=at.replace("T", " ")[5:16]) for at, n in reversed(taken(False))]
+
+
+def empty_for(name):
+    """The last picture of the empty table before this photo. Old photos keep the one they were taken with."""
+    at, rows = {n: at for at, n in taken(False)}.get(name, ""), taken(True)
+    if not rows:
+        raise ValueError("还没有空桌面的照片。请拿走杯子，先点“拍空桌面”。")
+    return ([n for t, n in rows if t <= at] or [rows[0][1]])[-1]
 
 
 def run(*args, limit):
@@ -67,11 +83,36 @@ def run(*args, limit):
 
 
 def see(name):
-    return json.loads(run(ROOT / "research/camera/see_mug.py", REAL / name, EMPTY, *chain.WORK, limit=60).strip().splitlines()[-1])
+    return json.loads(run(ROOT / "research/camera/see_mug.py", REAL / name, REAL / empty_for(name), *chain.WORK, limit=60).strip().splitlines()[-1])
 
 
-def shoot():
-    name = time.strftime("table-%m%d-%H%M%S")
+def table_box(x0, x1, y0, y1):
+    """A rectangle in the arm's frame as one in the table's frame: x from, to, y from, to."""
+    (a, b, _), (c, d, _) = chain.to_table(x0, y0, 0), chain.to_table(x1, y1, 0)
+    return min(a, c), max(a, c), min(b, d), max(b, d)
+
+
+def tray_box():
+    tx, ty = 1000 * chain.TRAY[0], 1000 * chain.TRAY[1]
+    return tx - TRAY_HALF[0], tx + TRAY_HALF[0], ty - TRAY_HALF[1], ty + TRAY_HALF[1]
+
+
+def check_empty(name):
+    """What the camera program says about a picture of the empty table, and why it cannot be used, if so. A refused one is kept but never used."""
+    got = json.loads(run(ROOT / "research/camera/see_mug.py", "--empty", REAL / name, *table_box(*chain.PAPER), *table_box(*tray_box()), limit=60).strip().splitlines()[-1])
+    why = ""
+    for where, area in zip(("放杯子的地方", "托盘的地方"), got["areas"]):
+        if not why and area["bare"] < BARE:
+            why = where + ("有一部分在桌子外面或照片外面。请把相机或纸挪一下，让蓝框和绿框都落在纸上，再拍一次。" if area["off"] > (1 - area["bare"]) / 2
+                           else "好像还有东西。请拿走，再拍一次空桌面。")
+    if why:
+        note = REAL / name / f"{name}.json"
+        note.write_text(json.dumps(dict(json.loads(note.read_text(encoding="utf-8")), refused=why), ensure_ascii=False, indent=1), encoding="utf-8")
+    return got, why
+
+
+def shoot(kind="table"):
+    name = time.strftime(kind + "-%m%d-%H%M%S")
     run(REAL / "shoot.py", REAL / name, name, limit=120)
     missing = [k for k in ("ir.npy", "depth.npy", "colour.png") if not (REAL / name / f"{name}-{k}").is_file()]
     if missing:
@@ -115,7 +156,7 @@ def box(x0, x1, y0, y1):
 
 
 def marked(name, seen, target=None):
-    """The photo with what was recognised and where things should be. Returned as JPEG text."""
+    """The photo with what was recognised, if anything, and where things should be. Returned as JPEG text."""
     photo = Image.open(REAL / name / f"{name}-colour.png").convert("RGB")
     draw, lens = ImageDraw.Draw(photo), Lens(seen["colour"])
 
@@ -124,11 +165,10 @@ def marked(name, seen, target=None):
         for n in range(0, len(q) - 1, 2 if dashed else 1):
             draw.line([q[n], q[n + 1]], fill=colour, width=width)
 
-    tx, ty = 1000 * chain.TRAY[0], 1000 * chain.TRAY[1]
-    line(box(tx - TRAY_HALF[0], tx + TRAY_HALF[0], ty - TRAY_HALF[1], ty + TRAY_HALF[1]), (30, 120, 220))
+    line(box(*tray_box()), (30, 120, 220))
     (x0, x1), (y0, y1), _ = chain.SAFE
     line(box(x0, x1, y0, y1), (0, 140, 110), 3, True)
-    if seen["mug"]:
+    if seen.get("mug"):
         r, h = (RADIUS, HEIGHT) if seen["cup"] == "small" else (47.5, 135.)
         x, y = seen["x"], seen["y"]
         line(circle(x, y, r, 0), (40, 190, 60))
@@ -198,7 +238,7 @@ class Table:
 
     def act(self, req, send):
         action = req.get("action")
-        if action not in ("look", "shoot", "follow", "confirm"):
+        if action not in ("look", "shoot", "empty", "follow", "confirm"):
             raise ValueError("未知操作。")
         if action in ("follow", "confirm") and (not self.token or req.get("token") != self.token):
             raise ValueError("页面状态已过期，请重新选一张照片。")
@@ -216,6 +256,12 @@ class Table:
             return self.decide(send, None)
         self.verdict = self.pose = self.true = self.photo = None
         name = req.get("photo")
+        if action == "empty":
+            send(dict(step="shoot"))
+            self.photo = name = shoot("empty")
+            got, why = check_empty(name)
+            return send(dict(status="refused" if why else "empty", photo=marked(name, got), token=self.token, camera_height_mm=got["camera_height_mm"], areas=got["areas"],
+                             message=why or "空桌面拍好了。请看一眼照片：蓝框和绿框都要在纸上，纸上没有别的东西。没问题就放上杯子，点“拍一张”。"))
         if action == "shoot":
             send(dict(step="shoot"))
             name = shoot()
@@ -224,8 +270,9 @@ class Table:
         self.photo = name
         send(dict(step="see", photo_name=name, photos=photos()))
         begin, seen = time.monotonic(), see(name)
-        shown = dict(seen=dict(cup=seen.get("cup"), seconds=round(time.monotonic() - begin, 1)), photo=marked(name, seen))
-        stop = ("没有认出这两只杯子中的任何一只。请把杯子放在纸上，再拍一张。" if not seen["mug"]
+        shown = dict(seen=dict(cup=seen.get("cup"), empty=seen["empty"], turned_deg=seen["turned_deg"], raised_mm=seen["raised_mm"], seconds=round(time.monotonic() - begin, 1)), photo=marked(name, seen))
+        stop = ("相机的高度或角度和拍空桌面时不一样了。请拿走杯子，先点“拍空桌面”，再放回来拍。" if abs(seen["raised_mm"]) > RAISED or seen["turned_deg"] > TURNED
+                else "没有认出这两只杯子中的任何一只。请把杯子放在纸上，再拍一张。" if not seen["mug"]
                 else "桌上还有别的东西，没有认出是什么，怕撞到。请先拿走，再拍一张。" if seen["other"]
                 else "认出是 95 毫米的大钢杯。它还没有按新标准验收过，所以只报告位置，不动手。" if seen["cup"] != "small"
                 else "看不出把手朝哪边。请转一下杯子，再拍一张。" if seen["handle_deg"] is None else "")

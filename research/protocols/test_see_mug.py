@@ -49,6 +49,26 @@ class SeeMugTests(unittest.TestCase):
             z, W = self.wall(60., 300., 39., 87., [thing(x)])
             self.assertEqual(len(sm.others("small", 60., 300., z, W, work)), count)
 
+    def test_a_moved_camera_is_noticed(self):
+        self.assertEqual(sm.moved(self.frame, self.frame), (0., 0.))
+        b = np.radians(29)
+        axes = np.array([1., 0, 0]), np.array([0, -np.cos(b), np.sin(b)]), np.array([0, -np.sin(b), -np.cos(b)])
+        self.assertEqual(sm.moved((-612 * axes[2], *axes), self.frame), (4., 12.))
+
+    def test_bare_table_things_and_the_edge(self):
+        c, _, _, n = self.frame
+        z = (c @ n) / (sm.RAY @ n)
+        box = (0., 100., 200., 300.)
+        self.assertEqual(sm.areas(z, self.frame, [box]), [dict(bare=1., off=0.)])
+        u, _ = sm.project(np.array([[50., 250., 0.]]), self.frame)
+        gone, low = z.copy(), z.copy()
+        gone[:, int(u[0]):], low[:, int(u[0]):] = 0, 1200
+        thing, edge = sm.areas(gone, self.frame, [box])[0], sm.areas(low, self.frame, [box])[0]
+        self.assertAlmostEqual(thing["bare"], .5, delta=.06)
+        self.assertEqual(thing["off"], 0.)
+        self.assertAlmostEqual(edge["off"], .5, delta=.06)
+        self.assertGreater(sm.areas(z, self.frame, [(500., 900., 200., 300.)])[0]["off"], .9)
+
     def test_projection_matches_the_rays(self):
         u, v = sm.project(np.array([[30., 250., 0.]]), self.frame)
         ray = np.array([(u[0] - 319.5) / sm.F, (v[0] - 239.5) / sm.F, 1.])

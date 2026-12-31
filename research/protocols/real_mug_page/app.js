@@ -46,7 +46,7 @@ function start(action) {
   if (action === 'follow') return;
   clear('photo'); clear('simulation'); show('photoNote', '');
   mood('cup', '—'); for (const id of ['ahead', 'left', 'handle']) show(id, '—');
-  show('photoEmpty', action === 'shoot' ? '正在拍' : '正在认杯子，约 8 秒');
+  show('photoEmpty', action === 'look' ? '正在认杯子，约 8 秒' : '正在拍，请把手拿开');
 }
 function update(e, action) {
   if (e.status === 'error') throw new Error(e.message.replace(' 会话中断，请重置后重试。', ''));
@@ -66,6 +66,7 @@ function update(e, action) {
     show('phase', title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
   }
   if (e.status === 'refused') { mood('verdict', '不动手', 'wait'); show('message', e.message); }
+  if (e.status === 'empty') { mood('verdict', '空桌面可以用', 'good'); show('message', e.message); }
   if (e.status === 'ready') { ready = true; mood('verdict', '能做', 'good'); show('message', e.message); }
   if (e.status === 'change') { canFollow = e.can_follow; mood('verdict', '先调整：' + e.why, 'wait'); show('message', e.message); }
   if (e.status === 'completed' || e.status === 'failed') {
@@ -100,6 +101,7 @@ async function send(action, extra = {}) {
   }
 }
 $('shoot').onclick = () => send('shoot');
+$('empty').onclick = () => send('empty');
 $('follow').onclick = () => send('follow');
 $('confirm').onclick = () => send('confirm');
 progress(-1); lock();

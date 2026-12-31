@@ -2,6 +2,7 @@
 
 Runs in the camera's own Python (needs OpenCV), so the simulation side starts it as a program and reads the JSON it prints:
     python see_mug.py PHOTO_FOLDER EMPTY_TABLE_FOLDER X0 X1 Y0 Y1
+    python see_mug.py --empty EMPTY_TABLE_FOLDER X0 X1 Y0 Y1 [X0 X1 Y0 Y1 ...]      (may this picture serve as the empty table?)
 X0 to Y1 is the part of the table that the arm uses; only there are other things looked for. Table frame in mm and degrees: origin straight below the depth camera, x to the right of the picture, y away from the camera.
 
 How it works, and where each part was checked (research/reports/20261227-real-camera-first-picture.md):
@@ -10,6 +11,8 @@ How it works, and where each part was checked (research/reports/20261227-real-ca
 2. A circle of the known radius is fitted to the wall that faces the camera. Both mugs are tried; the wrong size does not fit.
 3. The place is moved a fixed 4.2 mm back towards the camera, the mean error of three pictures checked by colour.
 4. The handle is found by the paper it hides, which needs no depth on the handle.
+   The dots only depend on the camera's height and tilt over the table, so those two are compared with the empty picture every time.
+   Sliding the camera or the paper sideways does no harm to this step.
 5. Many points above the working area that are not the mug mean that something else stands there. Low or small things are missed.
 """
 from concurrent.futures import ProcessPoolExecutor
@@ -119,6 +122,32 @@ def project(p, frame):
     return q[..., 0] / q[..., 2] * F + 319.5, q[..., 1] / q[..., 2] * F + 239.5
 
 
+def colour(frame):
+    """Table frame to the colour camera."""
+    c, ex, ey, n = frame
+    return dict(turn=(RIG_R @ np.stack([ex, ey, n], 1)).round(6).tolist(), shift=(RIG_R @ c + RIG_T).round(3).tolist(), lens=LENS)
+
+
+def moved(frame, before):
+    """How far the camera has turned (degrees) and risen (mm) over the table since the empty picture."""
+    return (round(float(np.degrees(np.arccos(min(1., frame[3] @ before[3])))), 2), round(float(before[0] @ before[3] - frame[0] @ frame[3]), 1))
+
+
+def areas(z, frame, boxes):
+    """For every rectangle on the table: the share that is bare table, and the share that lies off the table or outside the picture."""
+    c, _, _, n = frame
+    out = []
+    for x0, x1, y0, y1 in boxes:
+        g = np.stack(np.meshgrid(np.arange(x0, x1 + 1, 5.), np.arange(y0, y1 + 1, 5.)), -1).reshape(-1, 2)
+        u, v = (np.round(q).astype(int) for q in project(np.c_[g, np.zeros(len(g))], frame))
+        seen = (u >= 0) & (u < WIDE) & (v >= 0) & (v < HIGH)
+        u, v = u.clip(0, WIDE - 1), v.clip(0, HIGH - 1)
+        d = z[v, u]
+        h = (RAY[v, u] * d[:, None] - c) @ n
+        out.append(dict(bare=round(float((seen & (d > 0) & (abs(h) < 8)).mean()), 3), off=round(float((~seen | (d > 0) & (h < -20)).mean()), 3)))
+    return out
+
+
 def surface(look, empty, pool=None):
     """Points of everything the match could place, in the table frame."""
     jobs = [(look, empty, i, 3) for i in range(3)]
@@ -222,11 +251,12 @@ def others(cup, x, y, z, W, work):
 
 def see(look, empty, work, pool=None):
     z, W, frame = surface(look, empty, pool)
-    c, ex, ey, n = frame
+    c, n = frame[0], frame[3]
     fits = {cup: fit(cup, z, W, frame) for cup in CUPS}
     named = [cup for cup in CUPS if fits[cup]["mug"]]
-    out = dict(photo=look.name, mug=len(named) == 1, camera_height_mm=round(float(-c @ n), 1),
-               colour=dict(turn=(RIG_R @ np.stack([ex, ey, n], 1)).round(6).tolist(), shift=(RIG_R @ c + RIG_T).round(3).tolist(), lens=LENS))
+    turned, raised = moved(frame, plane(depth(empty)))
+    out = dict(photo=look.name, empty=empty.name, mug=len(named) == 1, camera_height_mm=round(float(-c @ n), 1), turned_deg=turned, raised_mm=raised,
+               colour=colour(frame))
     if len(named) != 1:
         return out
     cup = named[0]
@@ -242,5 +272,10 @@ if __name__ == "__main__":
         k = ctypes.windll.kernel32
         k.GetCurrentProcess.restype, k.SetProcessAffinityMask.argtypes = ctypes.c_void_p, [ctypes.c_void_p, ctypes.c_size_t]
         k.SetProcessAffinityMask(k.GetCurrentProcess(), 0xFFFCFFF)
+    if sys.argv[1] == "--empty":
+        picture, numbers = depth(Path(sys.argv[2])), [float(v) for v in sys.argv[3:]]
+        table = plane(picture)
+        print(json.dumps(dict(camera_height_mm=round(float(-table[0] @ table[3]), 1), colour=colour(table), areas=areas(picture, table, zip(*[iter(numbers)] * 4)))))
+        sys.exit()
     with ProcessPoolExecutor(3) as workers:
         print(json.dumps(see(Path(sys.argv[1]), Path(sys.argv[2]), [float(v) for v in sys.argv[3:7]], workers)))

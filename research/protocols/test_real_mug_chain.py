@@ -15,7 +15,7 @@ from research.protocols import real_mug_console as console
 
 SCENE = mug.scene
 COLOUR = dict(turn=[[1, 0, 0], [0, -1, 0], [0, 0, -1]], shift=[0, 200, 600], lens=[1000, 0])      # straight down, 600 mm above (0, 200)
-SMALL = dict(photo="a", mug=True, colour=COLOUR, cup="small", x=10., y=304., handle_deg=120., other=False, other_points=0)
+SMALL = dict(photo="a", empty="empty1", turned_deg=0., raised_mm=0., mug=True, colour=COLOUR, cup="small", x=10., y=304., handle_deg=120., other=False, other_points=0)
 
 
 class ChainTests(unittest.TestCase):
@@ -74,7 +74,8 @@ class ConsoleTests(unittest.TestCase):
         return table, out
 
     def test_what_it_refuses(self):
-        for change, word in ((dict(mug=False), "没有认出"), (dict(other=True), "别的东西"), (dict(cup="steel"), "大钢杯"), (dict(handle_deg=None), "把手")):
+        for change, word in ((dict(mug=False), "没有认出"), (dict(other=True), "别的东西"), (dict(cup="steel"), "大钢杯"), (dict(handle_deg=None), "把手"),
+                             (dict(turned_deg=3.5), "拍空桌面"), (dict(raised_mm=-6.), "拍空桌面"), (dict(mug=False, raised_mm=9.), "拍空桌面")):
             table, out = self.look({**SMALL, **change})
             self.assertEqual(out[-1]["status"], "refused")
             self.assertIn(word, out[-1]["message"])
@@ -90,6 +91,40 @@ class ConsoleTests(unittest.TestCase):
         for request in (dict(action="confirm", token="old"), dict(action="look", photo="../secret"), dict(action="open")):
             with self.assertRaises(ValueError):
                 table.handle(request, out.append)
+
+    def picture(self, name, at, **note):
+        folder = console.REAL / name
+        folder.mkdir()
+        for k in ("ir.npy", "depth.npy", "colour.png"):
+            (folder / f"{name}-{k}").write_bytes(b"x")
+        (folder / f"{name}.json").write_text(json.dumps(dict(note, at=at)), encoding="utf-8")
+
+    def test_every_photo_keeps_its_own_empty_table(self):
+        self.picture("early", "2026-12-30T08:00:00")
+        with self.assertRaisesRegex(ValueError, "拍空桌面"):
+            console.empty_for("early")
+        self.picture("empty1", "2026-12-30T09:00:00")
+        self.picture("old", "2026-12-30T10:00:00")
+        self.picture("empty-2", "2026-12-31T09:00:00")
+        self.picture("empty-3", "2026-12-31T09:05:00", refused="something stands there")
+        self.picture("new", "2026-12-31T10:00:00")
+        self.assertEqual([console.empty_for(n) for n in ("early", "old", "new")], ["empty1", "empty1", "empty-2"])
+
+    def test_an_empty_table_that_is_not_empty_is_never_used(self):
+        good, thing, edge = dict(bare=1., off=0.), dict(bare=.6, off=.02), dict(bare=.8, off=.2)
+        for n, (areas, word) in enumerate((((good, good), ""), ((thing, good), "放杯子的地方好像还有东西"), ((good, edge), "托盘的地方有一部分在桌子外面"))):
+            self.picture(f"empty{n}", f"2026-12-31T09:0{n}:00")
+            with mock.patch.object(console, "run", lambda *a, **k: json.dumps(dict(areas=areas))):
+                why = console.check_empty(f"empty{n}")[1]
+            self.assertTrue(why.startswith(word) if word else why == "", why)
+        self.assertEqual([n for _, n in console.taken(True)], ["empty0"])
+
+    def test_the_boxes_are_the_same_in_both_frames(self):
+        x0, x1, y0, y1 = console.table_box(*console.tray_box())
+        self.assertAlmostEqual(x1 - x0, 2 * console.TRAY_HALF[1])
+        self.assertAlmostEqual(y1 - y0, 2 * console.TRAY_HALF[0])
+        middle = chain.to_arm((x0 + x1) / 2, (y0 + y1) / 2, 0)
+        np.testing.assert_allclose(middle[:2], [1000 * v for v in chain.TRAY[:2]], atol=1e-9)
 
     def test_every_answer_is_kept_without_pictures_or_tokens(self):
         table, out = self.look(SMALL, passes=False)
