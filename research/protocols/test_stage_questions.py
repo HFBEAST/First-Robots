@@ -42,6 +42,12 @@ class StageQuestionsTests(unittest.TestCase):
         self.stops("没写排除了什么", cause="主要是相机误差")            # 30 December
         self.stops("worth", worth="")                              # 31 December: refining the camera first
 
+    def test_a_limit_must_say_what_else_was_tried(self):
+        late = "2026-12-31T20:00:00+09:00"
+        self.stops("limit", local_time=late)
+        sq.check_entry(entry(local_time=late, limit="试过十一种从上面夹的抓法，都碰到把手"), DECISIONS, self.root)
+        sq.check_entry(entry(local_time=late, limit="无：没有说做不到"), DECISIONS, self.root)
+
     def test_a_note_must_exist_and_be_listed(self):
         self.stops("不存在", learning=[sq.NOTES + "99-c.md"])
         self.stops("没有加进目录", learning=[sq.NOTES + "62-b.md"])

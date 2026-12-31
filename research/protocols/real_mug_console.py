@@ -4,9 +4,11 @@
 The photos stay on this computer: they are read from research/external/real, which git ignores, and served to 127.0.0.1 only.
 The camera takes a picture only when the button on the page is pressed. There is no real arm.
 The simulated mug is put a little off the place that was seen, by the measured error, since otherwise every run would succeed.
+The arm chooses itself how to take the mug and pulls it closer first when it stands too far away (mug_plan.py).
 """
 import argparse
 from base64 import b64encode
+from concurrent.futures import ProcessPoolExecutor
 from http.server import ThreadingHTTPServer
 from io import BytesIO
 import json
@@ -26,7 +28,10 @@ from PIL import Image, ImageDraw
 
 from first_robots import mug, mug_demo
 from research.protocols import cup_types as ct
+from research.protocols import mug_plan
 from research.protocols import outcome_check as oc
+from research.protocols import pick_a_way as pw
+from research.protocols import pull_closer as pc
 from research.protocols import real_mug_chain as chain
 from research.protocols.real_mug import spare_core
 
@@ -163,7 +168,14 @@ def box(x0, x1, y0, y1):
     return np.c_[line, np.zeros(len(line))]
 
 
-def marked(name, seen, target=None):
+def reach():
+    """How far out the arm takes a mug at once, as a line on the table. The paper is where the mug may stand."""
+    (x0, x1, y0, y1), a = chain.PAPER, np.linspace(-math.pi / 2, math.pi / 2, 181)
+    points = [(pc.BASE + pc.REACHED * math.cos(t), pc.REACHED * math.sin(t)) for t in a]
+    return np.array([[*chain.to_table(x, y, 0)[:2], 0.] for x, y in points if x0 <= x <= x1 and y0 <= y <= y1])
+
+
+def marked(name, seen, target=None, grip=None):
     """The photo with what was recognised, if anything, and where things should be. Returned as JPEG text."""
     photo = Image.open(REAL / name / f"{name}-colour.png").convert("RGB")
     draw, lens = ImageDraw.Draw(photo), Lens(seen["colour"])
@@ -174,14 +186,17 @@ def marked(name, seen, target=None):
             draw.line([q[n], q[n + 1]], fill=colour, width=width)
 
     line(box(*tray_box()), (30, 120, 220))
-    (x0, x1), (y0, y1), _ = chain.SAFE
-    line(box(x0, x1, y0, y1), (0, 140, 110), 3, True)
+    line(reach(), (0, 140, 110), 4, True)
     if seen.get("mug"):
         r, h = (RADIUS, HEIGHT) if seen["cup"] == "small" else (47.5, 135.)
         x, y = seen["x"], seen["y"]
         line(circle(x, y, r, 0), (40, 190, 60))
         line(circle(x, y, r, h), (255, 200, 0))
         pointer(line, x, y, r, seen["handle_deg"], .6 * h, (230, 60, 50))
+    if grip:
+        x, y, _ = chain.to_table(*grip, 0)
+        (u, v), = lens([(x, y, HEIGHT)])
+        draw.ellipse((u - 13, v - 13, u + 13, v + 13), fill=(215, 30, 160), outline="white", width=3)
     if target:
         x, y, a = chain.to_table(*target)
         line(circle(x, y, RADIUS, 0), (235, 110, 0), 5, True)
@@ -228,14 +243,14 @@ def keep(row):
 class Table:
     """One photo at a time. Every answer carries a new token; an old page cannot start a motion."""
 
-    def __init__(self, rng=None):
-        self.rng, self.token, self.pose = rng or random.Random(), None, None
+    def __init__(self, rng=None, each=map):
+        self.rng, self.token, self.pose, self.each = rng or random.Random(), None, None, each
         self.true = self.verdict = self.view = self.photo = None
 
     def handle(self, req, send):
         def told(row):
             if row.get("status"):
-                keep(dict(action=req["action"], photo=self.photo, pose=self.pose, true=self.true, target=(self.verdict or {}).get("target"),
+                keep(dict(action=req["action"], photo=self.photo, pose=self.pose, true=self.true, target=(self.verdict or {}).get("target"), way=(self.verdict or {}).get("way"),
                           **{k: v for k, v in row.items() if k not in ("photo", "simulation", "token")}))
             send(row)
         try:
@@ -255,7 +270,7 @@ class Table:
             if not verdict or not verdict["go"]:
                 raise ValueError("还没有判断为“能做”，不能动手。")
             self.verdict = None
-            return self.move(req, send)
+            return self.move(req, send, verdict)
         if action == "follow":
             if not verdict or not verdict["target"]:
                 raise ValueError("现在没有可以照做的提示。")
@@ -294,51 +309,62 @@ class Table:
 
     def decide(self, send, photo, shown=None):
         send(dict(shown or {}, step="judge", **self.place()))
-        self.verdict = v = chain.judge(self.pose)
-        row = dict(step="done", status="ready" if v["go"] else "change", token=self.token, simulation=simulated(self.true, self.view), **self.place())
-        if v["go"]:
-            row["message"] = "预演通过，离可用范围的边界也有余量。会夹住杯身，放进右边的托盘。"
-        else:
-            row.update(why=chain.STATUS[v["why"]], can_follow=bool(v["target"]),
-                       message=chain.advice(self.pose, v["target"]) if v["target"] else "没有找到能通过预演的改法。请换个位置，再拍一张。")
-            if photo and v["target"]:
-                row["photo"] = marked(*photo, v["target"])
+        self.verdict = v = mug_plan.plan(self.pose, self.each)
+        row = dict(step="done", status=v["kind"] if v["go"] else "change", token=self.token, simulation=simulated(self.true, self.view), tried=v["tried"],
+                   message=mug_plan.words(self.pose, v), **self.place())
+        if not v["go"]:
+            row.update(why=mug_plan.WHY[v["why"]], can_follow=bool(v["target"]))
+        if photo:
+            row["photo"] = marked(*photo, target=v["target"], grip=v["way"] and mug_plan.pinch(self.pose, v["way"]))
         send(row)
 
     def place(self):
         x, y, yaw = self.pose
         return dict(ahead_mm=round(x), left_mm=round(y), handle_deg=round(chain.signed(yaw)))
 
-    def move(self, req, send):
+    def move(self, req, send, verdict):
         speed = req.get("speed", 2)
         if speed not in (1, 2, 4):
             raise ValueError("请选择 1、2 或 4 倍速。")
-        box, (cam, fovy) = {}, self.view
+        cam, fovy = self.view
 
-        def watch(model, data, phase):
-            if "renderer" not in box:
-                box.update(renderer=artist(model, fovy), start=time.monotonic() - data.time / speed, last=-1.)
-            if data.time - box["last"] < speed / 15:
-                return
-            box["last"] = data.time
-            frame = mug_demo.image(box["renderer"], data, cam)
-            time.sleep(max(0, box["start"] + data.time / speed - time.monotonic()))
-            send(dict(step="move", simulation=frame, phase=phase, seconds=round(data.time, 2)))
+        def film(run, part):
+            """Do one motion and send its pictures."""
+            box = {}
 
-        t, p = self.true, self.pose
-        off = (p[0] - t[0], p[1] - t[1], chain.signed(p[2] - t[2]))
-        try:
-            row = oc.one((oc.SMALL, oc.HIGH_GRASP, (*t, off)), watch)
-        finally:
-            if "renderer" in box:
-                box["renderer"].close()
-        facts = dict(put_off_mm=round(math.hypot(*off[:2]), 1), put_off_deg=round(abs(off[2]), 1))
-        if not row["ahead"]:
-            return send(dict(facts, step="done", status="failed", token=self.token, message="动手前的复查没有通过，没有动。"))
-        facts.update(off_mm=row["off_mm"], tilt_deg=row["tilt"], peak_n=row["peak_n"])
-        hard = row["peak_n"] > oc.HARD_N
-        message = ("杯子已经放进托盘，松开了夹爪，站得稳。" + ("中途用力磕碰过一次。" if hard else "")) if row["good"] else "没有做好：杯子没有稳稳地站在托盘里。"
-        send(dict(facts, step="done", status="completed" if row["good"] else "failed", hard=hard, message=message, token=self.token))
+            def watch(model, data, phase):
+                if "renderer" not in box:
+                    box.update(renderer=artist(model, fovy), start=time.monotonic() - data.time / speed, last=-1.)
+                if data.time - box["last"] < speed / 15:
+                    return
+                box["last"] = data.time
+                frame = mug_demo.image(box["renderer"], data, cam)
+                time.sleep(max(0, box["start"] + data.time / speed - time.monotonic()))
+                send(dict(step="move", simulation=frame, phase=phase, part=part, seconds=round(data.time, 2)))
+
+            try:
+                return run(watch)
+            finally:
+                if "renderer" in box:
+                    box["renderer"].close()
+
+        facts = dict(put_off_mm=round(math.dist(self.pose[:2], self.true[:2]), 1), put_off_deg=round(abs(chain.signed(self.pose[2] - self.true[2])), 1))
+        end = lambda good, message: send(dict(facts, step="done", status="completed" if good else "failed", message=message, token=self.token))
+        if verdict["kind"] == "pull":
+            got = film(lambda watch: pc.pull(verdict["way"], self.pose, self.true, verdict["turn"], watch=watch), "pull")
+            facts.update(pulled_mm=round(math.dist(got["pose"][:2], self.true[:2])), pull=got["why"] or "ok")
+            self.true = got["pose"]
+            if got["tilt"] >= oc.TILT_DEG or got["why"].startswith("hit"):
+                return end(False, "拉近的时候出了问题，停下了。")
+            self.pose = chain.seen(self.true, self.rng)
+            send(dict(step="again", **self.place()))
+            verdict = mug_plan.plan(self.pose, self.each)
+            if verdict["kind"] != "take":
+                return end(False, "拉近以后重新看了一眼，还是没有把握，停下了。杯子好好地站在桌上。")
+        row = film(lambda watch: pw.run(verdict["way"], self.pose, self.true, watch), "take")
+        facts.update(off_mm=row["off_mm"], tilt_deg=row["tilt"], peak_n=row["peak_n"], hard=row["peak_n"] > oc.HARD_N)
+        done = ("先拉近，再搬。" if "pulled_mm" in facts else "") + "杯子已经放进托盘，松开了夹爪，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
+        end(row["good"], done if row["good"] else "没有做好：杯子没有稳稳地站在托盘里。")
 
 
 class Page(mug_demo.Handler):
@@ -364,8 +390,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     spare_core()
     os.chdir(ROOT)
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Page) as server:
-        server.demo, server.guard, server.host = Table(), threading.Lock(), f"127.0.0.1:{args.port}"
+    with ProcessPoolExecutor(12) as pool, ThreadingHTTPServer(("127.0.0.1", args.port), Page) as server:
+        server.demo, server.guard, server.host = Table(each=pool.map), threading.Lock(), f"127.0.0.1:{args.port}"
         print(f"http://{server.host}/  Ctrl+C 停止服务", flush=True)
         if not args.no_browser:
             webbrowser.open(f"http://{server.host}/")

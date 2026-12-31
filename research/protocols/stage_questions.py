@@ -1,7 +1,8 @@
-"""Four questions every finished stage must answer in its autonomy.log entry. Run by check_handoff, so before every commit.
+"""Questions every finished stage must answer in its autonomy.log entry. Run by check_handoff, so before every commit.
 
 Written 31 December 2026 after four slips that no check had stopped: learning notes not written, a pass mark the owner was never
-asked about, a cause claimed without ruling out others, and refining a number that did not matter. It can see that an answer is
+asked about, a cause claimed without ruling out others, and refining a number that did not matter. The fifth, `limit`, was added that
+evening: "the arm can only take a handle within 70 degrees" was true of the one way it had been taught, not of the arm. It can see that an answer is
 there and that notes and decisions exist. It cannot see whether an answer is true. Standard library only.
 """
 import json
@@ -16,6 +17,10 @@ QUESTIONS = {
 }
 
 
+LIMIT = "说了做不到，或者要人配合，就写试过哪些别的办法；没有写“无：原因”"
+LIMIT_SINCE = "2026-12-31T19:00"
+
+
 def none_with_reason(text):
     return isinstance(text, str) and text.startswith("无：") and len(text) >= 6
 
@@ -23,9 +28,9 @@ def none_with_reason(text):
 def check_entry(entry, decisions, root):
     """Raise with a plain message when a stage left a question open."""
     where = f"{entry['local_time'][:16]} {entry['item']}"
-    for key, question in QUESTIONS.items():
+    for key, question in [*QUESTIONS.items(), *([("limit", LIMIT)] if entry["local_time"] >= LIMIT_SINCE else [])]:
         if not entry.get(key):
-            raise ValueError(f"收尾四问没答（{where}）：{key}　{question}")
+            raise ValueError(f"收尾五问没答（{where}）：{key}　{question}")
     bar = entry["bar"]
     if not none_with_reason(bar):
         known = {d["id"]: d.get("decision") for d in decisions}
@@ -64,8 +69,8 @@ def check_stages(state, root):
     if changed:
         old = git(root, "show", "HEAD:research/handoff.json")
         if old and len(log) <= len(json.loads(old)["autonomy"]["log"]):
-            raise ValueError(f"报告改了，但没有新的 autonomy.log 记录，收尾四问没答：{changed}")
+            raise ValueError(f"报告改了，但没有新的 autonomy.log 记录，收尾五问没答：{changed}")
 
 
 def reminder():
-    return "收尾四问　" + "；".join(f"{k}：{v}" for k, v in QUESTIONS.items())
+    return "收尾五问　" + "；".join(f"{k}：{v}" for k, v in [*QUESTIONS.items(), ("limit", LIMIT)])

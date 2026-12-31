@@ -12,10 +12,12 @@ most 5 % do not end well in the tray and at most 10 % press harder than 10 N. A 
 How many can be done is only reported, beside the level way alone (what the photo page could do until now). 200 new layouts: the mug
 anywhere on the paper, handle any way, every look 3.3 mm per axis and 7 degrees wrong, nobody touches the mug.
 First run (seed 2026123115): not met. 12 of 164 ended badly (7.3 %); 152 were done, the level way alone could go ahead in 12. Seven closed
-on nothing: the fixed jaw had only 6 mm of room and came down on the rim itself. The same errors with 12 mm of room were all held.
+on nothing: the fixed jaw had only 6 mm of room and came down on the rim itself. The four of them that needed no pull were run again with 12 mm
+of room and were held.
 Second and last run, written before it (seed 2026123116): 12 mm of room for every way, the sideways way that leaned on the tray left out, and
 when the jaws close on nothing they open and the arm looks once more, once; a trial must land within 22 mm (the limit is 30). Same limits; a
-miss that is not made good counts as bad. Practice before it: seeds 3 and 43, 468 runs of ways chosen for 78 layouts, none bad.
+miss that is not made good counts as bad. Result: met. 4 of 167 ended badly (2.4 %), none hard, 163 done, the level way alone 6. All four
+tipped the mug over while pulling it closer, 4 of 29 pulls, all from 42 cm or more away. No third run. Practice before it: seeds 3 and 43, 468 runs of ways chosen for 78 layouts, none bad.
 Pilots before it: pick_a_way seeds 1-5, 11 (39 of 39 within reach, 2 of 234 runs bad); 36 far layouts of seed 41 (12 of 13 pulls ended well).
 `python -m research.protocols.pull_closer pilot COUNT SEED` or `... final`
 """

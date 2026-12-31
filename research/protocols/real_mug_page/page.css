@@ -16,7 +16,7 @@ figcaption span{color:var(--muted);font-size:13px;font-variant-numeric:tabular-n
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:16px 18px;list-style:none;font-size:12px;color:#46596a}
 .legend li{margin:0}
 .legend li::before{content:"";display:inline-block;width:16px;margin-right:6px;vertical-align:middle;border-top:4px solid var(--c)}
-.rim{--c:#ffc800}.foot{--c:#28be3c}.grip{--c:#e63c32}.tray{--c:#1e78dc}.safe{--c:#008c6e}.goal{--c:#eb6e00}
+.rim{--c:#ffc800}.foot{--c:#28be3c}.grip{--c:#e63c32}.tray{--c:#1e78dc}.safe{--c:#008c6e}.goal{--c:#eb6e00}.pinch{--c:#d71ea0}
 .legend .safe::before,.legend .goal::before{border-top-style:dotted}
 figure .timeline{border:0;box-shadow:none;border-radius:0}
 .chain section:not(.pick){grid-column:span 2;align-self:stretch}

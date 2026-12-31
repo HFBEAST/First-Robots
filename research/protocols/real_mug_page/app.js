@@ -2,7 +2,8 @@
 const $ = id => document.getElementById(id);
 const show = (id, text) => $(id).textContent = text;
 const phases = {fixture_settle:['初始稳定',-1],pregrasp:['接近杯子',0],descend:['下探',0],close:['夹紧',1],lift:['抬升',2],transfer:['移动杯子',3],
-  lower:['放下',4],release:['松爪',4],retreat:['退回',5],final_settle:['检查站稳没有',5]};
+  lower:['放下',4],release:['松爪',4],retreat:['退回',5],final_settle:['检查站稳没有',5],
+  over:['伸过去',0],down:['下探',0],pull:['往回拉',3],'put down':['放下',4],'let go':['松爪',4],up:['退开',5],wait:['退开',5]};
 const cups = {small:'78 毫米的杯子',steel:'95 毫米的大钢杯'};
 let token, busy = false, ready = false, canFollow = false, current;
 
@@ -60,20 +61,21 @@ function update(e, action) {
     show('side', e.left_mm < 0 ? '偏右' : '偏左'); show('left', Math.abs(e.left_mm / 10).toFixed(1) + ' 厘米');
     show('handle', e.handle_deg + '°');
   }
-  if (e.step === 'judge') mood('verdict', '正在预演');
+  if (e.step === 'judge') mood('verdict', '正在试各种抓法');
   if (e.step === 'move') {
     const [title, i] = phases[e.phase] || ['', -1];
-    show('phase', title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
+    show('phase', (e.part === 'pull' ? '先拉近：' : '') + title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
   }
+  if (e.step === 'again') { mood('result', '重新看一眼，再选抓法'); progress(-1); }
   if (e.status === 'refused') { mood('verdict', '不动手', 'wait'); show('message', e.message); }
   if (e.status === 'empty') { mood('verdict', '空桌面可以用', 'good'); show('message', e.message); }
-  if (e.status === 'ready') { ready = true; mood('verdict', '能做', 'good'); show('message', e.message); }
-  if (e.status === 'change') { canFollow = e.can_follow; mood('verdict', '先调整：' + e.why, 'wait'); show('message', e.message); }
+  if (e.status === 'take' || e.status === 'pull') { ready = true; mood('verdict', e.status === 'take' ? '能做' : '能做，要先拉近', 'good'); show('message', e.message); }
+  if (e.status === 'change') { canFollow = e.can_follow; mood('verdict', '要请你帮忙：' + e.why, 'wait'); show('message', e.message); }
   if (e.status === 'completed' || e.status === 'failed') {
     const good = e.status === 'completed';
     mood('result', good ? '做好了' : '没有做好', good ? 'good' : 'wait');
-    let facts = e.message + ' 杯子故意放偏了 ' + e.put_off_mm + ' 毫米、' + e.put_off_deg + '°。';
-    if (good) facts += '落点差 ' + e.off_mm + ' 毫米，最大磕碰 ' + e.peak_n + ' 牛。';
+    let facts = e.message + ' 开始时杯子故意放偏了 ' + e.put_off_mm + ' 毫米、' + e.put_off_deg + '°。';
+    if (e.off_mm !== undefined) facts += '落点差 ' + e.off_mm + ' 毫米，最大磕碰 ' + e.peak_n + ' 牛。';
     show('facts', facts); show('phase', ''); if (good) progress(6);
   }
 }

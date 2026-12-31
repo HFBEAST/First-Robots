@@ -6,12 +6,17 @@ import tempfile
 import unittest
 from unittest import mock
 
+import mujoco
 import numpy as np
 
 from first_robots import mug
 from research.protocols import cup_types as ct
+from research.protocols import mug_plan
+from research.protocols import pick_a_way as pw
 from research.protocols import real_mug_chain as chain
 from research.protocols import real_mug_console as console
+from research.protocols import pull_closer as pc
+from research.protocols import rim_grasp as rg
 
 SCENE = mug.scene
 COLOUR = dict(turn=[[1, 0, 0], [0, -1, 0], [0, 0, -1]], shift=[0, 200, 600], lens=[1000, 0])      # straight down, 600 mm above (0, 200)
@@ -55,6 +60,56 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(chain.preview((355, -100, 30)), (None, "tray"))
 
 
+class PlanTests(unittest.TestCase):
+    """What the arm says it will do, without running the simulator."""
+
+    def plan(self, pose, way=None, pull=None, good=lambda pose: True):
+        def choose(p, each=map):
+            return (way, 1, 1) if p == pose else (pw.WAYS[0] if good(p) else None, 1, 1)
+        with mock.patch.object(pw, "choose", choose), mock.patch.object(pc, "choose", lambda p, each=map: pull), mock.patch.object(ct, "gap_mm", lambda cup, x, y, yaw: 0 if y < -30 else 9):
+            return mug_plan.plan(pose)
+
+    def test_take_pull_or_ask(self):
+        near, far = (350., 80., 180.), (450., 80., 180.)
+        self.assertEqual(self.plan(near, way=pw.WAYS[1])["kind"], "take")
+        self.assertEqual(self.plan(far, pull=(pc.PULLS[0], 0))["kind"], "pull")
+        got = self.plan(far)
+        self.assertEqual((got["go"], got["kind"], got["why"]), (False, "ask", "far"))
+        self.assertLess(pc.away(got["target"]), pc.REACHED)
+        self.assertEqual(got["target"][2], far[2])                                     # only moved, the handle stays as it is
+        self.assertIn("把手保持现在的方向", mug_plan.words(far, got))
+        got = self.plan((350., -90., 40.))
+        self.assertEqual((got["why"], got["target"][2]), ("tray", 40.))
+        self.assertGreaterEqual(got["target"][1], mug_plan.FREE)
+        got = self.plan(near, good=lambda p: p[2] != near[2])
+        self.assertEqual((got["why"], abs(got["target"][2] - near[2])), ("handle", 60))
+        self.assertIsNone(self.plan(near, good=lambda p: False)["target"])
+
+    def test_the_grip_in_the_words_of_the_photo(self):
+        pose = 350., 0., 0.
+        self.assertEqual(mug_plan.side(pose, dict(around=0)), "下边")                  # nearest the arm is the lower side of the photo
+        self.assertEqual(mug_plan.side(pose, dict(around=90)), "左边")
+        self.assertEqual(mug_plan.side(pose, dict(around=-90)), "右边")
+
+    def test_the_fixed_jaw_comes_down_beside_the_rim(self):
+        """At every way's planned place the fixed jaw is `gap` away from the wall it will touch, 15 mm below the rim, at the slant asked for."""
+        source = np.array([.33, .08])
+        for way in pw.WAYS[:4]:
+            s = pw.session(way, 30.)
+            task = mug.configure(dict(s.task, tray_xy_m=chain.TRAY), 30., "body", dict(s.config["fixture"], source_xy_m=source.tolist(), destination_xy_m=list(chain.TRAY)))
+            robot = mujoco.MjModel.from_xml_path(str(task["model"]))
+            got = rg.solve(robot, task["grasp_site_world_m"], task["initial_qpos_rad"], task["side_pose_ik"])
+            self.assertTrue(got["converged"])
+            self.assertAlmostEqual(-math.degrees(math.asin(got["approach_world_axis"][2])), way["pitch"], delta=.5)
+            data = mujoco.MjData(robot)
+            data.qpos[:6] = got["qpos_rad"]
+            mujoco.mj_forward(robot, data)
+            jaw = data.site("gripperframe").xpos + data.site("gripperframe").xmat.reshape(3, 3) @ [0, 0, rg.FIXED]
+            self.assertAlmostEqual(jaw[2], .072, delta=.012)                                       # the gap runs along the slanted jaws
+            wall = math.dist(jaw[:2], source) - .037                                               # from the middle of the wall
+            self.assertTrue(.003 < abs(wall) < .016, (way, wall))
+
+
 class ConsoleTests(unittest.TestCase):
     def setUp(self):
         """The page's log goes to an empty folder, not beside the real photos."""
@@ -68,8 +123,9 @@ class ConsoleTests(unittest.TestCase):
     def look(self, seen, passes=True):
         table, out = console.Table(random.Random(1)), []
         with mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "see", lambda name: seen), \
-                mock.patch.object(console, "marked", lambda *a: "jpg"), mock.patch.object(console, "simulated", lambda *a: "jpg"), \
-                mock.patch.object(chain, "judge", lambda pose: dict(go=passes, why="near", plan="p", target=None if passes else chain.MIDDLE)):
+                mock.patch.object(console, "marked", lambda *a, **k: "jpg"), mock.patch.object(console, "simulated", lambda *a: "jpg"), \
+                mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=passes, kind="take" if passes else "ask", way=pw.WAYS[0] if passes else None, turn=0, tried=1,
+                                                                            why="" if passes else "far", target=None if passes else chain.MIDDLE)):
             table.handle(dict(action="look", photo="a"), out.append)
         return table, out
 
@@ -87,7 +143,7 @@ class ConsoleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "不能动手"):
             table.handle(dict(action="confirm", token=table.token), out.append)
         table, out = self.look(SMALL)
-        self.assertEqual(out[-1]["status"], "ready")
+        self.assertEqual(out[-1]["status"], "take")
         for request in (dict(action="confirm", token="old"), dict(action="look", photo="../secret"), dict(action="open")):
             with self.assertRaises(ValueError):
                 table.handle(request, out.append)

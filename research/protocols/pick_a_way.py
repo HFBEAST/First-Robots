@@ -37,8 +37,8 @@ def rim(pitch, around, flip, gap):
 
 # Slant, place on the rim, jaws turned over. 104 were tried on 20 development layouts (seed 11): 18 had at least one that works, the level
 # way 3. These cover the same layouts several times over. GAP is the room beside the fixed jaw: with 6 mm it came down on the rim itself when
-# the look was more than 4 mm wrong, and closed on nothing (first formal run: 7 of 48 bad with 6 mm, 5 of 116 with 10 mm; the same errors
-# with 12 mm were all held). (35, -90) is left out: the mug hangs sideways and came to lean on the tray's wall in 2 of 13.
+# the look was more than 4 mm wrong, and closed on nothing (first formal run: 7 of 45 bad with 6 mm, 3 of 117 with 10 mm; five of those
+# errors were tried again with 12 mm and all held). (35, -90) is left out: the mug hangs sideways and came to lean on the tray's wall in 2 of 13.
 GAP = 12
 WAYS = [rim(*w, GAP) for w in ((45, 60, 0), (45, -60, 0), (45, -60, 1), (35, 60, 0), (45, 90, 1), (35, 90, 1), (45, -90, 0), (45, -30, 0), (25, 0, 0), (60, 0, 0), (60, -30, 0))]
 
