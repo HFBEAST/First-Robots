@@ -11,7 +11,12 @@ into the middle of that range, and only say so if the preview passes there.
 Test written before its run, pass mark PD-20261231-36: at most 5 % of the go-aheads end badly, at most 10 % press harder than 10 N;
 finished is only reported. The mug starts anywhere on the paper, handle in any direction. The program sees it 3.3 mm per axis and
 7 degrees wrong, as before any correction. A person follows the advice to within 10 mm and 10 degrees, at most twice.
-`python -m research.protocols.real_mug_chain`
+First run (seed 2026123113, 200 layouts, any place whose preview passed): not met. 14 of 197 ended badly (7.1 %), 9 of them among the 44
+that were allowed at once. All 9 stood at the edge of the range (39 allowed there, 9 bad; 5 inside, none bad). The same 9 errors in the
+middle of the range: none bad. So it was the edge, not jaws too narrow for the error.
+Second and last run, written before it: allowed only inside SAFE, the measured range less what the program may be wrong, and the advice
+aims further in. New layouts, seed 2026123114, same limits.
+`python -m research.protocols.real_mug_chain [COUNT]`
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -30,13 +35,14 @@ from research.protocols.turn_advice_check import TRAY
 BASE = (90., -66.)                         # the arm's base in the table frame of research/camera/see_mug.py, mm
 WORK = (-80., 290., 184., 394.)            # part of the table that mug, tray and arm use, same frame: x from, to, y from, to
 PAPER = (250, 480, -20, 200)               # where the test puts the mug, arm frame, mm
-EASY = ((325, 420), (15, 140), (10, 55))   # x, y, handle: comfortably inside what works
+SAFE = ((315, 425), (5, 150), (-5, 65))    # x, y, handle: go only when seen in here, however well the preview went
+EASY = ((335, 410), (25, 130), (15, 45))   # the advice aims in here, because a person is not exact either
 MIDDLE = (370, 80, 30)
 ERROR = (3.3, 7.)                          # mm per axis, degrees
 HAND = (10., 10.)                          # how far off a person puts it, mm and degrees
-SEED = 2026123113
+SEED = 2026123114
 OUT = Path("research/reports/20261231-real-photo-chain.json")
-STATUS = {"far": "杯子离机械臂太远", "near": "杯子离机械臂太近", "tray": "杯子站在托盘的位置上", "handle": "把手的朝向会挡住夹爪", "blocked": "预演没有通过"}
+STATUS = {"far": "杯子离机械臂太远", "near": "杯子离机械臂太近", "tray": "杯子站在托盘的位置上", "handle": "把手的朝向会挡住夹爪", "side": "杯子太偏左或偏右", "blocked": "预演没有通过"}
 
 
 def to_arm(x, y, deg):
@@ -62,6 +68,13 @@ def preview(pose):
     return (plan, "") if placed(report, plan.part) else (None, report["reason"])
 
 
+def edge(pose):
+    """Which way a place is too close to the edge of what works, or None."""
+    (x0, x1), (y0, y1), (a0, a1) = SAFE
+    x, y, yaw = pose[0], pose[1], signed(pose[2])
+    return "near" if x < x0 else "far" if x > x1 else "side" if not y0 <= y <= y1 else "handle" if not a0 <= yaw <= a1 else None
+
+
 def nearest(pose):
     clamp = lambda v, lo_hi: min(max(v, lo_hi[0]), lo_hi[1])
     yaw = signed(pose[2])
@@ -74,11 +87,10 @@ def nearest(pose):
 def judge(pose, look=preview):
     """dict(go, why, plan, target): what to do with a mug seen at `pose` in the arm's frame."""
     plan, reason = look(pose)
-    if plan:
+    close = edge(pose)
+    if plan and not close:
         return dict(go=True, why="", plan=plan, target=None)
-    x, y, yaw = pose[0], pose[1], signed(pose[2])
-    why = ("tray" if reason == "tray" else "far" if x > 440 or y > 170 else "near" if x < 300
-           else "handle" if not -10 <= yaw <= 75 else "blocked")
+    why = "tray" if reason == "tray" else close or "blocked"
     target = next((t for t in (nearest(pose), MIDDLE) if look(t)[0]), None)
     return dict(go=False, why=why, plan=None, target=target)
 
@@ -141,5 +153,6 @@ if __name__ == "__main__":
     out["bad_share"] = round(out["all"]["ended_badly"] / len(go), 3)
     out["hard_share"] = round(sum(r["peak_n"] > oc.HARD_N for r in go) / len(go), 3)
     out["passed"] = out["bad_share"] <= .05 and out["hard_share"] <= .10
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    OUT.write_text(json.dumps({**old, str(SEED): out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False), "%.0f s" % (time.time() - begin))
