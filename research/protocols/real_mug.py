@@ -83,8 +83,8 @@ CONFIGURE = product.configure
 
 
 def configure(base, yaw, part, fixture, *, model=None):
-    """A grasp may also say how wide the jaws start (`open_rad`), how high to travel (`travel_z_m`) and a
-    correction of the landing place (`land_shift_m`). The product fixes the first two and has no third."""
+    """A grasp may also say how wide the jaws start (`open_rad`), how high to travel (`travel_z_m`) a correction of
+    the landing place (`land_shift_m`) and how much higher to let go (`place_up_m`). The product has none of these."""
     style = fixture[part]
     task = CONFIGURE(base, yaw, part, fixture, model=model)
     if "open_rad" in style:
@@ -94,6 +94,7 @@ def configure(base, yaw, part, fixture, *, model=None):
     for phase in ("transfer", "place"):          # The closing jaws push a wide mug sideways; aim that much to the other side.
         for i, d in enumerate(style.get("land_shift_m", (0., 0.))):
             task[phase + "_site_world_m"][i] += d
+    task["place_site_world_m"][2] += style.get("place_up_m", 0.)      # let go this much above the usual height
     return task
 
 

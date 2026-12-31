@@ -1,0 +1,385 @@
+{
+ "cup": {
+  "radius": 0.039,
+  "height": 0.087,
+  "wall": 0.004,
+  "reach": 0.074,
+  "bar": [
+   0.005,
+   0.0075
+  ],
+  "bar_half_height": 0.031,
+  "mass": 0.3,
+  "bar_center": 0.041
+ },
+ "grasp": {
+  "xy_offset_m": [
+   -0.004,
+   0.026
+  ],
+  "z_m": 0.055,
+  "close_rad": -0.1,
+  "open_rad": 1.35,
+  "travel_z_m": 0.16,
+  "land_shift_m": [
+   -0.013,
+   -0.005
+  ]
+ },
+ "seed": 2026123110,
+ "2.4 mm, 7.0 deg": {
+  "layouts": 100,
+  "ahead": 70,
+  "strict_failed": 28,
+  "ended_well": 70,
+  "ended_badly": 0,
+  "well_but_hard_bump": 22,
+  "off_mm_median_max": [
+   8.1,
+   27.7
+  ],
+  "tilt_max": 0.0,
+  "bad": {},
+  "bumps": {
+   "handle / tray_base": 26,
+   "handle / tray_y-1": 2
+  },
+  "peak_n": [
+   25.4,
+   25.6,
+   25.6,
+   25.6,
+   25.7,
+   25.9,
+   26.3,
+   26.6,
+   26.7,
+   26.8,
+   26.8,
+   29.0
+  ]
+ },
+ "3.3 mm, 7.0 deg": {
+  "layouts": 100,
+  "ahead": 70,
+  "strict_failed": 28,
+  "ended_well": 69,
+  "ended_badly": 1,
+  "well_but_hard_bump": 25,
+  "off_mm_median_max": [
+   8.3,
+   24.0
+  ],
+  "tilt_max": 0.0,
+  "bad": {
+   "forbidden_actual_penetration:transfer": 1
+  },
+  "bumps": {
+   "handle / tray_base": 27,
+   "handle / tray_y-1": 1
+  },
+  "peak_n": [
+   25.8,
+   25.8,
+   25.8,
+   25.8,
+   25.9,
+   25.9,
+   26.2,
+   26.6,
+   26.7,
+   26.8,
+   28.1,
+   29.2
+  ]
+ },
+ "high_grasp": {
+  "xy_offset_m": [
+   -0.004,
+   0.026
+  ],
+  "z_m": 0.073,
+  "close_rad": -0.1,
+  "open_rad": 1.35,
+  "travel_z_m": 0.16,
+  "land_shift_m": [
+   -0.013,
+   -0.005
+  ]
+ },
+ "final_seed": 2026123112,
+ "final 2.4 mm, 7.0 deg": {
+  "old grip": {
+   "layouts": 100,
+   "ahead": 54,
+   "strict_failed": 14,
+   "ended_well": 54,
+   "ended_badly": 0,
+   "well_but_hard_bump": 11,
+   "off_mm_median_max": [
+    7.2,
+    20.1
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    10.8,
+    34.0
+   ],
+   "bad": {},
+   "bumps": {
+    "handle / tray_base": 13,
+    "handle / tray_y-1": 1
+   },
+   "peak_n": [
+    7.4,
+    14.7,
+    15.5,
+    21.5,
+    22.9,
+    23.6,
+    24.5,
+    25.3,
+    25.7,
+    25.7,
+    25.8,
+    26.0
+   ]
+  },
+  "high grip": {
+   "layouts": 100,
+   "ahead": 73,
+   "strict_failed": 4,
+   "ended_well": 73,
+   "ended_badly": 0,
+   "well_but_hard_bump": 4,
+   "off_mm_median_max": [
+    8.9,
+    17.6
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    8.4,
+    22.2
+   ],
+   "bad": {},
+   "bumps": {
+    "handle / tray_base": 4
+   },
+   "peak_n": [
+    22.0,
+    22.1,
+    22.2,
+    22.2
+   ]
+  }
+ },
+ "final 3.3 mm, 7.0 deg": {
+  "old grip": {
+   "layouts": 100,
+   "ahead": 52,
+   "strict_failed": 15,
+   "ended_well": 50,
+   "ended_badly": 2,
+   "well_but_hard_bump": 11,
+   "off_mm_median_max": [
+    7.5,
+    18.6
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    11.2,
+    37.9
+   ],
+   "bad": {
+    "forbidden_actual_penetration:lower": 2
+   },
+   "bumps": {
+    "handle / tray_base": 14,
+    "handle / tray_y-1": 1
+   },
+   "peak_n": [
+    21.5,
+    22.8,
+    23.5,
+    23.7,
+    23.8,
+    24.3,
+    24.6,
+    25.3,
+    26.0,
+    26.1,
+    26.7,
+    31.8
+   ]
+  },
+  "high grip": {
+   "layouts": 100,
+   "ahead": 73,
+   "strict_failed": 6,
+   "ended_well": 73,
+   "ended_badly": 0,
+   "well_but_hard_bump": 6,
+   "off_mm_median_max": [
+    9.1,
+    20.5
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    8.6,
+    23.8
+   ],
+   "bad": {},
+   "bumps": {
+    "handle / tray_base": 5,
+    "handle / tray_y-1": 1
+   },
+   "peak_n": [
+    15.5,
+    21.2,
+    21.4,
+    21.8,
+    22.2,
+    22.3
+   ]
+  }
+ },
+ "final 5.0 mm, 7.0 deg": {
+  "high grip": {
+   "layouts": 100,
+   "ahead": 74,
+   "strict_failed": 22,
+   "ended_well": 66,
+   "ended_badly": 8,
+   "well_but_hard_bump": 11,
+   "off_mm_median_max": [
+    9.2,
+    20.3
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    9.7,
+    41.1
+   ],
+   "bad": {
+    "forbidden_actual_penetration:transfer": 1,
+    "pick_place_completed": 2,
+    "forbidden_actual_penetration:lift": 3,
+    "no_opposed_jaw_contact:close": 1,
+    "forbidden_actual_penetration:close": 1
+   },
+   "bumps": {
+    "handle / tray_base": 12,
+    "handle / tray_y-1": 3,
+    "body_wall / tray_y1": 1
+   },
+   "peak_n": [
+    20.0,
+    20.4,
+    20.8,
+    21.0,
+    21.3,
+    21.5,
+    22.0,
+    22.0,
+    22.0,
+    22.4,
+    24.0,
+    28.6
+   ]
+  }
+ },
+ "final 8.0 mm, 7.0 deg": {
+  "high grip": {
+   "layouts": 100,
+   "ahead": 72,
+   "strict_failed": 31,
+   "ended_well": 52,
+   "ended_badly": 20,
+   "well_but_hard_bump": 8,
+   "off_mm_median_max": [
+    9.9,
+    26.5
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    14.2,
+    44.9
+   ],
+   "bad": {
+    "forbidden_actual_penetration:transfer": 4,
+    "forbidden_actual_penetration:lift": 1,
+    "no_opposed_jaw_contact:lift": 3,
+    "forbidden_actual_penetration:lower": 3,
+    "no_opposed_jaw_contact:close": 6,
+    "forbidden_actual_penetration:close": 2,
+    "no_opposed_jaw_contact:transfer": 1
+   },
+   "bumps": {
+    "handle / tray_base": 17
+   },
+   "peak_n": [
+    19.1,
+    19.8,
+    20.3,
+    21.1,
+    21.2,
+    22.9,
+    23.0,
+    23.2,
+    23.6,
+    27.1,
+    27.8,
+    29.7
+   ]
+  }
+ },
+ "final 12.0 mm, 7.0 deg": {
+  "high grip": {
+   "layouts": 100,
+   "ahead": 73,
+   "strict_failed": 46,
+   "ended_well": 34,
+   "ended_badly": 39,
+   "well_but_hard_bump": 6,
+   "off_mm_median_max": [
+    11.5,
+    18.9
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    19.8,
+    43.7
+   ],
+   "bad": {
+    "forbidden_actual_penetration:transfer": 11,
+    "pick_place_completed": 1,
+    "no_opposed_jaw_contact:lift": 7,
+    "no_opposed_jaw_contact:close": 10,
+    "forbidden_actual_penetration:lift": 1,
+    "forbidden_actual_penetration:close": 5,
+    "no_opposed_jaw_contact:transfer": 2,
+    "placement_postcondition_failed": 2
+   },
+   "bumps": {
+    "handle / tray_base": 16,
+    "body / tray_y1": 3,
+    "handle / tray_y1": 1,
+    "body_wall / tray_base": 1
+   },
+   "peak_n": [
+    23.3,
+    25.5,
+    25.9,
+    26.0,
+    27.0,
+    27.0,
+    27.7,
+    27.9,
+    28.5,
+    29.4,
+    30.0,
+    37.9
+   ]
+  }
+ }
+}
