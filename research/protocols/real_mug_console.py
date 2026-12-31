@@ -171,14 +171,32 @@ def simulated(true, view):
         return mug_demo.image(renderer, data, view[0])
 
 
+def keep(row):
+    """One line for every answer the page gave, beside the photos. Without this a round with a real mug leaves no evidence but the photo."""
+    with (REAL / "page-log.jsonl").open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(dict(at=time.strftime("%Y-%m-%dT%H:%M:%S"), **row), ensure_ascii=False, default=float) + "\n")
+
+
 class Table:
     """One photo at a time. Every answer carries a new token; an old page cannot start a motion."""
 
     def __init__(self, rng=None):
         self.rng, self.token, self.pose = rng or random.Random(), None, None
-        self.true = self.verdict = self.view = None
+        self.true = self.verdict = self.view = self.photo = None
 
     def handle(self, req, send):
+        def told(row):
+            if row.get("status"):
+                keep(dict(action=req["action"], photo=self.photo, pose=self.pose, true=self.true, target=(self.verdict or {}).get("target"),
+                          **{k: v for k, v in row.items() if k not in ("photo", "simulation", "token")}))
+            send(row)
+        try:
+            self.act(req, told)
+        except ValueError as error:
+            keep(dict(action=req.get("action"), photo=self.photo, status="error", message=str(error)))
+            raise
+
+    def act(self, req, send):
         action = req.get("action")
         if action not in ("look", "shoot", "follow", "confirm"):
             raise ValueError("未知操作。")
@@ -196,13 +214,14 @@ class Table:
             self.true = chain.followed(self.true, self.pose, verdict["target"], self.rng)
             self.pose = chain.seen(self.true, self.rng)
             return self.decide(send, None)
-        self.verdict = self.pose = None
+        self.verdict = self.pose = self.true = self.photo = None
         name = req.get("photo")
         if action == "shoot":
             send(dict(step="shoot"))
             name = shoot()
         elif name not in [p["name"] for p in photos()]:
             raise ValueError("没有这张照片。")
+        self.photo = name
         send(dict(step="see", photo_name=name, photos=photos()))
         begin, seen = time.monotonic(), see(name)
         shown = dict(seen=dict(cup=seen.get("cup"), seconds=round(time.monotonic() - begin, 1)), photo=marked(name, seen))

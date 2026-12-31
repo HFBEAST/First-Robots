@@ -56,6 +56,15 @@ class ChainTests(unittest.TestCase):
 
 
 class ConsoleTests(unittest.TestCase):
+    def setUp(self):
+        """The page's log goes to an empty folder, not beside the real photos."""
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.log = Path(folder.name) / "page-log.jsonl"
+        away = mock.patch.object(console, "REAL", Path(folder.name))
+        away.start()
+        self.addCleanup(away.stop)
+
     def look(self, seen, passes=True):
         table, out = console.Table(random.Random(1)), []
         with mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "see", lambda name: seen), \
@@ -81,6 +90,16 @@ class ConsoleTests(unittest.TestCase):
         for request in (dict(action="confirm", token="old"), dict(action="look", photo="../secret"), dict(action="open")):
             with self.assertRaises(ValueError):
                 table.handle(request, out.append)
+
+    def test_every_answer_is_kept_without_pictures_or_tokens(self):
+        table, out = self.look(SMALL, passes=False)
+        with self.assertRaises(ValueError):
+            table.handle(dict(action="confirm", token=table.token), out.append)
+        rows = [json.loads(line) for line in self.log.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([(r["action"], r["photo"], r["status"]) for r in rows], [("look", "a", "change"), ("confirm", "a", "error")])
+        self.assertEqual(tuple(rows[0]["target"]), chain.MIDDLE)
+        self.assertEqual(tuple(rows[0]["pose"]), table.pose)
+        self.assertFalse({"token", "simulation"} & set(rows[0]))
 
     def test_the_simulated_mug_is_not_exactly_where_it_was_seen(self):
         table, _ = self.look(SMALL)
