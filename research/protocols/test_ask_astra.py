@@ -74,7 +74,7 @@ class CheckTests(unittest.TestCase):
 class PageTests(unittest.TestCase):
     """What the page does with the answer. Nothing is sent: the deployment is a stand-in."""
 
-    def look(self, answer, depth=None, **req):
+    def look(self, answer, depth=None, change=None, **req):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         real = Path(folder.name)
@@ -92,7 +92,7 @@ class PageTests(unittest.TestCase):
         Image.new("RGB", (4, 4)).save(png, "PNG")
         table, out = console.Table(random.Random(1), astra=astra), []
         with mock.patch.object(console, "REAL", real), mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "marked", lambda *a, **k: "jpg"), \
-                mock.patch.object(console, "see", lambda name: dict(SEEN, handle_deg=depth)), mock.patch.object(console, "cut_out", lambda n, s: (png.getvalue(), CUT)), \
+                mock.patch.object(console, "see", lambda name: dict(SEEN, handle_deg=depth, **(change or {}))), mock.patch.object(console, "cut_out", lambda n, s: (png.getvalue(), CUT)), \
                 mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=True, kind="take", way=pw.WAYS[0], turn=0, tried=1, why="", target=None)):
             for _ in range(req.pop("times", 1)):
                 table.handle(dict(action="look", photo="a", **req), out.append)
@@ -111,6 +111,16 @@ class PageTests(unittest.TestCase):
             table, out = self.look(answer, depth)
             self.assertEqual(out[-1]["status"], "refused")
             self.assertIn(word, out[-1]["message"])
+
+    def test_it_names_what_depth_only_notices(self):
+        steel = dict(cup="steel", other=True)
+        _, out = self.look(dict(mouth=pixel(30, 760, 135), handle=None, others=[dict(name="卷纸", at=pixel(150, 700, 0))]), 6., change=steel)
+        self.assertIn("桌上还有卷纸", out[-1]["message"])
+        self.assertNotIn("正在看", out[-1]["model"])
+        _, out = self.look(RuntimeError("login"), 6., change=steel)
+        self.assertIn("没有认出是什么", out[-1]["message"])
+        self.look(said(), 6., change=dict(cup="steel"))
+        self.assertEqual(self.sent, [])                                                # the big mug alone is not moved, so nothing needs asking
 
     def test_without_an_answer_the_depth_camera_goes_on_alone(self):
         for error in (RuntimeError("请检查 Azure CLI 登录状态"), ValueError("no paper found"), OSError("no network")):

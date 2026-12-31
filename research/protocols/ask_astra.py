@@ -17,9 +17,11 @@ import base64
 from concurrent.futures import ThreadPoolExecutor
 import json
 import math
-from pathlib import Path
+import os
 import re
+import subprocess
 import sys
+import threading
 import time
 
 import numpy as np
@@ -112,17 +114,29 @@ class Astra:
 
     def __init__(self):
         self.host = self.token = None
-        self.until = 0.
+        self.until, self.lock = 0., threading.Lock()
+
+    def sign_in(self):
+        """Takes about ten seconds the first time. Sends nothing of the photos."""
+        from first_robots import mug_demo
+        from research.protocols.bench_no_room import login
+        with self.lock:
+            if time.time() > self.until:
+                if not os.environ.get("AZURE_OPENAI_HOST"):
+                    os.environ["AZURE_OPENAI_HOST"] = mug_demo.discover_host()
+                self.host, self.token = login()
+                self.until = time.time() + 40 * 60
+
+    def warm_up(self):
+        """Sign in while nobody waits. A failure is told when a photo is looked at, not here."""
+        try:
+            self.sign_in()
+        except (ValueError, RuntimeError, OSError, subprocess.SubprocessError):
+            pass
 
     def __call__(self, content):
-        from first_robots import mug_astra, mug_demo
-        from research.protocols.bench_no_room import login
-        import os
-        if time.time() > self.until:
-            if not os.environ.get("AZURE_OPENAI_HOST"):
-                os.environ["AZURE_OPENAI_HOST"] = mug_demo.discover_host()
-            self.host, self.token = login()
-            self.until = time.time() + 40 * 60
+        from first_robots import mug_astra
+        self.sign_in()
         return mug_astra.request(self.host, self.token, content)
 
 

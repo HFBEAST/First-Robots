@@ -334,19 +334,24 @@ class Table:
         begin, seen = time.monotonic(), see(name)
         shown = dict(seen=dict(cup=seen.get("cup"), empty=seen["empty"], turned_deg=seen["turned_deg"], raised_mm=seen["raised_mm"], seconds=round(time.monotonic() - begin, 1)), photo=marked(name, seen))
         stop = ("相机的高度或角度和拍空桌面时不一样了。请拿走杯子，先点“拍空桌面”，再放回来拍。" if abs(seen["raised_mm"]) > RAISED or seen["turned_deg"] > TURNED
-                else "没有认出这两只杯子中的任何一只。请把杯子放在纸上，再拍一张。" if not seen["mug"]
-                else "桌上还有别的东西，没有认出是什么，怕撞到。请先拿走，再拍一张。" if seen["other"]
-                else "认出是 95 毫米的大钢杯。它还没有按新标准验收过，所以只报告位置，不动手。" if seen["cup"] != "small" else "")
+                else "没有认出这两只杯子中的任何一只。请把杯子放在纸上，再拍一张。" if not seen["mug"] else "")
         if not stop:
-            if self.astra and req.get("model", True):
+            small, whose = seen["cup"] == "small", "nobody"
+            if self.astra and req.get("model", True) and (small or seen["other"]):
                 send(shown)
                 self.told = model_look(name, seen, self.astra, send)
-            depth, (seen["handle_deg"], whose) = seen["handle_deg"], ask_astra.together(seen["handle_deg"], self.told)
-            if self.told:
-                shown["model"] = model_words(self.told, depth, whose)
-            if whose == "model":
-                shown["photo"] = marked(name, seen)
-            stop = ("桌上还有" + "、".join(sorted({o["name"] for o in self.told["others"]})) + "。我看不出有多高，怕撞到。请先拿走，再拍一张。" if self.told and self.told["ok"] and self.told["others"]
+            if small:
+                depth, (seen["handle_deg"], whose) = seen["handle_deg"], ask_astra.together(seen["handle_deg"], self.told)
+                if self.told:
+                    shown["model"] = model_words(self.told, depth, whose)
+                if whose == "model":
+                    shown["photo"] = marked(name, seen)
+            elif self.told:
+                shown["model"] = "大模型看了桌上还有什么。" if self.told["ok"] else model_words(self.told, None, whose)
+            things = "、".join(sorted({o["name"] for o in self.told["others"]})) if self.told and self.told["ok"] else ""
+            stop = (f"桌上还有{things}。我看不出有多高，怕撞到。请先拿走，再拍一张。" if things
+                    else "桌上还有别的东西，没有认出是什么，怕撞到。请先拿走，再拍一张。" if seen["other"]
+                    else "认出是 95 毫米的大钢杯。它还没有按新标准验收过，所以只报告位置，不动手。" if not small
                     else "深度相机和大模型看到的把手方向不一样，不敢动。请把杯子稍微转一下，再拍一张。" if whose == "contradiction"
                     else "看不出把手朝哪边，可能被杯子挡住了，或者太靠照片上边。请把把手转到左边或右边，或者把杯子往下挪一点，再拍一张。" if whose == "nobody" else "")
         if stop:
@@ -441,8 +446,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     spare_core()
     os.chdir(ROOT)
+    astra = None if args.no_model else ask_astra.Astra()
+    if astra:
+        threading.Thread(target=astra.warm_up, daemon=True).start()
     with ProcessPoolExecutor(12) as pool, ThreadingHTTPServer(("127.0.0.1", args.port), Page) as server:
-        server.demo, server.guard, server.host = Table(each=pool.map, astra=None if args.no_model else ask_astra.Astra()), threading.Lock(), f"127.0.0.1:{args.port}"
+        server.demo, server.guard, server.host = Table(each=pool.map, astra=astra), threading.Lock(), f"127.0.0.1:{args.port}"
         print(f"http://{server.host}/  Ctrl+C 停止服务", flush=True)
         if not args.no_browser:
             webbrowser.open(f"http://{server.host}/")
