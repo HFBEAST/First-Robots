@@ -23,6 +23,12 @@ CHOOSE, TEST, LAST = 2026123001, 2026123002, 2026123003
 CENTRED = dict(STYLES[3], land_shift_m=[-.015, -.004])  # Added after the first test: closing pushes the mug 15 mm along, so it landed off the middle of the tray.
 
 
+# The owner's second mug, 78 mm wide, 87 high, handle 40 out. Handle shape and mass are assumed until it has been photographed.
+SMALL = RealMug(radius=.039, height=.087, wall=.004, reach=.074, bar=(.005, .0075), bar_half_height=.028, bar_center=.045)
+SMALL_GRASP = dict(xy_offset_m=[-.004, .026], z_m=.055, close_rad=gf.CLOSE_RAD, open_rad=1.35, travel_z_m=.160, land_shift_m=[-.013, -.005])  # Middle of the range that works; landing measured on seed 2026123105.
+SMALL_TEST = 2026123106
+
+
 def layouts(seed, count, mm=3., deg=3.):
     rng, rows = random.Random(seed), []
     while len(rows) < count:
@@ -71,6 +77,10 @@ if __name__ == "__main__":
         elif mode == "last":  # One final test on layouts nobody has looked at, with the landing place corrected.
             rows = layouts(LAST, 100)
             new = dict(last_style=CENTRED, last={"exact place": run(cup, CENTRED, [(*r[:3], (0, 0, 0, 0, 0)) for r in rows]), "half the error": run(cup, CENTRED, layouts(LAST, 100, 1.5, 1.5)), "real error": run(cup, CENTRED, rows)})
+        elif mode == "small":  # Same bar as before: failures at most 10 %, finished at least 80 %. Expected: finished about 85, failures near 10 %.
+            rows = layouts(SMALL_TEST, 100)
+            new = dict(small_cup=SMALL.row(), small_style=SMALL_GRASP, small={"exact place": run(SMALL, SMALL_GRASP, [(*r[:3], (0, 0, 0, 0, 0)) for r in rows]),
+                "half the error": run(SMALL, SMALL_GRASP, layouts(SMALL_TEST, 100, 1.5, 1.5)), "real error": run(SMALL, SMALL_GRASP, rows)})
         elif mode == "photos":
             new = dict(photos={k: run(cup, CENTRED, from_photo(k, 60)) for k in PHOTOS})
         else:  # Added after the main run failed its bar: is it the mug or the camera?
@@ -81,6 +91,6 @@ if __name__ == "__main__":
                                 "70 mm mug, real error": run(small, grasp, layouts(TEST, 100))})
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     OUT.write_text(json.dumps({**old, **new}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for k, r in {**new.get("test", {}), **new.get("compare", {}), **new.get("last", {}), **new.get("photos", {})}.items():
+    for k, r in {**new.get("test", {}), **new.get("compare", {}), **new.get("last", {}), **new.get("photos", {}), **new.get("small", {})}.items():
         print(k, json.dumps(r), flush=True)
     print("%.0f s" % (time.time() - begin))
