@@ -5,21 +5,18 @@ one still works when the pose is off (Kim et al. 2012; Mahler et al. 2017, Dex-N
 
 Order of trying: the farther the pinched place of the rim is from the handle the sooner. A way goes ahead when its strict preview passes and
 all of COPIES end well: the same plan with the mug a little elsewhere, 1.5 times the usual error along each axis.
-Test written before its run, pass mark PD-20261231-36: at most 5 % of the go-aheads end badly, at most 10 % press harder than 10 N; how many
-can be done at once is only reported, beside the level way alone on the same layouts. 200 new layouts, seed 2026123115: the mug anywhere on
-the paper, handle any way, the program 3.3 mm per axis and 7 degrees wrong, nobody moves anything. Pilots before it, not the test: seeds 1-3,
-126 layouts; the last one, with the short list, went ahead in 40 of 54 (level way 6) and ended badly once.
-`python -m research.protocols.pick_a_way pilot COUNT SEED` or `... final`
+The test, with the mug pulled closer first where that is needed, is in pull_closer.py.
+`python -m research.protocols.pick_a_way COUNT SEED` for a look at this step alone.
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import json
 import math
-from pathlib import Path
 import random
 import sys
 import time
 
+from first_robots import held_prediction
 from research.protocols import cup_types as ct
 from research.protocols import outcome_check as oc
 from research.protocols import real_mug_chain as chain
@@ -27,8 +24,7 @@ from research.protocols import rim_grasp as rg
 from research.protocols.real_mug import spare_core
 from research.protocols.turn_advice_check import TRAY
 
-OUT = Path("research/reports/20261231-pick-a-way.json")
-FINAL = 200, 2026123115
+PREDICT = held_prediction.predict
 OFF = 1.5
 COPIES = [(OFF * chain.ERROR[0], 0, 0), (-OFF * chain.ERROR[0], 0, 0), (0, OFF * chain.ERROR[0], 0), (0, -OFF * chain.ERROR[0], 0), (0, 0, OFF * chain.ERROR[1]), (0, 0, -OFF * chain.ERROR[1])]
 
@@ -38,8 +34,10 @@ def rim(pitch, around, flip, gap):
 
 
 # Slant, place on the rim, jaws turned over, gap. 104 were tried on 20 development layouts (seed 11): 18 had at least one that works, the
-# level way 3. Eleven of them, picked one after the other so that every layout keeps several, do the same; two steep ones added for near places.
-WAYS = [rim(*w) for w in ((45, -60, 0, 6), (45, 60, 0, 10), (35, -90, 0, 6), (35, 90, 1, 6), (45, -60, 1, 10), (45, 60, 0, 6), (25, 0, 0, 10), (35, 90, 1, 10),
+# level way 3. Eleven of them, picked one after the other so that every layout keeps several, do the same; two steep ones added for near places
+# and one taken out: (35, -90, 0, 6) caused 11 of the 14 bad ends when 30 practice layouts were run with four rules for COPIES (seed 5). Those
+# rules themselves, 1.2 to 2 times the error, made no difference: 2 to 4 % bad each.
+WAYS = [rim(*w) for w in ((45, -60, 0, 6), (45, 60, 0, 10), (35, 90, 1, 6), (45, -60, 1, 10), (45, 60, 0, 6), (25, 0, 0, 10), (35, 90, 1, 10),
                           (35, -90, 0, 10), (35, 60, 0, 6), (45, 90, 1, 6), (60, 0, 0, 10), (60, -30, 0, 6))]
 
 
@@ -47,6 +45,20 @@ def ordered(pose):
     """The rim ways, those that pinch far from the handle first."""
     reach = math.degrees(rg.pan((pose[0] / 1000, pose[1] / 1000)))
     return sorted(WAYS, key=lambda w: (-min(abs(chain.signed(reach + 180 - w["around"] - pose[2])), 100), WAYS.index(w)))
+
+
+def foresight(*args):
+    """While moving for real nobody tells the arm how the mug will swing; it looks ahead only when it previews."""
+    return PREDICT(*args) if oc.BUMPS is None else None
+
+
+def session(way, yaw):
+    """The usual check keeps the mug still while the arm moves away with it, so a handle beside the jaws counts as hit. Here the mug moves
+    along, also with half or 1.5 times the friction and half or twice the weight: the product's own optional check (held_prediction)."""
+    held_prediction.predict = foresight
+    s = ct.session_for(oc.SMALL, yaw, {"body": way})
+    s.task["held_check"] = True
+    return s
 
 
 def plan_for(way, pose):
@@ -58,13 +70,13 @@ def plan_for(way, pose):
 def previews(way, pose):
     from first_robots.mug_session import placed
 
-    s, plan = ct.session_for(oc.SMALL, pose[2], {"body": way}), plan_for(way, pose)
+    s, plan = session(way, pose[2]), plan_for(way, pose)
     return placed(s.simulate(plan)[1], plan.part)
 
 
 def run(way, pose, true):
     aim = rg.landing((pose[0] / 1000, pose[1] / 1000), TRAY, pose[2]) if "kind" in way else None
-    return oc.ending(ct.session_for(oc.SMALL, true[2], {"body": way}), plan_for(way, pose), true, aim=aim)
+    return oc.ending(session(way, true[2]), plan_for(way, pose), true, aim=aim)
 
 
 def choose(pose, ways=None):
@@ -105,15 +117,10 @@ def summary(rows):
 
 if __name__ == "__main__":
     spare_core()
-    final = sys.argv[1] == "final"
-    begin, (count, seed) = time.time(), FINAL if final else map(int, sys.argv[2:4])
+    begin, (count, seed) = time.time(), map(int, sys.argv[1:3])
     with ProcessPoolExecutor(18) as pool:
         rows = list(pool.map(one, sorted(chain.starts(seed, count), key=lambda j: -j[1][0]), chunksize=1))      # the far ones take longest: first
-    out = summary(rows)
-    print(json.dumps(out, ensure_ascii=False), "%.0f s" % (time.time() - begin))
-    if final:
-        out["passed"] = out["bad_share"] <= .05 and out["hard_share"] <= .10
-        OUT.write_text(json.dumps(dict(seed=seed, error=chain.ERROR, **out, rows=[{k: r.get(k) for k in ("true", "way", "level", "good", "reason", "off_mm", "tilt", "peak_n")} for r in rows]), ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(summary(rows), ensure_ascii=False), "%.0f s" % (time.time() - begin))
     for r in rows:
         if not r["way"] or not r["good"]:
             print([round(v) for v in r["true"]], r["way"] and (r["way"]["pitch"], r["way"]["around"], r["way"]["roll"]), {k: r.get(k) for k in ("reason", "off_mm", "tilt", "peak_n", "what", "looked", "copies")})

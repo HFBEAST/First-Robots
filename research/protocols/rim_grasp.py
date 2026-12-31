@@ -90,7 +90,7 @@ def landing(origin, dest, yaw):
     return np.array([dest[0], dest[1] - math.copysign(max(0., over), math.sin(turned))])
 
 
-def configure(base, yaw, part, fixture, *, model=None):
+def configure(base, yaw, part, fixture, *, model=None, landing_shift=True):
     way = fixture[part]
     if "kind" not in way:
         return CONFIGURE(base, yaw, part, fixture, model=model)
@@ -132,7 +132,7 @@ def configure(base, yaw, part, fixture, *, model=None):
     origin, dest, gap = np.array(fixture["source_xy_m"]), np.array(fixture["destination_xy_m"]), way["gap"] / 1000
     low, up = way["z"] / 1000 if "z" in way else top - way["depth"] / 1000, way["up"] / 1000
     grasp = site(origin, low, gap)
-    dest = landing(origin, dest, yaw)
+    dest = landing(origin, dest, yaw) if landing_shift else dest
     for phase, place in (("pregrasp", [*grasp[:2], low + up]), ("grasp", grasp), ("lift", [*grasp[:2], low + up]),
                          ("transfer", site(dest, low + up, 0.)), ("place", site(dest, low + tray.BED + .002, 0.))):
         task[phase + "_site_world_m"] = place
