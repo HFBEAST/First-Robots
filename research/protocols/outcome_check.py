@@ -79,6 +79,16 @@ def one(job, watch=None):
     plan = Plan(0, (yaw + e[2]) % 360, "托盘", "杯身", ((x + e[0]) / 1000, (y + e[1]) / 1000), TRAY, None, TRAY[0])
     if not placed(s.simulate(plan)[1], plan.part):
         return dict(ahead=False)
+    return ending(s, plan, (x, y, yaw), watch)
+
+
+def ending(s, plan, true, watch=None, aim=None):
+    """Run `plan` with the mug really at `true` (mm, degrees) and judge the end. The caller has already previewed it.
+    `aim`: where the mug was meant to come to stand, m, if not the middle of the tray."""
+    global BUMPS
+    from research.protocols.turn_advice_check import TRAY
+
+    x, y, yaw = true
     s.config["fixture"]["source_xy_m"], s.yaw, s.tray.xy_m = [x / 1000, y / 1000], yaw % 360, TRAY
     seen = {}
 
@@ -97,7 +107,7 @@ def one(job, watch=None):
         report = s.simulate(plan, execute=True)[1]
     finally:
         bumps, BUMPS = BUMPS, None
-    off = 1000 * float(np.hypot(*(np.array(report["final_cylinder_center_world_m"][:2]) - TRAY)))
+    off = 1000 * float(np.hypot(*(np.array(report["final_cylinder_center_world_m"][:2]) - (TRAY if aim is None else aim))))
     peak = max(bumps, key=lambda b: b[1]) if bumps else ("", 0.)
     end = bool(report["completed"] and report["released_on_support"] and report["region_b_contains_cylinder"] and seen["tilt"] < TILT_DEG and off <= OFF_MM)
     return dict(ahead=True, good=end, strict=bool(end and not bumps), reason=report["reason"], tilt=round(seen["tilt"], 1), off_mm=round(off, 1), peak_n=round(peak[1], 1), what=peak[0], when=seen.get("when", ""), most_tilt=round(seen["most"], 1))
