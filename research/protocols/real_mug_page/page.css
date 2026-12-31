@@ -27,3 +27,6 @@ figure .timeline{border:0;box-shadow:none;border-radius:0}
 .good{color:var(--teal)}.wait{color:var(--warn)}
 #confirm{flex:1}
 @media(max-width:900px){main.chain{display:grid;grid-template-columns:minmax(0,1fr)}.chain figure,.chain section,.chain section:not(.pick){grid-column:1}}
+.use{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+#model{margin-top:10px}#sentBox{margin-top:6px;font-size:13px}#sent{display:block;width:100%;margin-top:8px;border-radius:8px}
+@media(max-width:560px){.pick .row{flex-wrap:wrap}}

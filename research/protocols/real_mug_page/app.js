@@ -8,7 +8,7 @@ const cups = {small:'78 毫米的杯子',steel:'95 毫米的大钢杯'};
 let token, busy = false, ready = false, canFollow = false, current;
 
 function lock() {
-  document.querySelectorAll('button,select').forEach(el => el.disabled = busy);
+  document.querySelectorAll('button,select,#useModel').forEach(el => el.disabled = busy);
   $('confirm').disabled = busy || !ready;
   $('follow').hidden = $('followNote').hidden = !canFollow;
 }
@@ -46,6 +46,7 @@ function start(action) {
   mood('verdict', '—'); show('message', '');
   if (action === 'follow') return;
   clear('photo'); clear('simulation'); show('photoNote', '');
+  $('sentBox').hidden = true; $('sent').removeAttribute('src'); show('model', '');
   mood('cup', '—'); for (const id of ['ahead', 'left', 'handle']) show(id, '—');
   show('photoEmpty', action === 'look' ? '正在认杯子，约 8 秒' : '正在拍，请把手拿开');
 }
@@ -61,6 +62,8 @@ function update(e, action) {
     show('side', e.left_mm < 0 ? '偏右' : '偏左'); show('left', Math.abs(e.left_mm / 10).toFixed(1) + ' 厘米');
     show('handle', e.handle_deg + '°');
   }
+  if (e.sent) { $('sentBox').hidden = false; $('sent').src = 'data:image/jpeg;base64,' + e.sent; show('model', '大模型正在看这张图'); mood('verdict', '大模型正在看'); }
+  if (e.model) show('model', e.model);
   if (e.step === 'judge') mood('verdict', '正在试各种抓法');
   if (e.step === 'move') {
     const [title, i] = phases[e.phase] || ['', -1];
@@ -84,7 +87,7 @@ async function send(action, extra = {}) {
   busy = true; start(action); lock();
   try {
     const response = await fetch('/action', {method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({action, token, speed: +$('speed').value, ...extra})});
+      body: JSON.stringify({action, token, speed: +$('speed').value, model: $('useModel').checked, ...extra})});
     if (!response.ok) throw new Error(response.status === 409 ? '另一个页面正在操作。' : '本地服务拒绝了请求。');
     const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
     let buf = '', done = false;

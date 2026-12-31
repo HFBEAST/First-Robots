@@ -1,7 +1,10 @@
 """Page for the whole chain: a real photo, what was seen, whether it can be done, and the simulated motion. Loopback only.
 
-    python -m research.protocols.real_mug_console [--port 8775]
+    python -m research.protocols.real_mug_console [--port 8775] [--no-model]
 The photos stay on this computer: they are read from research/external/real, which git ignores, and served to 127.0.0.1 only.
+One exception, agreed by the owner (PD-20261231-40): the part of the colour photo with the paper and the mug, everything else painted over,
+goes to the owner's Astra deployment, which points at the handle (ask_astra.py). The page shows exactly the picture that was sent. Each photo
+is sent once; the answer is kept beside it. Without Astra the page works as before, with the depth camera alone.
 The camera takes a picture only when the button on the page is pressed. There is no real arm.
 The simulated mug is put a little off the place that was seen, by the measured error, since otherwise every run would succeed.
 The arm chooses itself how to take the mug and pulls it closer first when it stands too far away (mug_plan.py).
@@ -27,6 +30,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from first_robots import mug, mug_demo
+from research.protocols import ask_astra
 from research.protocols import cup_types as ct
 from research.protocols import mug_plan
 from research.protocols import outcome_check as oc
@@ -79,13 +83,13 @@ def empty_for(name):
     return ([n for t, n in rows if t <= at] or [rows[0][1]])[-1]
 
 
-def start(*args, limit):
-    return subprocess.run([camera_python(), "-B", "-X", "utf8", "-W", "ignore", *map(str, args)], capture_output=True, text=True, encoding="utf-8",
+def start(*args, limit, told=None):
+    return subprocess.run([camera_python(), "-B", "-X", "utf8", "-W", "ignore", *map(str, args)], input=told, capture_output=True, text=True, encoding="utf-8",
                        errors="replace", timeout=limit, env=dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", PYTHONPATH=""))
 
 
-def run(*args, limit):
-    r = start(*args, limit=limit)
+def run(*args, limit, told=None):
+    r = start(*args, limit=limit, told=told)
     if r.returncode:
         raise ValueError("相机程序出错：" + (r.stderr.strip().splitlines() or ["没有说明"])[-1][:200])
     return r.stdout
@@ -93,6 +97,41 @@ def run(*args, limit):
 
 def see(name):
     return json.loads(run(ROOT / "research/camera/see_mug.py", REAL / name, REAL / empty_for(name), *chain.WORK, limit=60).strip().splitlines()[-1])
+
+
+def cut_out(name, seen):
+    """(picture as PNG, where it lies in the photo): paper and mug only. The picture is kept beside the photo as `NAME-sent.png`."""
+    out = REAL / name / f"{name}-sent.png"
+    told = json.loads(run(ROOT / "research/camera/cut_out.py", REAL / name, REAL / empty_for(name), out, limit=60, told=json.dumps(seen)))
+    return out.read_bytes(), told
+
+
+def model_look(name, seen, astra, send):
+    """What Astra says about this photo and how much of it may be used, or why it could not be asked. Never stops the page."""
+    kept = REAL / name / f"{name}-astra.json"
+    try:
+        picture, cut = cut_out(name, seen)
+        send(dict(step="model", sent=jpeg(Image.open(BytesIO(picture)).convert("RGB"))))
+        if kept.is_file():
+            old = json.loads(kept.read_text(encoding="utf-8"))
+            return dict(ask_astra.check(ask_astra.parse(old["text"], old["cut"]), old["cut"], seen), text=old["text"], again=True)
+        told = ask_astra.ask(picture, cut, seen, astra)
+        kept.write_text(json.dumps(dict(told, cut=cut, at=time.strftime("%Y-%m-%dT%H:%M:%S")), ensure_ascii=False, indent=1), encoding="utf-8")
+        return told
+    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as error:
+        return dict(ok=False, why="not asked", handle_deg=None, others=[], error=str(error)[:200])
+
+
+def model_words(told, depth_deg, whose):
+    """One line for the page about what the large model added."""
+    if told["why"] == "not asked":
+        return "大模型没有用上，只靠深度相机。" + ("请先登录 Azure。" if "az login" in told["error"] or "login" in told["error"] else "")
+    if not told["ok"]:
+        return "大模型指的位置和深度相机对不上，没有采用。"
+    if told["handle_deg"] is None:
+        return "大模型也没有看到把手。" if depth_deg is None else "大模型没有看到把手，按深度相机的来。"
+    return dict(both=f"把手方向：大模型和深度相机差 {ask_astra.apart(told['handle_deg'], depth_deg or 0):.0f}°，对得上。", model="深度相机看不出把手，这个方向是大模型从彩色照片里认出来的。",
+                contradiction="大模型和深度相机看到的把手方向不一样。")[whose]
 
 
 def table_box(x0, x1, y0, y1):
@@ -243,14 +282,14 @@ def keep(row):
 class Table:
     """One photo at a time. Every answer carries a new token; an old page cannot start a motion."""
 
-    def __init__(self, rng=None, each=map):
-        self.rng, self.token, self.pose, self.each = rng or random.Random(), None, None, each
+    def __init__(self, rng=None, each=map, astra=None):
+        self.rng, self.token, self.pose, self.each, self.astra, self.told = rng or random.Random(), None, None, each, astra, None
         self.true = self.verdict = self.view = self.photo = None
 
     def handle(self, req, send):
         def told(row):
             if row.get("status"):
-                keep(dict(action=req["action"], photo=self.photo, pose=self.pose, true=self.true, target=(self.verdict or {}).get("target"), way=(self.verdict or {}).get("way"),
+                keep(dict(action=req["action"], photo=self.photo, pose=self.pose, true=self.true, target=(self.verdict or {}).get("target"), way=(self.verdict or {}).get("way"), astra=self.told,
                           **{k: v for k, v in row.items() if k not in ("photo", "simulation", "token")}))
             send(row)
         try:
@@ -277,7 +316,7 @@ class Table:
             self.true = chain.followed(self.true, self.pose, verdict["target"], self.rng)
             self.pose = chain.seen(self.true, self.rng)
             return self.decide(send, None)
-        self.verdict = self.pose = self.true = self.photo = None
+        self.verdict = self.pose = self.true = self.photo = self.told = None
         name = req.get("photo")
         if action == "empty":
             send(dict(step="shoot"))
@@ -297,8 +336,19 @@ class Table:
         stop = ("相机的高度或角度和拍空桌面时不一样了。请拿走杯子，先点“拍空桌面”，再放回来拍。" if abs(seen["raised_mm"]) > RAISED or seen["turned_deg"] > TURNED
                 else "没有认出这两只杯子中的任何一只。请把杯子放在纸上，再拍一张。" if not seen["mug"]
                 else "桌上还有别的东西，没有认出是什么，怕撞到。请先拿走，再拍一张。" if seen["other"]
-                else "认出是 95 毫米的大钢杯。它还没有按新标准验收过，所以只报告位置，不动手。" if seen["cup"] != "small"
-                else "看不出把手朝哪边，可能被杯子挡住了，或者太靠照片上边。请把把手转到左边或右边，或者把杯子往下挪一点，再拍一张。" if seen["handle_deg"] is None else "")
+                else "认出是 95 毫米的大钢杯。它还没有按新标准验收过，所以只报告位置，不动手。" if seen["cup"] != "small" else "")
+        if not stop:
+            if self.astra and req.get("model", True):
+                send(shown)
+                self.told = model_look(name, seen, self.astra, send)
+            depth, (seen["handle_deg"], whose) = seen["handle_deg"], ask_astra.together(seen["handle_deg"], self.told)
+            if self.told:
+                shown["model"] = model_words(self.told, depth, whose)
+            if whose == "model":
+                shown["photo"] = marked(name, seen)
+            stop = ("桌上还有" + "、".join(sorted({o["name"] for o in self.told["others"]})) + "。我看不出有多高，怕撞到。请先拿走，再拍一张。" if self.told and self.told["ok"] and self.told["others"]
+                    else "深度相机和大模型看到的把手方向不一样，不敢动。请把杯子稍微转一下，再拍一张。" if whose == "contradiction"
+                    else "看不出把手朝哪边，可能被杯子挡住了，或者太靠照片上边。请把把手转到左边或右边，或者把杯子往下挪一点，再拍一张。" if whose == "nobody" else "")
         if stop:
             return send(dict(shown, status="refused", message=stop, token=self.token))
         self.view = Lens(seen["colour"]).viewpoint()
@@ -387,11 +437,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8775)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--no-model", action="store_true", help="never send anything; the depth camera alone")
     args = parser.parse_args()
     spare_core()
     os.chdir(ROOT)
     with ProcessPoolExecutor(12) as pool, ThreadingHTTPServer(("127.0.0.1", args.port), Page) as server:
-        server.demo, server.guard, server.host = Table(each=pool.map), threading.Lock(), f"127.0.0.1:{args.port}"
+        server.demo, server.guard, server.host = Table(each=pool.map, astra=None if args.no_model else ask_astra.Astra()), threading.Lock(), f"127.0.0.1:{args.port}"
         print(f"http://{server.host}/  Ctrl+C 停止服务", flush=True)
         if not args.no_browser:
             webbrowser.open(f"http://{server.host}/")
