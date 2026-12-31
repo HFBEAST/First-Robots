@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Robots · 真照片到仿真动作</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/page.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand">First Robots</div>
+<span class="crumb">真照片到仿真动作</span><span class="stretch"></span>
+<span class="device"><i></i> 真相机 <span> / </span> 仿真机械臂</span>
+</div></header>
+<main class="chain">
+<section class="pick">
+<div class="row"><h2>选一张照片</h2><span class="stretch"></span><button id="shoot" class="primary">拍一张</button></div>
+<div class="row" id="photos"></div>
+</section>
+<figure><figcaption><b>真照片</b><span id="photoNote"></span></figcaption>
+<div class="pane"><img id="photo" alt="桌面照片，标出了认出的杯子"><p id="photoEmpty">选一张照片，或者拍一张</p></div>
+<ul class="legend"><li class="rim">杯口</li><li class="foot">杯底</li><li class="grip">把手方向</li><li class="tray">托盘（仿真）</li><li class="safe">可以直接拿的范围</li><li class="goal">建议放到这里</li></ul></figure>
+<figure><figcaption><b>同一角度的仿真</b><span id="phase"></span></figcaption>
+<div class="pane"><img id="simulation" alt="从照片的拍摄角度看到的仿真"><p id="simulationEmpty">判断完以后出现</p></div>
+<div class="timeline" id="timeline"><span>接近</span><span>夹紧</span><span>抬升</span><span>移动</span><span>放下</span><span>检查</span></div></figure>
+<section id="sees"><h2>1　看到了什么</h2><p class="big" id="cup">—</p><dl><div><dt>离机械臂</dt><dd id="ahead">—</dd></div><div><dt id="side">偏左</dt><dd id="left">—</dd></div><div><dt>把手朝向</dt><dd id="handle">—</dd></div></dl></section>
+<section id="judges" aria-live="polite"><h2>2　能不能做</h2><p class="big" id="verdict">—</p><p id="message"></p><button id="follow" hidden>照提示摆好（在仿真里）</button><p class="muted" id="followNote" hidden>真的挪好杯子以后，点“拍一张”重新看。</p></section>
+<section id="acts" aria-live="polite"><h2>3　动手</h2><p class="big" id="result">—</p><p id="facts"></p><div class="row"><button id="confirm" class="primary" disabled>开始搬</button><select id="speed" aria-label="播放速度"><option value="1">1 倍速</option><option value="2" selected>2 倍速</option><option value="4">4 倍速</option></select></div></section>
+</main>
+<footer>照片只留在这台电脑上。没有真的机械臂，动作都在仿真里。仿真里的杯子会按实测误差故意放偏一点。</footer>
+</body></html>

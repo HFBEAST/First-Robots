@@ -1,0 +1,106 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const show = (id, text) => $(id).textContent = text;
+const phases = {fixture_settle:['初始稳定',-1],pregrasp:['接近杯子',0],descend:['下探',0],close:['夹紧',1],lift:['抬升',2],transfer:['移动杯子',3],
+  lower:['放下',4],release:['松爪',4],retreat:['退回',5],final_settle:['检查站稳没有',5]};
+const cups = {small:'78 毫米的杯子',steel:'95 毫米的大钢杯'};
+let token, busy = false, ready = false, canFollow = false, current;
+
+function lock() {
+  document.querySelectorAll('button,select').forEach(el => el.disabled = busy);
+  $('confirm').disabled = busy || !ready;
+  $('follow').hidden = $('followNote').hidden = !canFollow;
+}
+function mood(id, text, kind = '') {
+  show(id, text);
+  $(id).className = 'big ' + kind;
+}
+function picture(id, data) {
+  $(id).src = 'data:image/jpeg;base64,' + data;
+  $(id + 'Empty').hidden = true;
+}
+function clear(id) {
+  $(id).removeAttribute('src');
+  $(id + 'Empty').hidden = false;
+}
+function progress(i) {
+  document.querySelectorAll('#timeline span').forEach((el, n) => el.className = n < i ? 'past' : n === i ? 'now' : '');
+}
+function list(rows) {
+  $('photos').replaceChildren();
+  if (!rows.length) show('photos', '还没有照片');
+  for (const p of rows) {
+    const el = document.createElement('button');
+    el.textContent = p.at + '　' + p.name;
+    el.setAttribute('aria-pressed', p.name === current);
+    el.disabled = busy;
+    el.onclick = () => send('look', {photo: p.name});
+    $('photos').append(el);
+  }
+}
+function start(action) {
+  ready = canFollow = false;
+  mood('result', '—'); show('facts', ''); show('phase', ''); progress(-1);
+  if (action === 'confirm') return mood('result', '正在搬');
+  mood('verdict', '—'); show('message', '');
+  if (action === 'follow') return;
+  clear('photo'); clear('simulation'); show('photoNote', '');
+  mood('cup', '—'); for (const id of ['ahead', 'left', 'handle']) show(id, '—');
+  show('photoEmpty', action === 'shoot' ? '正在拍' : '正在认杯子，约 8 秒');
+}
+function update(e, action) {
+  if (e.status === 'error') throw new Error(e.message.replace(' 会话中断，请重置后重试。', ''));
+  if (e.token) token = e.token;
+  if (e.photo) picture('photo', e.photo);
+  if (e.simulation) picture('simulation', e.simulation);
+  if (e.photos) { current = e.photo_name; list(e.photos); show('photoEmpty', '正在认杯子，约 8 秒'); }
+  if (e.seen) { mood('cup', cups[e.seen.cup] || '没有认出杯子', e.seen.cup ? 'good' : 'wait'); show('photoNote', '用了 ' + e.seen.seconds + ' 秒'); }
+  if (e.ahead_mm !== undefined) {
+    show('ahead', (e.ahead_mm / 10).toFixed(1) + ' 厘米');
+    show('side', e.left_mm < 0 ? '偏右' : '偏左'); show('left', Math.abs(e.left_mm / 10).toFixed(1) + ' 厘米');
+    show('handle', e.handle_deg + '°');
+  }
+  if (e.step === 'judge') mood('verdict', '正在预演');
+  if (e.step === 'move') {
+    const [title, i] = phases[e.phase] || ['', -1];
+    show('phase', title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
+  }
+  if (e.status === 'refused') { mood('verdict', '不动手', 'wait'); show('message', e.message); }
+  if (e.status === 'ready') { ready = true; mood('verdict', '能做', 'good'); show('message', e.message); }
+  if (e.status === 'change') { canFollow = e.can_follow; mood('verdict', '先调整：' + e.why, 'wait'); show('message', e.message); }
+  if (e.status === 'completed' || e.status === 'failed') {
+    const good = e.status === 'completed';
+    mood('result', good ? '做好了' : '没有做好', good ? 'good' : 'wait');
+    let facts = e.message + ' 杯子故意放偏了 ' + e.put_off_mm + ' 毫米、' + e.put_off_deg + '°。';
+    if (good) facts += '落点差 ' + e.off_mm + ' 毫米，最大磕碰 ' + e.peak_n + ' 牛。';
+    show('facts', facts); show('phase', ''); if (good) progress(6);
+  }
+}
+async function send(action, extra = {}) {
+  if (busy) return;
+  busy = true; start(action); lock();
+  try {
+    const response = await fetch('/action', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action, token, speed: +$('speed').value, ...extra})});
+    if (!response.ok) throw new Error(response.status === 409 ? '另一个页面正在操作。' : '本地服务拒绝了请求。');
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = '', done = false;
+    while (!done) {
+      const part = await reader.read();
+      done = part.done; buf += part.value || '';
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const line of lines) update(JSON.parse(line), action);
+    }
+  } catch (error) {
+    ready = canFollow = false;
+    mood(action === 'confirm' ? 'result' : 'verdict', '出错了', 'wait');
+    show(action === 'confirm' ? 'facts' : 'message', error.message);
+  } finally {
+    busy = false; lock();
+  }
+}
+$('shoot').onclick = () => send('shoot');
+$('follow').onclick = () => send('follow');
+$('confirm').onclick = () => send('confirm');
+progress(-1); lock();
+fetch('/photos').then(r => r.json()).then(list).catch(() => mood('verdict', '本地服务未就绪', 'wait'));

@@ -1,0 +1,61 @@
+"""Needs OpenCV, so it is skipped in the simulator's Python. Run it with the camera's: python -m unittest research.protocols.test_see_mug"""
+import importlib.util
+import unittest
+
+import numpy as np
+
+HAS_CV = importlib.util.find_spec("cv2") is not None
+if HAS_CV:
+    from research.camera import see_mug as sm
+
+# Camera 600 mm above the origin, looking 25 degrees away from straight down.
+A = np.radians(25)
+FRAME_AXES = np.array([1., 0, 0]), np.array([0, -np.cos(A), np.sin(A)]), np.array([0, -np.sin(A), -np.cos(A)])
+
+
+@unittest.skipUnless(HAS_CV, "OpenCV is only in the camera's Python")
+class SeeMugTests(unittest.TestCase):
+    def setUp(self):
+        self.frame = (-600 * FRAME_AXES[2], *FRAME_AXES)
+
+    def wall(self, x, y, r, h, extra=()):
+        """Points on the side of a mug that faces the camera, as uneven as in the photos. A perfect wall would leave many places tied."""
+        rng = np.random.default_rng(0)
+        to_camera = np.arctan2(-y, -x)
+        t, z = to_camera + rng.uniform(-1.2, 1.2, 4000), rng.uniform(15, h - 3, 4000)
+        r = r + rng.normal(0, .9, 4000)
+        W = np.stack([x + r * np.cos(t), y + r * np.sin(t), z], -1)
+        W = np.vstack([W, *extra])[None]
+        return np.ones(W.shape[:2]), W
+
+    def test_place_after_the_fixed_correction(self):
+        z, W = self.wall(60., 300., 39., 87.)
+        got = sm.fit("small", z, W, self.frame)
+        self.assertTrue(got["mug"])
+        true = np.array([60., 300.])
+        np.testing.assert_allclose([got["x"], got["y"]], true - sm.FIXED * true / np.linalg.norm(true), atol=1.)
+
+    def test_the_wrong_size_does_not_fit(self):
+        z, W = self.wall(60., 300., 39., 87.)
+        self.assertFalse(sm.fit("steel", z, W, self.frame)["mug"])
+        z, W = self.wall(60., 300., 47.5, 135.)
+        self.assertTrue(sm.fit("steel", z, W, self.frame)["mug"])
+        self.assertFalse(sm.fit("small", z, W, self.frame)["mug"])
+
+    def test_other_things_only_count_in_the_working_area(self):
+        thing = lambda x: np.tile([x, 300., 60.], (500, 1))
+        work = (-80, 290, 184, 394)
+        for x, count in ((200., 500), (400., 0), (70., 0)):
+            z, W = self.wall(60., 300., 39., 87., [thing(x)])
+            self.assertEqual(len(sm.others("small", 60., 300., z, W, work)), count)
+
+    def test_projection_matches_the_rays(self):
+        u, v = sm.project(np.array([[30., 250., 0.]]), self.frame)
+        ray = np.array([(u[0] - 319.5) / sm.F, (v[0] - 239.5) / sm.F, 1.])
+        c, ex, ey, n = self.frame
+        hit = ray * (c @ n) / (ray @ n) - c
+        np.testing.assert_allclose([hit @ ex, hit @ ey, hit @ n], [30, 250, 0], atol=1e-6)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,268 @@
+{
+ "2026123113": {
+  "seed": 2026123113,
+  "layouts": 200,
+  "error": [
+   3.3,
+   7.0
+  ],
+  "hand": [
+   10.0,
+   10.0
+  ],
+  "at_once": 44,
+  "after_advice": 153,
+  "never": {
+   "blocked": 3
+  },
+  "all": {
+   "layouts": 197,
+   "ahead": 197,
+   "strict_failed": 24,
+   "ended_well": 183,
+   "ended_badly": 14,
+   "well_but_hard_bump": 9,
+   "off_mm_median_max": [
+    5.6,
+    24.0
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    4.5,
+    34.7
+   ],
+   "bad": {
+    "no_opposed_jaw_contact:close": 10,
+    "forbidden_sampled_penetration:close": 3,
+    "forbidden_sampled_penetration:descend": 1
+   },
+   "bumps": {
+    "handle / tray_y-1": 1,
+    "handle / tray_base": 8,
+    "handle / tray_y1": 1
+   },
+   "peak_n": [
+    6.5,
+    11.5,
+    13.1,
+    18.3,
+    20.9,
+    22.0,
+    22.0,
+    22.1,
+    22.3,
+    23.6
+   ]
+  },
+  "by_times_told": {
+   "0": {
+    "layouts": 44,
+    "ahead": 44,
+    "strict_failed": 11,
+    "ended_well": 35,
+    "ended_badly": 9,
+    "well_but_hard_bump": 2,
+    "off_mm_median_max": [
+     4.3,
+     24.0
+    ],
+    "tilt_max": 0.0,
+    "lean_median_max": [
+     4.5,
+     24.1
+    ],
+    "bad": {
+     "no_opposed_jaw_contact:close": 7,
+     "forbidden_sampled_penetration:close": 1,
+     "forbidden_sampled_penetration:descend": 1
+    },
+    "bumps": {
+     "handle / tray_y-1": 1,
+     "handle / tray_base": 1
+    },
+    "peak_n": [
+     13.1,
+     20.9
+    ]
+   },
+   "1": {
+    "layouts": 147,
+    "ahead": 147,
+    "strict_failed": 13,
+    "ended_well": 142,
+    "ended_badly": 5,
+    "well_but_hard_bump": 7,
+    "off_mm_median_max": [
+     6.0,
+     23.0
+    ],
+    "tilt_max": 0.0,
+    "lean_median_max": [
+     4.4,
+     34.7
+    ],
+    "bad": {
+     "no_opposed_jaw_contact:close": 3,
+     "forbidden_sampled_penetration:close": 2
+    },
+    "bumps": {
+     "handle / tray_base": 7,
+     "handle / tray_y1": 1
+    },
+    "peak_n": [
+     6.5,
+     11.5,
+     18.3,
+     22.0,
+     22.0,
+     22.1,
+     22.3,
+     23.6
+    ]
+   },
+   "2": {
+    "layouts": 6,
+    "ahead": 6,
+    "strict_failed": 0,
+    "ended_well": 6,
+    "ended_badly": 0,
+    "well_but_hard_bump": 0,
+    "off_mm_median_max": [
+     4.5,
+     16.7
+    ],
+    "tilt_max": 0.0,
+    "lean_median_max": [
+     6.5,
+     19.6
+    ],
+    "bad": {},
+    "bumps": {},
+    "peak_n": []
+   }
+  },
+  "bad_share": 0.071,
+  "hard_share": 0.046,
+  "passed": false
+ },
+ "2026123114": {
+  "seed": 2026123114,
+  "layouts": 200,
+  "error": [
+   3.3,
+   7.0
+  ],
+  "hand": [
+   10.0,
+   10.0
+  ],
+  "at_once": 10,
+  "after_advice": 190,
+  "never": {},
+  "all": {
+   "layouts": 200,
+   "ahead": 200,
+   "strict_failed": 5,
+   "ended_well": 197,
+   "ended_badly": 3,
+   "well_but_hard_bump": 2,
+   "off_mm_median_max": [
+    6.1,
+    20.6
+   ],
+   "tilt_max": 0.0,
+   "lean_median_max": [
+    4.7,
+    23.7
+   ],
+   "bad": {
+    "forbidden_actual_penetration:lower": 1,
+    "forbidden_actual_penetration:transfer": 1,
+    "forbidden_actual_penetration:lift": 1
+   },
+   "bumps": {
+    "handle / tray_base": 3
+   },
+   "peak_n": [
+    21.5,
+    21.7,
+    28.2
+   ]
+  },
+  "by_times_told": {
+   "0": {
+    "layouts": 10,
+    "ahead": 10,
+    "strict_failed": 0,
+    "ended_well": 10,
+    "ended_badly": 0,
+    "well_but_hard_bump": 0,
+    "off_mm_median_max": [
+     6.0,
+     17.7
+    ],
+    "tilt_max": 0.0,
+    "lean_median_max": [
+     5.8,
+     21.4
+    ],
+    "bad": {},
+    "bumps": {},
+    "peak_n": []
+   },
+   "1": {
+    "layouts": 183,
+    "ahead": 183,
+    "strict_failed": 5,
+    "ended_well": 180,
+    "ended_badly": 3,
+    "well_but_hard_bump": 2,
+    "off_mm_median_max": [
+     6.2,
+     20.6
+    ],
+    "tilt_max": 0.0,
+    "lean_median_max": [
+     5.0,
+     23.7
+    ],
+    "bad": {
+     "forbidden_actual_penetration:lower": 1,
+     "forbidden_actual_penetration:transfer": 1,
+     "forbidden_actual_penetration:lift": 1
+    },
+    "bumps": {
+     "handle / tray_base": 3
+    },
+    "peak_n": [
+     21.5,
+     21.7,
+     28.2
+    ]
+   },
+   "2": {
+    "layouts": 7,
+    "ahead": 7,
+    "strict_failed": 0,
+    "ended_well": 7,
+    "ended_badly": 0,
+    "well_but_hard_bump": 0,
+    "off_mm_median_max": [
+     4.6,
+     7.1
+    ],
+    "tilt_max": 0.0,
+    "lean_median_max": [
+     2.5,
+     10.2
+    ],
+    "bad": {},
+    "bumps": {},
+    "peak_n": []
+   }
+  },
+  "bad_share": 0.015,
+  "hard_share": 0.015,
+  "passed": true
+ }
+}

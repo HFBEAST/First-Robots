@@ -1,0 +1,298 @@
+"""Page for the whole chain: a real photo, what was seen, whether it can be done, and the simulated motion. Loopback only.
+
+    python -m research.protocols.real_mug_console [--port 8775]
+The photos stay on this computer: they are read from research/external/real, which git ignores, and served to 127.0.0.1 only.
+The camera takes a picture only when the button on the page is pressed. There is no real arm.
+The simulated mug is put a little off the place that was seen, by the measured error, since otherwise every run would succeed.
+"""
+import argparse
+from base64 import b64encode
+from http.server import ThreadingHTTPServer
+from io import BytesIO
+import json
+import math
+import os
+from pathlib import Path
+import random
+import secrets
+import subprocess
+import threading
+import time
+import webbrowser
+
+import mujoco
+import numpy as np
+from PIL import Image, ImageDraw
+
+from first_robots import mug, mug_demo
+from research.protocols import cup_types as ct
+from research.protocols import outcome_check as oc
+from research.protocols import real_mug_chain as chain
+from research.protocols.real_mug import spare_core
+
+ROOT = Path(__file__).resolve().parents[2]
+REAL = ROOT / "research/external/real"
+EMPTY = REAL / "empty1"
+WEB = Path(__file__).with_name("real_mug_page")
+SIZE = (960, 540)
+TRAY_HALF = (105, 76)
+RADIUS, HEIGHT = 39., 87.
+
+
+def camera_python():
+    """The camera's own Python: CAMERA_PYTHON, or one line in research/external/real/python.txt. No private path in this file."""
+    note = REAL / "python.txt"
+    path = os.environ.get("CAMERA_PYTHON") or (note.read_text(encoding="utf-8").strip() if note.exists() else "")
+    if not path or not Path(path).is_file():
+        raise ValueError("没有找到相机用的 Python，请在 research/external/real/python.txt 里写上它的路径。")
+    return path
+
+
+def photos():
+    """Every picture taken so far, newest first, without those of the empty table."""
+    rows = []
+    for folder in REAL.iterdir() if REAL.is_dir() else ():
+        n = folder.name
+        if folder.is_dir() and not n.startswith("empty") and all((folder / f"{n}-{k}").is_file() for k in ("ir.npy", "depth.npy", "colour.png")):
+            rows.append((json.loads((folder / f"{n}.json").read_text(encoding="utf-8")).get("at", "") if (folder / f"{n}.json").is_file() else "", n))
+    return [dict(name=n, at=at.replace("T", " ")[5:16]) for at, n in sorted(rows, reverse=True)]
+
+
+def run(*args, limit):
+    r = subprocess.run([camera_python(), "-B", "-X", "utf8", "-W", "ignore", *map(str, args)], capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=limit, env=dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", PYTHONPATH=""))
+    if r.returncode:
+        raise ValueError("相机程序出错：" + (r.stderr.strip().splitlines() or ["没有说明"])[-1][:200])
+    return r.stdout
+
+
+def see(name):
+    return json.loads(run(ROOT / "research/camera/see_mug.py", REAL / name, EMPTY, *chain.WORK, limit=60).strip().splitlines()[-1])
+
+
+def shoot():
+    name = time.strftime("table-%m%d-%H%M%S")
+    run(REAL / "shoot.py", REAL / name, name, limit=120)
+    missing = [k for k in ("ir.npy", "depth.npy", "colour.png") if not (REAL / name / f"{name}-{k}").is_file()]
+    if missing:
+        raise ValueError("没有拍到完整的照片，请检查相机是否接好、有没有被别的程序占用。")
+    return name
+
+
+class Lens:
+    """Table frame to the colour photo, 1280 x 720."""
+
+    def __init__(self, colour):
+        self.turn, self.shift = np.array(colour["turn"]), np.array(colour["shift"])
+        self.f, self.bend = colour["lens"]
+
+    def __call__(self, points):
+        q = np.asarray(points, float) @ self.turn.T + self.shift
+        q = q[:, :2] / q[:, 2:]
+        return q * (1 + self.bend * (q ** 2).sum(1, keepdims=True)) * self.f + [639.5, 359.5]
+
+    def viewpoint(self):
+        """The same viewpoint for the simulator's camera, in the arm's frame and metres."""
+        arm = lambda p, move: np.array([p[1] - move * chain.BASE[1], move * chain.BASE[0] - p[0], p[2]])
+        eye, ahead = arm(-self.turn.T @ self.shift, 1) / 1000, arm(self.turn.T[:, 2], 0)
+        far = -eye[2] / ahead[2]
+        cam = mujoco.MjvCamera()
+        cam.lookat[:], cam.distance = eye + far * ahead, far
+        cam.azimuth, cam.elevation = math.degrees(math.atan2(ahead[1], ahead[0])), math.degrees(math.asin(ahead[2] / np.linalg.norm(ahead)))
+        return cam, 2 * math.degrees(math.atan(359.5 / self.f))
+
+
+def circle(x, y, r, z):
+    t = np.linspace(0, 2 * np.pi, 72)
+    return np.stack([x + r * np.cos(t), y + r * np.sin(t), 0 * t + z], -1)
+
+
+def box(x0, x1, y0, y1):
+    """A rectangle on the table, given in the arm's frame."""
+    corners = [chain.to_table(x, y, 0)[:2] for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0))]
+    line = np.concatenate([np.linspace(a, b, 24, endpoint=False) for a, b in zip(corners, corners[1:])] + [np.array(corners[-1:])])
+    return np.c_[line, np.zeros(len(line))]
+
+
+def marked(name, seen, target=None):
+    """The photo with what was recognised and where things should be. Returned as JPEG text."""
+    photo = Image.open(REAL / name / f"{name}-colour.png").convert("RGB")
+    draw, lens = ImageDraw.Draw(photo), Lens(seen["colour"])
+
+    def line(points, colour, width=4, dashed=False):
+        q = [tuple(p) for p in lens(points)]
+        for n in range(0, len(q) - 1, 2 if dashed else 1):
+            draw.line([q[n], q[n + 1]], fill=colour, width=width)
+
+    tx, ty = 1000 * chain.TRAY[0], 1000 * chain.TRAY[1]
+    line(box(tx - TRAY_HALF[0], tx + TRAY_HALF[0], ty - TRAY_HALF[1], ty + TRAY_HALF[1]), (30, 120, 220))
+    (x0, x1), (y0, y1), _ = chain.SAFE
+    line(box(x0, x1, y0, y1), (0, 140, 110), 3, True)
+    if seen["mug"]:
+        r, h = (RADIUS, HEIGHT) if seen["cup"] == "small" else (47.5, 135.)
+        x, y = seen["x"], seen["y"]
+        line(circle(x, y, r, 0), (40, 190, 60))
+        line(circle(x, y, r, h), (255, 200, 0))
+        pointer(line, x, y, r, seen["handle_deg"], .6 * h, (230, 60, 50))
+    if target:
+        x, y, a = chain.to_table(*target)
+        line(circle(x, y, RADIUS, 0), (235, 110, 0), 5, True)
+        pointer(line, x, y, RADIUS, a, 0, (235, 110, 0))
+    return jpeg(photo.resize(SIZE, Image.LANCZOS))
+
+
+def pointer(line, x, y, r, deg, z, colour):
+    if deg is None:
+        return
+    at = lambda q, turn: (x + q * math.cos(math.radians(deg + turn)), y + q * math.sin(math.radians(deg + turn)), z)
+    line([at(r, 0), at(r + 40, 0)], colour, 5)
+    line([at(r + 27, 9), at(r + 40, 0), at(r + 27, -9)], colour, 5)
+
+
+def jpeg(image):
+    buf = BytesIO()
+    image.save(buf, format="JPEG", quality=88)
+    return b64encode(buf.getvalue()).decode("ascii")
+
+
+def artist(model, fovy):
+    model.vis.global_.fovy, model.vis.global_.offwidth, model.vis.global_.offheight = fovy, *SIZE
+    return mujoco.Renderer(model, height=SIZE[1], width=SIZE[0])
+
+
+def simulated(true, view):
+    """The table as the simulator has it, from the photo's viewpoint."""
+    session = ct.session_for(oc.SMALL, true[2], {"body": oc.HIGH_GRASP})
+    task = dict(session.task, tray_xy_m=chain.TRAY)
+    z = task["cylinder"]["initial_center_world_m"][2]
+    task["cylinder"] = dict(task["cylinder"], initial_center_world_m=[true[0] / 1000, true[1] / 1000, z])
+    model, data = mug.scene(task["model"], task, true[2])
+    with artist(model, view[1]) as renderer:
+        return mug_demo.image(renderer, data, view[0])
+
+
+class Table:
+    """One photo at a time. Every answer carries a new token; an old page cannot start a motion."""
+
+    def __init__(self, rng=None):
+        self.rng, self.token, self.pose = rng or random.Random(), None, None
+        self.true = self.verdict = self.view = None
+
+    def handle(self, req, send):
+        action = req.get("action")
+        if action not in ("look", "shoot", "follow", "confirm"):
+            raise ValueError("未知操作。")
+        if action in ("follow", "confirm") and (not self.token or req.get("token") != self.token):
+            raise ValueError("页面状态已过期，请重新选一张照片。")
+        verdict, self.token = self.verdict, secrets.token_urlsafe(18)
+        if action == "confirm":
+            if not verdict or not verdict["go"]:
+                raise ValueError("还没有判断为“能做”，不能动手。")
+            self.verdict = None
+            return self.move(req, send)
+        if action == "follow":
+            if not verdict or not verdict["target"]:
+                raise ValueError("现在没有可以照做的提示。")
+            self.true = chain.followed(self.true, self.pose, verdict["target"], self.rng)
+            self.pose = chain.seen(self.true, self.rng)
+            return self.decide(send, None)
+        self.verdict = self.pose = None
+        name = req.get("photo")
+        if action == "shoot":
+            send(dict(step="shoot"))
+            name = shoot()
+        elif name not in [p["name"] for p in photos()]:
+            raise ValueError("没有这张照片。")
+        send(dict(step="see", photo_name=name, photos=photos()))
+        begin, seen = time.monotonic(), see(name)
+        shown = dict(seen=dict(cup=seen.get("cup"), seconds=round(time.monotonic() - begin, 1)), photo=marked(name, seen))
+        stop = ("没有认出这两只杯子中的任何一只。请把杯子放在纸上，再拍一张。" if not seen["mug"]
+                else "桌上还有别的东西，没有认出是什么，怕撞到。请先拿走，再拍一张。" if seen["other"]
+                else "认出是 95 毫米的大钢杯。它还没有按新标准验收过，所以只报告位置，不动手。" if seen["cup"] != "small"
+                else "看不出把手朝哪边。请转一下杯子，再拍一张。" if seen["handle_deg"] is None else "")
+        if stop:
+            return send(dict(shown, status="refused", message=stop, token=self.token))
+        self.view = Lens(seen["colour"]).viewpoint()
+        self.pose = chain.to_arm(seen["x"], seen["y"], seen["handle_deg"])
+        e = [self.rng.gauss(0, s) for s in (chain.ERROR[0], chain.ERROR[0], chain.ERROR[1])]
+        self.true = self.pose[0] - e[0], self.pose[1] - e[1], (self.pose[2] - e[2]) % 360
+        self.decide(send, (name, seen), shown)
+
+    def decide(self, send, photo, shown=None):
+        send(dict(shown or {}, step="judge", **self.place()))
+        self.verdict = v = chain.judge(self.pose)
+        row = dict(step="done", status="ready" if v["go"] else "change", token=self.token, simulation=simulated(self.true, self.view), **self.place())
+        if v["go"]:
+            row["message"] = "预演通过，离可用范围的边界也有余量。会夹住杯身，放进右边的托盘。"
+        else:
+            row.update(why=chain.STATUS[v["why"]], can_follow=bool(v["target"]),
+                       message=chain.advice(self.pose, v["target"]) if v["target"] else "没有找到能通过预演的改法。请换个位置，再拍一张。")
+            if photo and v["target"]:
+                row["photo"] = marked(*photo, v["target"])
+        send(row)
+
+    def place(self):
+        x, y, yaw = self.pose
+        return dict(ahead_mm=round(x), left_mm=round(y), handle_deg=round(chain.signed(yaw)))
+
+    def move(self, req, send):
+        speed = req.get("speed", 2)
+        if speed not in (1, 2, 4):
+            raise ValueError("请选择 1、2 或 4 倍速。")
+        box, (cam, fovy) = {}, self.view
+
+        def watch(model, data, phase):
+            if "renderer" not in box:
+                box.update(renderer=artist(model, fovy), start=time.monotonic() - data.time / speed, last=-1.)
+            if data.time - box["last"] < speed / 15:
+                return
+            box["last"] = data.time
+            frame = mug_demo.image(box["renderer"], data, cam)
+            time.sleep(max(0, box["start"] + data.time / speed - time.monotonic()))
+            send(dict(step="move", simulation=frame, phase=phase, seconds=round(data.time, 2)))
+
+        t, p = self.true, self.pose
+        off = (p[0] - t[0], p[1] - t[1], chain.signed(p[2] - t[2]))
+        try:
+            row = oc.one((oc.SMALL, oc.HIGH_GRASP, (*t, off)), watch)
+        finally:
+            if "renderer" in box:
+                box["renderer"].close()
+        facts = dict(put_off_mm=round(math.hypot(*off[:2]), 1), put_off_deg=round(abs(off[2]), 1))
+        if not row["ahead"]:
+            return send(dict(facts, step="done", status="failed", token=self.token, message="动手前的复查没有通过，没有动。"))
+        facts.update(off_mm=row["off_mm"], tilt_deg=row["tilt"], peak_n=row["peak_n"])
+        hard = row["peak_n"] > oc.HARD_N
+        message = ("杯子已经放进托盘，松开了夹爪，站得稳。" + ("中途用力磕碰过一次。" if hard else "")) if row["good"] else "没有做好：杯子没有稳稳地站在托盘里。"
+        send(dict(facts, step="done", status="completed" if row["good"] else "failed", hard=hard, message=message, token=self.token))
+
+
+class Page(mug_demo.Handler):
+    def do_GET(self):
+        if self.headers.get("Host") != self.server.host:
+            return self.send_error(403)
+        if self.path == "/photos":
+            self.headers_for("application/json")
+            return self.wfile.write(json.dumps(photos()).encode())
+        files = {"/": (WEB / "index.html", "text/html"), "/app.js": (WEB / "app.js", "text/javascript"),
+                 "/page.css": (WEB / "page.css", "text/css"), "/style.css": (mug_demo.WEB / "style.css", "text/css")}
+        if self.path not in files:
+            return self.send_error(404)
+        path, content = files[self.path]
+        self.headers_for(content + "; charset=utf-8")
+        self.wfile.write(path.read_bytes())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8775)
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
+    spare_core()
+    os.chdir(ROOT)
+    with ThreadingHTTPServer(("127.0.0.1", args.port), Page) as server:
+        server.demo, server.guard, server.host = Table(), threading.Lock(), f"127.0.0.1:{args.port}"
+        print(f"http://{server.host}/  Ctrl+C 停止服务", flush=True)
+        if not args.no_browser:
+            webbrowser.open(f"http://{server.host}/")
+        server.serve_forever()

@@ -67,8 +67,8 @@ def contacts(model, data, part):
 mug.contacts = contacts
 
 
-def one(job):
-    """Strict go-ahead, then the true run judged by its end. Returns a row."""
+def one(job, watch=None):
+    """Strict go-ahead, then the true run judged by its end. Returns a row. `watch` sees every step of the true run."""
     global BUMPS
     from first_robots.mug_session import Plan, placed
     from research.protocols.turn_advice_check import TRAY
@@ -83,6 +83,8 @@ def one(job):
     seen = {}
 
     def on_step(model, data, phase):
+        if watch:
+            watch(model, data, phase)
         if BUMPS and "first" not in seen:
             seen["first"] = phase
         top = BUMPS[-1][1] if BUMPS else 0.
