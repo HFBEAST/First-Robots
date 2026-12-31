@@ -69,6 +69,22 @@ class SeeMugTests(unittest.TestCase):
         self.assertAlmostEqual(edge["off"], .5, delta=.06)
         self.assertGreater(sm.areas(z, self.frame, [(500., 900., 200., 300.)])[0]["off"], .9)
 
+    def test_a_strip_beside_visible_table_is_no_handle(self):
+        """A long strip on one side, as at the edge of a mat, and a small handle on another."""
+        def slab(a):
+            m = np.zeros((200, 200), np.uint8)
+            p = [100 + 30 * np.cos(np.radians(a)), 100 + 30 * np.sin(np.radians(a))]
+            cv = sm.cv2.circle(m, (int(round(p[0])), int(round(p[1]))), 10, 1, -1)
+            return cv
+        strip = np.zeros((200, 200), np.uint8)
+        strip[40:160, 64:72] = 1
+        real = slab(90)
+        left = (strip | real).astype(bool)
+        a, cover = sm.direction(slab, [strip, real], left, ~left)
+        self.assertAlmostEqual(a, 90, delta=3)
+        self.assertGreater(cover, .8)
+        self.assertIsNone(sm.direction(slab, [strip], strip.astype(bool), strip == 0)[0])
+
     def test_projection_matches_the_rays(self):
         u, v = sm.project(np.array([[30., 250., 0.]]), self.frame)
         ray = np.array([(u[0] - 319.5) / sm.F, (v[0] - 239.5) / sm.F, 1.])

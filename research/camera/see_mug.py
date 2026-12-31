@@ -10,7 +10,8 @@ How it works, and where each part was checked (research/reports/20261227-real-ca
    empty table, with windows that may lean (Bleyer et al. 2011).
 2. A circle of the known radius is fitted to the wall that faces the camera. Both mugs are tried; the wrong size does not fit.
 3. The place is moved a fixed 4.2 mm back towards the camera, the mean error of three pictures checked by colour.
-4. The handle is found by the paper it hides, which needs no depth on the handle.
+4. The handle is found by the table it hides, which needs no depth on the handle. Where bare table is seen there is no handle: on 31
+   December the edge of a green mat was taken for a handle, because only the largest hidden patch was looked at. No answer if no patch fits.
    The dots only depend on the camera's height and tilt over the table, so those two are compared with the empty picture every time.
    Sliding the camera or the paper sideways does no harm to this step.
 5. Many points above the working area that are not the mug mean that something else stands there. Low or small things are missed.
@@ -31,6 +32,7 @@ V, U = np.mgrid[:HIGH, :WIDE]
 RAY = np.stack([(U - 319.5) / F, (V - 239.5) / F, np.ones((HIGH, WIDE))], -1)
 Y0, Y1, X0, X1 = 100, 370, 120, 540                               # the part of the picture that is matched
 CROWD = 400                                                       # three photos of the mug alone: 21 to 102, one with a paper roll: 3932
+COVER = .3                                                        # least fit of a handle to what is hidden; right answers so far .36 to .84, a wrong one .16
 NEAR, FAR, ROWS, LIMIT = -32, 4, 9, .55                           # shift range in px, rows between depth and infrared, least match
 # The colour camera seen from the depth camera, fixed in the housing: from push1, checked on small0 and cup2.
 RIG_R = np.array([[0.999907, 0.011566, -0.007245], [-0.011528, 0.99992, 0.005201], [0.007304, -0.005117, 0.99996]])
@@ -224,21 +226,29 @@ def handle(cup, x, y, look, empty, z, W, frame):
     left = (r < R + out + 8) & (body == 0) & ~table & known & (s > .6 * paper)
     left[:Y0], left[Y1:] = 0, 0
     count, label = cv2.connectedComponents(cv2.morphologyEx(left.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)))[:2]
-    sizes = [(int((label == i).sum()), i) for i in range(1, count) if np.percentile(np.hypot(*X[label == i].T), 95) - R > .5 * out]
-    if not sizes:
-        return None, 0.
-    hidden = hull(np.argwhere(label == max(sizes)[1])[:, ::-1].astype(np.float32)) * (body == 0)
+    patches = [hull(np.argwhere(label == i)[:, ::-1].astype(np.float32)) * (body == 0) for i in range(1, count)
+               if (label == i).sum() >= 60 and np.percentile(np.hypot(*X[label == i].T), 95) - R > .5 * out]
 
-    def cover(a):                                                 # an upright slab, 15 mm thick
+    def slab(a):                                                  # upright, 15 mm thick, where the handle would be seen
         q, w, h = np.meshgrid([R, R + out], [-7.5, 7.5], [.2 * H, .88 * H])
         ca, sa = np.cos(np.radians(a)), np.sin(np.radians(a))
         u, v = project(np.stack([x + q * ca - w * sa, y + q * sa + w * ca, h], -1).reshape(-1, 3), frame)
-        m = hull(np.stack([u, v], -1)) * (body == 0)
-        return (m & hidden).sum() / max((m | hidden).sum(), 1)
+        return hull(np.stack([u, v], -1)) * (body == 0)
 
-    a = max(range(-180, 180, 6), key=cover)
-    a = max(np.arange(a - 6, a + 6.1, 1.), key=cover)
-    return float(a), float(cover(a))
+    return direction(slab, patches, left, table)
+
+
+def direction(slab, patches, left, table):
+    """The direction whose handle fits one hidden patch best, among those where less bare table is seen than hidden. (None, best fit) if poor."""
+    best, coarse = (0., None), {a: slab(a) for a in range(-180, 180, 6)}
+    free = {a: (m & table).sum() < (m & left).sum() for a, m in coarse.items()}
+    for hidden in patches:
+        cover = lambda m: (m & hidden).sum() / max((m | hidden).sum(), 1)
+        a = max(coarse, key=lambda t: cover(coarse[t]))
+        if free[a]:
+            a = max(np.arange(a - 6, a + 6.1, 1.), key=lambda t: cover(slab(t)))
+            best = max(best, (float(cover(slab(a))), float(a)))
+    return (best[1] if best[0] >= COVER else None), best[0]
 
 
 def others(cup, x, y, z, W, work):
