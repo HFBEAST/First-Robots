@@ -409,7 +409,7 @@ class Table:
             got = film(lambda watch: pc.pull(verdict["way"], self.pose, self.true, verdict["turn"], watch=watch), "pull")
             facts.update(pulled_mm=round(math.dist(got["pose"][:2], self.true[:2])), pull=got["why"] or "ok")
             self.true = got["pose"]
-            if got["tilt"] >= oc.TILT_DEG or got["why"].startswith("hit"):
+            if got["tilt"] >= oc.TILT_DEG:
                 return end(False, "拉近的时候出了问题，停下了。")
             self.pose = chain.seen(self.true, self.rng)
             send(dict(step="again", **self.place()))

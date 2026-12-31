@@ -87,9 +87,39 @@ class PlanTests(unittest.TestCase):
 
     def test_the_grip_in_the_words_of_the_photo(self):
         pose = 350., 0., 0.
-        self.assertEqual(mug_plan.side(pose, dict(around=0)), "下边")                  # nearest the arm is the lower side of the photo
-        self.assertEqual(mug_plan.side(pose, dict(around=90)), "左边")
-        self.assertEqual(mug_plan.side(pose, dict(around=-90)), "右边")
+        rim = lambda around: dict(kind="rim", around=around)
+        self.assertEqual(mug_plan.side(pose, rim(0)), "下边")                  # nearest the arm is the lower side of the photo
+        self.assertEqual(mug_plan.side(pose, rim(90)), "左边")
+        self.assertEqual(mug_plan.side(pose, rim(-90)), "右边")
+
+    def test_a_pull_by_the_rim_goes_before_one_by_the_handle(self):
+        pose, asked = (450., 60., 185.), []
+
+        def chosen(good, each=map):
+            asked.clear()
+            with mock.patch.object(pc, "stands", lambda way, *a: asked.append(way["kind"]) or good(way, *a)):
+                return pc.choose(pose, each)
+        whole = lambda f, *a: list(map(f, *a))                                         # like a process pool: everything is run
+        self.assertEqual(chosen(lambda *a: True)[0]["kind"], "rim")
+        self.assertNotIn("bar", asked)
+        only_bar = lambda way, *a: way["kind"] == "bar"
+        self.assertEqual(chosen(only_bar)[0]["kind"], "bar")
+        self.assertEqual(chosen(only_bar), chosen(only_bar, whole))
+        beside = lambda way, pose, turn, *copy: not copy                               # works only exactly where it was seen
+        self.assertIsNone(chosen(beside))
+        self.assertIsNone(chosen(beside, whole))
+        self.assertEqual(pc.by_the_handle((450., 60., 5.)), [])                        # the handle is behind the mug
+        x, y = mug_plan.pinch(pose, pc.by_the_handle(pose)[0])
+        self.assertLess(pc.away((x, y)), pc.away(pose))
+        self.assertIn("夹住把手", mug_plan.words(pose, dict(kind="pull", way=pc.by_the_handle(pose)[0], turn=0)))
+
+    def test_a_handle_that_brushes_the_table_is_measured(self):
+        """A mug held askew: its handle rubs. The force is what counts, not that it touches."""
+        way = pc.by_the_handle((441.9, 29.5, 174.7))[0]
+        got = pc.pull(way, (441.9, 29.5, 174.7), (441.9, 29.5, 174.7))
+        self.assertTrue(got["ok"], got)
+        self.assertLess(pc.away(got["pose"]), pc.REACHED)
+        self.assertLessEqual(got["peak_n"], 10)
 
     def test_the_fixed_jaw_comes_down_beside_the_rim(self):
         """At every way's planned place the fixed jaw is `gap` away from the wall it will touch, 15 mm below the rim, at the slant asked for."""

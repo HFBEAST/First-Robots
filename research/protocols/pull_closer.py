@@ -19,11 +19,22 @@ when the jaws close on nothing they open and the arm looks once more, once; a tr
 miss that is not made good counts as bad. Result: met. 4 of 167 ended badly (2.4 %), none hard, 163 done, the level way alone 6. All four
 tipped the mug over while pulling it closer, 4 of 29 pulls, all from 42 cm or more away. No third run. Practice before it: seeds 3 and 43, 468 runs of ways chosen for 78 layouts, none bad.
 Pilots before it: pick_a_way seeds 1-5, 11 (39 of 39 within reach, 2 of 234 runs bad); 36 far layouts of seed 41 (12 of 13 pulls ended well).
+
+What the first real photo showed (2026-12-31, mug 44 cm away, handle towards the arm): every pull was refused, because a pull had to pass without
+touching anything, although the limits above are about the end and about pressing. The held mug hangs askew and its handle brushes the table.
+So a pull is now tried like everything else: it must end with the mug upright and nearer, and must not press harder than 10 N. That alone did
+not help here: the pulls by the rim that ended well pressed too hard. New is a second kind for when no rim works: pinch the handle and drag
+the mug along the table on its foot. It forgives less when the look has the direction wrong: with 7 degrees of error 2 of 54 tipped at the
+photo's place, with 3 degrees, as the large model has it, none.
+Test of that, written before its run, once (seed 2026123117): 80 new layouts, all too far away to be taken at once, same errors, same limits
+over the whole chain; how many can be done is only reported. The seeds of the two runs above cannot be repeated with this file; their code is
+in the history (12e3883). Practice before it: seed 51 (36 far layouts, handle tried first: 29 of 29 done), seed 53 (28 of 29, one tipped by
+the handle), seeds 52 and 54 and the photo's place for choosing.
 `python -m research.protocols.pull_closer pilot COUNT SEED` or `... final`
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from itertools import repeat
+from itertools import islice, repeat
 import json
 import math
 from pathlib import Path
@@ -44,9 +55,10 @@ from research.protocols import rim_grasp as rg
 from research.protocols.real_mug import spare_core
 from research.protocols.turn_advice_check import TRAY
 
-OUT = Path("research/reports/20261231-pick-a-way.json")
-FINAL = 200, 2026123116
+OUT = Path("research/reports/20261231-pull-closer.json")
+FINAL = 80, 2026123117                                 # far layouts, seed
 BASE = 38.8                                            # mm from the arm's origin to the axis it turns about
+FALLEN = 60                                            # degrees: past this the mug does not come back up
 REACHED, TO = 385., 320.                               # mm from that axis: farther away it is pulled; how far it is pulled in
 PULLS = [dict(pw.rim(p, a, 0, pw.GAP), up=20) for p in (30, 22) for a in (60, -60, 75, -75, 90, -90)]
 TURNS = (0, 10, 20)                                    # degrees the arm may swing away from the tray while pulling
@@ -62,12 +74,13 @@ def target(pose, turn=0):
     return BASE + TO * math.cos(a), TO * math.sin(a), pose[2] + turn
 
 
-def pull(way, seen, true, turn=0, physics=None, watch=None, hop=.015):
-    """Pull the mug that stands at `true`, planned for `seen` (mm, degrees). Returns dict(ok, why, pose, tilt, peak_n)."""
+def pull(way, seen, true, turn=0, physics=None, watch=None, trial=False):
+    """Pull the mug that stands at `true`, planned for `seen` (mm, degrees). Returns dict(ok, why, pose, tilt, peak_n).
+    `trial`: only a preview, so it ends as soon as it can no longer pass."""
     s = ct.session_for(oc.SMALL, true[2], {"body": way})
     task = dict(s.task, tray_xy_m=TRAY)
     task["cylinder"] = dict(task["cylinder"], initial_center_world_m=[true[0] / 1000, true[1] / 1000, task["cylinder"]["initial_center_world_m"][2]])
-    goal = target(seen, turn)
+    goal, hop = target(seen, turn), way.get("hop", 15) / 1000
     fix = lambda a, b: rg.configure(dict(s.task, tray_xy_m=TRAY), seen[2], "body", dict(body=way, source_xy_m=[a[0] / 1000, a[1] / 1000], destination_xy_m=[b[0] / 1000, b[1] / 1000]), landing_shift=False)
     points = [tuple(p + (g - p) * f for p, g in zip(seen, goal)) for f in np.linspace(0, 1, 9)]
     first = fix(seen, points[1])
@@ -77,7 +90,7 @@ def pull(way, seen, true, turn=0, physics=None, watch=None, hop=.015):
     if physics:
         model = perturbed(model, *physics)
     body, opened = model.body("task_cylinder").id, way["open"]
-    q, worst = np.array(first["initial_qpos_rad"], float), 0.
+    q, worst, peak, what = np.array(first["initial_qpos_rad"], float), 0., 0., ""
     up = lambda p, h=way["up"] / 1000: [p[0], p[1], p[2] + h]
     moves = [("over", up(first["grasp_site_world_m"]), opened, 3.), ("down", first["grasp_site_world_m"], opened, 2.), ("close", None, rg.CLOSE, 1.)]
     moves += [("lift", up(first["lift_site_world_m"][:2] + [low], hop), rg.CLOSE, 1.)] + [("pull", p, rg.CLOSE, .5) for p in path[1:]] + [("put down", path[-1][:2] + [low + .002], rg.CLOSE, 1.), ("let go", None, opened, 1.), ("up", up(path[-1], .045), opened, 2.), ("wait", None, opened, 1.)]
@@ -87,9 +100,9 @@ def pull(way, seen, true, turn=0, physics=None, watch=None, hop=.015):
 
     def done(ok, why):
         a = data.xmat[body].reshape(3, 3)
-        return dict(ok=ok, why=why, pose=(1000 * float(data.xpos[body][0]), 1000 * float(data.xpos[body][1]), math.degrees(math.atan2(a[1, 0], a[0, 0])) % 360), tilt=round(tilt(), 1), most_tilt=round(worst, 1))
+        return dict(ok=ok, why=why, pose=(1000 * float(data.xpos[body][0]), 1000 * float(data.xpos[body][1]), math.degrees(math.atan2(a[1, 0], a[0, 0])) % 360), tilt=round(tilt(), 1), most_tilt=round(worst, 1), peak_n=round(peak, 1), what=what)
 
-    ends = []                                              # all places first: out of reach is known before anything moves
+    ends, pulled = [], 0                                   # all places first: out of reach is known before anything moves
     for name, place, jaw, _ in moves:
         if place is not None:
             got = rg.solve(model, place, q, first["side_pose_ik"])
@@ -109,33 +122,70 @@ def pull(way, seen, true, turn=0, physics=None, watch=None, hop=.015):
             mujoco.mj_step(model, data)
             if k % 5 == 0:
                 mujoco.mj_forward(model, data)
-                hit = mug.contacts(model, data, "body")["forbidden_penetrations"]
+                force, pair = pressed(model, data, "handle" if way["kind"] == "bar" else "body")
+                if force > peak:
+                    peak, what = force, f"{pair} ({name})"
                 worst = max(worst, tilt())
                 if watch:
                     watch(model, data, name)
-                if hit:
-                    return done(False, f"hit:{name} {hit[0][:2]}")
-                if worst > 30:
+                if worst > FALLEN:
                     return done(False, "tipped:" + name)
+                if trial and peak > oc.HARD_N:
+                    return done(False, "hard")
+        pulled += name == "pull"
+        if trial and pulled == 3 and math.dist(data.xpos[body][:2], (true[0] / 1000, true[1] / 1000)) < .4 * math.dist(points[0][:2], points[3][:2]) / 1000:
+            return done(False, "not moved")                # left behind: the rest of the way changes nothing
     end = done(True, "")
-    ok = end["tilt"] < oc.TILT_DEG and away(end["pose"]) < REACHED - 10
-    return dict(end, ok=ok, why="" if ok else "not moved")
+    why = "tipped:end" if end["tilt"] >= oc.TILT_DEG else "not moved" if away(end["pose"]) >= REACHED - 10 else "hard" if peak > oc.HARD_N else ""
+    return dict(end, ok=not why, why=why)
+
+
+def pressed(model, data, part):
+    """Total force, N, where something touches that should not, and what it is. The held mug hangs askew, so its handle may brush the table:
+    that is no failure by itself. What counts is how hard, and how the mug stands in the end (PD-20261231-36)."""
+    pairs = {frozenset(map(str, row[:2])) for row in mug.contacts(model, data, part)["forbidden_penetrations"]}
+    total, force = 0., np.zeros(6)
+    for i, c in enumerate(data.contact if pairs else ()):
+        g, h = int(c.geom1), int(c.geom2)
+        if frozenset((model.geom(g).name or str(g), model.geom(h).name or str(h))) in pairs:
+            mujoco.mj_contactForce(model, data, i, force)
+            total += float(np.linalg.norm(force[:3]))
+    return total, " / ".join(sorted(next(iter(pairs)))) if pairs else ""
 
 
 def stands(way, pose, turn, d=(0, 0, 0), physics=None):
-    return pull(way, pose, tuple(a + b for a, b in zip(pose, d)), turn, physics)["ok"]
+    return pull(way, pose, tuple(a + b for a, b in zip(pose, d)), turn, physics, trial=True)["ok"]
+
+
+def by_the_handle(pose):
+    """Ways to pinch the handle from above at a slant and drag the mug along the table. The wrist turns with the handle, or stays level."""
+    rel = chain.signed(pose[2] - math.degrees(rg.pan((pose[0] / 1000, pose[1] / 1000))) - 180)       # 0: the handle points at the arm
+    if abs(rel) > 75:
+        return []                                                                                    # behind the mug or beside it, out of reach
+    rolls = [q for q in dict.fromkeys((90, -90, round(90 + rel), round(-90 + rel), round(90 - rel), round(-90 - rel))) if abs(q) <= 150]
+    return [dict(kind="bar", pitch=p, roll=q, around=round(rel), z=40, gap=pw.GAP, open=.6, up=40, hop=0) for p in (45, 60, 30) for q in rolls]
 
 
 def choose(pose, each=map):
-    """(way, turn) for pulling the mug seen at `pose` closer, or None. It must work where it was seen and, as in pick_a_way, a little beside,
-    there with half or 1.5 times the friction and half or twice the weight."""
+    """(way, turn) for pulling the mug seen at `pose` closer, or None. By its rim if possible; else by its handle, which forgives less when the
+    look was off. It must work where it was seen and, as in pick_a_way, a little beside, there with half or 1.5 times the friction and half or
+    twice the weight. With a process pool three candidates are checked at a time: same answer, sooner."""
     near = lambda w: abs(chain.signed(math.degrees(rg.pan((pose[0] / 1000, pose[1] / 1000))) + 180 - w["around"] - pose[2]))
     turns = [t for t in TURNS if ct.gap_mm(oc.SMALL, *target(pose, t)) >= 15]
-    options = [(w, t) for w in sorted(PULLS, key=lambda w: (-min(near(w), 60), PULLS.index(w))) for t in turns]
-    ways, turns = [w for w, _ in options], [t for _, t in options]
-    for (way, turn), passed in zip(options, each(stands, ways, repeat(pose), turns)):
-        if passed and all(each(stands, repeat(way), repeat(pose), repeat(turn), pw.COPIES, [MEMBERS[i % 4] for i in range(len(pw.COPIES))])):
-            return way, turn
+    rims = [(w, t) for w in sorted(PULLS, key=lambda w: (-min(near(w), 60), PULLS.index(w))) for t in turns[:1] + turns[1:][-1:]]
+    n, together = len(pw.COPIES), 1 if each is map else 3
+    for options in (rims, [(w, t) for w in by_the_handle(pose) for t in turns[:1]]):
+        works = (o for o, ok in zip(options, each(stands, [w for w, _ in options], repeat(pose), [t for _, t in options])) if ok)
+        while group := list(islice(works, together)):
+            passed = each(stands, [w for w, _ in group for _ in range(n)], repeat(pose), [t for _, t in group for _ in range(n)], pw.COPIES * len(group), [MEMBERS[i % 4] for i in range(n)] * len(group))
+            if together == 1:
+                if all(passed):
+                    return group[0]
+                continue
+            passed = list(passed)
+            for i, option in enumerate(group):
+                if all(passed[i * n:i * n + n]):
+                    return option
     return None
 
 
@@ -159,11 +209,12 @@ def both(job):
             row = dict(good=False, reason="gave up, mug standing", peak_n=0.)          # only counted if the arm has touched the mug before
             break
         got = pull(plan[0], pose, true, plan[1])
-        pulls.append(dict(way=plan[0], turn=plan[1], to=got["pose"], why=got["why"]))
+        pulls.append(dict(way=plan[0], turn=plan[1], to=got["pose"], why=got["why"], peak_n=got["peak_n"], what=got["what"], most_tilt=got["most_tilt"]))
         true = got["pose"]
-        if got["tilt"] >= oc.TILT_DEG or got["why"].startswith("hit"):
+        if got["tilt"] >= oc.TILT_DEG:                         # lies on the table: nothing to look at again
             row = dict(good=False, reason="pull " + got["why"], peak_n=0.)
             break
+    row = dict(row, peak_n=max([row["peak_n"], *(p["peak_n"] for p in pulls)]))
     steps = len(pulls) + misses + bool(way)
     return dict(row if steps else {}, steps=steps, way=way, pulls=pulls, misses=misses, true=start, level=chain.judge(chain.seen(start, random.Random(seed)))["go"], seconds=time.time() - begin)
 
@@ -182,16 +233,19 @@ if __name__ == "__main__":
     spare_core()
     final = sys.argv[1] == "final"
     begin, (count, seed) = time.time(), FINAL if final else map(int, sys.argv[2:4])
-    with ProcessPoolExecutor(18) as pool:
-        rows = list(pool.map(both, sorted(chain.starts(seed, count), key=lambda j: -away(j[1])), chunksize=1))      # the far ones take longest: first
+    jobs = [j for j in chain.starts(seed, 5 * count) if away(j[1]) > REACHED][:count]
+    with ProcessPoolExecutor(17) as pool:
+        rows = list(pool.map(both, sorted(jobs, key=lambda j: -away(j[1])), chunksize=1))
     out = summary(rows)
     print(json.dumps(out, ensure_ascii=False), "%.0f s" % (time.time() - begin))
     if final:
         out["passed"] = out["bad_share"] <= .05 and out["hard_share"] <= .10
-        keep = ("true", "steps", "misses", "way", "pulls", "level", "good", "reason", "off_mm", "tilt", "peak_n")
+        keep = ("true", "steps", "misses", "way", "pulls", "good", "reason", "off_mm", "tilt", "peak_n")
         runs = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+        assert str(seed) not in runs, "this run is done; it is not repeated"
         runs[str(seed)] = dict(error=chain.ERROR, **out, rows=[{k: r.get(k) for k in keep} for r in rows])
         OUT.write_text(json.dumps(runs, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(Counter(("handle" if p["way"]["kind"] == "bar" else "rim", p["why"] or "ok") for r in rows for p in r["pulls"]))
     for r in rows:
         if r["steps"] and not r["good"]:
             print([round(v) for v in r["true"]], r["steps"], {k: r.get(k) for k in ("reason", "off_mm", "tilt", "peak_n", "what")}, [(p["why"], [round(v) for v in p["to"]]) for p in r["pulls"]])

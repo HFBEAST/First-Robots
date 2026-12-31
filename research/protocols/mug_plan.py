@@ -5,6 +5,7 @@ nothing itself, and then only for what is needed: the handle stays as it is unle
 """
 import math
 
+from first_robots import mug
 from research.protocols import cup_types as ct
 from research.protocols import outcome_check as oc
 from research.protocols import pick_a_way as pw
@@ -42,7 +43,10 @@ def targets(pose):
 
 
 def pinch(pose, way):
-    """The place on the rim that is held, in the arm's frame, mm."""
+    """The place that is held, on the rim or on the handle, in the arm's frame, mm."""
+    if way["kind"] == "bar":
+        a = math.radians(pose[2])
+        return pose[0] + 1000 * mug.HANDLE_OFFSET * math.cos(a), pose[1] + 1000 * mug.HANDLE_OFFSET * math.sin(a)
     a = rg.pan((pose[0] / 1000, pose[1] / 1000)) + math.pi - math.radians(way["around"])
     return pose[0] + 39 * math.cos(a), pose[1] + 39 * math.sin(a)
 
@@ -59,7 +63,8 @@ def words(pose, p):
         return f"自己选的抓法：从斜上方伸下去，夹住杯口的{side(pose, p['way'])}，避开把手，放进右边的托盘。预演时故意偏开 5 毫米、10° 也都做成了。"
     if p["kind"] == "pull":
         x, y, _ = pc.target(pose, p["turn"])
-        return f"太远，直接搬会晃。先夹住杯口的{side(pose, p['way'])}，把杯子拉近约 {math.hypot(x - pose[0], y - pose[1]) / 10:.0f} 厘米放下，重新看一眼，再正式抓。"
+        how = "夹住把手，贴着桌面把杯子拖近" if p["way"]["kind"] == "bar" else f"夹住杯口的{side(pose, p['way'])}，把杯子拉近"
+        return f"太远，直接搬会晃。先{how}约 {math.hypot(x - pose[0], y - pose[1]) / 10:.0f} 厘米放下，重新看一眼，再正式抓。"
     if not p["target"]:
         return "没有找到能做的抓法，也没有找到能做的位置。请换个地方，再拍一张。"
     turned = abs(chain.signed(p["target"][2] - pose[2])) >= 5
