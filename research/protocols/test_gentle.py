@@ -61,6 +61,26 @@ class Gentle(unittest.TestCase):
         self.assertTrue(row["ok"], row)
         self.assertLess(math.hypot(row["pose"][0] - 38.8, row["pose"][1]), 385)
 
+    def test_jaws_that_closed_on_nothing_leave_the_mug_standing(self):
+        """The one mug that tipped in the first check: seen 10.8 mm off, the jaws closed beside it and the arm went on."""
+        seen, true = (316.4, 72.2, 67.2), (311.3, 81.7, 63.8)
+        row = gentle.take(gentle.WAYS[1], seen, true, (.9, 1.6))
+        self.assertEqual((row["why"], row["inside"], row["good"]), ("missed", False, False))
+        self.assertLess(math.dist(row["pose"][:2], true[:2]), 5)
+        self.assertLess(row["end_tilt"], 1)
+
+    def test_a_knock_beside_the_place_is_no_reason_to_refuse_but_a_fall_is(self):
+        def move(marks):
+            def go(way, pose, true, physics, watch=None, trial=""):
+                mark = 2 if trial == "strict" else marks[way].pop(0)
+                return dict(ok=mark == 2, good=mark > 0, why="", inside=False, rise_mm=1., end_tilt=0. if mark else 60.)
+            return go
+        pick = lambda enough, **marks: gentle.best(move(marks), list(marks), (300., 0., 0.), map, enough)
+        self.assertEqual(pick(5, a=[2, 2, 1, 2, 2, 2], b=[2] * 6), "b")
+        self.assertEqual(pick(5, a=[2, 2, 1, 2, 2, 2], b=[2, 0, 2, 2, 2, 2]), "a")
+        self.assertIsNone(pick(5, a=[2, 1, 1, 2, 2, 2], b=[2, 0, 2, 2, 2, 2]))
+        self.assertEqual(pick(4, a=[2, 1, 1, 2, 2, 2]), "a")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -24,6 +24,11 @@ Nobody touches the mug. Of the layouts in which the arm moves it: at most 5 % do
 water over the rim) and at most 10 % press harder than 10 N (both PD-20261231-36); no finger inside the mug, ever (PD-20261231-41); at most
 10 % touch down faster than 50 mm/s (chosen here, for now: as if dropped from 0.13 mm, 0.7 mJ with a full mug; the smallest impact class
 for glass and housings, IK01 of IEC 62262, is 140 mJ). How many can be done is only reported. Practice before it: seeds 61 to 64.
+Result (20261231-gentle.json): moved in 100, done 99, 1 pressed hard, 2 touched down fast, but one mug tipped and a finger got into it, so the
+condition "never" was missed. It had been seen 10.8 mm off, the jaws closed on nothing and the arm went on. And 17 far mugs were not tried.
+Second and last round. Changed: the jaw's own angle tells when nothing is held, then the arm opens, backs off and looks again (at most four
+goes); a preview is no stricter than the conditions here (best); the jaws are open wider round the handle. Run once with the same conditions
+on 120 other new layouts, seed 2026123119, written before its run; practice: seed 65, 34 of 36 moved, all done.
 `python -m research.protocols.gentle pilot COUNT SEED` or `... final`
 """
 from collections import Counter
@@ -47,8 +52,8 @@ from research.protocols.real_mug import spare_core
 from research.protocols.turn_advice_check import TRAY
 
 CUP = oc.SMALL
-OUT = Path("research/reports/20261231-gentle.json")
-FINAL = 120, 2026123118                       # layouts, seed
+OUT = Path("research/reports/20261231-gentle-2.json")
+FINAL = 120, 2026123119                       # layouts, seed
 BASE = .0388
 FREE_MM, FULL = 17., 1.8                       # room above the water, the mug is about four fifths full; its weight then, of an empty one of 300 g
 RISE_MM, TOUCH_MM_S, HOP_MM = 8.5, 50., .5     # limits, see the report: half of that room; as if dropped from 0.13 mm; foot above the table while drawn along it
@@ -57,6 +62,7 @@ CARRY_M_S, DRAW_M_S, PRESS_MM = .08, .06, .6    # while drawn along the table th
 DOWN_MM_S, LEFT = 10., .1                      # speed of the last way down; share of the mug's weight still on the arm when it stops there
 STEADY = "down", "lift", "carry", "lower"
 TABLE = "settle", "down", "meet", "close", "yield"             # the mug still stands where it stood
+EMPTY_RAD = .08                                # a jaw that comes this near to where it was told to close holds nothing (it stops .15 to .55 short when it holds the mug)
 SQUEEZE, JAW_RAD_S, LIFT_PER_S = .25, .15, 6.   # rad the jaw is told to close past the mug, its speed near the mug (about 15 mm/s), correction of sag
 
 
@@ -208,7 +214,7 @@ def width(model, pose, way):
     angles = np.linspace(-.15, 1.7, 75)
     wide = np.array([apart(q) for q in angles])
     find = lambda w: float(np.interp(w, wide, angles))
-    return min(find(thick + way["gap"] / 1000 + .012), way["open"]), find(thick)
+    return min(find(thick + (way["gap"] + way["room"]) / 1000), way["open"]), find(thick)
 
 
 def smooth(f):
@@ -257,6 +263,8 @@ def play(model, data, moves, meter, arm, watch=None, stop=None):
             if name == "slowly down" and load() / carried < LEFT:        # the table carries the mug: only now may the jaws open
                 break
         now = np.r_[want, data.ctrl[5]]
+        if name == "close" and data.qpos[5] - end < EMPTY_RAD:           # the jaw's own angle tells: there is nothing between the jaws
+            return "missed"
     return ""
 
 
@@ -304,16 +312,30 @@ def setup(way, seen, true, physics, tray_there=True):
         m, data = scene(task, [*down[0], near], true[2])
         m = perturbed(m, *physics) if physics else m
         first = [("settle", None, None, 1.), ("down", down[1:2], None, 2.), ("meet", down[2:], None, 1.), ("close", None, held - SQUEEZE, shut), ("yield", None, None, .6)]
-        return m, data, first, lambda off: [("rest", None, None, .4), ("loosen", None, near, shut), ("aside", off[:1], None, 1.), ("away", off[1:], None, 2.), ("look", None, None, .5)]
+        back = [("loosen", None, near, shut), ("away", [down[1], down[0]], None, 2.), ("look", None, None, .5)]      # nothing held: open and leave the way it came
+        return m, data, first, back, lambda off: [("rest", None, None, .4), ("loosen", None, near, shut), ("aside", off[:1], None, 1.), ("away", off[1:], None, 2.), ("look", None, None, .5)]
     return reach, ready
+
+
+def never(m):
+    return m.inside or m.water.rise > FREE_MM
 
 
 def fails(m):
     return m.inside or m.peak > oc.HARD_N or m.water.rise > RISE_MM or m.touch > TOUCH_MM_S or m.hop > HOP_MM
 
 
-def take(way, seen, true, physics=None, watch=None, trial=False):
-    """Carry the mug that stands at `true` (mm, degrees), seen at `seen`, into the tray. `trial`: a preview, ends as soon as it cannot pass."""
+def run(model, data, moves, back, meter, reach, watch, trial):
+    """`trial`: a preview, ends as soon as it breaks a limit ("strict") or does what must never happen ("never")."""
+    arm, stop = (reach.model, reach.data), {"strict": fails, "never": never}.get(trial)
+    why = play(model, data, moves, meter, arm, watch, stop)
+    if why == "missed":
+        why = play(model, data, back, meter, arm, watch, stop) or why
+    return why
+
+
+def take(way, seen, true, physics=None, watch=None, trial=""):
+    """Carry the mug that stands at `true` (mm, degrees), seen at `seen`, into the tray."""
     reach, ready = setup(way, seen, true, physics)
     a, low, up, gap = (seen[0] / 1000, seen[1] / 1000), way["z"] / 1000, way["up"] / 1000, way["gap"] / 1000
     b = tuple(rg.landing(a, TRAY, seen[2]))
@@ -323,10 +345,10 @@ def take(way, seen, true, physics=None, watch=None, trial=False):
     if any(q is None for part in poses for q in part):
         return dict(ok=False, good=False, why="far")
     down, lift, over, lower, slow, off = poses
-    model, data, first, last = ready(down)
+    model, data, first, back, last = ready(down)
     moves = [*first, ("lift", lift, None, 2.), ("carry", over, None, max(2.5, length(a, b) / CARRY_M_S)), ("lower", lower, None, 1.5), ("slowly down", slow, None, 12 / DOWN_MM_S), *last(off)]
     meter = Meter(model, data, "body")
-    why = play(model, data, moves, meter, (reach.model, reach.data), watch, fails if trial else None)
+    why = run(model, data, moves, back, meter, reach, watch, trial)
     row = result(model, data, meter, why, b)
     got = mug.contacts(model, data, "body")
     stands = bool(got["tray_support_force_n"] > 0 and got["fixed_jaw_force_n"] == got["moving_jaw_force_n"] == 0 and np.all(tray.margin_xy(model, data) >= 0))
@@ -334,7 +356,7 @@ def take(way, seen, true, physics=None, watch=None, trial=False):
     return dict(row, good=good, ok=good and not fails(meter), why=why or ("" if good else "not standing in the tray"), seconds=round(sum(m[3] for m in moves), 1))
 
 
-def drag(way, seen, true, physics=None, watch=None, trial=False, turn=0):
+def drag(way, seen, true, physics=None, watch=None, trial="", turn=0):
     """Pull the mug closer by its handle, its foot on the table all the way. The hand is on the handle, so nothing but the handle is touched."""
     from research.protocols import pull_closer as pc
 
@@ -344,10 +366,10 @@ def drag(way, seen, true, physics=None, watch=None, trial=False, turn=0):
     poses = [[reach(a, low + up + .02, gap), reach(a, low, gap), reach(a, low)], [reach(c, low - PRESS_MM / 1000) for c in line(a, b, 25)[1:]], [reach(b, h, gap) for h in np.linspace(low, low + up + .02, 4)]]
     if any(q is None for part in poses for q in part):
         return dict(ok=False, good=False, why="far")
-    model, data, first, last = ready(poses[0])
+    model, data, first, back, last = ready(poses[0])
     moves = [*first, ("draw", poses[1], None, length(a, b) / DRAW_M_S), *last(poses[2])]
     meter = Meter(model, data, "body" if way["kind"] == "body" else "handle")
-    why = play(model, data, moves, meter, (reach.model, reach.data), watch, fails if trial else None)
+    why = run(model, data, moves, back, meter, reach, watch, trial)
     row = result(model, data, meter, why, b)
     good = bool(not why and meter.lean() < oc.TILT_DEG and pc.away(row["pose"]) < pc.REACHED)
     return dict(row, good=good, ok=good and not fails(meter), why=why or ("" if good else "not closer"), seconds=round(sum(m[3] for m in moves), 1))
@@ -366,64 +388,73 @@ def result(model, data, m, why, aim):
 
 
 def body(pitch, roll, z, past):
-    return dict(kind="body", pitch=pitch, roll=roll, z=z, past=past, gap=8, open=1.7, up=30)
+    return dict(kind="body", pitch=pitch, roll=roll, z=z, past=past, gap=8, room=12, open=1.7, up=30)
 
 
 # From outside, both jaws beside the mug. The lower the hold the sooner it is tried: people drink from the rim. The slanted ones go over the handle.
 WAYS = [body(*w) for w in ((0, -90, 55, 6), (28, -90, 65, 4), (22, -90, 70, 4), (22, 90, 70, 4), (20, -90, 78, 8), (20, 90, 78, 4), (10, -90, 78, 8))]
 # Out of reach for lifting: a full mug is too heavy for a stretched arm (the motors give 2.94 Nm). Then it is drawn closer on its foot.
-DRAGS = [WAYS[0]] + [dict(kind="bar", pitch=p, roll=q, z=z, gap=8, open=1., up=40) for p, q, z in ((30, -90, 40), (45, -90, 40), (30, -90, 30), (45, 90, 30))]
+DRAGS = [WAYS[0]] + [dict(kind="bar", pitch=p, roll=q, z=z, gap=14, room=20, open=1., up=40) for p, q, z in ((30, -90, 40), (45, -90, 40), (30, -90, 30), (45, 90, 30))]
 PHYSICS = [(f, m) for f in (.5, 1.5) for m in (1., FULL)]        # half and 1.5 times the friction; empty and full of water
 
 
 def beside(move, way, pose, k):
+    """A preview with the mug a little beside where it was seen. 2: within all limits. 1: nothing that must not happen, but a knock, a quick
+    touch-down or more waves than wished, or the jaws closed on nothing and left the mug standing. 0: anything worse."""
     from research.protocols import pick_a_way as pw
 
-    return move(way, pose, tuple(a + b for a, b in zip(pose, pw.COPIES[k])), PHYSICS[k % 4], trial=True)["ok"]
+    row = move(way, pose, tuple(a + b for a, b in zip(pose, pw.COPIES[k])), PHYSICS[k % 4], trial="never")
+    safe = row["why"] != "far" and (row["good"] or row["why"] in ("missed", "not closer")) and not row["inside"] and row["rise_mm"] <= FREE_MM and row["end_tilt"] < oc.TILT_DEG
+    return 2 if row["ok"] else int(safe)
 
 
-def first_that_holds(move, ways, pose, each):
-    """The first way that works where the mug was seen and also a little beside it, with other friction, empty and full."""
+def best(move, ways, pose, each, enough):
+    """The first way that keeps all limits where the mug was seen and in all six places beside it. Else the one that keeps them in most, at
+    least `enough` of the six, and does nothing worse than a knock in the others: refusing is no stricter than judging."""
     from itertools import repeat
 
-    for way, row in zip(ways, list(each(move, ways, repeat(pose), repeat(pose), repeat((1., FULL)), repeat(None), repeat(True)))):
-        if row["ok"] and all(each(beside, repeat(move), repeat(way), repeat(pose), range(6))):
+    second = enough - 1, None
+    for way, row in zip(ways, list(each(move, ways, repeat(pose), repeat(pose), repeat((1., FULL)), repeat(None), repeat("strict")))):
+        marks = list(each(beside, repeat(move), repeat(way), repeat(pose), range(6))) if row["ok"] else [0]
+        if min(marks) == 2:
             return way
-    return None
+        if min(marks) == 1 and marks.count(2) > second[0]:
+            second = marks.count(2), way
+    return second[1]
 
 
 def choose(pose, each=map):
     """How to take the mug seen at `pose` (arm frame, mm and degrees), or None."""
-    return first_that_holds(take, WAYS, pose, each)
+    return best(take, WAYS, pose, each, 5)
 
 
 def choose_drag(pose, each=map):
-    """How to bring it closer when it cannot be taken where it stands: held round the outside, else by the handle."""
-    return first_that_holds(drag, DRAGS, pose, each)
+    """How to bring it closer when it cannot be taken where it stands: held round the outside, else by the handle. More misses are allowed than
+    for taking: the mug stays on the table, and the arm looks again before it goes on."""
+    return best(drag, DRAGS, pose, each, 4)
 
 
 def both(job):
-    """One layout from first look to last. Every look is a little wrong, nobody knows how slippery the mug is or how full."""
+    """One layout from first look to last. Every look is a little wrong, nobody knows how slippery the mug is or how full. Up to four goes: after
+    each one that did not end in the tray with the mug still standing the arm looks again."""
     seed, true = job
-    rng, begin, drags, start = random.Random(seed), time.time(), [], true
+    rng, begin, start, steps = random.Random(seed), time.time(), true, []
     physics = rng.uniform(.5, 1.5), rng.uniform(1, FULL)
-    while True:
-        pose, stood = chain.seen(true, rng), true
-        way = choose(pose)
-        if way or len(drags) == 2:
-            break
-        way = choose_drag(pose)
+    while len(steps) < 4:
+        pose = chain.seen(true, rng)
+        move, way = take, choose(pose)
+        if not way:
+            move, way = drag, choose_drag(pose)
         if not way:
             break
-        drags.append(dict(drag(way, pose, true, physics), way=way))
-        true, way = drags[-1]["pose"], None
-        if drags[-1]["end_tilt"] >= oc.TILT_DEG:
+        steps.append(dict(move(way, pose, true, physics), way=way, move=move.__name__, seen=pose, stood=true))
+        true = steps[-1]["pose"]
+        if move is take and steps[-1]["why"] != "missed" or steps[-1]["end_tilt"] >= oc.TILT_DEG:
             break
-    row = take(way, pose, true, physics) if way else {}
-    ahead, steps = bool(way or drags), [*drags, *([row] if way else [])]
     worst = {k: max((r[k] for r in steps), default=0) for k in ("rise_mm", "tilt", "touch_mm_s", "hop_mm", "peak_n")}
-    return dict(start=start, physics=physics, ahead=ahead, seen=pose, stood=stood, way=way, drags=drags, last=row, **worst, inside=any(r["inside"] for r in steps), spilled=worst["rise_mm"] > FREE_MM,
-                done=bool(row.get("good") and worst["rise_mm"] <= FREE_MM), standing=not steps or steps[-1]["end_tilt"] < oc.TILT_DEG, seconds=round(time.time() - begin, 1))
+    last = steps[-1] if steps else {}
+    return dict(start=start, physics=physics, ahead=bool(steps), steps=steps, **worst, inside=any(r["inside"] for r in steps), spilled=worst["rise_mm"] > FREE_MM,
+                done=bool(last.get("good") and last["move"] == "take" and worst["rise_mm"] <= FREE_MM), standing=not steps or last["end_tilt"] < oc.TILT_DEG, seconds=round(time.time() - begin, 1))
 
 
 def summary(rows):
@@ -432,16 +463,16 @@ def summary(rows):
     middle = lambda k: [sorted(r[k] for r in go)[int(q * (len(go) - 1))] for q in (.5, .9, 1)]
     return dict(layouts=len(rows), went_ahead=len(go), done=sum(r["done"] for r in go), not_done=share(sum(not r["done"] for r in go)), hard=share(sum(r["peak_n"] > oc.HARD_N for r in go)),
                 finger_inside=sum(r["inside"] for r in go), spilled=sum(r["spilled"] for r in go), fell=sum(not r["standing"] for r in go), quick_touch=share(sum(r["touch_mm_s"] > TOUCH_MM_S for r in go)),
-                drawn_closer=sum(bool(r["drags"]) for r in go), middle_90_most={k: middle(k) for k in ("rise_mm", "tilt", "touch_mm_s", "peak_n")},
-                ways=Counter("%d/%d/%d" % tuple(r["way"][k] for k in ("pitch", "roll", "z")) for r in go if r["way"]).most_common())
+                drawn_closer=sum(any(d["move"] == "drag" for d in r["steps"]) for r in go), closed_on_nothing=sum(any(d["why"] == "missed" for d in r["steps"]) for r in go), middle_90_most={k: middle(k) for k in ("rise_mm", "tilt", "touch_mm_s", "peak_n")},
+                ways=Counter("%d/%d/%d" % tuple(d["way"][k] for k in ("pitch", "roll", "z")) for r in go for d in r["steps"] if d["move"] == "take").most_common())
 
 
 def show(rows):
     for r in rows:
         if not r["done"]:
             rel = chain.signed(r["start"][2] - math.degrees(math.atan2(r["start"][1], r["start"][0] - 1000 * BASE)))
-            print("%.0f mm, handle %.0f" % (math.hypot(r["start"][0] - 1000 * BASE, r["start"][1]), rel), "not tried" if not r["ahead"] else {k: r[k] for k in ("way", "rise_mm", "touch_mm_s", "peak_n", "standing")},
-                  [(d["why"], d["what"], [round(v) for v in d["pose"]]) for d in r["drags"]], {k: r["last"].get(k) for k in ("why", "what", "touched", "off_mm")} if r["last"] else "")
+            print("%.0f mm, handle %.0f" % (math.hypot(r["start"][0] - 1000 * BASE, r["start"][1]), rel), "" if r["ahead"] else "not tried",
+                  [(d["move"], *(d["way"][k] for k in ("pitch", "roll", "z")), d["why"], d["what"], *(d[k] for k in ("rise_mm", "touch_mm_s", "peak_n"))) for d in r["steps"]])
 
 
 if __name__ == "__main__":
