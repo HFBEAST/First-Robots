@@ -111,6 +111,8 @@ def model_look(name, seen, astra, send):
     kept, sent = REAL / name / f"{name}-astra.json", REAL / name / f"{name}-sent.png"
     try:
         old = json.loads(kept.read_text(encoding="utf-8")) if kept.is_file() else None
+        if not old:
+            getattr(astra, "sign_in", bool)()                                          # if that fails, nothing is cut out, shown or kept as sent
         picture, cut = (sent.read_bytes(), old["cut"]) if old and sent.is_file() else cut_out(name, seen)      # what was sent stays as it was
         send(dict(step="model", sent=jpeg(Image.open(BytesIO(picture)).convert("RGB"))))
         if old:

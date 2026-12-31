@@ -86,6 +86,7 @@ class PageTests(unittest.TestCase):
             if isinstance(answer, Exception):
                 raise answer
             return dict(text=json.dumps(answer), model="m", usage=dict(prompt_tokens=1000, completion_tokens=100))
+        astra.sign_in = req.pop("sign_in", bool)
         from io import BytesIO
         from PIL import Image
         png = BytesIO()
@@ -132,6 +133,14 @@ class PageTests(unittest.TestCase):
             _, out = self.look(error, 140.)
             self.assertEqual(out[-1]["status"], "take")
             self.assertTrue(any("只靠深度相机" in o.get("model", "") for o in out))
+
+    def test_without_a_login_no_picture_is_shown_as_sent(self):
+        def no_login():
+            raise RuntimeError("Azure AI login required")
+        _, out = self.look(said(140.), 140., sign_in=no_login)
+        self.assertEqual((self.sent, self.cuts, out[-1]["status"]), ([], 0, "take"))
+        self.assertFalse(any("sent" in o for o in out))
+        self.assertTrue(any("只靠深度相机" in o.get("model", "") for o in out))
 
     def test_sent_once_and_only_when_wanted(self):
         self.look(said(140.), times=3)
