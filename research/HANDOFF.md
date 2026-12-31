@@ -92,7 +92,7 @@
 
 **夜间也不做的事。** 不连接或驱动真机、不开相机数据流；不重跑或覆盖已完成 ID；不删除证据或他人文件（`.idea/`、`templates/test pro.py` 保持原状）；不强推、不改历史；不采纳阈值、默认行为或能力版本，需要决定的写进 `autonomy.pending_decisions`；不发消息、不购买、不改系统或账户设置；首个技术门禁失败就停止该分支，保留失败记录后转下一项。
 
-**收尾。** 每个阶段有能学的东西（方法、弯路、反例、面试说法），同一次提交里写进[技术知识库](../docs/技术知识库/README.md)并加索引（PD-20261231-35）。每个阶段：跑 `py -3 -m unittest discover -s tests`（或项目解释器）、`check_handoff`、`validate-index`；更新 `handoff.json`（含 `autonomy.log` 一行：时间、做了什么、证据路径、未完成项）和相关文档；扫描新增内容中的密钥、主机名、邮箱和个人信息；提交并推送到 origin/master。结束时按现行规则释放本轮锁。
+**收尾。** 每个阶段有能学的东西（方法、弯路、反例、面试说法），同一次提交里写进[技术知识库](../docs/技术知识库/README.md)并加索引（PD-20261231-35）。**`autonomy.log` 的每条新记录都要答收尾四问**：`worth`、`bar`、`cause`、`learning`，写法由 `check_handoff` 显示，不答就不通过（PD-20261231-37，[原因](reports/20261231-why-slips.md)）。往旧报告里加内容也算一个阶段。被指出的错误如果是忘了、误判或没照规则做，要写明为什么和怎样避免，不能只改掉。每个阶段：跑 `py -3 -m unittest discover -s tests`（或项目解释器）、`check_handoff`、`validate-index`；更新 `handoff.json`（含 `autonomy.log` 一行：时间、做了什么、证据路径、未完成项）和相关文档；扫描新增内容中的密钥、主机名、邮箱和个人信息；提交并推送到 origin/master。结束时按现行规则释放本轮锁。
 
 ## 接手时
 

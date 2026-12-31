@@ -1,4 +1,4 @@
-"""Read-only handoff check. Uses only the standard library, no simulator or model."""
+"""Read-only handoff check. Uses only the standard library, no simulator or model. Also stops when a stage left its four questions open."""
 import argparse
 import hashlib
 import json
@@ -128,10 +128,13 @@ if __name__ == "__main__":
     args = parser.parse_args()
     state = json.loads(read(ROOT / "research/handoff.json"))
     checks = check(state)
+    from research.protocols.stage_questions import check_stages, reminder
+    check_stages(state, ROOT)
     if args.validate_checkout:
         validate_checkout(state)
     print(f"Checkpoint {state['phase']} | {len(state['active_runs'])} mug runs | {checks} artifact and result references OK")
     print(briefing(state))
+    print(reminder())
     print("正式前序", state["active_runs"][-1], "待跑", state["pending_id"], "报告", state["report"])
     print("下一步", state["next"])
     from research.protocols.work_session import describe, inspect, location
