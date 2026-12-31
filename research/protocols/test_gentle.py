@@ -69,6 +69,13 @@ class Gentle(unittest.TestCase):
         self.assertLess(math.dist(row["pose"][:2], true[:2]), 5)
         self.assertLess(row["end_tilt"], 1)
 
+    def test_a_missed_handle_is_noticed_although_the_jaw_stops_at_its_own_end(self):
+        """The one mug pulled over in the second check: its handle was seen 18 degrees off."""
+        seen, true = (446.4, 126.3, 233.1), (448.4, 123.7, 215.1)
+        row = gentle.drag(gentle.DRAGS[1], seen, true, (.85, 1.12))
+        self.assertEqual((row["why"], row["inside"]), ("missed", False))
+        self.assertLess(row["end_tilt"], 1)
+
     def test_a_knock_beside_the_place_is_no_reason_to_refuse_but_a_fall_is(self):
         def move(marks):
             def go(way, pose, true, physics, watch=None, trial=""):

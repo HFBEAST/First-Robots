@@ -17,7 +17,7 @@
 </section>
 <figure><figcaption><b>真照片</b><span id="photoNote"></span></figcaption>
 <div class="pane"><img id="photo" alt="桌面照片，标出了认出的杯子"><p id="photoEmpty">选一张照片，或者拍一张</p></div>
-<ul class="legend"><li class="rim">杯口</li><li class="foot">杯底</li><li class="grip">把手方向</li><li class="tray">托盘（仿真）</li><li class="safe">一步能搬的范围</li><li class="pinch">打算夹这里</li><li class="goal">请放到这里</li></ul></figure>
+<ul class="legend"><li class="rim">杯口</li><li class="foot">杯底</li><li class="grip">把手方向</li><li class="tray">托盘（仿真）</li><li class="safe">线内多半一步能搬</li><li class="pinch">打算夹这里</li><li class="goal">请放到这里</li></ul></figure>
 <figure><figcaption><b>同一角度的仿真</b><span id="phase"></span></figcaption>
 <div class="pane"><img id="simulation" alt="从照片的拍摄角度看到的仿真"><p id="simulationEmpty">判断完以后出现</p></div>
 <div class="timeline" id="timeline"><span>接近</span><span>夹紧</span><span>抬升</span><span>移动</span><span>放下</span><span>检查</span></div></figure>
@@ -25,5 +25,5 @@
 <section id="judges" aria-live="polite"><h2>2　能不能做</h2><p class="big" id="verdict">—</p><p id="message"></p><button id="follow" hidden>照提示摆好（在仿真里）</button><p class="muted" id="followNote" hidden>真的挪好杯子以后，点“拍一张”重新看。</p></section>
 <section id="acts" aria-live="polite"><h2>3　动手</h2><p class="big" id="result">—</p><p id="facts"></p><div class="row"><button id="confirm" class="primary" disabled>开始搬</button><select id="speed" aria-label="播放速度"><option value="1">1 倍速</option><option value="2" selected>2 倍速</option><option value="4">4 倍速</option></select></div></section>
 </main>
-<footer>照片只留在这台电脑上；打开“让大模型也看一眼”时，只有裁剪后的纸和杯子会发给你自己的 Azure。没有真的机械臂，动作都在仿真里。仿真里的杯子会按实测误差故意放偏一点。</footer>
+<footer>照片只留在这台电脑上；打开“让大模型也看一眼”时，只有裁剪后的纸和杯子会发给你自己的 Azure。没有真的机械臂，动作都在仿真里。仿真里的杯子会按实测误差故意放偏一点。相机看不出杯里有没有水，所以一律当作装了水、放在玻璃桌上，端平、轻放。</footer>
 </body></html>

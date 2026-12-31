@@ -1,0 +1,8101 @@
+{
+ "seed": 2026123119,
+ "summary": {
+  "layouts": 120,
+  "went_ahead": 107,
+  "done": 106,
+  "not_done": "1 (0.9 %)",
+  "hard": "2 (1.9 %)",
+  "finger_inside": 0,
+  "spilled": 1,
+  "fell": 1,
+  "quick_touch": "0 (0.0 %)",
+  "drawn_closer": 8,
+  "closed_on_nothing": 1,
+  "middle_90_most": {
+   "rise_mm": [
+    1.3,
+    2.6,
+    57.7
+   ],
+   "tilt": [
+    1.0,
+    2.1,
+    60.9
+   ],
+   "touch_mm_s": [
+    10.3,
+    21.0,
+    49.6
+   ],
+   "peak_n": [
+    0.0,
+    0.0,
+    23.4
+   ]
+  },
+  "ways": [
+   [
+    "28/-90/65",
+    37
+   ],
+   [
+    "22/90/70",
+    24
+   ],
+   [
+    "0/-90/55",
+    23
+   ],
+   [
+    "20/-90/78",
+    13
+   ],
+   [
+    "22/-90/70",
+    7
+   ],
+   [
+    "10/-90/78",
+    3
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "start": [
+    475.8279768036879,
+    46.523885386102734,
+    191.77646376789573
+   ],
+   "physics": [
+    0.650737854972279,
+    1.1077282589802628
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.2,
+     "risen": "draw",
+     "tilt": 0.2,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 0.12,
+     "push_n": 11.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.4,
+     "end_tilt": 0.1,
+     "pose": [
+      360.41384777502,
+      38.4396069353097,
+      184.22748672550836
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 19.7,
+     "way": {
+      "kind": "bar",
+      "pitch": 30,
+      "roll": -90,
+      "z": 40,
+      "gap": 14,
+      "room": 20,
+      "open": 1.0,
+      "up": 40
+     },
+     "move": "drag",
+     "seen": [
+      472.1296715538099,
+      46.80006570651937,
+      181.52674967004666
+     ],
+     "stood": [
+      475.8279768036879,
+      46.523885386102734,
+      191.77646376789573
+     ]
+    },
+    {
+     "inside": false,
+     "rise_mm": 1.4,
+     "risen": "carry",
+     "tilt": 1.2,
+     "touch_mm_s": 25.5,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 16.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 0.3,
+     "end_tilt": 0.0,
+     "pose": [
+      355.3286650284697,
+      -120.05836612146301,
+      156.6251505612269
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      360.9627032630261,
+      40.375561214966986,
+      184.69518701076697
+     ],
+     "stood": [
+      360.41384777502,
+      38.4396069353097,
+      184.22748672550836
+     ]
+    }
+   ],
+   "rise_mm": 1.4,
+   "tilt": 1.2,
+   "touch_mm_s": 25.5,
+   "hop_mm": 0.12,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 60.9
+  },
+  {
+   "start": [
+    475.2371355964041,
+    137.4516081680361,
+    34.794747062788275
+   ],
+   "physics": [
+    1.3149319190581314,
+    1.3980902852356358
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 73.7
+  },
+  {
+   "start": [
+    472.5884968124305,
+    77.86598474104677,
+    121.6859758139302
+   ],
+   "physics": [
+    1.0299039349256527,
+    1.6387950042187236
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 18.0
+  },
+  {
+   "start": [
+    469.95359738274635,
+    62.948636758351626,
+    40.20253599053138
+   ],
+   "physics": [
+    0.5319835793772919,
+    1.3869270248196979
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 55.8
+  },
+  {
+   "start": [
+    469.89818858298577,
+    69.3039609775657,
+    186.59793684459635
+   ],
+   "physics": [
+    1.1262258419120217,
+    1.510999183907341
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "draw",
+     "tilt": 0.4,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 0.21,
+     "push_n": 13.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.5,
+     "end_tilt": 0.1,
+     "pose": [
+      357.3418168692517,
+      49.44909591445411,
+      190.50025573099413
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 19.7,
+     "way": {
+      "kind": "bar",
+      "pitch": 30,
+      "roll": -90,
+      "z": 40,
+      "gap": 14,
+      "room": 20,
+      "open": 1.0,
+      "up": 40
+     },
+     "move": "drag",
+     "seen": [
+      466.1691677536327,
+      69.94957203376997,
+      195.89190347361418
+     ],
+     "stood": [
+      469.89818858298577,
+      69.3039609775657,
+      186.59793684459635
+     ]
+    },
+    {
+     "inside": false,
+     "rise_mm": 2.2,
+     "risen": "lift",
+     "tilt": 2.1,
+     "touch_mm_s": 10.8,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 19.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.9,
+     "end_tilt": 0.0,
+     "pose": [
+      359.5213281144631,
+      -121.76139057189494,
+      161.84413809655834
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      351.9188356193186,
+      50.29890078452816,
+      194.15384068244506
+     ],
+     "stood": [
+      357.3418168692517,
+      49.44909591445411,
+      190.50025573099413
+     ]
+    }
+   ],
+   "rise_mm": 2.2,
+   "tilt": 2.1,
+   "touch_mm_s": 10.8,
+   "hop_mm": 0.21,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 60.1
+  },
+  {
+   "start": [
+    468.8784277525832,
+    71.18327997967374,
+    280.01767929846284
+   ],
+   "physics": [
+    1.240753119270776,
+    1.4367537822224161
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 23.0
+  },
+  {
+   "start": [
+    468.8230429523977,
+    74.90096135001225,
+    257.7745895319313
+   ],
+   "physics": [
+    0.7877540428730386,
+    1.3405463082132059
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 20.3
+  },
+  {
+   "start": [
+    463.89323324872487,
+    124.75203784083917,
+    280.3782829332062
+   ],
+   "physics": [
+    0.5748226948798101,
+    1.3615286856966642
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 27.7
+  },
+  {
+   "start": [
+    461.0140829971454,
+    95.62045672522346,
+    247.1600946570478
+   ],
+   "physics": [
+    0.9912494783650184,
+    1.5700130363384632
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 10.8
+  },
+  {
+   "start": [
+    459.53997881493956,
+    96.7849188676846,
+    170.67303789447325
+   ],
+   "physics": [
+    1.050341334410311,
+    1.2642864254600874
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "draw",
+     "tilt": 0.4,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 0.19,
+     "push_n": 10.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.7,
+     "end_tilt": 0.1,
+     "pose": [
+      352.72432513175175,
+      73.66113551067302,
+      179.92168930355325
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 19.7,
+     "way": {
+      "kind": "bar",
+      "pitch": 45,
+      "roll": 90,
+      "z": 30,
+      "gap": 14,
+      "room": 20,
+      "open": 1.0,
+      "up": 40
+     },
+     "move": "drag",
+     "seen": [
+      459.58849456524365,
+      104.27317352903432,
+      177.62551640098494
+     ],
+     "stood": [
+      459.53997881493956,
+      96.7849188676846,
+      170.67303789447325
+     ]
+    },
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "lift",
+     "tilt": 1.5,
+     "touch_mm_s": 16.2,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 17.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 6.8,
+     "end_tilt": 0.0,
+     "pose": [
+      361.4071389004852,
+      -122.14369501647523,
+      146.0994424913689
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.2,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      345.8779226337062,
+      72.97854712575062,
+      189.3552691008547
+     ],
+     "stood": [
+      352.72432513175175,
+      73.66113551067302,
+      179.92168930355325
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 1.5,
+   "touch_mm_s": 16.2,
+   "hop_mm": 0.19,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 103.1
+  },
+  {
+   "start": [
+    457.4783422500463,
+    47.49149316192732,
+    317.96584243581253
+   ],
+   "physics": [
+    1.1615610227490352,
+    1.2128483519066613
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "draw",
+     "tilt": 0.5,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 0.16,
+     "push_n": 15.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 0.9,
+     "end_tilt": 0.1,
+     "pose": [
+      355.76511597716257,
+      37.140021349208254,
+      319.6874864817534
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 19.5,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "drag",
+     "seen": [
+      460.4614874542994,
+      49.33621899183664,
+      307.49140250976876
+     ],
+     "stood": [
+      457.4783422500463,
+      47.49149316192732,
+      317.96584243581253
+     ]
+    },
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "carry",
+     "tilt": 0.6,
+     "touch_mm_s": 10.3,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.6,
+     "end_tilt": 0.0,
+     "pose": [
+      359.59084578070485,
+      -105.91026774327297,
+      294.7942373381599
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      351.66240089731264,
+      37.253747585350865,
+      314.26150898107534
+     ],
+     "stood": [
+      355.76511597716257,
+      37.140021349208254,
+      319.6874864817534
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 0.6,
+   "touch_mm_s": 10.3,
+   "hop_mm": 0.16,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 74.6
+  },
+  {
+   "start": [
+    457.4171814590501,
+    69.97230043270359,
+    264.2770089515834
+   ],
+   "physics": [
+    0.7899952731034747,
+    1.6966979269974745
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 24.1
+  },
+  {
+   "start": [
+    454.61241821111264,
+    103.26586854583023,
+    64.06409348703511
+   ],
+   "physics": [
+    1.208732667291051,
+    1.0223043693680007
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 38.4
+  },
+  {
+   "start": [
+    453.9447345549996,
+    125.04515588408682,
+    9.816304224368455
+   ],
+   "physics": [
+    0.7006176132914043,
+    1.238957416840379
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 53.1
+  },
+  {
+   "start": [
+    449.6621463573165,
+    24.611367375139835,
+    121.0402076972053
+   ],
+   "physics": [
+    1.0931518628565653,
+    1.3247242066646066
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.9,
+     "risen": "lift",
+     "tilt": 1.9,
+     "touch_mm_s": 10.5,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 15.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 6.1,
+     "end_tilt": 0.0,
+     "pose": [
+      360.227988553555,
+      -139.8339934218239,
+      92.46757057746777
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.5,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      444.07242001246897,
+      21.169115441035924,
+      123.9441382358146
+     ],
+     "stood": [
+      449.6621463573165,
+      24.611367375139835,
+      121.0402076972053
+     ]
+    }
+   ],
+   "rise_mm": 1.9,
+   "tilt": 1.9,
+   "touch_mm_s": 10.5,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.0
+  },
+  {
+   "start": [
+    448.44701133985734,
+    123.67043758108332,
+    215.05615911091056
+   ],
+   "physics": [
+    0.8476782513099211,
+    1.1248604199132954
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 57.7,
+     "risen": "draw",
+     "tilt": 60.9,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 27.9,
+     "push_n": 15.5,
+     "peak_n": 23.4,
+     "what": "floor / handle_grip (draw)",
+     "off_mm": 38.2,
+     "end_tilt": 60.9,
+     "pose": [
+      382.04199037104104,
+      101.44868735526626,
+      239.62048631357243
+     ],
+     "good": false,
+     "ok": false,
+     "why": "tipped:draw",
+     "seconds": 19.6,
+     "way": {
+      "kind": "bar",
+      "pitch": 30,
+      "roll": -90,
+      "z": 40,
+      "gap": 14,
+      "room": 20,
+      "open": 1.0,
+      "up": 40
+     },
+     "move": "drag",
+     "seen": [
+      446.4221706378539,
+      126.26116473421908,
+      233.09723936541073
+     ],
+     "stood": [
+      448.44701133985734,
+      123.67043758108332,
+      215.05615911091056
+     ]
+    }
+   ],
+   "rise_mm": 57.7,
+   "tilt": 60.9,
+   "touch_mm_s": 0.0,
+   "hop_mm": 27.9,
+   "peak_n": 23.4,
+   "inside": false,
+   "spilled": true,
+   "done": false,
+   "standing": false,
+   "seconds": 63.8
+  },
+  {
+   "start": [
+    446.60305173550665,
+    191.99251597745462,
+    106.17739053401775
+   ],
+   "physics": [
+    0.89994044905269,
+    1.2023323547021922
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 29.6
+  },
+  {
+   "start": [
+    441.7455728997343,
+    167.33857292647804,
+    149.52093783016386
+   ],
+   "physics": [
+    0.6035001646226557,
+    1.6325311019772226
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 16.9
+  },
+  {
+   "start": [
+    440.4833758025122,
+    60.51866785296086,
+    176.73337817499143
+   ],
+   "physics": [
+    0.6246760097273988,
+    1.1811037412172778
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "loosen",
+     "tilt": 0.4,
+     "touch_mm_s": 17.4,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 5.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.4,
+     "end_tilt": 0.0,
+     "pose": [
+      353.2185975445318,
+      -118.31977926269761,
+      148.40854325900443
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.9,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      443.2635782887653,
+      59.83562305373088,
+      176.48191409375977
+     ],
+     "stood": [
+      440.4833758025122,
+      60.51866785296086,
+      176.73337817499143
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.4,
+   "touch_mm_s": 17.4,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 31.8
+  },
+  {
+   "start": [
+    440.33871898934524,
+    122.29575936413883,
+    267.1658822063801
+   ],
+   "physics": [
+    1.2480450795253903,
+    1.0381808358457618
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "loosen",
+     "tilt": 0.7,
+     "touch_mm_s": 23.1,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 6.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.0,
+     "end_tilt": 0.0,
+     "pose": [
+      356.15661970972883,
+      -118.42946276020533,
+      230.7233355685812
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.9,
+     "way": {
+      "kind": "body",
+      "pitch": 10,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      440.7722415695398,
+      120.31736992119419,
+      266.83922918160926
+     ],
+     "stood": [
+      440.33871898934524,
+      122.29575936413883,
+      267.1658822063801
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 0.7,
+   "touch_mm_s": 23.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 41.0
+  },
+  {
+   "start": [
+    440.11891000402557,
+    65.14406601192283,
+    282.0908379991585
+   ],
+   "physics": [
+    0.5036110875238842,
+    1.1429576911025965
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.6,
+     "risen": "loosen",
+     "tilt": 0.2,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 4.3,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.8,
+     "end_tilt": 0.0,
+     "pose": [
+      358.75584131116426,
+      -104.13475519708595,
+      256.0742768510238
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.7,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      436.953863588886,
+      64.18600733982738,
+      288.52754995338165
+     ],
+     "stood": [
+      440.11891000402557,
+      65.14406601192283,
+      282.0908379991585
+     ]
+    }
+   ],
+   "rise_mm": 0.6,
+   "tilt": 0.2,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.6
+  },
+  {
+   "start": [
+    440.1168394055719,
+    166.86398978510593,
+    197.00190888447116
+   ],
+   "physics": [
+    0.7475086165244216,
+    1.4017910168576448
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "draw",
+     "tilt": 0.3,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 0.16,
+     "push_n": 11.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.4,
+     "end_tilt": 0.1,
+     "pose": [
+      333.45810048361903,
+      125.56826854535943,
+      197.42706164760472
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 19.7,
+     "way": {
+      "kind": "bar",
+      "pitch": 30,
+      "roll": -90,
+      "z": 40,
+      "gap": 14,
+      "room": 20,
+      "open": 1.0,
+      "up": 40
+     },
+     "move": "drag",
+     "seen": [
+      438.56527261975884,
+      168.41320107953646,
+      196.23019018230767
+     ],
+     "stood": [
+      440.1168394055719,
+      166.86398978510593,
+      197.00190888447116
+     ]
+    },
+    {
+     "inside": false,
+     "rise_mm": 1.7,
+     "risen": "lift",
+     "tilt": 1.3,
+     "touch_mm_s": 15.7,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 17.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 0.9,
+     "end_tilt": 0.0,
+     "pose": [
+      354.45939711093246,
+      -119.31929231676209,
+      153.4180490975971
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.9,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      334.04871233286303,
+      126.88114547398199,
+      210.59260070599018
+     ],
+     "stood": [
+      333.45810048361903,
+      125.56826854535943,
+      197.42706164760472
+     ]
+    }
+   ],
+   "rise_mm": 1.7,
+   "tilt": 1.3,
+   "touch_mm_s": 15.7,
+   "hop_mm": 0.16,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 58.0
+  },
+  {
+   "start": [
+    438.21955032600215,
+    158.54522136310968,
+    74.62839282731576
+   ],
+   "physics": [
+    1.2273866021505055,
+    1.4505561368106243
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.9,
+     "risen": "carry",
+     "tilt": 1.3,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 10.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.6,
+     "end_tilt": 0.0,
+     "pose": [
+      357.54535083435667,
+      -120.62526948907221,
+      34.00405455551588
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.5,
+     "way": {
+      "kind": "body",
+      "pitch": 10,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      435.9582086488103,
+      158.79463982449417,
+      62.45504003229525
+     ],
+     "stood": [
+      438.21955032600215,
+      158.54522136310968,
+      74.62839282731576
+     ]
+    }
+   ],
+   "rise_mm": 1.9,
+   "tilt": 1.3,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 23.8
+  },
+  {
+   "start": [
+    438.11800093657587,
+    165.43725563991225,
+    341.0977465672011
+   ],
+   "physics": [
+    1.244520380132423,
+    1.0776034843899285
+   ],
+   "ahead": false,
+   "steps": [],
+   "rise_mm": 0,
+   "tilt": 0,
+   "touch_mm_s": 0,
+   "hop_mm": 0,
+   "peak_n": 0,
+   "inside": false,
+   "spilled": false,
+   "done": false,
+   "standing": true,
+   "seconds": 47.9
+  },
+  {
+   "start": [
+    435.31565384455007,
+    112.4241849439772,
+    131.25961320143898
+   ],
+   "physics": [
+    0.8020354310581367,
+    1.6465888102449777
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.6,
+     "risen": "carry",
+     "tilt": 0.3,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 6.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.1,
+     "end_tilt": 0.0,
+     "pose": [
+      358.255325695344,
+      -136.5011596167675,
+      91.23214527751679
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.7,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      432.02230224471407,
+      111.6824250806341,
+      144.7848272139523
+     ],
+     "stood": [
+      435.31565384455007,
+      112.4241849439772,
+      131.25961320143898
+     ]
+    }
+   ],
+   "rise_mm": 0.6,
+   "tilt": 0.3,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 51.7
+  },
+  {
+   "start": [
+    435.03898260166125,
+    110.96150047105792,
+    272.8898237538382
+   ],
+   "physics": [
+    1.2475806190660408,
+    1.6195415018840624
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "carry",
+     "tilt": 0.9,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.1,
+     "end_tilt": 0.0,
+     "pose": [
+      360.06289681915075,
+      -119.34762451272245,
+      238.0393174835993
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.5,
+     "way": {
+      "kind": "body",
+      "pitch": 10,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      431.4537001847121,
+      108.28545111122453,
+      267.10864061662846
+     ],
+     "stood": [
+      435.03898260166125,
+      110.96150047105792,
+      272.8898237538382
+     ]
+    }
+   ],
+   "rise_mm": 1.0,
+   "tilt": 0.9,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 75.5
+  },
+  {
+   "start": [
+    426.24476505161715,
+    9.117912850688874,
+    310.336823370245
+   ],
+   "physics": [
+    1.4418935239426902,
+    1.4018438341324337
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.2,
+     "risen": "carry",
+     "tilt": 1.0,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 6.0,
+     "end_tilt": 0.0,
+     "pose": [
+      360.80328992261104,
+      -106.11220032195008,
+      292.97327579619355
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      421.4459657191664,
+      12.325319846477594,
+      307.62281815437416
+     ],
+     "stood": [
+      426.24476505161715,
+      9.117912850688874,
+      310.336823370245
+     ]
+    }
+   ],
+   "rise_mm": 1.2,
+   "tilt": 1.0,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 23.8
+  },
+  {
+   "start": [
+    423.8663753700416,
+    63.11190710549718,
+    28.283226326000136
+   ],
+   "physics": [
+    1.3350083208698753,
+    1.7632300223311432
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.2,
+     "risen": "carry",
+     "tilt": 1.1,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 9.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.4,
+     "end_tilt": 0.0,
+     "pose": [
+      358.2178767454406,
+      -121.13546441092632,
+      1.9710005065713079
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.7,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      421.47242568348025,
+      68.88364549471939,
+      16.480357139305223
+     ],
+     "stood": [
+      423.8663753700416,
+      63.11190710549718,
+      28.283226326000136
+     ]
+    }
+   ],
+   "rise_mm": 1.2,
+   "tilt": 1.1,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.7
+  },
+  {
+   "start": [
+    423.6373270185203,
+    110.73844812945055,
+    166.5757334507425
+   ],
+   "physics": [
+    0.8125851458581071,
+    1.0449396234748545
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.7,
+     "risen": "meet",
+     "tilt": 0.6,
+     "touch_mm_s": 15.3,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 7.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.7,
+     "end_tilt": 0.0,
+     "pose": [
+      353.17189265549234,
+      -121.61497209230039,
+      129.92700954773082
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.5,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      427.3769341075178,
+      107.69050826775955,
+      161.45999997652933
+     ],
+     "stood": [
+      423.6373270185203,
+      110.73844812945055,
+      166.5757334507425
+     ]
+    }
+   ],
+   "rise_mm": 1.7,
+   "tilt": 0.6,
+   "touch_mm_s": 15.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.3
+  },
+  {
+   "start": [
+    422.3792053326796,
+    -0.12102250810331228,
+    44.72155327564175
+   ],
+   "physics": [
+    1.188579441587813,
+    1.1927933872142196
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "carry",
+     "tilt": 0.8,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 0.4,
+     "end_tilt": 0.0,
+     "pose": [
+      355.00437144650357,
+      -119.64618404463383,
+      24.334534190451958
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      426.74525944794686,
+      4.420611192750252,
+      25.06181865435892
+     ],
+     "stood": [
+      422.3792053326796,
+      -0.12102250810331228,
+      44.72155327564175
+     ]
+    }
+   ],
+   "rise_mm": 1.0,
+   "tilt": 0.8,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.8
+  },
+  {
+   "start": [
+    422.29215718475643,
+    198.75266684001346,
+    227.38820491618253
+   ],
+   "physics": [
+    0.7790751946382772,
+    1.1436562563853936
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.4,
+     "risen": "loosen",
+     "tilt": 1.4,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 0.16,
+     "push_n": 8.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 8.7,
+     "end_tilt": 0.1,
+     "pose": [
+      327.9913094189573,
+      139.62165935329986,
+      218.7481204858007
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 19.7,
+     "way": {
+      "kind": "bar",
+      "pitch": 30,
+      "roll": -90,
+      "z": 40,
+      "gap": 14,
+      "room": 20,
+      "open": 1.0,
+      "up": 40
+     },
+     "move": "drag",
+     "seen": [
+      424.88881135657385,
+      199.38790463204583,
+      233.7977185344493
+     ],
+     "stood": [
+      422.29215718475643,
+      198.75266684001346,
+      227.38820491618253
+     ]
+    },
+    {
+     "inside": false,
+     "rise_mm": 3.1,
+     "risen": "lift",
+     "tilt": 2.1,
+     "touch_mm_s": 21.0,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 18.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.1,
+     "end_tilt": 0.0,
+     "pose": [
+      352.96988828256235,
+      -119.50133330289016,
+      172.79541039007472
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.1,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      329.7976164386779,
+      145.1139648269515,
+      220.82925286364056
+     ],
+     "stood": [
+      327.9913094189573,
+      139.62165935329986,
+      218.7481204858007
+     ]
+    }
+   ],
+   "rise_mm": 3.1,
+   "tilt": 2.1,
+   "touch_mm_s": 21.0,
+   "hop_mm": 0.16,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 97.1
+  },
+  {
+   "start": [
+    421.67214815908665,
+    95.93557430011586,
+    253.4185340302922
+   ],
+   "physics": [
+    1.0014736310490802,
+    1.4441226244699186
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.6,
+     "risen": "carry",
+     "tilt": 1.6,
+     "touch_mm_s": 9.8,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 15.7,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 10.6,
+     "end_tilt": 0.0,
+     "pose": [
+      365.5472674347549,
+      -120.33696270745524,
+      219.41795668649192
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.9,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      413.1504502797292,
+      89.39456699069413,
+      252.0181363128678
+     ],
+     "stood": [
+      421.67214815908665,
+      95.93557430011586,
+      253.4185340302922
+     ]
+    }
+   ],
+   "rise_mm": 1.6,
+   "tilt": 1.6,
+   "touch_mm_s": 9.8,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 26.4
+  },
+  {
+   "start": [
+    421.0058550552031,
+    3.4323983356681858,
+    202.5195154088368
+   ],
+   "physics": [
+    1.2120563332941505,
+    1.2415229020249752
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.1,
+     "risen": "draw",
+     "tilt": 0.3,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 0.26,
+     "push_n": 12.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.6,
+     "end_tilt": 0.1,
+     "pose": [
+      358.36940060469294,
+      3.7805653081441144,
+      199.90716664747802
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 18.9,
+     "way": {
+      "kind": "bar",
+      "pitch": 30,
+      "roll": -90,
+      "z": 40,
+      "gap": 14,
+      "room": 20,
+      "open": 1.0,
+      "up": 40
+     },
+     "move": "drag",
+     "seen": [
+      422.60313874819263,
+      0.19372918480303625,
+      203.7657445299861
+     ],
+     "stood": [
+      421.0058550552031,
+      3.4323983356681858,
+      202.5195154088368
+     ]
+    },
+    {
+     "inside": false,
+     "rise_mm": 2.0,
+     "risen": "lift",
+     "tilt": 1.7,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 17.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.1,
+     "end_tilt": 0.0,
+     "pose": [
+      356.0460342783897,
+      -120.42232893780609,
+      179.44562512521816
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      357.1967523398973,
+      5.235451998323233,
+      210.97423525792354
+     ],
+     "stood": [
+      358.36940060469294,
+      3.7805653081441144,
+      199.90716664747802
+     ]
+    }
+   ],
+   "rise_mm": 2.1,
+   "tilt": 1.7,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.26,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 195.7
+  },
+  {
+   "start": [
+    418.2771655830147,
+    59.3921523089746,
+    81.12204602342918
+   ],
+   "physics": [
+    0.9414199116196932,
+    1.4923495080034057
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.7,
+     "risen": "carry",
+     "tilt": 1.7,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 14.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.2,
+     "end_tilt": 0.0,
+     "pose": [
+      354.2996613879176,
+      -128.639833546577,
+      49.98473751739105
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.6,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      417.6766472597502,
+      64.80341614992153,
+      89.27197993842
+     ],
+     "stood": [
+      418.2771655830147,
+      59.3921523089746,
+      81.12204602342918
+     ]
+    }
+   ],
+   "rise_mm": 1.7,
+   "tilt": 1.7,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 30.1
+  },
+  {
+   "start": [
+    414.6006355650477,
+    158.71490680513813,
+    227.12029502119182
+   ],
+   "physics": [
+    0.569272784724884,
+    1.1113606994287082
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "carry",
+     "tilt": 0.7,
+     "touch_mm_s": 14.3,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.8,
+     "end_tilt": 0.0,
+     "pose": [
+      356.76607562939114,
+      -120.1642644196732,
+      184.41693480150877
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.2,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      414.0189649329287,
+      160.2205353383878,
+      223.01020887558676
+     ],
+     "stood": [
+      414.6006355650477,
+      158.71490680513813,
+      227.12029502119182
+     ]
+    }
+   ],
+   "rise_mm": 0.9,
+   "tilt": 0.7,
+   "touch_mm_s": 14.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 29.3
+  },
+  {
+   "start": [
+    414.3376635072782,
+    149.59143436722323,
+    283.5560898355983
+   ],
+   "physics": [
+    0.9921460998261831,
+    1.2337037774120314
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.7,
+     "risen": "loosen",
+     "tilt": 0.3,
+     "touch_mm_s": 4.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 5.6,
+     "peak_n": 5.7,
+     "what": "handle_grip / tray_y-1 (rest)",
+     "off_mm": 2.4,
+     "end_tilt": 0.0,
+     "pose": [
+      357.2824781258462,
+      -119.35066322142269,
+      242.43124087910127
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.0,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      413.3843997335591,
+      148.35134980766992,
+      271.85458226135995
+     ],
+     "stood": [
+      414.3376635072782,
+      149.59143436722323,
+      283.5560898355983
+     ]
+    }
+   ],
+   "rise_mm": 0.7,
+   "tilt": 0.3,
+   "touch_mm_s": 4.1,
+   "hop_mm": 0.0,
+   "peak_n": 5.7,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 27.4
+  },
+  {
+   "start": [
+    413.97327592725867,
+    98.46958542588865,
+    338.55571625024913
+   ],
+   "physics": [
+    0.6922707736187493,
+    1.597346462331704
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "meet",
+     "tilt": 0.7,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.3,
+     "end_tilt": 0.0,
+     "pose": [
+      353.83205551496667,
+      -118.03713204490997,
+      304.3059483373522
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      417.04159798620657,
+      96.15863959850573,
+      344.9398920413655
+     ],
+     "stood": [
+      413.97327592725867,
+      98.46958542588865,
+      338.55571625024913
+     ]
+    }
+   ],
+   "rise_mm": 1.0,
+   "tilt": 0.7,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 34.8
+  },
+  {
+   "start": [
+    408.61536254852865,
+    66.11143605960041,
+    252.57654279849214
+   ],
+   "physics": [
+    1.3252835532364209,
+    1.2231829689412206
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.0,
+     "risen": "lift",
+     "tilt": 1.7,
+     "touch_mm_s": 18.3,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 15.7,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.0,
+     "end_tilt": 0.0,
+     "pose": [
+      359.75356150008395,
+      -118.52862527924563,
+      222.0629672625914
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.3,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      405.6624146975985,
+      60.891832993027855,
+      256.71404240227173
+     ],
+     "stood": [
+      408.61536254852865,
+      66.11143605960041,
+      252.57654279849214
+     ]
+    }
+   ],
+   "rise_mm": 2.0,
+   "tilt": 1.7,
+   "touch_mm_s": 18.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 25.3
+  },
+  {
+   "start": [
+    406.50264896227907,
+    183.27189836794952,
+    69.4630515090307
+   ],
+   "physics": [
+    0.7382258937069389,
+    1.4131536444260024
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.7,
+     "risen": "carry",
+     "tilt": 0.3,
+     "touch_mm_s": 12.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 5.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.1,
+     "end_tilt": 0.0,
+     "pose": [
+      356.06644130387934,
+      -119.58392823533335,
+      23.445298942431016
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.6,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      406.3238251889293,
+      183.05473737916714,
+      63.73317203158513
+     ],
+     "stood": [
+      406.50264896227907,
+      183.27189836794952,
+      69.4630515090307
+     ]
+    }
+   ],
+   "rise_mm": 0.7,
+   "tilt": 0.3,
+   "touch_mm_s": 12.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 50.9
+  },
+  {
+   "start": [
+    405.92299329010245,
+    14.203940682301877,
+    83.65317551631894
+   ],
+   "physics": [
+    1.1097192031286638,
+    1.5056631627632342
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "carry",
+     "tilt": 0.4,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.5,
+     "end_tilt": 0.0,
+     "pose": [
+      358.6455951729978,
+      -125.13100606148548,
+      59.54006552204055
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      401.86770513346346,
+      14.120562548002498,
+      76.59501562895045
+     ],
+     "stood": [
+      405.92299329010245,
+      14.203940682301877,
+      83.65317551631894
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.4,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 48.4
+  },
+  {
+   "start": [
+    402.24966352125705,
+    -0.8286498346684148,
+    41.18626190817878
+   ],
+   "physics": [
+    0.603064001647173,
+    1.5490920547388587
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "loosen",
+     "tilt": 0.5,
+     "touch_mm_s": 49.6,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 8.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.9,
+     "end_tilt": 0.0,
+     "pose": [
+      350.9978722351702,
+      -117.14258707098472,
+      21.52429201671819
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      407.26437037388655,
+      -3.013222013376868,
+      43.61649987788995
+     ],
+     "stood": [
+      402.24966352125705,
+      -0.8286498346684148,
+      41.18626190817878
+     ]
+    }
+   ],
+   "rise_mm": 0.9,
+   "tilt": 0.5,
+   "touch_mm_s": 49.6,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 120.3
+  },
+  {
+   "start": [
+    400.5673251005384,
+    98.48936243829544,
+    176.02384710075154
+   ],
+   "physics": [
+    1.314299531908894,
+    1.445678489853651
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "carry",
+     "tilt": 1.2,
+     "touch_mm_s": 10.3,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 14.3,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.0,
+     "end_tilt": 0.0,
+     "pose": [
+      356.18729263629507,
+      -118.37012160020255,
+      140.3653840729129
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.8,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      401.3813008774747,
+      94.36820581749649,
+      183.91013240921367
+     ],
+     "stood": [
+      400.5673251005384,
+      98.48936243829544,
+      176.02384710075154
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 1.2,
+   "touch_mm_s": 10.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.7
+  },
+  {
+   "start": [
+    399.75999128595106,
+    88.45916261629294,
+    272.08809126952406
+   ],
+   "physics": [
+    0.9995116930321631,
+    1.2832645539494054
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.8,
+     "risen": "lift",
+     "tilt": 1.7,
+     "touch_mm_s": 17.9,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 16.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 6.3,
+     "end_tilt": 0.0,
+     "pose": [
+      351.55776194002414,
+      -110.23949049131609,
+      238.79569605268864
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.7,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      406.18579990751584,
+      83.9108673625088,
+      269.56164934580715
+     ],
+     "stood": [
+      399.75999128595106,
+      88.45916261629294,
+      272.08809126952406
+     ]
+    }
+   ],
+   "rise_mm": 1.8,
+   "tilt": 1.7,
+   "touch_mm_s": 17.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 41.4
+  },
+  {
+   "start": [
+    399.58603232664393,
+    172.31761069778443,
+    41.33620369511795
+   ],
+   "physics": [
+    0.7690488598103378,
+    1.2000828821097302
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "loosen",
+     "tilt": 1.2,
+     "touch_mm_s": 20.2,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 7.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.2,
+     "end_tilt": 0.0,
+     "pose": [
+      359.1757331991055,
+      -119.90162753546552,
+      355.86808733177014
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.2,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      396.59791317898663,
+      171.03777976819342,
+      38.88189364914485
+     ],
+     "stood": [
+      399.58603232664393,
+      172.31761069778443,
+      41.33620369511795
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 1.2,
+   "touch_mm_s": 20.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 52.1
+  },
+  {
+   "start": [
+    398.8080036501547,
+    196.86798844319452,
+    159.0157524633747
+   ],
+   "physics": [
+    0.6392783877577338,
+    1.1385852003352948
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.7,
+     "risen": "meet",
+     "tilt": 0.7,
+     "touch_mm_s": 17.2,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 6.7,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.7,
+     "end_tilt": 0.0,
+     "pose": [
+      352.34936212645385,
+      -136.11378261692573,
+      106.33451901452688
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 28.0,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      399.8618208518301,
+      201.34492298736112,
+      151.3291481224821
+     ],
+     "stood": [
+      398.8080036501547,
+      196.86798844319452,
+      159.0157524633747
+     ]
+    }
+   ],
+   "rise_mm": 1.7,
+   "tilt": 0.7,
+   "touch_mm_s": 17.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.5
+  },
+  {
+   "start": [
+    398.2382259075553,
+    43.822979833638364,
+    322.4026325773239
+   ],
+   "physics": [
+    1.4384505087423052,
+    1.1289693446865061
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.4,
+     "risen": "carry",
+     "tilt": 1.0,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.6,
+     "end_tilt": 0.0,
+     "pose": [
+      360.37946500690646,
+      -104.41586903743925,
+      299.73244836424004
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      393.59109300046055,
+      47.294479919273535,
+      307.47097340972056
+     ],
+     "stood": [
+      398.2382259075553,
+      43.822979833638364,
+      322.4026325773239
+     ]
+    }
+   ],
+   "rise_mm": 1.4,
+   "tilt": 1.0,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.6
+  },
+  {
+   "start": [
+    393.69045069429546,
+    93.0653229966532,
+    233.54535336768558
+   ],
+   "physics": [
+    1.2244315214813382,
+    1.2377298438570947
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "loosen",
+     "tilt": 1.2,
+     "touch_mm_s": 9.8,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 11.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.7,
+     "end_tilt": 0.0,
+     "pose": [
+      357.35605313035927,
+      -118.74167415609017,
+      198.6049366411107
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.6,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      392.8237901065076,
+      90.642330458977,
+      229.3752791494744
+     ],
+     "stood": [
+      393.69045069429546,
+      93.0653229966532,
+      233.54535336768558
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 1.2,
+   "touch_mm_s": 9.8,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 46.0
+  },
+  {
+   "start": [
+    393.113953555203,
+    102.54918863914928,
+    72.37591383596875
+   ],
+   "physics": [
+    1.3971801460116489,
+    1.2503801069215446
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "carry",
+     "tilt": 1.0,
+     "touch_mm_s": 15.6,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 10.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 12.6,
+     "end_tilt": 0.0,
+     "pose": [
+      367.4183515251615,
+      -121.94945511792122,
+      36.14634679113378
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.5,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      382.198880973913,
+      96.46855589747094,
+      71.99223523283459
+     ],
+     "stood": [
+      393.113953555203,
+      102.54918863914928,
+      72.37591383596875
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 1.0,
+   "touch_mm_s": 15.6,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 47.5
+  },
+  {
+   "start": [
+    392.07135253582356,
+    75.81635995638192,
+    322.928711763136
+   ],
+   "physics": [
+    1.3281575986538723,
+    1.608131035724408
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.2,
+     "risen": "carry",
+     "tilt": 1.0,
+     "touch_mm_s": 10.2,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 12.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.1,
+     "end_tilt": 0.0,
+     "pose": [
+      352.2488123007436,
+      -104.6776588492729,
+      294.8843079084702
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.4,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      396.05243512319396,
+      80.84430627827214,
+      321.93790908030564
+     ],
+     "stood": [
+      392.07135253582356,
+      75.81635995638192,
+      322.928711763136
+     ]
+    }
+   ],
+   "rise_mm": 1.2,
+   "tilt": 1.0,
+   "touch_mm_s": 10.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.5
+  },
+  {
+   "start": [
+    391.6613799369329,
+    169.47999973050364,
+    248.74156881515373
+   ],
+   "physics": [
+    1.1553971879387368,
+    1.7817004189657168
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "loosen",
+     "tilt": 1.0,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 11.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.8,
+     "end_tilt": 0.0,
+     "pose": [
+      355.2493862443408,
+      -118.21902938271519,
+      203.1963739908533
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.1,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      393.2743752638448,
+      167.91187035617213,
+      243.4029835209653
+     ],
+     "stood": [
+      391.6613799369329,
+      169.47999973050364,
+      248.74156881515373
+     ]
+    }
+   ],
+   "rise_mm": 1.0,
+   "tilt": 1.0,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 51.4
+  },
+  {
+   "start": [
+    391.4894146169505,
+    0.7864048972909146,
+    241.62941176307157
+   ],
+   "physics": [
+    0.791834355903486,
+    1.720038714659264
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.9,
+     "risen": "lift",
+     "tilt": 1.5,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 17.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.3,
+     "end_tilt": 0.0,
+     "pose": [
+      357.33750248567935,
+      -117.64639616360269,
+      220.8400610156286
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      390.3794695713058,
+      -3.1887304368606344,
+      244.33407881520245
+     ],
+     "stood": [
+      391.4894146169505,
+      0.7864048972909146,
+      241.62941176307157
+     ]
+    }
+   ],
+   "rise_mm": 1.9,
+   "tilt": 1.5,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 25.5
+  },
+  {
+   "start": [
+    391.47419743049943,
+    155.63050321118993,
+    2.8555475114524542
+   ],
+   "physics": [
+    1.2346729348821697,
+    1.1664083486040777
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.1,
+     "risen": "lift",
+     "tilt": 2.1,
+     "touch_mm_s": 9.2,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 15.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.4,
+     "end_tilt": 0.0,
+     "pose": [
+      356.23506105661164,
+      -120.72784349765281,
+      320.10085347465
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.8,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      389.35557272339923,
+      156.77133194543265,
+      356.34133977925416
+     ],
+     "stood": [
+      391.47419743049943,
+      155.63050321118993,
+      2.8555475114524542
+     ]
+    }
+   ],
+   "rise_mm": 2.1,
+   "tilt": 2.1,
+   "touch_mm_s": 9.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 50.8
+  },
+  {
+   "start": [
+    384.9778456511232,
+    179.9438854832946,
+    288.54562750396065
+   ],
+   "physics": [
+    1.46193341201992,
+    1.6759262177964072
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "loosen",
+     "tilt": 1.3,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 12.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.0,
+     "end_tilt": 0.0,
+     "pose": [
+      352.5912268255345,
+      -111.23054717627937,
+      242.31853965450216
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.2,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      390.14703790048213,
+      178.83828492443575,
+      283.61928631837924
+     ],
+     "stood": [
+      384.9778456511232,
+      179.9438854832946,
+      288.54562750396065
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 1.3,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 44.1
+  },
+  {
+   "start": [
+    375.30535775307214,
+    89.40655356209241,
+    276.145724066451
+   ],
+   "physics": [
+    0.8376105108798656,
+    1.4610970349336103
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "carry",
+     "tilt": 0.4,
+     "touch_mm_s": 10.2,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 7.1,
+     "end_tilt": 0.0,
+     "pose": [
+      361.9094960004557,
+      -111.51004794534623,
+      242.27142923944885
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      370.09053418060404,
+      90.20885641016474,
+      279.92876377502347
+     ],
+     "stood": [
+      375.30535775307214,
+      89.40655356209241,
+      276.145724066451
+     ]
+    }
+   ],
+   "rise_mm": 1.0,
+   "tilt": 0.4,
+   "touch_mm_s": 10.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 28.3
+  },
+  {
+   "start": [
+    372.95890305640614,
+    80.4985215176864,
+    295.9955391558012
+   ],
+   "physics": [
+    1.4404181434110368,
+    1.0066478550352331
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "carry",
+     "tilt": 0.9,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.2,
+     "end_tilt": 0.0,
+     "pose": [
+      358.09447688562,
+      -103.6700224251575,
+      266.31606457201883
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.0,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      370.30837497133086,
+      83.88978829463008,
+      296.56021430365655
+     ],
+     "stood": [
+      372.95890305640614,
+      80.4985215176864,
+      295.9955391558012
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 0.9,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 30.2
+  },
+  {
+   "start": [
+    372.52594341736256,
+    120.8321292122867,
+    158.5356373967575
+   ],
+   "physics": [
+    0.5929248583468705,
+    1.2496366937593144
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "lift",
+     "tilt": 0.8,
+     "touch_mm_s": 25.0,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 11.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 0.9,
+     "end_tilt": 0.0,
+     "pose": [
+      355.81144991407825,
+      -132.8481308224021,
+      115.68853569750898
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.9,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      373.24299247878827,
+      119.11546933083723,
+      152.07392689552753
+     ],
+     "stood": [
+      372.52594341736256,
+      120.8321292122867,
+      158.5356373967575
+     ]
+    }
+   ],
+   "rise_mm": 1.0,
+   "tilt": 0.8,
+   "touch_mm_s": 25.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 50.2
+  },
+  {
+   "start": [
+    371.68099357580854,
+    122.57303787427196,
+    43.597178501448504
+   ],
+   "physics": [
+    1.4939221002075038,
+    1.5399224797750097
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.9,
+     "risen": "lift",
+     "tilt": 2.6,
+     "touch_mm_s": 11.6,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 18.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.0,
+     "end_tilt": 0.0,
+     "pose": [
+      353.97919185383523,
+      -120.22776648673403,
+      4.381171655605625
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.9,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      371.5389867341476,
+      125.33913998143026,
+      44.52588862748922
+     ],
+     "stood": [
+      371.68099357580854,
+      122.57303787427196,
+      43.597178501448504
+     ]
+    }
+   ],
+   "rise_mm": 2.9,
+   "tilt": 2.6,
+   "touch_mm_s": 11.6,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 49.6
+  },
+  {
+   "start": [
+    369.18589388240224,
+    2.282612565191961,
+    72.67690099311321
+   ],
+   "physics": [
+    0.753851158927499,
+    1.2693651111942232
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "lift",
+     "tilt": 1.3,
+     "touch_mm_s": 10.4,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 14.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.1,
+     "end_tilt": 0.0,
+     "pose": [
+      358.83379922303203,
+      -130.47550872155068,
+      50.610319437954544
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      365.45473667414785,
+      3.364698521604059,
+      83.85207818699044
+     ],
+     "stood": [
+      369.18589388240224,
+      2.282612565191961,
+      72.67690099311321
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 1.3,
+   "touch_mm_s": 10.4,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 43.9
+  },
+  {
+   "start": [
+    364.58258105379343,
+    154.6549195971234,
+    325.46895087318944
+   ],
+   "physics": [
+    1.4446356981108341,
+    1.6095216071382468
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "loosen",
+     "tilt": 1.0,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 12.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.6,
+     "end_tilt": 0.0,
+     "pose": [
+      350.74015941570184,
+      -98.84174582103213,
+      282.9369221076431
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.3,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      370.7167306197199,
+      154.57836072912954,
+      322.40854779296257
+     ],
+     "stood": [
+      364.58258105379343,
+      154.6549195971234,
+      325.46895087318944
+     ]
+    }
+   ],
+   "rise_mm": 1.0,
+   "tilt": 1.0,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 34.5
+  },
+  {
+   "start": [
+    363.2275712831082,
+    114.77196413761709,
+    133.8896788823849
+   ],
+   "physics": [
+    0.5606642074794854,
+    1.0429859369468353
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.2,
+     "risen": "loosen",
+     "tilt": 0.6,
+     "touch_mm_s": 37.1,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 7.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.3,
+     "end_tilt": 0.0,
+     "pose": [
+      353.6790097670448,
+      -134.72315098718263,
+      91.34254126380907
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.7,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      364.79456700443467,
+      115.81550809577357,
+      146.5538310227305
+     ],
+     "stood": [
+      363.2275712831082,
+      114.77196413761709,
+      133.8896788823849
+     ]
+    }
+   ],
+   "rise_mm": 1.2,
+   "tilt": 0.6,
+   "touch_mm_s": 37.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 31.1
+  },
+  {
+   "start": [
+    361.05078064865876,
+    69.01439091825728,
+    294.09273940467193
+   ],
+   "physics": [
+    1.391910569603835,
+    1.494692247296537
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "carry",
+     "tilt": 1.1,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 14.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.1,
+     "end_tilt": 0.0,
+     "pose": [
+      354.83942732145636,
+      -104.25610026765203,
+      263.4671413905627
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      362.89931782229866,
+      65.9016072734741,
+      283.27881071278483
+     ],
+     "stood": [
+      361.05078064865876,
+      69.01439091825728,
+      294.09273940467193
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 1.1,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 30.3
+  },
+  {
+   "start": [
+    357.70429096697706,
+    74.44264234785632,
+    126.00854496985924
+   ],
+   "physics": [
+    0.9832528072641643,
+    1.572930407350864
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "rest",
+     "tilt": 0.4,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 7.2,
+     "end_tilt": 0.0,
+     "pose": [
+      360.84860855208535,
+      -142.244505877023,
+      89.608090345849
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.5,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      351.1078762598149,
+      74.021560982099,
+      124.92973007760904
+     ],
+     "stood": [
+      357.70429096697706,
+      74.44264234785632,
+      126.00854496985924
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.4,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 30.2
+  },
+  {
+   "start": [
+    356.3877579526094,
+    112.31206004081653,
+    225.60664543114092
+   ],
+   "physics": [
+    0.8297887058502132,
+    1.177143027830682
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.7,
+     "risen": "meet",
+     "tilt": 0.7,
+     "touch_mm_s": 15.6,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 9.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.9,
+     "end_tilt": 0.0,
+     "pose": [
+      354.1255874448083,
+      -118.35589754039133,
+      185.2516087120454
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.4,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      359.51365144709655,
+      108.89896140745051,
+      224.97644723358513
+     ],
+     "stood": [
+      356.3877579526094,
+      112.31206004081653,
+      225.60664543114092
+     ]
+    }
+   ],
+   "rise_mm": 1.7,
+   "tilt": 0.7,
+   "touch_mm_s": 15.6,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 28.5
+  },
+  {
+   "start": [
+    356.0320931710883,
+    105.38651238238774,
+    145.8540342566512
+   ],
+   "physics": [
+    1.0746515886584456,
+    1.7582229586824578
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.8,
+     "risen": "carry",
+     "tilt": 1.6,
+     "touch_mm_s": 9.4,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 16.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.2,
+     "end_tilt": 0.0,
+     "pose": [
+      356.99458876353344,
+      -137.74561101079362,
+      104.65424170622295
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.8,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      351.4768318170561,
+      109.5461145834126,
+      148.32871563186228
+     ],
+     "stood": [
+      356.0320931710883,
+      105.38651238238774,
+      145.8540342566512
+     ]
+    }
+   ],
+   "rise_mm": 1.8,
+   "tilt": 1.6,
+   "touch_mm_s": 9.4,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 31.5
+  },
+  {
+   "start": [
+    353.4700659119355,
+    148.99253608220246,
+    304.00554191298846
+   ],
+   "physics": [
+    1.4141594767685342,
+    1.3756961273831527
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.1,
+     "risen": "carry",
+     "tilt": 0.9,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.3,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 8.9,
+     "end_tilt": 0.0,
+     "pose": [
+      363.73984554663167,
+      -104.28621585222972,
+      261.66968667949413
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.8,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      345.5342391813669,
+      147.10918151199252,
+      310.9284650092532
+     ],
+     "stood": [
+      353.4700659119355,
+      148.99253608220246,
+      304.00554191298846
+     ]
+    }
+   ],
+   "rise_mm": 1.1,
+   "tilt": 0.9,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.4
+  },
+  {
+   "start": [
+    352.0076448006106,
+    56.91768448729056,
+    78.9719335748432
+   ],
+   "physics": [
+    1.2446575899022014,
+    1.6695754639489824
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.4,
+     "risen": "lift",
+     "tilt": 2.2,
+     "touch_mm_s": 10.2,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 20.3,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.3,
+     "end_tilt": 0.0,
+     "pose": [
+      357.86279418065396,
+      -121.62730097265992,
+      49.68826474703927
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.1,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      348.4118114307135,
+      59.27344816132718,
+      75.82259000856263
+     ],
+     "stood": [
+      352.0076448006106,
+      56.91768448729056,
+      78.9719335748432
+     ]
+    }
+   ],
+   "rise_mm": 2.4,
+   "tilt": 2.2,
+   "touch_mm_s": 10.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 49.1
+  },
+  {
+   "start": [
+    346.8585317285789,
+    170.24073681926424,
+    137.3340268800018
+   ],
+   "physics": [
+    1.01435158770908,
+    1.5713623893571222
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.7,
+     "risen": "carry",
+     "tilt": 0.4,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.0,
+     "end_tilt": 0.0,
+     "pose": [
+      354.05308236792837,
+      -135.43543340100496,
+      84.77818771951152
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.6,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      348.14666814077964,
+      170.58020084596006,
+      124.0721008084582
+     ],
+     "stood": [
+      346.8585317285789,
+      170.24073681926424,
+      137.3340268800018
+     ]
+    }
+   ],
+   "rise_mm": 0.7,
+   "tilt": 0.4,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.1
+  },
+  {
+   "start": [
+    345.37497026664084,
+    159.01461546738247,
+    82.61100594105892
+   ],
+   "physics": [
+    1.3448923950310308,
+    1.2000714208658418
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 4.8,
+     "risen": "lift",
+     "tilt": 4.3,
+     "touch_mm_s": 10.8,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 17.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.6,
+     "end_tilt": 0.0,
+     "pose": [
+      354.01090980713593,
+      -121.30058781978788,
+      36.528620185975875
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.2,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      343.4803788804722,
+      162.6266691921326,
+      83.79899921048576
+     ],
+     "stood": [
+      345.37497026664084,
+      159.01461546738247,
+      82.61100594105892
+     ]
+    }
+   ],
+   "rise_mm": 4.8,
+   "tilt": 4.3,
+   "touch_mm_s": 10.8,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 51.0
+  },
+  {
+   "start": [
+    342.07862936889677,
+    5.799289701757218,
+    49.664272423912486
+   ],
+   "physics": [
+    1.457644385506509,
+    1.5800170838321523
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "carry",
+     "tilt": 0.7,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 11.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.7,
+     "end_tilt": 0.0,
+     "pose": [
+      354.765107342781,
+      -118.32667164655336,
+      27.478194294430875
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      343.2857156222912,
+      4.148893863454408,
+      39.27599396702456
+     ],
+     "stood": [
+      342.07862936889677,
+      5.799289701757218,
+      49.664272423912486
+     ]
+    }
+   ],
+   "rise_mm": 0.9,
+   "tilt": 0.7,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 31.6
+  },
+  {
+   "start": [
+    340.4690351814332,
+    46.206779109640266,
+    311.7418919079252
+   ],
+   "physics": [
+    0.6235213497176608,
+    1.3835239041392045
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "meet",
+     "tilt": 0.5,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.4,
+     "end_tilt": 0.0,
+     "pose": [
+      356.30594580831826,
+      -102.04006620615334,
+      285.10262988623475
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 24.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      340.81927888188153,
+      42.42313352682917,
+      306.22866831647417
+     ],
+     "stood": [
+      340.4690351814332,
+      46.206779109640266,
+      311.7418919079252
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 0.5,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.9
+  },
+  {
+   "start": [
+    338.7112397638743,
+    156.2707130654637,
+    345.4695526519768
+   ],
+   "physics": [
+    0.7056836857099936,
+    1.3661760062247736
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.6,
+     "risen": "meet",
+     "tilt": 0.6,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.2,
+     "end_tilt": 0.0,
+     "pose": [
+      355.3588485075996,
+      -105.38552032711313,
+      299.9464647416449
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      341.5370295135107,
+      152.80769117853518,
+      337.02685193003396
+     ],
+     "stood": [
+      338.7112397638743,
+      156.2707130654637,
+      345.4695526519768
+     ]
+    }
+   ],
+   "rise_mm": 1.6,
+   "tilt": 0.6,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 35.6
+  },
+  {
+   "start": [
+    337.5590620947525,
+    137.9032989085024,
+    60.23395869703679
+   ],
+   "physics": [
+    0.5790657884566178,
+    1.3536181657465896
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.0,
+     "risen": "carry",
+     "tilt": 0.6,
+     "touch_mm_s": 32.3,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 8.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.0,
+     "end_tilt": 0.0,
+     "pose": [
+      356.99039183429045,
+      -119.67323880053758,
+      14.742079139642254
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.9,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      337.1563163475581,
+      135.89835373513384,
+      41.35153072276339
+     ],
+     "stood": [
+      337.5590620947525,
+      137.9032989085024,
+      60.23395869703679
+     ]
+    }
+   ],
+   "rise_mm": 1.0,
+   "tilt": 0.6,
+   "touch_mm_s": 32.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 51.1
+  },
+  {
+   "start": [
+    336.54151597644807,
+    166.8274514739222,
+    139.70397519833327
+   ],
+   "physics": [
+    1.330499934538388,
+    1.6743894145344989
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "carry",
+     "tilt": 0.5,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.4,
+     "end_tilt": 0.0,
+     "pose": [
+      355.6991040000424,
+      -132.76206596970388,
+      87.42505768832693
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.3,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      336.1221799454446,
+      166.54764054976755,
+      116.66817536527083
+     ],
+     "stood": [
+      336.54151597644807,
+      166.8274514739222,
+      139.70397519833327
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.5,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.6
+  },
+  {
+   "start": [
+    329.25609767427284,
+    75.53459858726694,
+    233.01147091814155
+   ],
+   "physics": [
+    0.6440992462953188,
+    1.2480367725712131
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.1,
+     "risen": "loosen",
+     "tilt": 0.6,
+     "touch_mm_s": 26.9,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 8.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.7,
+     "end_tilt": 0.0,
+     "pose": [
+      354.35207231089066,
+      -118.48019500361978,
+      196.96317974958092
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      333.2092001419943,
+      67.64884951778977,
+      230.0436212476014
+     ],
+     "stood": [
+      329.25609767427284,
+      75.53459858726694,
+      233.01147091814155
+     ]
+    }
+   ],
+   "rise_mm": 1.1,
+   "tilt": 0.6,
+   "touch_mm_s": 26.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 48.6
+  },
+  {
+   "start": [
+    328.79091557443417,
+    150.33922220330345,
+    231.8438943943785
+   ],
+   "physics": [
+    0.5606748351986806,
+    1.6878381166650567
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.2,
+     "risen": "carry",
+     "tilt": 0.7,
+     "touch_mm_s": 25.2,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 14.8,
+     "peak_n": 5.9,
+     "what": "46 / handle_link_1 (carry)",
+     "off_mm": 9.1,
+     "end_tilt": 0.0,
+     "pose": [
+      363.8114220328742,
+      -122.4596304038663,
+      182.194847863264
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.3,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      323.6229138312822,
+      155.61377032169617,
+      234.93858456768342
+     ],
+     "stood": [
+      328.79091557443417,
+      150.33922220330345,
+      231.8438943943785
+     ]
+    }
+   ],
+   "rise_mm": 1.2,
+   "tilt": 0.7,
+   "touch_mm_s": 25.2,
+   "hop_mm": 0.0,
+   "peak_n": 5.9,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 31.7
+  },
+  {
+   "start": [
+    327.7276414199347,
+    127.44370750437875,
+    137.56084911080384
+   ],
+   "physics": [
+    0.9797878251070756,
+    1.3547757813803698
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.7,
+     "risen": "loosen",
+     "tilt": 1.2,
+     "touch_mm_s": 18.4,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 12.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.3,
+     "end_tilt": 0.0,
+     "pose": [
+      355.77696642539695,
+      -139.4010475457394,
+      90.56742937710928
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      325.50926104279523,
+      128.70663884582765,
+      142.97138068535992
+     ],
+     "stood": [
+      327.7276414199347,
+      127.44370750437875,
+      137.56084911080384
+     ]
+    }
+   ],
+   "rise_mm": 1.7,
+   "tilt": 1.2,
+   "touch_mm_s": 18.4,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.4
+  },
+  {
+   "start": [
+    324.00307360927286,
+    175.54775039898652,
+    335.7694714927639
+   ],
+   "physics": [
+    0.9986177130792556,
+    1.7457614699818533
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "carry",
+     "tilt": 0.7,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 10.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 6.2,
+     "end_tilt": 0.0,
+     "pose": [
+      349.9933914978773,
+      -99.02269428769382,
+      286.81559672872504
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.2,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      330.4866219214108,
+      177.13042451133953,
+      329.95347873056687
+     ],
+     "stood": [
+      324.00307360927286,
+      175.54775039898652,
+      335.7694714927639
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.7,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 35.5
+  },
+  {
+   "start": [
+    322.60260407584457,
+    89.29148058134788,
+    216.5369029282303
+   ],
+   "physics": [
+    1.01354054132013,
+    1.3622153053085175
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "carry",
+     "tilt": 1.0,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 12.7,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.1,
+     "end_tilt": 0.0,
+     "pose": [
+      359.0520281115813,
+      -119.59183917673319,
+      177.49717269398033
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.8,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      319.91110926096763,
+      86.26540877740105,
+      212.59305458853274
+     ],
+     "stood": [
+      322.60260407584457,
+      89.29148058134788,
+      216.5369029282303
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 1.0,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 27.9
+  },
+  {
+   "start": [
+    321.25812198687083,
+    157.7604821044604,
+    266.4273007217369
+   ],
+   "physics": [
+    0.8567292396867742,
+    1.2203399857917425
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "close",
+     "tilt": 0.6,
+     "touch_mm_s": 18.4,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 9.3,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.3,
+     "end_tilt": 0.0,
+     "pose": [
+      351.03660376464615,
+      -116.51003139801377,
+      216.6295392954986
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.2,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      326.5252397592428,
+      159.67187139227687,
+      266.6144631288029
+     ],
+     "stood": [
+      321.25812198687083,
+      157.7604821044604,
+      266.4273007217369
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.6,
+   "touch_mm_s": 18.4,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 27.4
+  },
+  {
+   "start": [
+    320.55863229836854,
+    37.62667952917387,
+    22.159041691687268
+   ],
+   "physics": [
+    0.7956567619770057,
+    1.6005281755893268
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.7,
+     "risen": "carry",
+     "tilt": 0.3,
+     "touch_mm_s": 11.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.1,
+     "end_tilt": 0.0,
+     "pose": [
+      357.08894850570147,
+      -120.16529214560083,
+      353.02284231860426
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.2,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      319.19217987127917,
+      37.5708721229995,
+      25.96025219278263
+     ],
+     "stood": [
+      320.55863229836854,
+      37.62667952917387,
+      22.159041691687268
+     ]
+    }
+   ],
+   "rise_mm": 0.7,
+   "tilt": 0.3,
+   "touch_mm_s": 11.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 34.1
+  },
+  {
+   "start": [
+    317.61069122502056,
+    43.84497714536506,
+    209.0800384060247
+   ],
+   "physics": [
+    0.7966328336919095,
+    1.2129349290765363
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "loosen",
+     "tilt": 0.3,
+     "touch_mm_s": 15.6,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 6.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.8,
+     "end_tilt": 0.0,
+     "pose": [
+      358.7240723126455,
+      -120.64388179631129,
+      178.3879238337144
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      314.30576539918354,
+      43.00771967106032,
+      222.1830080231926
+     ],
+     "stood": [
+      317.61069122502056,
+      43.84497714536506,
+      209.0800384060247
+     ]
+    }
+   ],
+   "rise_mm": 0.9,
+   "tilt": 0.3,
+   "touch_mm_s": 15.6,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 44.5
+  },
+  {
+   "start": [
+    315.6250593267521,
+    153.5289536238005,
+    157.66578629606087
+   ],
+   "physics": [
+    1.4786478902210083,
+    1.7799645812029468
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.6,
+     "risen": "lift",
+     "tilt": 0.3,
+     "touch_mm_s": 10.3,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.1,
+     "end_tilt": 0.0,
+     "pose": [
+      358.2819293054072,
+      -137.28502362680257,
+      105.66125422999625
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.7,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      312.7025910729496,
+      151.9604539213769,
+      156.14743654437453
+     ],
+     "stood": [
+      315.6250593267521,
+      153.5289536238005,
+      157.66578629606087
+     ]
+    }
+   ],
+   "rise_mm": 0.6,
+   "tilt": 0.3,
+   "touch_mm_s": 10.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.0
+  },
+  {
+   "start": [
+    313.9533021560319,
+    107.93182157842995,
+    167.86880595753817
+   ],
+   "physics": [
+    1.380854058345054,
+    1.1813545355643518
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.7,
+     "risen": "loosen",
+     "tilt": 0.4,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 6.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.7,
+     "end_tilt": 0.0,
+     "pose": [
+      353.1595117410369,
+      -118.07501801503528,
+      125.2627264780293
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.0,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      316.79848542202006,
+      108.57812286880265,
+      175.86629903469318
+     ],
+     "stood": [
+      313.9533021560319,
+      107.93182157842995,
+      167.86880595753817
+     ]
+    }
+   ],
+   "rise_mm": 0.7,
+   "tilt": 0.4,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 34.0
+  },
+  {
+   "start": [
+    303.9217408631935,
+    152.77607795124337,
+    311.8557375343143
+   ],
+   "physics": [
+    0.8018466789237227,
+    1.5201183293383085
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.7,
+     "risen": "carry",
+     "tilt": 0.3,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 6.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.8,
+     "end_tilt": 0.0,
+     "pose": [
+      350.9687522336073,
+      -99.53189639660322,
+      264.1894943617442
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.2,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      308.7944461142646,
+      154.63072088982915,
+      316.53264682464237
+     ],
+     "stood": [
+      303.9217408631935,
+      152.77607795124337,
+      311.8557375343143
+     ]
+    }
+   ],
+   "rise_mm": 0.7,
+   "tilt": 0.3,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 34.5
+  },
+  {
+   "start": [
+    303.1869309378152,
+    104.60014687841124,
+    66.33308457726282
+   ],
+   "physics": [
+    0.7169704520302811,
+    1.4287317086349092
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 3.2,
+     "risen": "lift",
+     "tilt": 2.2,
+     "touch_mm_s": 9.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 20.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 0.5,
+     "end_tilt": 0.0,
+     "pose": [
+      355.1550963620584,
+      -120.44869447111498,
+      23.484087666513776
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.3,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      303.1612923675614,
+      108.28119049166845,
+      68.75398100081576
+     ],
+     "stood": [
+      303.1869309378152,
+      104.60014687841124,
+      66.33308457726282
+     ]
+    }
+   ],
+   "rise_mm": 3.2,
+   "tilt": 2.2,
+   "touch_mm_s": 9.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 51.3
+  },
+  {
+   "start": [
+    301.8907622161251,
+    98.48570420421966,
+    40.68083049718402
+   ],
+   "physics": [
+    1.0118890271173213,
+    1.1145886567787842
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "loosen",
+     "tilt": 0.5,
+     "touch_mm_s": 24.9,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 10.7,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 6.6,
+     "end_tilt": 0.0,
+     "pose": [
+      349.29039534362937,
+      -116.64200325592863,
+      358.63769475247256
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.1,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      308.345353342347,
+      100.69541236268475,
+      38.8193827622502
+     ],
+     "stood": [
+      301.8907622161251,
+      98.48570420421966,
+      40.68083049718402
+     ]
+    }
+   ],
+   "rise_mm": 0.9,
+   "tilt": 0.5,
+   "touch_mm_s": 24.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 51.7
+  },
+  {
+   "start": [
+    300.3797768705794,
+    75.00658445044479,
+    138.89029933733843
+   ],
+   "physics": [
+    1.3159623941803331,
+    1.7063640605969401
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "lift",
+     "tilt": 1.2,
+     "touch_mm_s": 9.3,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 19.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.0,
+     "end_tilt": 0.0,
+     "pose": [
+      355.41695183522666,
+      -137.7328322284345,
+      101.03340225364164
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.3,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      300.26275167694354,
+      73.68396674022998,
+      136.37556160757046
+     ],
+     "stood": [
+      300.3797768705794,
+      75.00658445044479,
+      138.89029933733843
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 1.2,
+   "touch_mm_s": 9.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 31.6
+  },
+  {
+   "start": [
+    299.46565640274804,
+    164.3109547747822,
+    290.9339588979005
+   ],
+   "physics": [
+    0.5620157652069114,
+    1.437484137638167
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "close",
+     "tilt": 0.5,
+     "touch_mm_s": 9.8,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 8.3,
+     "peak_n": 1.9,
+     "what": "handle_grip / tray_y-1 (loosen)",
+     "off_mm": 4.1,
+     "end_tilt": 0.0,
+     "pose": [
+      359.0690800747656,
+      -120.56771812489873,
+      237.25897188530638
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.8,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      296.91651556133047,
+      165.55236671243006,
+      278.14715849952336
+     ],
+     "stood": [
+      299.46565640274804,
+      164.3109547747822,
+      290.9339588979005
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.5,
+   "touch_mm_s": 9.8,
+   "hop_mm": 0.0,
+   "peak_n": 1.9,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 27.5
+  },
+  {
+   "start": [
+    298.93049175876246,
+    48.98756262325158,
+    127.08400407328936
+   ],
+   "physics": [
+    0.5305055718151866,
+    1.1252550883656898
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "meet",
+     "tilt": 0.5,
+     "touch_mm_s": 17.0,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 7.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.5,
+     "end_tilt": 0.0,
+     "pose": [
+      356.09412698618775,
+      -137.8123338167174,
+      94.48437337729027
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.1,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      297.854308028323,
+      51.970072230259376,
+      132.06856708468146
+     ],
+     "stood": [
+      298.93049175876246,
+      48.98756262325158,
+      127.08400407328936
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 0.5,
+   "touch_mm_s": 17.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.2
+  },
+  {
+   "start": [
+    298.9141375048402,
+    59.75128687791418,
+    266.66619842708343
+   ],
+   "physics": [
+    1.1596101617872727,
+    1.1140582947991957
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.6,
+     "risen": "loosen",
+     "tilt": 1.7,
+     "touch_mm_s": 10.3,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 19.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.6,
+     "end_tilt": 0.0,
+     "pose": [
+      357.62328469156637,
+      -108.49706459788446,
+      232.9601407694425
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.6,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      298.210183960956,
+      55.848890757911136,
+      275.41826957549335
+     ],
+     "stood": [
+      298.9141375048402,
+      59.75128687791418,
+      266.66619842708343
+     ]
+    }
+   ],
+   "rise_mm": 1.6,
+   "tilt": 1.7,
+   "touch_mm_s": 10.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 26.2
+  },
+  {
+   "start": [
+    298.5652203803576,
+    129.9520521946452,
+    231.66227833094052
+   ],
+   "physics": [
+    1.1448964622467699,
+    1.685791499133726
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "lift",
+     "tilt": 1.4,
+     "touch_mm_s": 10.4,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 19.7,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.3,
+     "end_tilt": 0.0,
+     "pose": [
+      360.1727657437782,
+      -121.18758977684817,
+      183.21127174378347
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.6,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      293.59753537350645,
+      128.30328683713392,
+      221.44615611928967
+     ],
+     "stood": [
+      298.5652203803576,
+      129.9520521946452,
+      231.66227833094052
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 1.4,
+   "touch_mm_s": 10.4,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 29.1
+  },
+  {
+   "start": [
+    297.76314514595424,
+    139.20871238660484,
+    219.14022013530547
+   ],
+   "physics": [
+    0.9321051224467968,
+    1.4596070657409919
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 7.8,
+     "risen": "lift",
+     "tilt": 4.4,
+     "touch_mm_s": 17.6,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 20.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 6.3,
+     "end_tilt": 0.0,
+     "pose": [
+      348.774934130007,
+      -119.06527922837715,
+      170.93333394630164
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.6,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      301.0465780126705,
+      144.80267050378535,
+      218.64601468510043
+     ],
+     "stood": [
+      297.76314514595424,
+      139.20871238660484,
+      219.14022013530547
+     ]
+    }
+   ],
+   "rise_mm": 7.8,
+   "tilt": 4.4,
+   "touch_mm_s": 17.6,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 28.7
+  },
+  {
+   "start": [
+    296.82522497778484,
+    169.26520343388145,
+    311.9111743908156
+   ],
+   "physics": [
+    0.8525235080502841,
+    1.3609220262763224
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.7,
+     "risen": "carry",
+     "tilt": 0.4,
+     "touch_mm_s": 12.7,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 8.3,
+     "end_tilt": 0.0,
+     "pose": [
+      363.11461714662823,
+      -108.12802624629973,
+      259.5836142052021
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.6,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      290.6216886669715,
+      168.11543263655489,
+      305.28303102660396
+     ],
+     "stood": [
+      296.82522497778484,
+      169.26520343388145,
+      311.9111743908156
+     ]
+    }
+   ],
+   "rise_mm": 0.7,
+   "tilt": 0.4,
+   "touch_mm_s": 12.7,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.9
+  },
+  {
+   "start": [
+    296.14158318254545,
+    91.94104551861524,
+    267.26029291163337
+   ],
+   "physics": [
+    0.963866835265812,
+    1.7989365506333859
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.2,
+     "risen": "lift",
+     "tilt": 1.7,
+     "touch_mm_s": 10.3,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 21.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.7,
+     "end_tilt": 0.0,
+     "pose": [
+      355.120818936617,
+      -116.30967875114739,
+      225.3745198122669
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.1,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      299.0139238713244,
+      87.94668344788538,
+      258.93035972722845
+     ],
+     "stood": [
+      296.14158318254545,
+      91.94104551861524,
+      267.26029291163337
+     ]
+    }
+   ],
+   "rise_mm": 2.2,
+   "tilt": 1.7,
+   "touch_mm_s": 10.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 26.9
+  },
+  {
+   "start": [
+    294.21872264703995,
+    101.36638387497638,
+    24.056877882499776
+   ],
+   "physics": [
+    0.898589215749474,
+    1.3849132946627554
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.3,
+     "risen": "loosen",
+     "tilt": 1.1,
+     "touch_mm_s": 9.8,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 15.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.2,
+     "end_tilt": 0.0,
+     "pose": [
+      356.8052287852509,
+      -118.80615818562862,
+      340.53688680897386
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.3,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      294.3626955867107,
+      98.31927583975529,
+      25.831652004529534
+     ],
+     "stood": [
+      294.21872264703995,
+      101.36638387497638,
+      24.056877882499776
+     ]
+    }
+   ],
+   "rise_mm": 1.3,
+   "tilt": 1.1,
+   "touch_mm_s": 9.8,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 51.5
+  },
+  {
+   "start": [
+    294.1717824632573,
+    150.11090024824998,
+    27.242484163168367
+   ],
+   "physics": [
+    0.9675104698169072,
+    1.480355461262431
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.8,
+     "risen": "lift",
+     "tilt": 1.9,
+     "touch_mm_s": 8.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 19.4,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 8.7,
+     "end_tilt": 0.0,
+     "pose": [
+      363.2619055845797,
+      -122.72462296192015,
+      336.1461882827425
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.9,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      286.10791308687243,
+      146.49984063889482,
+      28.282084432515234
+     ],
+     "stood": [
+      294.1717824632573,
+      150.11090024824998,
+      27.242484163168367
+     ]
+    }
+   ],
+   "rise_mm": 1.8,
+   "tilt": 1.9,
+   "touch_mm_s": 8.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 54.3
+  },
+  {
+   "start": [
+    293.4636698019324,
+    92.55101321865205,
+    152.62024791408558
+   ],
+   "physics": [
+    1.2648342953565601,
+    1.6133097525577194
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.6,
+     "risen": "lift",
+     "tilt": 1.9,
+     "touch_mm_s": 11.2,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 21.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.4,
+     "end_tilt": 0.0,
+     "pose": [
+      357.72281602918446,
+      -132.27896496505454,
+      111.45336150961516
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.5,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      291.46736277402744,
+      88.95501370575478,
+      155.75773938084174
+     ],
+     "stood": [
+      293.4636698019324,
+      92.55101321865205,
+      152.62024791408558
+     ]
+    }
+   ],
+   "rise_mm": 2.6,
+   "tilt": 1.9,
+   "touch_mm_s": 11.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 52.4
+  },
+  {
+   "start": [
+    289.88694156933525,
+    19.377926009456438,
+    59.145992415740764
+   ],
+   "physics": [
+    0.7157493963448974,
+    1.7553708928559666
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "carry",
+     "tilt": 0.5,
+     "touch_mm_s": 10.3,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 10.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.1,
+     "end_tilt": 0.0,
+     "pose": [
+      355.06387080587484,
+      -118.88513776803673,
+      32.285908191131696
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.4,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      290.70076832010943,
+      18.644283160300375,
+      50.420908325691045
+     ],
+     "stood": [
+      289.88694156933525,
+      19.377926009456438,
+      59.145992415740764
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.5,
+   "touch_mm_s": 10.3,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.5
+  },
+  {
+   "start": [
+    289.21572165211,
+    55.76360982244398,
+    72.13536131231898
+   ],
+   "physics": [
+    1.0274901796140343,
+    1.7891156026091575
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.4,
+     "risen": "meet",
+     "tilt": 1.3,
+     "touch_mm_s": 9.7,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 18.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.2,
+     "end_tilt": 0.0,
+     "pose": [
+      354.45492658986365,
+      -117.82601139838445,
+      36.930058976815594
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.8,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      291.48585543696055,
+      52.252954259930405,
+      63.395537396573076
+     ],
+     "stood": [
+      289.21572165211,
+      55.76360982244398,
+      72.13536131231898
+     ]
+    }
+   ],
+   "rise_mm": 1.4,
+   "tilt": 1.3,
+   "touch_mm_s": 9.7,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.0
+  },
+  {
+   "start": [
+    289.19818915514475,
+    44.20550118207515,
+    197.77179669218873
+   ],
+   "physics": [
+    0.72916170272328,
+    1.3386716791004662
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.1,
+     "risen": "loosen",
+     "tilt": 0.5,
+     "touch_mm_s": 26.6,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 8.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.7,
+     "end_tilt": 0.0,
+     "pose": [
+      358.66388854368927,
+      -120.21739279565385,
+      165.22128146370355
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.8,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      286.28849928019974,
+      42.58932932417258,
+      186.75024764792374
+     ],
+     "stood": [
+      289.19818915514475,
+      44.20550118207515,
+      197.77179669218873
+     ]
+    }
+   ],
+   "rise_mm": 1.1,
+   "tilt": 0.5,
+   "touch_mm_s": 26.6,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 28.3
+  },
+  {
+   "start": [
+    287.97624781936946,
+    57.75071233739844,
+    196.28192855410987
+   ],
+   "physics": [
+    0.8201665941613515,
+    1.234994473964791
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "meet",
+     "tilt": 0.6,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 9.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.2,
+     "end_tilt": 0.0,
+     "pose": [
+      352.6419553258894,
+      -117.76427067304517,
+      160.6050654841828
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.9,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      292.3872579275072,
+      54.353932931597086,
+      198.24190458989042
+     ],
+     "stood": [
+      287.97624781936946,
+      57.75071233739844,
+      196.28192855410987
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 0.6,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 27.0
+  },
+  {
+   "start": [
+    278.2457550706877,
+    181.11208023171542,
+    153.86146341800543
+   ],
+   "physics": [
+    1.2806810604653813,
+    1.0824865982993976
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 4.9,
+     "risen": "lift",
+     "tilt": 4.2,
+     "touch_mm_s": 13.1,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 18.9,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 4.5,
+     "end_tilt": 0.0,
+     "pose": [
+      351.7613455329331,
+      -132.3954038996918,
+      90.80864406268962
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      285.6663206055016,
+      177.41328904498903,
+      160.9625895085402
+     ],
+     "stood": [
+      278.2457550706877,
+      181.11208023171542,
+      153.86146341800543
+     ]
+    }
+   ],
+   "rise_mm": 4.9,
+   "tilt": 4.2,
+   "touch_mm_s": 13.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.8
+  },
+  {
+   "start": [
+    277.35888992337976,
+    189.77435994071362,
+    273.3928203841715
+   ],
+   "physics": [
+    0.9494528034707359,
+    1.5351940084642688
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 7.0,
+     "risen": "lift",
+     "tilt": 4.5,
+     "touch_mm_s": 16.2,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 20.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 5.0,
+     "end_tilt": 0.0,
+     "pose": [
+      350.03857968957317,
+      -119.06069990914614,
+      214.87650077325245
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.2,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      278.3682158315383,
+      195.83295023653199,
+      283.5629644603792
+     ],
+     "stood": [
+      277.35888992337976,
+      189.77435994071362,
+      273.3928203841715
+     ]
+    }
+   ],
+   "rise_mm": 7.0,
+   "tilt": 4.5,
+   "touch_mm_s": 16.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 27.5
+  },
+  {
+   "start": [
+    276.10031085280866,
+    142.64676031527947,
+    150.5901542540873
+   ],
+   "physics": [
+    1.230618618924909,
+    1.6639270062469405
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.6,
+     "risen": "away",
+     "tilt": 1.0,
+     "touch_mm_s": 0.0,
+     "touched": "",
+     "hop_mm": 0.0,
+     "push_n": 19.3,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 291.3,
+     "end_tilt": 0.1,
+     "pose": [
+      276.5030558325234,
+      142.53998026039716,
+      150.4942082084561
+     ],
+     "good": false,
+     "ok": false,
+     "why": "missed",
+     "seconds": 27.5,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      272.28269478907373,
+      151.4628701117801,
+      145.5122720019045
+     ],
+     "stood": [
+      276.10031085280866,
+      142.64676031527947,
+      150.5901542540873
+     ]
+    },
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "loosen",
+     "tilt": 0.8,
+     "touch_mm_s": 10.0,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 10.2,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.2,
+     "end_tilt": 0.0,
+     "pose": [
+      354.46917815404424,
+      -138.74723259693135,
+      96.97330730394857
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      276.64741055135994,
+      143.5260896881825,
+      147.06671194346347
+     ],
+     "stood": [
+      276.5030558325234,
+      142.53998026039716,
+      150.4942082084561
+     ]
+    }
+   ],
+   "rise_mm": 1.6,
+   "tilt": 1.0,
+   "touch_mm_s": 10.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 63.1
+  },
+  {
+   "start": [
+    275.1474494971084,
+    99.91558486571219,
+    31.556659581234005
+   ],
+   "physics": [
+    0.7156552188773312,
+    1.0358281565963325
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 4.6,
+     "risen": "lift",
+     "tilt": 2.2,
+     "touch_mm_s": 10.8,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 21.7,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.7,
+     "end_tilt": 0.0,
+     "pose": [
+      351.40637889642636,
+      -119.0734328701365,
+      345.905869002569
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.7,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      280.2135937540092,
+      107.02595602063445,
+      39.80671002511018
+     ],
+     "stood": [
+      275.1474494971084,
+      99.91558486571219,
+      31.556659581234005
+     ]
+    }
+   ],
+   "rise_mm": 4.6,
+   "tilt": 2.2,
+   "touch_mm_s": 10.8,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 34.2
+  },
+  {
+   "start": [
+    274.37113030288,
+    142.73781915330392,
+    48.81467693444023
+   ],
+   "physics": [
+    1.0356645558562412,
+    1.494857426417362
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.5,
+     "risen": "lift",
+     "tilt": 2.0,
+     "touch_mm_s": 9.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 22.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.4,
+     "end_tilt": 0.0,
+     "pose": [
+      352.72249496958824,
+      -119.23725481780578,
+      356.47741405031866
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.1,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      275.5965815161953,
+      145.08763555820428,
+      53.950285896049806
+     ],
+     "stood": [
+      274.37113030288,
+      142.73781915330392,
+      48.81467693444023
+     ]
+    }
+   ],
+   "rise_mm": 2.5,
+   "tilt": 2.0,
+   "touch_mm_s": 9.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 52.0
+  },
+  {
+   "start": [
+    272.69521060092796,
+    -1.3498279821382617,
+    287.1374792447556
+   ],
+   "physics": [
+    1.4088102948415049,
+    1.549054355519988
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 3.6,
+     "risen": "lift",
+     "tilt": 2.8,
+     "touch_mm_s": 17.0,
+     "touched": "lift",
+     "hop_mm": 0.0,
+     "push_n": 25.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.1,
+     "end_tilt": 0.0,
+     "pose": [
+      353.88053253865036,
+      -102.34738526117354,
+      268.3986420398028
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.0,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      273.1765030113807,
+      1.5319025626925944,
+      285.71639110133435
+     ],
+     "stood": [
+      272.69521060092796,
+      -1.3498279821382617,
+      287.1374792447556
+     ]
+    }
+   ],
+   "rise_mm": 3.6,
+   "tilt": 2.8,
+   "touch_mm_s": 17.0,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.6
+  },
+  {
+   "start": [
+    271.62637611063576,
+    15.79258389308616,
+    70.41871466329303
+   ],
+   "physics": [
+    0.584345926402686,
+    1.2690354875769794
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.8,
+     "risen": "loosen",
+     "tilt": 0.4,
+     "touch_mm_s": 21.6,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 7.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.9,
+     "end_tilt": 0.0,
+     "pose": [
+      357.45548056737863,
+      -121.56366529465338,
+      48.071658914433954
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.6,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      269.20472979259745,
+      16.082539453455833,
+      73.00544428454712
+     ],
+     "stood": [
+      271.62637611063576,
+      15.79258389308616,
+      70.41871466329303
+     ]
+    }
+   ],
+   "rise_mm": 0.8,
+   "tilt": 0.4,
+   "touch_mm_s": 21.6,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 61.0
+  },
+  {
+   "start": [
+    270.542902545991,
+    62.79275637866405,
+    4.124738291750134
+   ],
+   "physics": [
+    0.7977881190518427,
+    1.306345303786332
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "loosen",
+     "tilt": 0.4,
+     "touch_mm_s": 17.4,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 7.8,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 0.9,
+     "end_tilt": 0.0,
+     "pose": [
+      355.15413934719487,
+      -119.13616502638722,
+      326.1364996852084
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.3,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      271.14879112582435,
+      62.37262948155208,
+      1.09273820058957
+     ],
+     "stood": [
+      270.542902545991,
+      62.79275637866405,
+      4.124738291750134
+     ]
+    }
+   ],
+   "rise_mm": 0.9,
+   "tilt": 0.4,
+   "touch_mm_s": 17.4,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.3
+  },
+  {
+   "start": [
+    270.11792155415054,
+    199.80387443499183,
+    334.68204879674687
+   ],
+   "physics": [
+    1.3398922592512164,
+    1.4415361608155977
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "loosen",
+     "tilt": 0.8,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 10.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.6,
+     "end_tilt": 0.0,
+     "pose": [
+      357.5002923554874,
+      -103.40894321693922,
+      276.72748030598274
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      267.1080376638743,
+      201.5880612552036,
+      340.6935848993999
+     ],
+     "stood": [
+      270.11792155415054,
+      199.80387443499183,
+      334.68204879674687
+     ]
+    }
+   ],
+   "rise_mm": 0.9,
+   "tilt": 0.8,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 35.4
+  },
+  {
+   "start": [
+    266.19032825208706,
+    59.68902567482776,
+    335.3585795771183
+   ],
+   "physics": [
+    1.2092655272343227,
+    1.0296184048237846
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.8,
+     "risen": "loosen",
+     "tilt": 1.6,
+     "touch_mm_s": 14.8,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 21.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.2,
+     "end_tilt": 0.0,
+     "pose": [
+      356.1924358504938,
+      -109.6991062781037,
+      298.5488718994921
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.1,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      266.6631971260568,
+      55.69005877975551,
+      332.8997390287314
+     ],
+     "stood": [
+      266.19032825208706,
+      59.68902567482776,
+      335.3585795771183
+     ]
+    }
+   ],
+   "rise_mm": 1.8,
+   "tilt": 1.6,
+   "touch_mm_s": 14.8,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 32.7
+  },
+  {
+   "start": [
+    262.31471368986695,
+    133.70227411245003,
+    91.83330885122433
+   ],
+   "physics": [
+    1.1078297783010456,
+    1.6455898505737516
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "meet",
+     "tilt": 1.3,
+     "touch_mm_s": 10.2,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 19.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.9,
+     "end_tilt": 0.0,
+     "pose": [
+      355.53589031197356,
+      -118.18858526395891,
+      38.395291707762674
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.2,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      264.73646106741273,
+      130.2261914982619,
+      74.89468812810502
+     ],
+     "stood": [
+      262.31471368986695,
+      133.70227411245003,
+      91.83330885122433
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 1.3,
+   "touch_mm_s": 10.2,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 34.0
+  },
+  {
+   "start": [
+    258.7818343646577,
+    154.0010755412033,
+    175.46823448601558
+   ],
+   "physics": [
+    0.8443887263056424,
+    1.3122811940540204
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 3.9,
+     "risen": "lift",
+     "tilt": 3.2,
+     "touch_mm_s": 17.7,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 21.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.5,
+     "end_tilt": 0.0,
+     "pose": [
+      353.2053453870676,
+      -128.56874674068828,
+      116.7562950714823
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.5,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      264.5058606877221,
+      150.34630966576665,
+      169.88168967731906
+     ],
+     "stood": [
+      258.7818343646577,
+      154.0010755412033,
+      175.46823448601558
+     ]
+    }
+   ],
+   "rise_mm": 3.9,
+   "tilt": 3.2,
+   "touch_mm_s": 17.7,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 46.3
+  },
+  {
+   "start": [
+    258.36875674728003,
+    49.34684254724512,
+    295.2821399086509
+   ],
+   "physics": [
+    1.052032317918906,
+    1.6691611362276613
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.7,
+     "risen": "lift",
+     "tilt": 1.6,
+     "touch_mm_s": 9.4,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 22.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.4,
+     "end_tilt": 0.0,
+     "pose": [
+      358.04183739710567,
+      -102.4380542565689,
+      261.445599851964
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.0,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      256.88486919609323,
+      45.50119313070258,
+      289.9829171028361
+     ],
+     "stood": [
+      258.36875674728003,
+      49.34684254724512,
+      295.2821399086509
+     ]
+    }
+   ],
+   "rise_mm": 1.7,
+   "tilt": 1.6,
+   "touch_mm_s": 9.4,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 30.2
+  },
+  {
+   "start": [
+    257.6497763583269,
+    114.78294221349023,
+    164.2990563081861
+   ],
+   "physics": [
+    0.8588974307841355,
+    1.6047348483329165
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 2.4,
+     "risen": "lift",
+     "tilt": 1.9,
+     "touch_mm_s": 14.5,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 24.6,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.8,
+     "end_tilt": 0.0,
+     "pose": [
+      351.6771721592275,
+      -130.83984847180963,
+      114.75416534315885
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.3,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      261.86878072080935,
+      114.75003192354897,
+      158.94381850742707
+     ],
+     "stood": [
+      257.6497763583269,
+      114.78294221349023,
+      164.2990563081861
+     ]
+    }
+   ],
+   "rise_mm": 2.4,
+   "tilt": 1.9,
+   "touch_mm_s": 14.5,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 30.5
+  },
+  {
+   "start": [
+    256.8915942869049,
+    183.1672956867294,
+    180.21462709309864
+   ],
+   "physics": [
+    1.268122941300814,
+    1.3778272893005024
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "lift",
+     "tilt": 1.3,
+     "touch_mm_s": 18.9,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 17.7,
+     "peak_n": 16.3,
+     "what": "36 / handle_link_1 (rest)",
+     "off_mm": 2.3,
+     "end_tilt": 0.0,
+     "pose": [
+      356.89636252307696,
+      -119.45771250314813,
+      117.86707328552214
+     ],
+     "good": true,
+     "ok": false,
+     "why": "",
+     "seconds": 27.6,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      258.4676889727849,
+      180.03756629346603,
+      188.69231020830668
+     ],
+     "stood": [
+      256.8915942869049,
+      183.1672956867294,
+      180.21462709309864
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 1.3,
+   "touch_mm_s": 18.9,
+   "hop_mm": 0.0,
+   "peak_n": 16.3,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 33.3
+  },
+  {
+   "start": [
+    254.44235500238887,
+    28.665247722467782,
+    137.28994279492426
+   ],
+   "physics": [
+    0.7686322499830178,
+    1.1054118958586208
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.4,
+     "risen": "lift",
+     "tilt": 0.7,
+     "touch_mm_s": 20.8,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 12.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 2.6,
+     "end_tilt": 0.0,
+     "pose": [
+      352.5666888384013,
+      -135.38253690513912,
+      109.4300807156836
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 26.3,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      257.3452256705454,
+      28.321095053982205,
+      130.3782834534241
+     ],
+     "stood": [
+      254.44235500238887,
+      28.665247722467782,
+      137.28994279492426
+     ]
+    }
+   ],
+   "rise_mm": 1.4,
+   "tilt": 0.7,
+   "touch_mm_s": 20.8,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 28.4
+  },
+  {
+   "start": [
+    252.93950620629877,
+    4.920941740086999,
+    74.81432766657555
+   ],
+   "physics": [
+    1.2187855827876157,
+    1.0938246109269834
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.5,
+     "risen": "lift",
+     "tilt": 1.4,
+     "touch_mm_s": 9.9,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 19.5,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.3,
+     "end_tilt": 0.0,
+     "pose": [
+      355.8705312302317,
+      -121.25515831581252,
+      55.78971895724625
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 25.6,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      251.5258697813209,
+      3.709070808047446,
+      72.68353636944221
+     ],
+     "stood": [
+      252.93950620629877,
+      4.920941740086999,
+      74.81432766657555
+     ]
+    }
+   ],
+   "rise_mm": 1.5,
+   "tilt": 1.4,
+   "touch_mm_s": 9.9,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 48.3
+  },
+  {
+   "start": [
+    250.61371987934103,
+    196.21158826974263,
+    4.827333332263599
+   ],
+   "physics": [
+    0.6978112765033678,
+    1.5015836422658992
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 0.9,
+     "risen": "close",
+     "tilt": 0.4,
+     "touch_mm_s": 10.1,
+     "touched": "slowly down",
+     "hop_mm": 0.0,
+     "push_n": 7.1,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 1.2,
+     "end_tilt": 0.0,
+     "pose": [
+      354.4236767445052,
+      -112.16377112077944,
+      301.60914601147795
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.6,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      251.7651446252882,
+      198.47444711196934,
+      4.602270807066381
+     ],
+     "stood": [
+      250.61371987934103,
+      196.21158826974263,
+      4.827333332263599
+     ]
+    }
+   ],
+   "rise_mm": 0.9,
+   "tilt": 0.4,
+   "touch_mm_s": 10.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 31.0
+  },
+  {
+   "start": [
+    250.11282734689098,
+    196.4659101176623,
+    228.4594847504174
+   ],
+   "physics": [
+    0.7158176514598437,
+    1.0669579755825838
+   ],
+   "ahead": true,
+   "steps": [
+    {
+     "inside": false,
+     "rise_mm": 1.2,
+     "risen": "meet",
+     "tilt": 0.6,
+     "touch_mm_s": 16.1,
+     "touched": "loosen",
+     "hop_mm": 0.0,
+     "push_n": 8.0,
+     "peak_n": 0.0,
+     "what": "",
+     "off_mm": 3.6,
+     "end_tilt": 0.0,
+     "pose": [
+      358.6221446204727,
+      -120.14874375964766,
+      163.7996410649931
+     ],
+     "good": true,
+     "ok": true,
+     "why": "",
+     "seconds": 27.7,
+     "way": {
+      "kind": "body",
+      "pitch": 28,
+      "roll": -90,
+      "z": 65,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30
+     },
+     "move": "take",
+     "seen": [
+      250.3335133553446,
+      191.929260119992,
+      229.2383702893862
+     ],
+     "stood": [
+      250.11282734689098,
+      196.4659101176623,
+      228.4594847504174
+     ]
+    }
+   ],
+   "rise_mm": 1.2,
+   "tilt": 0.6,
+   "touch_mm_s": 16.1,
+   "hop_mm": 0.0,
+   "peak_n": 0.0,
+   "inside": false,
+   "spilled": false,
+   "done": true,
+   "standing": true,
+   "seconds": 26.2
+  }
+ ]
+}

@@ -29,6 +29,9 @@ condition "never" was missed. It had been seen 10.8 mm off, the jaws closed on n
 Second and last round. Changed: the jaw's own angle tells when nothing is held, then the arm opens, backs off and looks again (at most four
 goes); a preview is no stricter than the conditions here (best); the jaws are open wider round the handle. Run once with the same conditions
 on 120 other new layouts, seed 2026123119, written before its run; practice: seed 65, 34 of 36 moved, all done.
+Result (20261231-gentle-2.json): all conditions met. Moved in 107, done 106, 2 pressed hard, no finger inside, none touched down fast. One mug
+was pulled over by its handle, seen 18 degrees off: the jaws were empty but had stopped at their own end, short of where they were told to
+close, so it went unnoticed. Mended after the check (play), replayed on that mug and the other seven drawn closer; not checked anew.
 `python -m research.protocols.gentle pilot COUNT SEED` or `... final`
 """
 from collections import Counter
@@ -263,7 +266,7 @@ def play(model, data, moves, meter, arm, watch=None, stop=None):
             if name == "slowly down" and load() / carried < LEFT:        # the table carries the mug: only now may the jaws open
                 break
         now = np.r_[want, data.ctrl[5]]
-        if name == "close" and data.qpos[5] - end < EMPTY_RAD:           # the jaw's own angle tells: there is nothing between the jaws
+        if name == "close" and data.qpos[5] - max(end, model.jnt_range[5, 0]) < EMPTY_RAD:           # the jaw's own angle tells: there is nothing between the jaws
             return "missed"
     return ""
 

@@ -8,8 +8,8 @@ from unittest import mock
 import numpy as np
 
 from research.protocols import ask_astra as aa
+from research.protocols import gentle
 from research.protocols import mug_plan
-from research.protocols import pick_a_way as pw
 from research.protocols import real_mug_console as console
 
 COLOUR = dict(turn=[[1, 0, 0], [0, -.6, -.8], [0, .8, -.6]], shift=[0, 480, 360], lens=[1000, .17])       # 600 mm up, looking ahead at a slant
@@ -99,7 +99,7 @@ class PageTests(unittest.TestCase):
             return png.getvalue(), CUT
         with mock.patch.object(console, "REAL", real), mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "marked", lambda *a, **k: "jpg"), \
                 mock.patch.object(console, "see", lambda name: dict(SEEN, handle_deg=depth, **(change or {}))), mock.patch.object(console, "cut_out", cut_out), \
-                mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=True, kind="take", way=pw.WAYS[0], turn=0, tried=1, why="", target=None)):
+                mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=True, kind="take", way=gentle.WAYS[0], tried=1, why="", target=None)):
             for _ in range(req.pop("times", 1)):
                 table.handle(dict(action="look", photo="a", **req), out.append)
             self.log = [json.loads(line) for line in (real / "page-log.jsonl").read_text(encoding="utf-8").splitlines()]

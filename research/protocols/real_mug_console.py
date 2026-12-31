@@ -32,9 +32,9 @@ from PIL import Image, ImageDraw
 from first_robots import mug, mug_demo
 from research.protocols import ask_astra
 from research.protocols import cup_types as ct
+from research.protocols import gentle
 from research.protocols import mug_plan
 from research.protocols import outcome_check as oc
-from research.protocols import pick_a_way as pw
 from research.protocols import pull_closer as pc
 from research.protocols import real_mug_chain as chain
 from research.protocols.real_mug import spare_core
@@ -234,9 +234,8 @@ def marked(name, seen, target=None, grip=None):
         line(circle(x, y, r, 0), (40, 190, 60))
         line(circle(x, y, r, h), (255, 200, 0))
         pointer(line, x, y, r, seen["handle_deg"], .6 * h, (230, 60, 50))
-    if grip:
-        x, y, _ = chain.to_table(*grip, 0)
-        (u, v), = lens([(x, y, HEIGHT)])
+    for x, y, z in grip or ():
+        (u, v), = lens([(*chain.to_table(x, y, 0)[:2], z)])
         draw.ellipse((u - 13, v - 13, u + 13, v + 13), fill=(215, 30, 160), outline="white", width=3)
     if target:
         x, y, a = chain.to_table(*target)
@@ -362,6 +361,7 @@ class Table:
         self.pose = chain.to_arm(seen["x"], seen["y"], seen["handle_deg"])
         e = [self.rng.gauss(0, s) for s in (chain.ERROR[0], chain.ERROR[0], chain.ERROR[1])]
         self.true = self.pose[0] - e[0], self.pose[1] - e[1], (self.pose[2] - e[2]) % 360
+        self.physics = self.rng.uniform(.5, 1.5), self.rng.uniform(1, gentle.FULL)       # how slippery and how full: the arm is not told
         self.decide(send, (name, seen), shown)
 
     def decide(self, send, photo, shown=None):
@@ -407,22 +407,32 @@ class Table:
 
         facts = dict(put_off_mm=round(math.dist(self.pose[:2], self.true[:2]), 1), put_off_deg=round(abs(chain.signed(self.pose[2] - self.true[2])), 1))
         end = lambda good, message: send(dict(facts, step="done", status="completed" if good else "failed", message=message, token=self.token))
-        if verdict["kind"] == "pull":
-            got = film(lambda watch: pc.pull(verdict["way"], self.pose, self.true, verdict["turn"], watch=watch), "pull")
-            facts.update(pulled_mm=round(math.dist(got["pose"][:2], self.true[:2])), pull=got["why"] or "ok", peak_n=got["peak_n"])
+        felt = "peak_n", "rise_mm", "tilt", "touch_mm_s", "inside"
+        for go in range(4):                                                             # as in gentle.both
+            if go:
+                self.pose = chain.seen(self.true, self.rng)
+                send(dict(step="again", missed=got["why"] == "missed", **self.place()))
+                verdict = mug_plan.plan(self.pose, self.each)
+                if not verdict["go"]:
+                    return end(False, "重新看了一眼，没有把握，停下了。杯子好好地站在桌上。")
+            pull = verdict["kind"] == "pull"
+            act = gentle.drag if pull else gentle.take
+            before = self.true
+            got = film(lambda watch: act(verdict["way"], self.pose, self.true, self.physics, watch), verdict["kind"])
             self.true = got["pose"]
-            if got["tilt"] >= oc.TILT_DEG:
-                return end(False, "拉近的时候出了问题，停下了。")
-            self.pose = chain.seen(self.true, self.rng)
-            send(dict(step="again", **self.place()))
-            verdict = mug_plan.plan(self.pose, self.each)
-            if verdict["kind"] != "take":
-                return end(False, "拉近以后重新看了一眼，还是没有把握，停下了。杯子好好地站在桌上。")
-        row = film(lambda watch: pw.run(verdict["way"], self.pose, self.true, watch), "take")
-        peak = max(facts.get("peak_n", 0.), row["peak_n"])                              # of both motions
-        facts.update(off_mm=row["off_mm"], tilt_deg=row["tilt"], peak_n=peak, hard=peak > oc.HARD_N)
-        done = ("先拉近，再搬。" if "pulled_mm" in facts else "") + "杯子已经放进托盘，松开了夹爪，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
-        end(row["good"], done if row["good"] else "没有做好：杯子没有稳稳地站在托盘里。")
+            facts.update({k: max(facts.get(k, 0), got[k]) for k in felt}, goes=go + 1, missed=facts.get("missed", 0) + (got["why"] == "missed"))       # the worst of all goes
+            if pull:
+                facts["pulled_mm"] = round(facts.get("pulled_mm", 0) + math.dist(got["pose"][:2], before[:2]))
+            if got["end_tilt"] >= oc.TILT_DEG:
+                return end(False, "杯子歪倒了，停下了。")
+            if not pull and got["why"] != "missed":
+                break
+        if pull or got["why"] == "missed":
+            return end(False, "试了四次还没有搬成，停下了。杯子好好地站在桌上。")
+        facts.update(off_mm=got["off_mm"], hard=facts["peak_n"] > oc.HARD_N)
+        spilled = facts["rise_mm"] > gentle.FREE_MM
+        done = ("先拉近，再搬。" if "pulled_mm" in facts else "") + "杯子已经放进托盘，托盘托住以后才松手，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
+        end(got["good"] and not spilled, done if got["good"] and not spilled else "搬到了，可是水晃出来了。" if got["good"] else "没有做好：杯子没有稳稳地站在托盘里。")
 
 
 class Page(mug_demo.Handler):

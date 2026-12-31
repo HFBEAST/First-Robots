@@ -48,6 +48,11 @@ class StageQuestionsTests(unittest.TestCase):
         sq.check_entry(entry(local_time=late, limit="试过十一种从上面夹的抓法，都碰到把手"), DECISIONS, self.root)
         sq.check_entry(entry(local_time=late, limit="无：没有说做不到"), DECISIONS, self.root)
 
+    def test_the_way_there_must_be_looked_at_too(self):
+        late = dict(local_time="2026-12-31T23:00:00+09:00", limit="无：没有说做不到")
+        self.stops("manner", **late)
+        sq.check_entry(entry(**late, manner="手指有没有进杯口、水面升多少、落地多快，每次都量"), DECISIONS, self.root)
+
     def test_a_note_must_exist_and_be_listed(self):
         self.stops("不存在", learning=[sq.NOTES + "99-c.md"])
         self.stops("没有加进目录", learning=[sq.NOTES + "62-b.md"])

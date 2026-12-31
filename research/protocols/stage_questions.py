@@ -4,7 +4,8 @@ Written 31 December 2026 after four slips that no check had stopped: learning no
 asked about, a cause claimed without ruling out others, and refining a number that did not matter. The fifth, `limit`, was added that
 evening: "the arm can only take a handle within 70 degrees" was true of the one way it had been taught, not of the arm. Its second half
 came with the first real photo after that: a pull was refused for touching anything at all, while the owner's limits are about the end and
-about pressing. It can see that an answer is there and that notes and decisions exist. It cannot see whether an answer is true. Standard
+about pressing. The sixth, `manner`, came the same night: hundreds of runs had passed with a finger inside the mug, because only the end
+was judged and nobody had asked what a person minds on the way there. It can see that an answer is there and that notes and decisions exist. It cannot see whether an answer is true. Standard
 library only.
 """
 import json
@@ -21,6 +22,8 @@ QUESTIONS = {
 
 LIMIT = "说了做不到，或者要人配合，就写试过哪些别的办法，拒绝用的条件和合格线一不一致；没有写“无：原因”"
 LIMIT_SINCE = "2026-12-31T19:00"
+MANNER = "动了手，就写过程里人会嫌弃什么（碰了哪里、洒没洒、多快放下），量了哪些；没有动作写“无：原因”"
+MANNER_SINCE = "2026-12-31T22:00"
 
 
 def none_with_reason(text):
@@ -30,9 +33,9 @@ def none_with_reason(text):
 def check_entry(entry, decisions, root):
     """Raise with a plain message when a stage left a question open."""
     where = f"{entry['local_time'][:16]} {entry['item']}"
-    for key, question in [*QUESTIONS.items(), *([("limit", LIMIT)] if entry["local_time"] >= LIMIT_SINCE else [])]:
+    for key, question in [*QUESTIONS.items(), *([("limit", LIMIT)] if entry["local_time"] >= LIMIT_SINCE else []), *([("manner", MANNER)] if entry["local_time"] >= MANNER_SINCE else [])]:
         if not entry.get(key):
-            raise ValueError(f"收尾五问没答（{where}）：{key}　{question}")
+            raise ValueError(f"收尾六问没答（{where}）：{key}　{question}")
     bar = entry["bar"]
     if not none_with_reason(bar):
         known = {d["id"]: d.get("decision") for d in decisions}
@@ -71,8 +74,8 @@ def check_stages(state, root):
     if changed:
         old = git(root, "show", "HEAD:research/handoff.json")
         if old and len(log) <= len(json.loads(old)["autonomy"]["log"]):
-            raise ValueError(f"报告改了，但没有新的 autonomy.log 记录，收尾五问没答：{changed}")
+            raise ValueError(f"报告改了，但没有新的 autonomy.log 记录，收尾六问没答：{changed}")
 
 
 def reminder():
-    return "收尾五问　" + "；".join(f"{k}：{v}" for k, v in [*QUESTIONS.items(), ("limit", LIMIT)])
+    return "收尾六问　" + "；".join(f"{k}：{v}" for k, v in [*QUESTIONS.items(), ("limit", LIMIT), ("manner", MANNER)])

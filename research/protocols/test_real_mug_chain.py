@@ -11,6 +11,7 @@ import numpy as np
 
 from first_robots import mug
 from research.protocols import cup_types as ct
+from research.protocols import gentle
 from research.protocols import mug_plan
 from research.protocols import pick_a_way as pw
 from research.protocols import real_mug_chain as chain
@@ -65,14 +66,14 @@ class PlanTests(unittest.TestCase):
 
     def plan(self, pose, way=None, pull=None, good=lambda pose: True):
         def choose(p, each=map):
-            return (way, 1, 1) if p == pose else (pw.WAYS[0] if good(p) else None, 1, 1)
-        with mock.patch.object(pw, "choose", choose), mock.patch.object(pc, "choose", lambda p, each=map: pull), mock.patch.object(ct, "gap_mm", lambda cup, x, y, yaw: 0 if y < -30 else 9):
+            return way if p == pose else gentle.WAYS[0] if good(p) else None
+        with mock.patch.object(gentle, "choose", choose), mock.patch.object(gentle, "choose_drag", lambda p, each=map: pull), mock.patch.object(ct, "gap_mm", lambda cup, x, y, yaw: 0 if y < -30 else 9):
             return mug_plan.plan(pose)
 
     def test_take_pull_or_ask(self):
         near, far = (350., 80., 180.), (450., 80., 180.)
-        self.assertEqual(self.plan(near, way=pw.WAYS[1])["kind"], "take")
-        self.assertEqual(self.plan(far, pull=(pc.PULLS[0], 0))["kind"], "pull")
+        self.assertEqual(self.plan(near, way=gentle.WAYS[1])["kind"], "take")
+        self.assertEqual(self.plan(far, pull=gentle.DRAGS[1])["kind"], "pull")
         got = self.plan(far)
         self.assertEqual((got["go"], got["kind"], got["why"]), (False, "ask", "far"))
         self.assertLess(pc.away(got["target"]), pc.REACHED)
@@ -87,10 +88,15 @@ class PlanTests(unittest.TestCase):
 
     def test_the_grip_in_the_words_of_the_photo(self):
         pose = 350., 0., 0.
-        rim = lambda around: dict(kind="rim", around=around)
-        self.assertEqual(mug_plan.side(pose, rim(0)), "下边")                  # nearest the arm is the lower side of the photo
-        self.assertEqual(mug_plan.side(pose, rim(90)), "左边")
-        self.assertEqual(mug_plan.side(pose, rim(-90)), "右边")
+        level, over, handle = gentle.WAYS[0], gentle.WAYS[1], gentle.DRAGS[1]
+        for x, y, z in mug_plan.pinch(pose, level):                            # both sides of the mug, on its outside
+            self.assertAlmostEqual(math.dist((x, y), pose[:2]), 39, delta=.1)
+            self.assertAlmostEqual(x, 350, delta=5)
+        (x, y, z), = mug_plan.pinch(pose, handle)
+        self.assertEqual((round(x), round(y)), (424, 0))
+        self.assertIn("平着伸过去", mug_plan.words(pose, dict(kind="take", way=level)))
+        self.assertIn("越过把手", mug_plan.words(pose, dict(kind="take", way=over)))
+        self.assertIn("夹住把手", mug_plan.words((450., 60., 185.), dict(kind="pull", way=handle)))
 
     def test_a_pull_by_the_rim_goes_before_one_by_the_handle(self):
         pose, asked = (450., 60., 185.), []
@@ -109,9 +115,6 @@ class PlanTests(unittest.TestCase):
         self.assertIsNone(chosen(beside))
         self.assertIsNone(chosen(beside, whole))
         self.assertEqual(pc.by_the_handle((450., 60., 5.)), [])                        # the handle is behind the mug
-        x, y = mug_plan.pinch(pose, pc.by_the_handle(pose)[0])
-        self.assertLess(pc.away((x, y)), pc.away(pose))
-        self.assertIn("夹住把手", mug_plan.words(pose, dict(kind="pull", way=pc.by_the_handle(pose)[0], turn=0)))
 
     def test_a_handle_that_brushes_the_table_is_measured(self):
         """A mug held askew: its handle rubs. The force is what counts, not that it touches."""
@@ -154,7 +157,7 @@ class ConsoleTests(unittest.TestCase):
         table, out = console.Table(random.Random(1)), []
         with mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "see", lambda name: seen), \
                 mock.patch.object(console, "marked", lambda *a, **k: "jpg"), mock.patch.object(console, "simulated", lambda *a: "jpg"), \
-                mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=passes, kind="take" if passes else "ask", way=pw.WAYS[0] if passes else None, turn=0, tried=1,
+                mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=passes, kind="take" if passes else "ask", way=gentle.WAYS[0] if passes else None, tried=1,
                                                                             why="" if passes else "far", target=None if passes else chain.MIDDLE)):
             table.handle(dict(action="look", photo="a"), out.append)
         return table, out
@@ -177,6 +180,18 @@ class ConsoleTests(unittest.TestCase):
         for request in (dict(action="confirm", token="old"), dict(action="look", photo="../secret"), dict(action="open")):
             with self.assertRaises(ValueError):
                 table.handle(request, out.append)
+
+    def test_jaws_that_closed_on_nothing_are_told_and_the_arm_looks_again(self):
+        row = dict(peak_n=0., rise_mm=1.4, tilt=.5, touch_mm_s=0., inside=False, end_tilt=.1, off_mm=99., good=False, why="missed")
+        for rows, status, goes in (([row, dict(row, why="", good=True, touch_mm_s=20., off_mm=4.)], "completed", 2), ([row] * 4, "failed", 4), ([dict(row, end_tilt=60.)], "failed", 1),
+                                   ([dict(row, why="", good=True, rise_mm=20.)], "failed", 1)):
+            table, out = self.look(SMALL)
+            left = [dict(r, pose=table.true) for r in rows]
+            with mock.patch.object(gentle, "take", lambda *a: left.pop(0)), \
+                    mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=True, kind="take", way=gentle.WAYS[0], tried=1, why="", target=None)):
+                table.handle(dict(action="confirm", token=table.token), out.append)
+            self.assertEqual((out[-1]["status"], out[-1]["goes"], left), (status, goes, []))
+            self.assertEqual([e["missed"] for e in out if e.get("step") == "again"], [True] * (goes - 1))
 
     def picture(self, name, at, **note):
         folder = console.REAL / name
