@@ -119,6 +119,22 @@ class ConsoleTests(unittest.TestCase):
             self.assertTrue(why.startswith(word) if word else why == "", why)
         self.assertEqual([n for _, n in console.taken(True)], ["empty0"])
 
+    def test_a_complete_photo_counts_even_if_the_program_ends_badly(self):
+        def camera(parts, **note):
+            def start(program, folder, name, limit):
+                folder.mkdir()
+                for k in parts:
+                    (folder / f"{name}-{k}").write_bytes(b"x")
+                (folder / f"{name}.json").write_text(json.dumps(dict(dict(at="2026-12-31T13:45:50", depth={}, ir={}, colour={}), **note)), encoding="utf-8")
+                return mock.Mock(returncode=0xC0000005, stderr="", stdout="")
+            return mock.patch.object(console, "start", start)
+        with camera(("ir.npy", "depth.npy", "colour.png")):
+            name = console.shoot("empty")
+        self.assertEqual(json.loads((console.REAL / name / f"{name}.json").read_text(encoding="utf-8"))["exit_code"], "0xc0000005")
+        self.assertEqual([n for _, n in console.taken(True)], [name])
+        with camera(("ir.npy", "depth.npy"), colour=dict(error="camera busy")), self.assertRaisesRegex(ValueError, "camera busy"):
+            console.shoot("table")
+
     def test_the_boxes_are_the_same_in_both_frames(self):
         x0, x1, y0, y1 = console.table_box(*console.tray_box())
         self.assertAlmostEqual(x1 - x0, 2 * console.TRAY_HALF[1])

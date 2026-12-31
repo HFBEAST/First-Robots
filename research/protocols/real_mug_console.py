@@ -74,9 +74,13 @@ def empty_for(name):
     return ([n for t, n in rows if t <= at] or [rows[0][1]])[-1]
 
 
-def run(*args, limit):
-    r = subprocess.run([camera_python(), "-B", "-X", "utf8", "-W", "ignore", *map(str, args)], capture_output=True, text=True, encoding="utf-8",
+def start(*args, limit):
+    return subprocess.run([camera_python(), "-B", "-X", "utf8", "-W", "ignore", *map(str, args)], capture_output=True, text=True, encoding="utf-8",
                        errors="replace", timeout=limit, env=dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", PYTHONPATH=""))
+
+
+def run(*args, limit):
+    r = start(*args, limit=limit)
     if r.returncode:
         raise ValueError("相机程序出错：" + (r.stderr.strip().splitlines() or ["没有说明"])[-1][:200])
     return r.stdout
@@ -112,11 +116,15 @@ def check_empty(name):
 
 
 def shoot(kind="table"):
+    """One picture. It counts when all its parts are there: on 31 December the camera program saved everything and still ended with an error code."""
     name = time.strftime(kind + "-%m%d-%H%M%S")
-    run(REAL / "shoot.py", REAL / name, name, limit=120)
-    missing = [k for k in ("ir.npy", "depth.npy", "colour.png") if not (REAL / name / f"{name}-{k}").is_file()]
-    if missing:
-        raise ValueError("没有拍到完整的照片，请检查相机是否接好、有没有被别的程序占用。")
+    r, note = start(REAL / "shoot.py", REAL / name, name, limit=120), REAL / name / f"{name}.json"
+    told = json.loads(note.read_text(encoding="utf-8")) if note.is_file() else {}             # written last
+    if r.returncode and told:
+        note.write_text(json.dumps(dict(told, exit_code=hex(r.returncode & 0xffffffff), exit_text=r.stderr[-400:]), indent=1), encoding="utf-8")
+    wrong = [f"{k}：{told[k]['error'][:120]}" for k in ("depth", "ir", "colour") if "error" in told.get(k, {})]
+    if not told or wrong or not all((REAL / name / f"{name}-{k}").is_file() for k in ("ir.npy", "depth.npy", "colour.png")):
+        raise ValueError("没有拍到完整的照片，请检查相机是否接好、有没有被别的程序占用。" + ("相机说：" + "；".join(wrong) if wrong else ""))
     return name
 
 
