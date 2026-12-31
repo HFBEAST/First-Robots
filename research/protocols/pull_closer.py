@@ -9,13 +9,19 @@ rubs with more than about half its weight. Pinched at the point nearest the arm 
 
 Test of the whole chain, written before its run, pass mark PD-20261231-36: of the layouts in which the arm moves the mug at least once, at
 most 5 % do not end well in the tray and at most 10 % press harder than 10 N. A mug that is left standing halfway counts as not ended well.
-How many can be done is only reported, beside the level way alone (what the photo page could do until now). 200 new layouts, seed 2026123115:
-the mug anywhere on the paper, handle any way, every look 3.3 mm per axis and 7 degrees wrong, nobody touches the mug.
+How many can be done is only reported, beside the level way alone (what the photo page could do until now). 200 new layouts: the mug
+anywhere on the paper, handle any way, every look 3.3 mm per axis and 7 degrees wrong, nobody touches the mug.
+First run (seed 2026123115): not met. 12 of 164 ended badly (7.3 %); 152 were done, the level way alone could go ahead in 12. Seven closed
+on nothing: the fixed jaw had only 6 mm of room and came down on the rim itself. The same errors with 12 mm of room were all held.
+Second and last run, written before it (seed 2026123116): 12 mm of room for every way, the sideways way that leaned on the tray left out, and
+when the jaws close on nothing they open and the arm looks once more, once; a trial must land within 22 mm (the limit is 30). Same limits; a
+miss that is not made good counts as bad. Practice before it: seeds 3 and 43, 468 runs of ways chosen for 78 layouts, none bad.
 Pilots before it: pick_a_way seeds 1-5, 11 (39 of 39 within reach, 2 of 234 runs bad); 36 far layouts of seed 41 (12 of 13 pulls ended well).
 `python -m research.protocols.pull_closer pilot COUNT SEED` or `... final`
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 import json
 import math
 from pathlib import Path
@@ -37,10 +43,10 @@ from research.protocols.real_mug import spare_core
 from research.protocols.turn_advice_check import TRAY
 
 OUT = Path("research/reports/20261231-pick-a-way.json")
-FINAL = 200, 2026123115
+FINAL = 200, 2026123116
 BASE = 38.8                                            # mm from the arm's origin to the axis it turns about
 REACHED, TO = 385., 320.                               # mm from that axis: farther away it is pulled; how far it is pulled in
-PULLS = [dict(pw.rim(p, a, 0, 10), up=20) for p in (30, 22) for a in (60, -60, 75, -75, 90, -90)]
+PULLS = [dict(pw.rim(p, a, 0, pw.GAP), up=20) for p in (30, 22) for a in (60, -60, 75, -75, 90, -90)]
 TURNS = (0, 10, 20)                                    # degrees the arm may swing away from the tray while pulling
 
 
@@ -114,19 +120,20 @@ def pull(way, seen, true, turn=0, physics=None, watch=None, hop=.015):
     return dict(end, ok=ok, why="" if ok else "not moved")
 
 
-def choose(pose, ways=PULLS):
+def stands(way, pose, turn, d=(0, 0, 0), physics=None):
+    return pull(way, pose, tuple(a + b for a, b in zip(pose, d)), turn, physics)["ok"]
+
+
+def choose(pose, each=map):
     """(way, turn) for pulling the mug seen at `pose` closer, or None. It must work where it was seen and, as in pick_a_way, a little beside,
     there with half or 1.5 times the friction and half or twice the weight."""
     near = lambda w: abs(chain.signed(math.degrees(rg.pan((pose[0] / 1000, pose[1] / 1000))) + 180 - w["around"] - pose[2]))
-    for way in sorted(ways, key=lambda w: (-min(near(w), 60), ways.index(w))):
-        for turn in TURNS:
-            if ct.gap_mm(oc.SMALL, *target(pose, turn)) < 15:
-                continue
-            if not pull(way, pose, pose, turn)["ok"]:
-                continue
-            if all(pull(way, pose, tuple(a + b for a, b in zip(pose, d)), turn, MEMBERS[i % 4])["ok"] for i, d in enumerate(pw.COPIES)):
-                return way, turn
-            break
+    turns = [t for t in TURNS if ct.gap_mm(oc.SMALL, *target(pose, t)) >= 15]
+    options = [(w, t) for w in sorted(PULLS, key=lambda w: (-min(near(w), 60), PULLS.index(w))) for t in turns]
+    ways, turns = [w for w, _ in options], [t for _, t in options]
+    for (way, turn), passed in zip(options, each(stands, ways, repeat(pose), turns)):
+        if passed and all(each(stands, repeat(way), repeat(pose), repeat(turn), pw.COPIES, [MEMBERS[i % 4] for i in range(len(pw.COPIES))])):
+            return way, turn
     return None
 
 
@@ -134,17 +141,20 @@ def both(job):
     """One layout from first look to last: take the mug at once, or pull it closer, look again and then take it. Nobody touches the mug.
     `steps`: how often the arm moved it; 0 = it said from the start that it cannot."""
     seed, true = job
-    rng, begin, start, pulls = random.Random(seed), time.time(), true, []
+    rng, begin, start, pulls, misses = random.Random(seed), time.time(), true, [], 0
     row, way = {}, None
     while True:
         pose = chain.seen(true, rng)
         way = pw.choose(pose)[0]
         if way:
             row = pw.run(way, pose, true)
+            if pw.missed(row) and not misses:                 # closed on nothing: let go, look again, once
+                misses, true = 1, row["pose"]
+                continue
             break
         plan = choose(pose) if away(pose) > REACHED and len(pulls) < 2 else None
         if not plan:
-            row = dict(good=False, reason="gave up, mug standing", peak_n=0.)
+            row = dict(good=False, reason="gave up, mug standing", peak_n=0.)          # only counted if the arm has touched the mug before
             break
         got = pull(plan[0], pose, true, plan[1])
         pulls.append(dict(way=plan[0], turn=plan[1], to=got["pose"], why=got["why"]))
@@ -152,15 +162,15 @@ def both(job):
         if got["tilt"] >= oc.TILT_DEG or got["why"].startswith("hit"):
             row = dict(good=False, reason="pull " + got["why"], peak_n=0.)
             break
-    steps = len(pulls) + bool(way)
-    return dict(row if steps else {}, steps=steps, way=way, pulls=pulls, true=start, level=chain.judge(chain.seen(start, random.Random(seed)))["go"], seconds=time.time() - begin)
+    steps = len(pulls) + misses + bool(way)
+    return dict(row if steps else {}, steps=steps, way=way, pulls=pulls, misses=misses, true=start, level=chain.judge(chain.seen(start, random.Random(seed)))["go"], seconds=time.time() - begin)
 
 
 def summary(rows):
     go = [r for r in rows if r["steps"]]
     near = [r for r in rows if away(r["true"]) <= REACHED]
     bad, hard = [r for r in go if not r["good"]], sum(r["peak_n"] > oc.HARD_N for r in go)
-    return dict(layouts=len(rows), went_ahead=len(go), at_once=sum(not r["pulls"] for r in go), pulled_first=sum(bool(r["pulls"]) for r in go), done=sum(r["good"] for r in go), level_way_alone=sum(r["level"] for r in rows),
+    return dict(layouts=len(rows), went_ahead=len(go), at_once=sum(not r["pulls"] for r in go), pulled_first=sum(bool(r["pulls"]) for r in go), missed_once=sum(r["misses"] for r in go), done=sum(r["good"] for r in go), level_way_alone=sum(r["level"] for r in rows),
                 ended_badly=len(bad), hard=hard, bad_share=round(len(bad) / len(go), 3), hard_share=round(hard / len(go), 3), why=dict(Counter(r["reason"] for r in bad)),
                 within_reach=dict(layouts=len(near), went_ahead=sum(bool(r["steps"]) for r in near), done=sum(bool(r["steps"]) and r["good"] for r in near)),
                 cpu_seconds=round(sum(r["seconds"] for r in rows) / len(rows), 1), ways=dict(Counter("%d/%d/%d/%d" % tuple(r["way"][k] for k in ("pitch", "around", "roll", "gap")) for r in go if r["way"])))
@@ -176,8 +186,10 @@ if __name__ == "__main__":
     print(json.dumps(out, ensure_ascii=False), "%.0f s" % (time.time() - begin))
     if final:
         out["passed"] = out["bad_share"] <= .05 and out["hard_share"] <= .10
-        keep = ("true", "steps", "way", "pulls", "level", "good", "reason", "off_mm", "tilt", "peak_n")
-        OUT.write_text(json.dumps(dict(seed=seed, error=chain.ERROR, **out, rows=[{k: r.get(k) for k in keep} for r in rows]), ensure_ascii=False) + "\n", encoding="utf-8")
+        keep = ("true", "steps", "misses", "way", "pulls", "level", "good", "reason", "off_mm", "tilt", "peak_n")
+        runs = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+        runs[str(seed)] = dict(error=chain.ERROR, **out, rows=[{k: r.get(k) for k in keep} for r in rows])
+        OUT.write_text(json.dumps(runs, ensure_ascii=False) + "\n", encoding="utf-8")
     for r in rows:
         if r["steps"] and not r["good"]:
             print([round(v) for v in r["true"]], r["steps"], {k: r.get(k) for k in ("reason", "off_mm", "tilt", "peak_n", "what")}, [(p["why"], [round(v) for v in p["to"]]) for p in r["pulls"]])

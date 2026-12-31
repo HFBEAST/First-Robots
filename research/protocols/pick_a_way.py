@@ -10,6 +10,7 @@ The test, with the mug pulled closer first where that is needed, is in pull_clos
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 import json
 import math
 import random
@@ -25,6 +26,7 @@ from research.protocols.real_mug import spare_core
 from research.protocols.turn_advice_check import TRAY
 
 PREDICT = held_prediction.predict
+ROOM_MM = 22                               # a good end may be 30 mm off; what is only tried must stay well inside that
 OFF = 1.5
 COPIES = [(OFF * chain.ERROR[0], 0, 0), (-OFF * chain.ERROR[0], 0, 0), (0, OFF * chain.ERROR[0], 0), (0, -OFF * chain.ERROR[0], 0), (0, 0, OFF * chain.ERROR[1]), (0, 0, -OFF * chain.ERROR[1])]
 
@@ -33,12 +35,12 @@ def rim(pitch, around, flip, gap):
     return dict(kind="rim", pitch=pitch, around=around, roll=chain.signed(180 * flip - around), depth=15, gap=gap, open=.5, up=30)
 
 
-# Slant, place on the rim, jaws turned over, gap. 104 were tried on 20 development layouts (seed 11): 18 had at least one that works, the
-# level way 3. Eleven of them, picked one after the other so that every layout keeps several, do the same; two steep ones added for near places
-# and one taken out: (35, -90, 0, 6) caused 11 of the 14 bad ends when 30 practice layouts were run with four rules for COPIES (seed 5). Those
-# rules themselves, 1.2 to 2 times the error, made no difference: 2 to 4 % bad each.
-WAYS = [rim(*w) for w in ((45, -60, 0, 6), (45, 60, 0, 10), (35, 90, 1, 6), (45, -60, 1, 10), (45, 60, 0, 6), (25, 0, 0, 10), (35, 90, 1, 10),
-                          (35, -90, 0, 10), (35, 60, 0, 6), (45, 90, 1, 6), (60, 0, 0, 10), (60, -30, 0, 6))]
+# Slant, place on the rim, jaws turned over. 104 were tried on 20 development layouts (seed 11): 18 had at least one that works, the level
+# way 3. These cover the same layouts several times over. GAP is the room beside the fixed jaw: with 6 mm it came down on the rim itself when
+# the look was more than 4 mm wrong, and closed on nothing (first formal run: 7 of 48 bad with 6 mm, 5 of 116 with 10 mm; the same errors
+# with 12 mm were all held). (35, -90) is left out: the mug hangs sideways and came to lean on the tray's wall in 2 of 13.
+GAP = 12
+WAYS = [rim(*w, GAP) for w in ((45, 60, 0), (45, -60, 0), (45, -60, 1), (35, 60, 0), (45, 90, 1), (35, 90, 1), (45, -90, 0), (45, -30, 0), (25, 0, 0), (60, 0, 0), (60, -30, 0))]
 
 
 def ordered(pose):
@@ -74,28 +76,35 @@ def previews(way, pose):
     return placed(s.simulate(plan)[1], plan.part)
 
 
-def run(way, pose, true):
+def missed(row):
+    """The jaws closed on nothing and the mug still stands: something the arm itself can notice."""
+    return row["reason"] == "no_opposed_jaw_contact:close" and row["tilt"] < oc.TILT_DEG
+
+
+def run(way, pose, true, watch=None):
     aim = rg.landing((pose[0] / 1000, pose[1] / 1000), TRAY, pose[2]) if "kind" in way else None
-    return oc.ending(session(way, true[2]), plan_for(way, pose), true, aim=aim)
+    return oc.ending(session(way, true[2]), plan_for(way, pose), true, watch, aim=aim)
 
 
-def choose(pose, ways=None):
-    """(way or None, how many were previewed, how many copies were run). `pose` is what the camera saw, arm frame, mm and degrees."""
-    looked = copies = 0
+def copy_ends_well(way, pose, d):
+    row = run(way, pose, tuple(a + b for a, b in zip(pose, d)))
+    return row["good"] and row["peak_n"] <= oc.HARD_N and row["off_mm"] <= ROOM_MM
+
+
+def choose(pose, each=map):
+    """(way or None, how many were previewed, how many were tried a little beside). `pose` is what the camera saw, arm frame, mm and degrees.
+    `each` may be a process pool's map: the answer is the same, only sooner."""
+    looked = beside = 0
     if ct.gap_mm(oc.SMALL, *pose) <= 2:
         return None, 0, 0
-    for way in ordered(pose) if ways is None else ways:
+    ways = ordered(pose)
+    for way, passed in zip(ways, each(previews, ways, repeat(pose))):
         looked += 1
-        if not previews(way, pose):
-            continue
-        for d in COPIES:
-            copies += 1
-            row = run(way, pose, tuple(a + b for a, b in zip(pose, d)))
-            if not row["good"] or row["peak_n"] > oc.HARD_N:
-                break
-        else:
-            return way, looked, copies
-    return None, looked, copies
+        if passed:
+            beside += 1
+            if all(each(copy_ends_well, repeat(way), repeat(pose), COPIES)):
+                return way, looked, beside
+    return None, looked, beside
 
 
 def one(job):
@@ -111,7 +120,7 @@ def summary(rows):
     go = [r for r in rows if r["way"]]
     bad, hard = sum(not r["good"] for r in go), sum(r["peak_n"] > oc.HARD_N for r in go)
     return dict(layouts=len(rows), went_ahead=len(go), level_way_alone=sum(r["level"] for r in rows), ended_badly=bad, hard=hard, bad_share=round(bad / len(go), 3), hard_share=round(hard / len(go), 3),
-                why=dict(Counter(r["reason"] for r in go if not r["good"])), previews=round(sum(r["looked"] for r in rows) / len(rows), 1), copies=round(sum(r["copies"] for r in rows) / len(rows), 1),
+                why=dict(Counter(r["reason"] for r in go if not r["good"])), previews=round(sum(r["looked"] for r in rows) / len(rows), 1), tried_beside=round(sum(r["copies"] for r in rows) / len(rows), 1),
                 cpu_seconds=round(sum(r["seconds"] for r in rows) / len(rows), 1), ways=dict(Counter("%d/%d/%d/%d" % tuple(r["way"][k] for k in ("pitch", "around", "roll", "gap")) for r in go)))
 
 

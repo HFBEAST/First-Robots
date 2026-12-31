@@ -100,7 +100,8 @@ def ending(s, plan, true, watch=None, aim=None):
         top = BUMPS[-1][1] if BUMPS else 0.
         if top > seen.get("top", 0.):
             seen.update(top=top, when=phase, tilt_then=math.degrees(math.acos(min(1., float(data.body("task_cylinder").xmat[8])))))
-        seen.update(most=max(seen.get("most", 0.), math.degrees(math.acos(min(1., float(data.body("task_cylinder").xmat[8]))))) , tilt=math.degrees(math.acos(min(1., float(data.body("task_cylinder").xmat[8])))), z=float(data.body("task_cylinder").xpos[2]))
+        seen.update(most=max(seen.get("most", 0.), math.degrees(math.acos(min(1., float(data.body("task_cylinder").xmat[8]))))) , tilt=math.degrees(math.acos(min(1., float(data.body("task_cylinder").xmat[8])))), z=float(data.body("task_cylinder").xpos[2]),
+                    yaw=math.degrees(math.atan2(data.body("task_cylinder").xmat[3], data.body("task_cylinder").xmat[0])) % 360)
 
     s.on_step, BUMPS = on_step, []
     try:
@@ -110,7 +111,13 @@ def ending(s, plan, true, watch=None, aim=None):
     off = 1000 * float(np.hypot(*(np.array(report["final_cylinder_center_world_m"][:2]) - (TRAY if aim is None else aim))))
     peak = max(bumps, key=lambda b: b[1]) if bumps else ("", 0.)
     end = bool(report["completed"] and report["released_on_support"] and report["region_b_contains_cylinder"] and seen["tilt"] < TILT_DEG and off <= OFF_MM)
-    return dict(ahead=True, good=end, strict=bool(end and not bumps), reason=report["reason"], tilt=round(seen["tilt"], 1), off_mm=round(off, 1), peak_n=round(peak[1], 1), what=peak[0], when=seen.get("when", ""), most_tilt=round(seen["most"], 1))
+    return dict(ahead=True, good=end, strict=bool(end and not bumps), reason=report["reason"], tilt=round(seen["tilt"], 1), off_mm=round(off, 1), peak_n=round(peak[1], 1), what=peak[0], when=seen.get("when", ""), most_tilt=round(seen["most"], 1), pose=resting(report, seen))
+
+
+def resting(report, seen):
+    """Where the mug is at the end, in mm, and which way its handle points."""
+    x, y = report["final_cylinder_center_world_m"][:2]
+    return 1000 * x, 1000 * y, seen["yaw"]
 
 
 def summary(rows):
