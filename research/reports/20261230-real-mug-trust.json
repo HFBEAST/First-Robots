@@ -276,5 +276,37 @@
     "failed no_opposed_jaw_contact:lift": 1
    }
   }
+ },
+ "small_errors": {
+  "2.2 mm, 7.0 deg": {
+   "finished": 76,
+   "failed": 21,
+   "refused": 3,
+   "reasons": {
+    "failed forbidden_actual_penetration:lower": 13,
+    "failed forbidden_sampled_penetration:lower": 8,
+    "refused forbidden_actual_penetration:lower": 1,
+    "refused forbidden_actual_penetration:release": 2
+   }
+  },
+  "2.2 mm, 1.5 deg": {
+   "finished": 77,
+   "failed": 18,
+   "refused": 5,
+   "reasons": {
+    "failed forbidden_actual_penetration:lower": 10,
+    "refused forbidden_actual_penetration:lower": 5,
+    "failed forbidden_sampled_penetration:lower": 8
+   }
+  },
+  "0.5 mm, 7.0 deg": {
+   "finished": 94,
+   "failed": 3,
+   "refused": 3,
+   "reasons": {
+    "refused forbidden_actual_penetration:lower": 3,
+    "failed forbidden_actual_penetration:lower": 3
+   }
+  }
  }
 }

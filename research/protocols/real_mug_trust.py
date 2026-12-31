@@ -27,6 +27,7 @@ CENTRED = dict(STYLES[3], land_shift_m=[-.015, -.004])  # Added after the first 
 SMALL = RealMug(radius=.039, height=.087, wall=.004, reach=.074, bar=(.005, .0075), bar_half_height=.028, bar_center=.045)
 SMALL_GRASP = dict(xy_offset_m=[-.004, .026], z_m=.055, close_rad=gf.CLOSE_RAD, open_rad=1.35, travel_z_m=.160, land_shift_m=[-.013, -.005])  # Middle of the range that works; landing measured on seed 2026123105.
 SMALL_TEST = 2026123106
+SMALL_ERRORS = 2026123108  # 31 December, first real picture: place 2.2 mm per axis after the fixed correction, heading perhaps 7 degrees.
 
 
 def layouts(seed, count, mm=3., deg=3.):
@@ -81,6 +82,8 @@ if __name__ == "__main__":
             rows = layouts(SMALL_TEST, 100)
             new = dict(small_cup=SMALL.row(), small_style=SMALL_GRASP, small={"exact place": run(SMALL, SMALL_GRASP, [(*r[:3], (0, 0, 0, 0, 0)) for r in rows]),
                 "half the error": run(SMALL, SMALL_GRASP, layouts(SMALL_TEST, 100, 1.5, 1.5)), "real error": run(SMALL, SMALL_GRASP, rows)})
+        elif mode == "small-errors":  # Which of the two errors matters? Same bar.
+            new = dict(small_errors={f"{mm} mm, {deg} deg": run(SMALL, SMALL_GRASP, layouts(SMALL_ERRORS, 100, mm, deg)) for mm, deg in ((2.2, 7.), (2.2, 1.5), (0.5, 7.))})
         elif mode == "photos":
             new = dict(photos={k: run(cup, CENTRED, from_photo(k, 60)) for k in PHOTOS})
         else:  # Added after the main run failed its bar: is it the mug or the camera?
@@ -91,6 +94,6 @@ if __name__ == "__main__":
                                 "70 mm mug, real error": run(small, grasp, layouts(TEST, 100))})
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     OUT.write_text(json.dumps({**old, **new}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for k, r in {**new.get("test", {}), **new.get("compare", {}), **new.get("last", {}), **new.get("photos", {}), **new.get("small", {})}.items():
+    for k, r in {**new.get("test", {}), **new.get("compare", {}), **new.get("last", {}), **new.get("photos", {}), **new.get("small", {}), **new.get("small_errors", {})}.items():
         print(k, json.dumps(r), flush=True)
     print("%.0f s" % (time.time() - begin))
