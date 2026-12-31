@@ -6,7 +6,6 @@ two colour pictures by laying a box model over them, about +-3 mm. The mass is a
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-import ctypes
 from dataclasses import dataclass
 import json
 import math
@@ -18,6 +17,7 @@ import mujoco
 from first_robots import mug as product
 from research.protocols import cup_types as ct
 from research.protocols import grasp_finder as gf
+from research.protocols.run_tests import spare_core  # noqa: F401  (used from here by the other scripts)
 
 
 @dataclass(frozen=True)
@@ -99,13 +99,6 @@ def configure(base, yaw, part, fixture, *, model=None):
 
 
 product.configure = configure
-
-
-def spare_core():
-    """Keep off the faulty core of this machine; child processes inherit it."""
-    k = ctypes.windll.kernel32
-    k.GetCurrentProcess.restype, k.SetProcessAffinityMask.argtypes = ctypes.c_void_p, [ctypes.c_void_p, ctypes.c_size_t]
-    k.SetProcessAffinityMask(k.GetCurrentProcess(), 0xFFFCFFF)
 
 
 if __name__ == "__main__":

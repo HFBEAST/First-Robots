@@ -407,7 +407,7 @@ class Table:
         end = lambda good, message: send(dict(facts, step="done", status="completed" if good else "failed", message=message, token=self.token))
         if verdict["kind"] == "pull":
             got = film(lambda watch: pc.pull(verdict["way"], self.pose, self.true, verdict["turn"], watch=watch), "pull")
-            facts.update(pulled_mm=round(math.dist(got["pose"][:2], self.true[:2])), pull=got["why"] or "ok")
+            facts.update(pulled_mm=round(math.dist(got["pose"][:2], self.true[:2])), pull=got["why"] or "ok", peak_n=got["peak_n"])
             self.true = got["pose"]
             if got["tilt"] >= oc.TILT_DEG:
                 return end(False, "拉近的时候出了问题，停下了。")
@@ -417,7 +417,8 @@ class Table:
             if verdict["kind"] != "take":
                 return end(False, "拉近以后重新看了一眼，还是没有把握，停下了。杯子好好地站在桌上。")
         row = film(lambda watch: pw.run(verdict["way"], self.pose, self.true, watch), "take")
-        facts.update(off_mm=row["off_mm"], tilt_deg=row["tilt"], peak_n=row["peak_n"], hard=row["peak_n"] > oc.HARD_N)
+        peak = max(facts.get("peak_n", 0.), row["peak_n"])                              # of both motions
+        facts.update(off_mm=row["off_mm"], tilt_deg=row["tilt"], peak_n=peak, hard=peak > oc.HARD_N)
         done = ("先拉近，再搬。" if "pulled_mm" in facts else "") + "杯子已经放进托盘，松开了夹爪，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
         end(row["good"], done if row["good"] else "没有做好：杯子没有稳稳地站在托盘里。")
 

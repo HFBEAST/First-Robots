@@ -27,7 +27,7 @@
 - 098 以后的研究规划器会核对 `src/` 哈希。操作台提示和 CHG-016 改了 `src/`，需要重跑这些规划器时，在验证工作树检出 `e739f3e`。
 - 操作台仍可手动设成杯子压着托盘边（杯心 y ≤ −9 mm），这种布景不成立，执行会在第 0 秒停止。演示时避开。[诊断](reports/20261224-near-tray-diagnosis.md)。抽布景先用 `protocols/turn_advice_check.py` 的 `gap_mm` 排除重叠。
 - 规划器冻结使用 [mug_push_first](protocols/mug_push_first.py) 的 `push` 做法，不再细调。夹持余量专题暂缓。
-- **随机崩溃来自本机 6 号性能核，不是软件。** 见[诊断](reports/20261223-cpu-core-fault.md)。启动仿真、测试或操作台前，在同一 PowerShell 执行 `(Get-Process -Id $PID).ProcessorAffinity = 0xFFFCFFF`，子进程会沿用。更新 BIOS 或换处理器后，用 [check_cpu_cores.py](experiments/check_cpu_cores.py) 确认再取消。非预期异常仍须重试并记为未知，不能记为“无效”或“不可行”。
+- **随机崩溃来自本机 6 号性能核，不是软件。** 见[诊断](reports/20261223-cpu-core-fault.md)。启动仿真、测试或操作台前，在同一 PowerShell 执行 `(Get-Process -Id $PID).ProcessorAffinity = 0xFFFCFFF`，子进程会沿用。研究测试一律用 `python -B -X utf8 -m research.protocols.run_tests`（项目解释器，约 12 秒，自动避开坏核），不要自己拼命令。更新 BIOS 或换处理器后，用 [check_cpu_cores.py](experiments/check_cpu_cores.py) 确认再取消。非预期异常仍须重试并记为未知，不能记为“无效”或“不可行”。
 - 复用 091–096 的旧入口前在同一终端设置 `$env:PYTHONPATH='src;.'`。
 
 ## Claude 与 Codex 互相接替
@@ -92,7 +92,7 @@
 
 **夜间也不做的事。** 不连接或驱动真机、不开相机数据流；不重跑或覆盖已完成 ID；不删除证据或他人文件（`.idea/`、`templates/test pro.py` 保持原状）；不强推、不改历史；不采纳阈值、默认行为或能力版本，需要决定的写进 `autonomy.pending_decisions`；不发消息、不购买、不改系统或账户设置；首个技术门禁失败就停止该分支，保留失败记录后转下一项。
 
-**收尾。** 每个阶段有能学的东西（方法、弯路、反例、面试说法），同一次提交里写进[技术知识库](../docs/技术知识库/README.md)并加索引（PD-20261231-35）。**`autonomy.log` 的每条新记录都要答收尾五问**：`worth`、`bar`、`cause`、`learning`、`limit`（说做不到或要人配合时，写试过哪些别的办法，PD-20261231-39），写法由 `check_handoff` 显示，不答就不通过（PD-20261231-37，[原因](reports/20261231-why-slips.md)）。往旧报告里加内容也算一个阶段。被指出的错误如果是忘了、误判或没照规则做，要写明为什么和怎样避免，不能只改掉。每个阶段：跑 `py -3 -m unittest discover -s tests`（或项目解释器）、`check_handoff`、`validate-index`；更新 `handoff.json`（含 `autonomy.log` 一行：时间、做了什么、证据路径、未完成项）和相关文档；扫描新增内容中的密钥、主机名、邮箱和个人信息；提交并推送到 origin/master。结束时按现行规则释放本轮锁。
+**收尾。** 每个阶段有能学的东西（方法、弯路、反例、面试说法），同一次提交里写进[技术知识库](../docs/技术知识库/README.md)并加索引（PD-20261231-35）。**`autonomy.log` 的每条新记录都要答收尾五问**：`worth`、`bar`、`cause`、`learning`、`limit`（说做不到或要人配合时，写试过哪些别的办法，以及拒绝用的条件和合格线一不一致，PD-20261231-39），写法由 `check_handoff` 显示，不答就不通过（PD-20261231-37，[原因](reports/20261231-why-slips.md)）。往旧报告里加内容也算一个阶段。被指出的错误如果是忘了、误判或没照规则做，要写明为什么和怎样避免，不能只改掉。每个阶段：跑 `py -3 -m unittest discover -s tests`（或项目解释器）、`check_handoff`、`validate-index`；更新 `handoff.json`（含 `autonomy.log` 一行：时间、做了什么、证据路径、未完成项）和相关文档；扫描新增内容中的密钥、主机名、邮箱和个人信息；提交并推送到 origin/master。结束时按现行规则释放本轮锁。
 
 ## 接手时
 

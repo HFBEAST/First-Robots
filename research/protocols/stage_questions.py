@@ -2,8 +2,10 @@
 
 Written 31 December 2026 after four slips that no check had stopped: learning notes not written, a pass mark the owner was never
 asked about, a cause claimed without ruling out others, and refining a number that did not matter. The fifth, `limit`, was added that
-evening: "the arm can only take a handle within 70 degrees" was true of the one way it had been taught, not of the arm. It can see that an answer is
-there and that notes and decisions exist. It cannot see whether an answer is true. Standard library only.
+evening: "the arm can only take a handle within 70 degrees" was true of the one way it had been taught, not of the arm. Its second half
+came with the first real photo after that: a pull was refused for touching anything at all, while the owner's limits are about the end and
+about pressing. It can see that an answer is there and that notes and decisions exist. It cannot see whether an answer is true. Standard
+library only.
 """
 import json
 import subprocess
@@ -17,7 +19,7 @@ QUESTIONS = {
 }
 
 
-LIMIT = "说了做不到，或者要人配合，就写试过哪些别的办法；没有写“无：原因”"
+LIMIT = "说了做不到，或者要人配合，就写试过哪些别的办法，拒绝用的条件和合格线一不一致；没有写“无：原因”"
 LIMIT_SINCE = "2026-12-31T19:00"
 
 

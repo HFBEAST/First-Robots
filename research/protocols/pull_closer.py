@@ -30,6 +30,8 @@ Test of that, written before its run, once (seed 2026123117): 80 new layouts, al
 over the whole chain; how many can be done is only reported. The seeds of the two runs above cannot be repeated with this file; their code is
 in the history (12e3883). Practice before it: seed 51 (36 far layouts, handle tried first: 29 of 29 done), seed 53 (28 of 29, one tipped by
 the handle), seeds 52 and 54 and the photo's place for choosing.
+Result: met. Of the 71 that went ahead 69 were done; in 2 (2.8 %) the arm found no way after the pull and stopped, the mug standing. 2 pressed
+harder than 10 N. 61 pulls, 54 by the rim and 7 by the handle: none tipped the mug.
 `python -m research.protocols.pull_closer pilot COUNT SEED` or `... final`
 """
 from collections import Counter
