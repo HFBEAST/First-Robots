@@ -35,6 +35,14 @@ wrong at most, and is asked twice at most. In each case, of the layouts in which
 - at most 5 % end badly: the mug does not stand upright at the end, or water went over the rim, or it was set down more than 30 mm off or not in the tray;
 - at most 10 % knock harder than 10 N in any of their motions (PD-20261231-36); no finger is ever inside the mug (PD-20261231-41);
 - at most 10 % touch down faster than 50 mm/s (PD-20270101-43); no empty mug is put back as too heavy.
+First check, 1 January 2027 (seed 2027010104, 20270101-steel.json): 8 of the 9 conditions met. Of 120, two ended badly, five knocked, four touched
+down fast, 102 came to the tray, 14 were put back. Not met: once a jaw was inside the mug, by .1 mm. Cause, found by replay: the handle was seen 16
+degrees wrong, and the jaws took it from above where it points about 80 degrees to the left. All four turns from there knocked or failed; of the 23
+with the handle on the arm's side none did. Changed: the jaws turn the mug only from the arm's side, elsewhere it is swept; they stay 10 mm above
+the rim; and the fourth way to hook the handle is dropped, which was tried only there, worked once in 6 and threw the mug over once.
+Practice after that, seed 95, 30 layouts twice: 47 carried, 13 put back, none badly, no finger inside, two knocks, four of the 30 empty ones touched
+down fast. Letting go and leaving more slowly was tried on 102 lifts of the first check and changed nothing.
+Second and last check: the same conditions, FINAL other layouts.
 Only reported: how many get to the tray or are put back for their weight, with and without a person; how often the arm gave up with the mug standing.
 `python -m research.protocols.steel pilot COUNT SEED CASE,CASE` or `... final`
 """
@@ -61,6 +69,7 @@ from research.protocols import suit as s
 from research.protocols.real_mug import spare_core
 
 NEAR, FAR, SIDE = 285, 335, 103                  # mm from the arm's axis and degrees of the handle, seen from the arm, counted from straight away: where it can be lifted
+OVER = .01                                     # so far above the rim the jaws stay when they hold the handle: seen 16 degrees wrong, they once came over the opening
 OUT, HALF, BACK = .069, .005, (.035, .07)       # from the axis of the mug to where the top bar is held; half its width; the hand goes in and out along its own fingers, m
 BARS = [((.0825, 0, .073), (.005, .0075, .046)), ((.064, 0, .115), (.0185, .005, .004))]      # the handle: upright and top bar, middle and half sizes, in the mug's frame on the table
 SHUT, FIST, ASIDE, OFF = -.15, (.007, .018, -.013), .012, .03   # the closed fingers: jaw angle; half their width and thickness, their middle on the frame's z axis; so far beside the mug they come down, and so far they leave it before they are drawn back: a slanted finger that still touches it takes it along
@@ -69,7 +78,7 @@ JAW_NM = .4                                      # held loosely: the slanted han
 CLEAR_MM, BESIDE_MM = 1., 7.                     # the hand stays this far from the body of the mug; coming down for a sweep three times as far, and BESIDE_MM from the handle, which may be 7 degrees elsewhere
 FULL, GOES = 2.95, 6                             # four fifths full, of its weight when empty (300 g, assumed); so often the arm tries
 CASES = dict(empty=("empty", 1.), nothing=("", None))
-FINAL, RESULT = (60, 2027010104), Path("research/reports/20270101-steel.json")
+FINAL, RESULT = (60, 2027010105), Path("research/reports/20270101-steel-2.json")
 HELD, RIGHT = (82, -110), -30                                  # degrees: between these, away from the arm, the handle is out of reach from above
 TRAY_HALF, TRAY_MM = (105, 76), 12              # mm: half the tray; a swept mug stays so far from it
 TOO_FAR = 395                                    # mm from the arm's axis: nothing tried in practice reached farther
@@ -137,12 +146,13 @@ def tip(reach, way, at, back=0.):
     return q[:5].copy()
 
 
-def clear_of(points, model, data, at, yaw=None):
-    """mm from the arm to the mug's body, a cylinder, by every point on the arm's surface; with `yaw` also to the two bars of the handle."""
+def clear_of(points, model, data, at, yaw=None, over=0.):
+    """mm from the arm to the mug's body, a cylinder that is `over` m higher than the mug, by every point on the arm's surface; with `yaw` also
+    to the two bars of the handle."""
     body = handle = math.inf
     for i, p in points.items():
         w = p @ data.xmat[i].reshape(3, 3).T + data.xpos[i]
-        out, above = np.hypot(w[:, 0] - at[0], w[:, 1] - at[1]) - g.CUP.radius, w[:, 2] - g.CUP.height
+        out, above = np.hypot(w[:, 0] - at[0], w[:, 1] - at[1]) - g.CUP.radius, w[:, 2] - g.CUP.height - over
         body = min(body, 1000 * float(np.where(above > 0, np.hypot(np.maximum(out, 0), above), out).min()))
         if yaw is not None:
             x, y = w[:, 0] - at[0], w[:, 1] - at[1]
@@ -275,7 +285,7 @@ def route(way, seen, clear=CLEAR_MM):
         q = clamp(reach, way, at, turn, h, s, back)
         if q is not None and jaw is not None:
             shapes.pose(q, jaw)
-            if clear_of(points, shapes.model, shapes.data, at) < clear:
+            if clear_of(points, shapes.model, shapes.data, at, over=OVER) < clear:
                 return None
         return q
     reach.started = False
@@ -330,7 +340,7 @@ def turns(pose):
     return [dict(kind="bar", cup="steel", on="top", roll=0, pitch=p, side=side, z=z, gap=12, room=16, open=1., up=30, by=d, flip=flip, jaw_nm=JAW_NM) for d in sorted((by, by - math.copysign(360, by)), key=abs) for z in (97, 104) for p in (70, 60, 52, 45, 37, 30) for side in (1, -1) for flip in (False, True)]
 
 
-HOOKS = [dict(kind="hook", cup="steel", pitch=0, roll=roll, z=111, past=past, gap=8, room=14, open=1., up=30, over=40) for roll, past in ((6, 4), (3, 4), (6, 0), (3, -6))]
+HOOKS = [dict(kind="hook", cup="steel", pitch=0, roll=roll, z=111, past=past, gap=8, room=14, open=1., up=30, over=40) for roll, past in ((6, 4), (3, 4), (6, 0))]
 
 
 def routed(way, pose):
@@ -374,7 +384,7 @@ def choose(pose, told="", each=map):
     if r > TOO_FAR:
         return None, "far", None
     for move, find in (("turn", choose_turn), ("roll", choose_roll)):
-        way = None if move == "turn" and HELD[1] + 5 < side < HELD[0] - 5 else find(pose, each)
+        way = None if move == "turn" and HELD[1] + 5 < side < SIDE else find(pose, each)          # held from above only on the arm's side of it, where the hand comes away freely
         if way:
             return move, way, None
     return None, "behind" if -100 < side < 75 else "far" if r > FAR else "near" if r < NEAR - 30 else "no way", None

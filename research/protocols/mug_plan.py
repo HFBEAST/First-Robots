@@ -74,7 +74,7 @@ def pinch(pose, way):
 
 def words(pose, p):
     if p["kind"] == "take" and p["way"]["kind"] == "hook":
-        return "自己选的提法：像人一样提把手。一根手指平着从把手里穿过去，托住上面那一横，手指不碰杯口。" + suit.before(p["suit"]) + "太重就放回原处，告诉你为什么。预演时故意偏开 5 毫米、10°，换了轻重和滑涩，都没有倒，也没有洒。"
+        return "自己选的提法：像人一样提把手。一根手指平着从把手里穿过去，托住上面那一横，手指不碰杯口。" + suit.before(p["suit"]) + "太重就放回桌上，告诉你为什么。预演时故意偏开 5 毫米、10°，换了轻重和滑涩，都没有倒，也没有洒。"
     if p["kind"] == "turn":
         return f"把手现在的方向提不稳。先从上面轻轻捏住把手，杯底贴着桌面转约 {abs(math.degrees(p['way']['route'][5])):.0f}°，再看一眼，再提。"
     if p["kind"] == "roll":
