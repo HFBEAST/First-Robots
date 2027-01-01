@@ -39,6 +39,7 @@ limits are ours, for now.
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from itertools import repeat
 import json
 import math
 from pathlib import Path
@@ -212,6 +213,7 @@ def checks(text, table):
 
 
 SOFTER = None, 1.5, .9                          # Nm, greatest torque of the jaw's motor: as it was, and two softer squeezes
+SQUEEZES = .9, 1.5, 2.2                         # Nm, for `soften`, the softest first; the motor gives 2.94
 SPARE = .7                                     # a softer squeeze must still hold with a jaw this much weaker: not the softest that just holds
 LIST = Path("research/reports/20270101-way-critic-list.json")
 OUT = Path("research/reports/20270101-way-critic.json")
@@ -322,6 +324,20 @@ def choose(pose, listed, rows):
             return r["way"]
         second = second or (r["way"] if count == 1 else None)
     return second
+
+
+def soften(way, pose, each=map):
+    """The same way with the softest squeeze that does no worse in any preview, tried with a jaw weaker still: where the mug was seen and in six
+    places beside it. Otherwise it stays as it is. So a remark of the model joins what was there, and may not cost safety."""
+    marks = lambda w: list(each(g.beside, repeat(g.take), repeat(w), repeat(pose), range(6)))
+    before = None
+    for nm in SQUEEZES:
+        weaker = dict(way, jaw_nm=SPARE * nm)
+        if g.take(weaker, pose, pose, (1., g.FULL), trial="strict")["ok"]:
+            before = before or marks(way)
+            if all(m >= b for m, b in zip(marks(weaker), before)):
+                return dict(way, jaw_nm=nm)
+    return way
 
 
 def one(job):
