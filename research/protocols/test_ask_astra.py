@@ -99,7 +99,7 @@ class PageTests(unittest.TestCase):
             return png.getvalue(), CUT
         with mock.patch.object(console, "REAL", real), mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "marked", lambda *a, **k: "jpg"), \
                 mock.patch.object(console, "see", lambda name: dict(SEEN, handle_deg=depth, **(change or {}))), mock.patch.object(console, "cut_out", cut_out), \
-                mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(mug_plan, "plan", lambda pose, each, told="": dict(go=True, kind="take", way=gentle.WAYS[0], suit=dict(jaw_nm=1.2), tried=1, why="", target=None)):
+                mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small": dict(go=True, kind="take", way=gentle.WAYS[0], suit=dict(jaw_nm=1.2), tried=1, why="", target=None)):
             for _ in range(req.pop("times", 1)):
                 table.handle(dict(action="look", photo="a", **req), out.append)
             self.log = [json.loads(line) for line in (real / "page-log.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -126,7 +126,7 @@ class PageTests(unittest.TestCase):
         _, out = self.look(RuntimeError("login"), 6., change=steel)
         self.assertIn("没有认出是什么", out[-1]["message"])
         self.look(said(), 6., change=dict(cup="steel"))
-        self.assertEqual(self.sent, [])                                                # the big mug alone is not moved, so nothing needs asking
+        self.assertEqual(len(self.sent), 1)                                            # the big mug is moved too, so its handle is asked for as well
 
     def test_without_an_answer_the_depth_camera_goes_on_alone(self):
         for error in (RuntimeError("请检查 Azure CLI 登录状态"), ValueError("no paper found"), OSError("no network")):

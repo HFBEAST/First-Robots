@@ -43,6 +43,9 @@ the rim; and the fourth way to hook the handle is dropped, which was tried only 
 Practice after that, seed 95, 30 layouts twice: 47 carried, 13 put back, none badly, no finger inside, two knocks, four of the 30 empty ones touched
 down fast. Letting go and leaving more slowly was tried on 102 lifts of the first check and changed nothing.
 Second and last check: the same conditions, FINAL other layouts.
+Its result, 2 January 2027 (seed 2027010105, 20270101-steel-2.json): all 9 met. Of 120, 95 came to the tray, 22 were put back for their weight, two
+were given up standing, one ended leaning on the jaws after a turn. But only 23 went without a person: between 270 and 340 mm the arm manages half of
+the layouts alone, elsewhere nearly none. It turns the mug but cannot move it nearer. An empty mug was tipped 36 degrees in a turn and came back.
 Only reported: how many get to the tray or are put back for their weight, with and without a person; how often the arm gave up with the mug standing.
 `python -m research.protocols.steel pilot COUNT SEED CASE,CASE` or `... final`
 """

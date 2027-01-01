@@ -1,8 +1,8 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const show = (id, text) => $(id).textContent = text;
-const phases = {settle:['准备',-1],down:['下探',0],meet:['轻轻靠上杯子',0],close:['夹紧',1],yield:['卸掉侧向的劲',1],lift:['抬升',2],weigh:['停一下，掂一掂有多重',2],'back down':['放回原处',2],carry:['端平搬过去',3],
-  draw:['贴着桌面拖近',3],lower:['放下',4],'slowly down':['慢慢放下',4],rest:['等桌面托住',4],loosen:['慢慢松开',4],open:['张开',4],aside:['让开',5],away:['退开',5],look:['检查站稳没有',5]};
+const phases = {settle:['准备',-1],down:['下探',0],meet:['轻轻靠上杯子',0],close:['夹紧',1],yield:['卸掉侧向的劲',1],lift:['抬升',2],weigh:['停一下，掂一掂有多重',2],'back down':['放回桌上',2],carry:['端平搬过去',3],
+  draw:['杯底贴着桌面移动',3],lower:['放下',4],'slowly down':['慢慢放下',4],rest:['等桌面托住',4],loosen:['慢慢松开',4],open:['张开',4],aside:['让开',5],away:['退开',5],look:['检查站稳没有',5]};
 const cups = {small:'78 毫米的杯子',steel:'95 毫米的大钢杯'};
 let token, busy = false, ready = false, canFollow = false, current;
 
@@ -72,16 +72,17 @@ function update(e, action) {
   if (e.step === 'judge') mood('verdict', '正在试各种抓法');
   if (e.step === 'move') {
     const [title, i] = phases[e.phase] || ['', -1];
-    show('phase', (e.part === 'pull' ? '先拉近：' : '') + title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
+    show('phase', ({pull:'先拉近：', turn:'先转把手：', roll:'先把杯子扫过来：'}[e.part] || '') + title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
   }
-  if (e.step === 'again') { mood('result', e.missed ? '夹空了，退开重新看' : e.slipped ? '掂着不对，像是勾住了把手，放回去重新看' : '重新看一眼，再选抓法'); progress(-1); }
+  if (e.step === 'again') { mood('result', e.missed ? '夹空了，退开重新看' : e.slipped ? '掂着不对，像是勾住了把手，放回去重新看' : e.turned ? '转好了，重新看一眼' : '重新看一眼，再选抓法'); progress(-1); }
   if (e.status === 'refused') { mood('verdict', '不动手', 'wait'); show('message', e.message); }
   if (e.status === 'empty') { mood('verdict', '空桌面可以用', 'good'); show('message', e.message); }
-  if (e.status === 'take' || e.status === 'pull') { ready = true; mood('verdict', e.status === 'take' ? '能做' : '能做，要先拉近', 'good'); show('message', e.message); }
-  if (e.status === 'change') { canFollow = e.can_follow; mood('verdict', '要请你帮忙：' + e.why, 'wait'); show('message', e.message); }
-  if (e.status === 'completed' || e.status === 'failed') {
+  const can = {take:'能做', pull:'能做，要先拉近', turn:'能做，要先转把手', roll:'能做，要先把杯子转过来'}[e.status];
+  if (can) { ready = true; mood('verdict', can, 'good'); show('message', e.message); }
+  if (e.status === 'change') { canFollow = e.can_follow; mood('verdict', '要请你帮忙：' + e.why, 'wait'); show('message', e.message); if (action === 'confirm') { mood('result', '停下了，要请你帮忙', 'wait'); show('phase', ''); progress(-1); } }
+  if (e.status === 'completed' || e.status === 'failed' || e.status === 'put_back') {
     const good = e.status === 'completed';
-    mood('result', good ? '做好了' : '没有做好', good ? 'good' : 'wait');
+    mood('result', good ? '做好了' : e.status === 'put_back' ? '太重，放回去了' : '没有做好', good ? 'good' : 'wait');
     let facts = e.message + ' 开始时杯子故意放偏了 ' + e.put_off_mm + ' 毫米、' + e.put_off_deg + '°。';
     if (e.off_mm !== undefined) facts += '落点差 ' + e.off_mm + ' 毫米，最大磕碰 ' + e.peak_n + ' 牛。' + (e.room_mm ? '水离杯口 ' + e.room_mm + ' 毫米，最多晃高 ' + e.rise_mm + ' 毫米。' : '杯子里其实没有水。') + '杯子最多歪 ' + e.tilt + '°，落地 ' + Math.round(e.touch_mm_s) + ' 毫米/秒，手指' + (e.inside ? '伸进了杯口。' : '没有进杯口。');
     show('facts', facts); show('phase', ''); if (good) progress(6);
