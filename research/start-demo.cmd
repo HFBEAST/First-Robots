@@ -8,6 +8,8 @@ if not exist "%SIM%" (
   pause
   exit /b 1
 )
+set "AZURE_CORE_ENABLE_BROKER_ON_WINDOWS=false"
+"%SIM%" -B -X utf8 -m research.protocols.azure_sign_in
 echo SO-101 local demo: checking version...   Ctrl+C to stop.
 "%SIM%" -B -X utf8 -m first_robots.mug_demo --reuse --astra
 if errorlevel 1 (

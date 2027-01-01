@@ -10,6 +10,7 @@ if not exist "%SIM%" (
   pause
   exit /b 1
 )
+if not "%~1"=="--no-model" "%SIM%" -B -X utf8 -m research.protocols.azure_sign_in
 echo Real photo to simulated motion. Ctrl+C to stop.
 "%SIM%" -B -X utf8 -m research.protocols.real_mug_console %*
 if errorlevel 1 pause

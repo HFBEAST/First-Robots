@@ -142,6 +142,17 @@ class PageTests(unittest.TestCase):
         self.assertFalse(any("sent" in o for o in out))
         self.assertTrue(any("只靠深度相机" in o.get("model", "") for o in out))
 
+    def test_an_ended_sign_in_is_told_apart_and_can_be_renewed_from_the_page(self):
+        flags = lambda out: [o["signed_out"] for o in out if "signed_out" in o]
+        for error, ended in ((RuntimeError("Azure AI login required"), True), (OSError("no network"), False)):
+            table, out = self.look(error, 140.)
+            self.assertEqual(set(flags(out)), {ended})
+        token, verdict, out = table.token, table.verdict, []
+        with mock.patch.object(console.azure_sign_in, "sign_in", lambda say: say("browser") or True):
+            table.handle(dict(action="sign_in"), out.append)
+        self.assertEqual(([o["step"] for o in out], out[-1]["signed_in"]), (["sign_in", "done"], True))
+        self.assertEqual((table.token, table.verdict), (token, verdict))               # the photo and the go-ahead stay
+
     def test_sent_once_and_only_when_wanted(self):
         self.look(said(140.), times=3)
         self.assertEqual((len(self.sent), self.cuts), (1, 1))                          # nor is the picture that was sent made anew

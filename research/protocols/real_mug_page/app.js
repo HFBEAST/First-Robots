@@ -39,6 +39,8 @@ function list(rows) {
   }
 }
 function start(action) {
+  if (action === 'sign_in') return show('model', '正在看登录还有没有效');
+  $('signIn').hidden = true;
   ready = canFollow = false;
   mood('result', '—'); show('facts', ''); show('phase', ''); progress(-1);
   if (action === 'confirm') return mood('result', '正在搬');
@@ -63,6 +65,8 @@ function update(e, action) {
   }
   if (e.sent) { $('sentBox').hidden = false; $('sent').src = 'data:image/jpeg;base64,' + e.sent; show('model', '大模型正在看这张图'); mood('verdict', '大模型正在看'); }
   if (e.model) show('model', e.model);
+  if (e.signed_out !== undefined) $('signIn').hidden = !e.signed_out;
+  if (e.signed_in) { $('signIn').hidden = true; show('model', '登录好了。再点一下这张照片，就会用上大模型。'); }
   if (e.step === 'judge') mood('verdict', '正在试各种抓法');
   if (e.step === 'move') {
     const [title, i] = phases[e.phase] || ['', -1];
@@ -107,6 +111,7 @@ async function send(action, extra = {}) {
 $('shoot').onclick = () => send('shoot');
 $('empty').onclick = () => send('empty');
 $('follow').onclick = () => send('follow');
+$('signIn').onclick = () => send('sign_in');
 $('confirm').onclick = () => send('confirm');
 progress(-1); lock();
 fetch('/photos').then(r => r.json()).then(list).catch(() => mood('verdict', '本地服务未就绪', 'wait'));

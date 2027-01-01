@@ -31,6 +31,7 @@ from PIL import Image, ImageDraw
 
 from first_robots import mug, mug_demo
 from research.protocols import ask_astra
+from research.protocols import azure_sign_in
 from research.protocols import cup_types as ct
 from research.protocols import gentle
 from research.protocols import mug_plan
@@ -124,10 +125,15 @@ def model_look(name, seen, astra, send):
         return dict(ok=False, why="not asked", handle_deg=None, others=[], error=str(error)[:200])
 
 
+def signed_out(told):
+    """The large model was not asked because the sign-in has run out."""
+    return bool(told) and told["why"] == "not asked" and "login" in told["error"]
+
+
 def model_words(told, depth_deg, whose):
     """One line for the page about what the large model added."""
     if told["why"] == "not asked":
-        return "大模型没有用上，只靠深度相机。" + ("请先登录 Azure。" if "az login" in told["error"] or "login" in told["error"] else "")
+        return "大模型没有用上，只靠深度相机。" + ("Azure 登录到期了，最多 12 小时要重新登录一次。" if signed_out(told) else "")
     if not told["ok"]:
         return "大模型指的位置和深度相机对不上，没有采用。"
     if told["handle_deg"] is None:
@@ -301,6 +307,8 @@ class Table:
 
     def act(self, req, send):
         action = req.get("action")
+        if action == "sign_in" and self.astra:                                            # leaves the photo and the verdict as they are
+            return send(dict(step="done", signed_in=azure_sign_in.sign_in(lambda line: send(dict(step="sign_in", model=line)))))
         if action not in ("look", "shoot", "empty", "follow", "confirm"):
             raise ValueError("未知操作。")
         if action in ("follow", "confirm") and (not self.token or req.get("token") != self.token):
@@ -349,6 +357,7 @@ class Table:
                     shown["photo"] = marked(name, seen)
             elif self.told:
                 shown["model"] = "大模型看了桌上还有什么。" if self.told["ok"] else model_words(self.told, None, whose)
+            shown["signed_out"] = signed_out(self.told)
             things = "、".join(sorted({o["name"] for o in self.told["others"]})) if self.told and self.told["ok"] else ""
             stop = (f"桌上还有{things}。我看不出有多高，怕撞到。请先拿走，再拍一张。" if things
                     else "桌上还有别的东西，没有认出是什么，怕撞到。请先拿走，再拍一张。" if seen["other"]
