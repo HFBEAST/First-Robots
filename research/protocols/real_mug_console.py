@@ -294,7 +294,7 @@ class Table:
 
     def __init__(self, rng=None, each=map, astra=None):
         self.rng, self.token, self.pose, self.each, self.astra, self.told = rng or random.Random(), None, None, each, astra, None
-        self.true = self.verdict = self.view = self.photo = self.heard = None
+        self.true = self.verdict = self.view = self.photo = self.heard = self.stood = None             # stood: seen and true place before anything was moved
 
     def handle(self, req, send):
         def told(row):
@@ -317,9 +317,10 @@ class Table:
         if action in ("follow", "confirm") and (not self.token or req.get("token") != self.token):
             raise ValueError("页面状态已过期，请重新选一张照片。")
         verdict, self.token = self.verdict, secrets.token_urlsafe(18)
-        if action == "say":                                                              # the same photo, judged again
-            if not verdict:
-                raise ValueError("请先选一张照片，或者拍一张。")
+        if action == "say":                                                              # the mug as it stood in the photo, judged again
+            if not self.stood:
+                raise ValueError("请先选一张能认出杯子的照片，或者拍一张。")
+            self.verdict, (self.pose, self.true) = None, self.stood
             self.listen(req, send)
             return self.decide(send, None)
         if action == "confirm":
@@ -332,8 +333,9 @@ class Table:
                 raise ValueError("现在没有可以照做的提示。")
             self.true = chain.followed(self.true, self.pose, verdict["target"], self.rng)
             self.pose = chain.seen(self.true, self.rng)
+            self.stood = self.pose, self.true
             return self.decide(send, None)
-        self.verdict = self.pose = self.true = self.photo = self.told = None
+        self.verdict = self.pose = self.true = self.photo = self.told = self.stood = None
         name = req.get("photo")
         if action == "empty":
             send(dict(step="shoot"))
@@ -380,6 +382,7 @@ class Table:
         e = [self.rng.gauss(0, s) for s in (chain.ERROR[0], chain.ERROR[0], chain.ERROR[1])]
         self.true = self.pose[0] - e[0], self.pose[1] - e[1], (self.pose[2] - e[2]) % 360
         self.rub = self.rng.uniform(.5, 1.5)                                              # how slippery: the arm is not told
+        self.stood = self.pose, self.true
         self.decide(send, (name, seen), shown)
 
     def listen(self, req, send):

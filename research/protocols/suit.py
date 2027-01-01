@@ -42,6 +42,7 @@ arm says that there is water in it in at least 90 %; in "hot" the water climbs m
 First test (seed 2027010102, 20270101-suit.json): all met but the last, 3 of 58 above a quarter where 2 were allowed. Once a finger had caught the handle
 (one layout, all five cases failed in it), twice the jaws closed on the mug too quickly. Both were changed as said above, nothing else, and replayed.
 Second test, conditions unchanged, seed 2027010103, once; written before its run. If it fails, this stays off the page and there is no third.
+Result (20270101-suit-2.json): all met. Moved in 238, done 238, nothing spilled.
 `python -m research.protocols.suit pilot COUNT SEED CASE,CASE` or `... final`
 """
 from collections import Counter

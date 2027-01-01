@@ -210,7 +210,9 @@ class ConsoleTests(unittest.TestCase):
             self.assertEqual((out[-1]["status"], len(asked)), ("refused", 3))
             with self.assertRaisesRegex(ValueError, "不能动手"):
                 table.handle(dict(action="confirm", token=table.token), out.append)
+            stood, table.pose, table.true, table.verdict = table.stood, None, (0., 0., 0.), None       # as after a motion: the photo counts again
             table.handle(dict(action="say", say="里面是空的"), out.append)                 # and it may be taken back
+            self.assertEqual((table.pose, table.true), stood)
             self.assertEqual((out[-1]["status"], table.fill("as_said")), ("take", 1.))
 
     def test_the_large_model_listens_when_it_can(self):

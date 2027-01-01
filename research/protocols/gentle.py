@@ -51,10 +51,11 @@ from research.protocols import cup_types as ct
 from research.protocols import outcome_check as oc
 from research.protocols import real_mug_chain as chain
 from research.protocols import rim_grasp as rg
-from research.protocols.real_mug import spare_core
+from research.protocols.real_mug import RealMug, spare_core
 from research.protocols.turn_advice_check import TRAY
 
-CUP = oc.SMALL
+CUPS = dict(small=oc.SMALL, steel=RealMug())    # the owner's two mugs
+CUP = CUPS["small"]                            # the one this process works with; a `way` may name the other (use)
 OUT = Path("research/reports/20261231-gentle-2.json")
 FINAL = 120, 2026123119                       # layouts, seed
 BASE = .0388
@@ -69,10 +70,17 @@ EMPTY_RAD = .08                                # a jaw that comes this near to w
 SQUEEZE, JAW_RAD_S, LIFT_PER_S = .25, .15, 6.   # rad the jaw is told to close past the mug, its speed near the mug (about 15 mm/s), correction of sag
 
 
+def use(way):
+    """Switch this process to the mug that the way is meant for."""
+    global CUP
+    CUP = CUPS[way.get("cup", "small")]
+
+
 class Water:
     """Surface of the water in the mug, a damped pendulum driven by the mug's motion. Slopes in world axes."""
 
-    def __init__(self, cup=CUP, damping=.01):
+    def __init__(self, cup=None, damping=.01):
+        cup = cup or CUP
         r, h = cup.radius - cup.wall, cup.height - .006 - FREE_MM / 1000
         self.w, self.d, self.r = math.sqrt(9.81 * 1.841 / r * math.tanh(1.841 * h / r)), damping, r
         self.s, self.v, self.before, self.rise = np.zeros(2), np.zeros(2), None, 0.
@@ -109,7 +117,8 @@ def points_of(model):
 class Meter:
     """Looks at every step of a motion."""
 
-    def __init__(self, model, data, part, cup=CUP):
+    def __init__(self, model, data, part, cup=None):
+        cup = cup or CUP
         self.model, self.data, self.part, self.cup = model, data, part, cup
         self.body, self.points, self.water = model.body("task_cylinder").id, points_of(model), Water(cup)
         self.inside = self.held = self.stands = False
@@ -208,6 +217,8 @@ def line(a, b, n):
 
 def width(model, pose, way):
     """Jaw angles, rad: the moving jaw a little outside the mug, and as it stands when both hold it."""
+    if "held" in way:                                               # found beforehand where the jaws really touch (a wide mug)
+        return way["open"], way["held"]
     d, frame = mujoco.MjData(model), model.site("gripperframe").id
     tip, thick = model.geom("moving_jaw_box2").id, 2 * CUP.radius if way["kind"] == "body" else 2 * max(mug.HANDLE_HALF_SIZE[:2])
 
@@ -310,6 +321,7 @@ def scene(task, start, yaw):
 def setup(way, seen, true, physics, tray_there=True):
     from first_robots.held_prediction import perturbed
 
+    use(way)
     task = setting(way, true)
     model = mujoco.MjModel.from_xml_path(str(task["model"]))
     reach = Reach(model, way, task["side_pose_ik"], [*task["initial_qpos_rad"][:5], way["open"]], seen[2])
@@ -352,10 +364,11 @@ def take(way, seen, true, physics=None, watch=None, trial="", feel=None):
     """Carry the mug that stands at `true` (mm, degrees), seen at `seen`, into the tray."""
     reach, ready = setup(way, seen, true, physics)
     a, low, up, gap = (seen[0] / 1000, seen[1] / 1000), way["z"] / 1000, way["up"] / 1000, way["gap"] / 1000
+    over = way.get("over", way["up"] + 20) / 1000                    # from there it comes down to the mug and there it leaves: higher beside a tall one
     b = tuple(rg.landing(a, TRAY, seen[2]))
-    poses = [[reach(a, low + up + .02, gap), reach(a, low, gap), reach(a, low)], [reach(a, low + h) for h in np.linspace(0, up, 5)[1:]], [reach(c, low + up) for c in line(a, b, 13)[1:]],
+    poses = [[reach(a, low + over, gap), reach(a, low, gap), reach(a, low)], [reach(a, low + h) for h in np.linspace(0, up, 5)[1:]], [reach(c, low + up) for c in line(a, b, 13)[1:]],
              [reach(b, h) for h in np.linspace(low + up, low + tray.BED + .006, 4)[1:]], [reach(b, h) for h in np.linspace(low + tray.BED + .006, low + tray.BED - .006, 5)[1:]],
-             [reach(b, h, gap) for h in np.linspace(low + tray.BED, low + tray.BED + up + .02, 4)]]               # last: first aside, off the fixed jaw, then up
+             [reach(b, h, gap) for h in np.linspace(low + tray.BED, low + tray.BED + over, 4)]]               # last: first aside, off the fixed jaw, then up
     if any(q is None for part in poses for q in part):
         return dict(ok=False, good=False, why="far")
     down, lift, over, lower, slow, off = poses
