@@ -314,6 +314,8 @@ def setup(way, seen, true, physics, tray_there=True):
         shut = (near - held + SQUEEZE) / JAW_RAD_S
         m, data = scene(task, [*down[0], near], true[2])
         m = perturbed(m, *physics) if physics else m
+        if way.get("jaw_nm"):                                            # the jaw's motor can be told its greatest torque (a register of the STS3215)
+            m.actuator_forcerange[5] = -way["jaw_nm"], way["jaw_nm"]
         first = [("settle", None, None, 1.), ("down", down[1:2], None, 2.), ("meet", down[2:], None, 1.), ("close", None, held - SQUEEZE, shut), ("yield", None, None, .6)]
         back = [("loosen", None, near, shut), ("away", [down[1], down[0]], None, 2.), ("look", None, None, .5)]      # nothing held: open and leave the way it came
         return m, data, first, back, lambda off: [("rest", None, None, .4), ("loosen", None, near, shut), ("aside", off[:1], None, 1.), ("away", off[1:], None, 2.), ("look", None, None, .5)]

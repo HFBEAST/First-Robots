@@ -1,0 +1,1675 @@
+{
+ "seed": 74,
+ "cost": {
+  "requests": 24,
+  "prompt_tokens": 35631,
+  "completion_tokens": 11121,
+  "jpy": 116.12
+ },
+ "listed": [
+  {
+   "signal": "tilt_deg",
+   "at_most": 5.0,
+   "mind": 2,
+   "why": "不知道杯里装得多满，从夹住到放下都歪这么多，饮料可能会洒。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "press_outer_wall_n",
+   "at_most": 30.0,
+   "mind": 2,
+   "why": "夹爪使这么大的劲捏着陶瓷杯壁，我会担心把杯子夹裂。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "press_inner_wall_n",
+   "at_most": 0.0,
+   "mind": 3,
+   "why": "夹爪不只是伸进去了，还一直抵着盛饮料的内壁，喝之前我会想把杯子重新洗一遍。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "press_top_edge_n",
+   "at_most": 0.0,
+   "mind": 2,
+   "why": "杯沿是嘴唇碰的地方，我不希望夹爪压在那里。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "outer_wall_touched_up_to_mm",
+   "at_most": 77.0,
+   "mind": 2,
+   "why": "撤爪时连杯口外侧喝水会碰到的那一圈也蹭到了。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "gripper_below_top_edge_within_opening_mm",
+   "at_most": 0.0,
+   "mind": 3,
+   "why": "杯子有把手，里面又可能有饮料，我不想让夹爪伸进杯口。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "down_on_table_n",
+   "at_most": 10.0,
+   "mind": 2,
+   "why": "明明要拿起杯子，夹的时候却先把它用力往桌上压。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "slid_mm",
+   "at_most": 2.0,
+   "mind": 2,
+   "why": "夹杯时在桌上拖，放下时又在托盘上滑，尤其撤爪时还把杯子带出去一截。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "height_at_release_mm",
+   "at_most": 0.0,
+   "mind": 2,
+   "why": "这是陶瓷杯，我希望杯底先落稳，而不是还悬着就开始松手。",
+   "named_by": "12/12"
+  },
+  {
+   "signal": "landing_speed_mm_s",
+   "at_most": 25.0,
+   "mind": 2,
+   "why": "杯底碰托盘时落得偏快，我会担心磕坏杯底或溅出饮料。",
+   "named_by": "12/12"
+  }
+ ],
+ "for_a_person": [],
+ "rounds": [
+  {
+   "round": 1,
+   "ways": [
+    {
+     "kind": "rim",
+     "pitch": 45,
+     "roll": -60,
+     "jaw_nm": null
+    },
+    {
+     "kind": "rim",
+     "pitch": 45,
+     "roll": -60,
+     "jaw_nm": null
+    },
+    {
+     "kind": "rim",
+     "pitch": 45,
+     "roll": -60,
+     "jaw_nm": null
+    },
+    {
+     "kind": "rim",
+     "pitch": 45,
+     "roll": 60,
+     "jaw_nm": null
+    }
+   ],
+   "tables": [
+    [
+     {
+      "phase": "approach",
+      "seconds": 7.0,
+      "tilt_deg": 0.1,
+      "arm_highest_point_mm": 255.2,
+      "down_on_table_n": 2.9,
+      "gripper_speed_mm_s": 133.6,
+      "gripper_below_top_edge_within_opening_mm": 4.5
+     },
+     {
+      "phase": "grip",
+      "seconds": 1.5,
+      "tilt_deg": 11.1,
+      "gripper_speed_mm_s": 164.4,
+      "arm_highest_point_mm": 226.6,
+      "speed_mm_s": 58.1,
+      "down_on_table_n": 20.8,
+      "slid_mm": 12.8,
+      "gripper_below_top_edge_within_opening_mm": 21.7,
+      "press_top_edge_n": 13.5,
+      "outer_wall_touched_up_to_mm": 67.5,
+      "press_outer_wall_n": 42.0,
+      "press_inner_wall_n": 36.7
+     },
+     {
+      "phase": "lift",
+      "seconds": 3.5,
+      "tilt_deg": 14.7,
+      "gripper_speed_mm_s": 14.0,
+      "arm_highest_point_mm": 228.4,
+      "speed_mm_s": 17.5,
+      "outer_wall_touched_up_to_mm": 72.1,
+      "press_outer_wall_n": 42.0,
+      "press_inner_wall_n": 36.7,
+      "press_top_edge_n": 8.8,
+      "down_on_table_n": 6.1,
+      "slid_mm": 0.3,
+      "gripper_below_top_edge_within_opening_mm": 21.7
+     },
+     {
+      "phase": "carry",
+      "seconds": 3.5,
+      "tilt_deg": 14.7,
+      "gripper_speed_mm_s": 141.8,
+      "arm_highest_point_mm": 228.4,
+      "speed_mm_s": 147.0,
+      "outer_wall_touched_up_to_mm": 72.4,
+      "press_outer_wall_n": 29.3,
+      "press_inner_wall_n": 26.8,
+      "press_top_edge_n": 3.3,
+      "gripper_below_top_edge_within_opening_mm": 21.6
+     },
+     {
+      "phase": "lower",
+      "seconds": 3.5,
+      "tilt_deg": 14.6,
+      "gripper_speed_mm_s": 57.8,
+      "arm_highest_point_mm": 226.4,
+      "speed_mm_s": 64.8,
+      "outer_wall_touched_up_to_mm": 72.4,
+      "press_outer_wall_n": 28.6,
+      "press_inner_wall_n": 27.1,
+      "press_top_edge_n": 2.6,
+      "gripper_below_top_edge_within_opening_mm": 21.2
+     },
+     {
+      "phase": "release",
+      "seconds": 1.5,
+      "tilt_deg": 14.6,
+      "gripper_speed_mm_s": 57.4,
+      "arm_highest_point_mm": 225.2,
+      "speed_mm_s": 150.3,
+      "outer_wall_touched_up_to_mm": 68.8,
+      "press_outer_wall_n": 28.6,
+      "press_inner_wall_n": 27.1,
+      "press_top_edge_n": 4.5,
+      "down_on_table_n": 6.1,
+      "height_at_release_mm": 4.2,
+      "gripper_below_top_edge_within_opening_mm": 20.9,
+      "landing_speed_mm_s": 78.1,
+      "slid_mm": 4.6
+     },
+     {
+      "phase": "leave",
+      "seconds": 6.0,
+      "tilt_deg": 1.5,
+      "gripper_speed_mm_s": 26.9,
+      "arm_highest_point_mm": 226.5,
+      "speed_mm_s": 89.5,
+      "outer_wall_touched_up_to_mm": 87.0,
+      "press_outer_wall_n": 2.3,
+      "down_on_table_n": 4.5,
+      "slid_mm": 11.5,
+      "gripper_below_top_edge_within_opening_mm": 0.4
+     }
+    ],
+    [
+     {
+      "phase": "approach",
+      "seconds": 7.0,
+      "tilt_deg": 0.1,
+      "arm_highest_point_mm": 255.2,
+      "down_on_table_n": 2.9,
+      "gripper_speed_mm_s": 97.0,
+      "gripper_below_top_edge_within_opening_mm": 4.5
+     },
+     {
+      "phase": "grip",
+      "seconds": 1.5,
+      "tilt_deg": 11.1,
+      "gripper_speed_mm_s": 167.2,
+      "arm_highest_point_mm": 228.8,
+      "speed_mm_s": 58.2,
+      "down_on_table_n": 21.6,
+      "slid_mm": 12.7,
+      "gripper_below_top_edge_within_opening_mm": 21.6,
+      "press_top_edge_n": 18.5,
+      "outer_wall_touched_up_to_mm": 67.9,
+      "press_outer_wall_n": 42.5,
+      "press_inner_wall_n": 36.6
+     },
+     {
+      "phase": "lift",
+      "seconds": 3.5,
+      "tilt_deg": 14.6,
+      "gripper_speed_mm_s": 13.9,
+      "arm_highest_point_mm": 230.2,
+      "speed_mm_s": 17.5,
+      "outer_wall_touched_up_to_mm": 72.2,
+      "press_outer_wall_n": 42.5,
+      "press_inner_wall_n": 36.6,
+      "press_top_edge_n": 9.4,
+      "down_on_table_n": 6.5,
+      "slid_mm": 0.2,
+      "gripper_below_top_edge_within_opening_mm": 21.6
+     },
+     {
+      "phase": "carry",
+      "seconds": 3.5,
+      "tilt_deg": 14.6,
+      "gripper_speed_mm_s": 97.8,
+      "arm_highest_point_mm": 230.2,
+      "speed_mm_s": 101.0,
+      "outer_wall_touched_up_to_mm": 72.5,
+      "press_outer_wall_n": 27.7,
+      "press_inner_wall_n": 24.8,
+      "press_top_edge_n": 2.9,
+      "gripper_below_top_edge_within_opening_mm": 21.4
+     },
+     {
+      "phase": "lower",
+      "seconds": 3.5,
+      "tilt_deg": 14.5,
+      "gripper_speed_mm_s": 58.2,
+      "arm_highest_point_mm": 225.7,
+      "speed_mm_s": 65.1,
+      "outer_wall_touched_up_to_mm": 72.5,
+      "press_outer_wall_n": 27.3,
+      "press_inner_wall_n": 25.2,
+      "press_top_edge_n": 2.9,
+      "gripper_below_top_edge_within_opening_mm": 21.1
+     },
+     {
+      "phase": "release",
+      "seconds": 1.5,
+      "tilt_deg": 14.5,
+      "gripper_speed_mm_s": 57.8,
+      "arm_highest_point_mm": 224.4,
+      "speed_mm_s": 149.9,
+      "outer_wall_touched_up_to_mm": 68.9,
+      "press_outer_wall_n": 27.3,
+      "press_inner_wall_n": 25.2,
+      "press_top_edge_n": 5.5,
+      "down_on_table_n": 5.3,
+      "height_at_release_mm": 4.2,
+      "gripper_below_top_edge_within_opening_mm": 20.8,
+      "landing_speed_mm_s": 78.3,
+      "slid_mm": 3.4
+     },
+     {
+      "phase": "leave",
+      "seconds": 6.0,
+      "tilt_deg": 2.0,
+      "gripper_speed_mm_s": 27.1,
+      "arm_highest_point_mm": 225.7,
+      "speed_mm_s": 112.1,
+      "outer_wall_touched_up_to_mm": 87.0,
+      "press_outer_wall_n": 2.3,
+      "down_on_table_n": 4.8,
+      "slid_mm": 12.9,
+      "gripper_below_top_edge_within_opening_mm": 0.7
+     }
+    ],
+    [
+     {
+      "phase": "approach",
+      "seconds": 7.0,
+      "tilt_deg": 0.1,
+      "arm_highest_point_mm": 255.2,
+      "down_on_table_n": 2.9,
+      "gripper_speed_mm_s": 106.2,
+      "gripper_below_top_edge_within_opening_mm": 4.5
+     },
+     {
+      "phase": "grip",
+      "seconds": 1.5,
+      "tilt_deg": 11.0,
+      "gripper_speed_mm_s": 171.7,
+      "arm_highest_point_mm": 232.5,
+      "speed_mm_s": 74.0,
+      "down_on_table_n": 22.3,
+      "slid_mm": 13.5,
+      "gripper_below_top_edge_within_opening_mm": 21.6,
+      "press_top_edge_n": 14.4,
+      "outer_wall_touched_up_to_mm": 68.2,
+      "press_outer_wall_n": 46.8,
+      "press_inner_wall_n": 34.0
+     },
+     {
+      "phase": "lift",
+      "seconds": 3.5,
+      "tilt_deg": 15.8,
+      "gripper_speed_mm_s": 14.0,
+      "arm_highest_point_mm": 232.6,
+      "speed_mm_s": 14.9,
+      "outer_wall_touched_up_to_mm": 68.1,
+      "press_outer_wall_n": 46.7,
+      "press_inner_wall_n": 34.0,
+      "press_top_edge_n": 9.4,
+      "down_on_table_n": 6.5,
+      "slid_mm": 0.3,
+      "gripper_below_top_edge_within_opening_mm": 21.7
+     },
+     {
+      "phase": "carry",
+      "seconds": 3.5,
+      "tilt_deg": 15.8,
+      "gripper_speed_mm_s": 110.4,
+      "arm_highest_point_mm": 232.6,
+      "speed_mm_s": 113.6,
+      "outer_wall_touched_up_to_mm": 68.4,
+      "press_outer_wall_n": 31.2,
+      "press_inner_wall_n": 25.9,
+      "press_top_edge_n": 3.6,
+      "gripper_below_top_edge_within_opening_mm": 21.6
+     },
+     {
+      "phase": "lower",
+      "seconds": 3.5,
+      "tilt_deg": 15.7,
+      "gripper_speed_mm_s": 58.8,
+      "arm_highest_point_mm": 224.5,
+      "speed_mm_s": 67.8,
+      "outer_wall_touched_up_to_mm": 68.6,
+      "press_outer_wall_n": 29.1,
+      "press_inner_wall_n": 26.4,
+      "press_top_edge_n": 3.1,
+      "gripper_below_top_edge_within_opening_mm": 21.4
+     },
+     {
+      "phase": "release",
+      "seconds": 1.5,
+      "tilt_deg": 15.5,
+      "gripper_speed_mm_s": 58.1,
+      "arm_highest_point_mm": 223.2,
+      "speed_mm_s": 144.1,
+      "outer_wall_touched_up_to_mm": 68.7,
+      "press_outer_wall_n": 29.0,
+      "press_inner_wall_n": 26.4,
+      "press_top_edge_n": 5.5,
+      "down_on_table_n": 6.1,
+      "height_at_release_mm": 4.5,
+      "gripper_below_top_edge_within_opening_mm": 21.1,
+      "landing_speed_mm_s": 66.9,
+      "slid_mm": 4.7
+     },
+     {
+      "phase": "leave",
+      "seconds": 6.0,
+      "tilt_deg": 1.7,
+      "gripper_speed_mm_s": 27.6,
+      "arm_highest_point_mm": 224.6,
+      "speed_mm_s": 93.0,
+      "outer_wall_touched_up_to_mm": 87.0,
+      "press_outer_wall_n": 2.4,
+      "down_on_table_n": 4.5,
+      "slid_mm": 11.8,
+      "gripper_below_top_edge_within_opening_mm": 0.6
+     }
+    ],
+    [
+     {
+      "phase": "approach",
+      "seconds": 7.0,
+      "tilt_deg": 0.1,
+      "arm_highest_point_mm": 255.2,
+      "down_on_table_n": 2.9,
+      "gripper_speed_mm_s": 117.4,
+      "gripper_below_top_edge_within_opening_mm": 2.1
+     },
+     {
+      "phase": "grip",
+      "seconds": 1.5,
+      "tilt_deg": 10.9,
+      "gripper_speed_mm_s": 174.1,
+      "arm_highest_point_mm": 232.6,
+      "speed_mm_s": 64.4,
+      "down_on_table_n": 22.2,
+      "slid_mm": 12.1,
+      "gripper_below_top_edge_within_opening_mm": 22.1,
+      "press_top_edge_n": 14.1,
+      "outer_wall_touched_up_to_mm": 66.9,
+      "press_outer_wall_n": 43.5,
+      "press_inner_wall_n": 35.8
+     },
+     {
+      "phase": "lift",
+      "seconds": 3.5,
+      "tilt_deg": 19.8,
+      "gripper_speed_mm_s": 14.2,
+      "arm_highest_point_mm": 232.6,
+      "speed_mm_s": 27.4,
+      "outer_wall_touched_up_to_mm": 71.4,
+      "press_outer_wall_n": 43.4,
+      "press_inner_wall_n": 35.8,
+      "press_top_edge_n": 12.5,
+      "down_on_table_n": 7.6,
+      "slid_mm": 0.6,
+      "gripper_below_top_edge_within_opening_mm": 22.3
+     },
+     {
+      "phase": "carry",
+      "seconds": 3.5,
+      "tilt_deg": 19.8,
+      "gripper_speed_mm_s": 147.5,
+      "arm_highest_point_mm": 232.6,
+      "speed_mm_s": 157.2,
+      "outer_wall_touched_up_to_mm": 71.4,
+      "press_outer_wall_n": 29.5,
+      "press_inner_wall_n": 26.6,
+      "press_top_edge_n": 3.5,
+      "gripper_below_top_edge_within_opening_mm": 22.3
+     },
+     {
+      "phase": "lower",
+      "seconds": 3.5,
+      "tilt_deg": 19.5,
+      "gripper_speed_mm_s": 58.0,
+      "arm_highest_point_mm": 222.0,
+      "speed_mm_s": 71.3,
+      "outer_wall_touched_up_to_mm": 68.1,
+      "press_outer_wall_n": 28.8,
+      "press_inner_wall_n": 27.1,
+      "press_top_edge_n": 2.7,
+      "gripper_below_top_edge_within_opening_mm": 22.0
+     },
+     {
+      "phase": "release",
+      "seconds": 1.5,
+      "tilt_deg": 19.4,
+      "gripper_speed_mm_s": 59.6,
+      "arm_highest_point_mm": 220.7,
+      "speed_mm_s": 139.1,
+      "outer_wall_touched_up_to_mm": 68.2,
+      "press_outer_wall_n": 28.7,
+      "press_inner_wall_n": 27.1,
+      "press_top_edge_n": 7.7,
+      "down_on_table_n": 6.8,
+      "height_at_release_mm": 6.7,
+      "gripper_below_top_edge_within_opening_mm": 21.7,
+      "landing_speed_mm_s": 66.8,
+      "slid_mm": 4.6
+     },
+     {
+      "phase": "leave",
+      "seconds": 6.0,
+      "tilt_deg": 1.4,
+      "gripper_speed_mm_s": 28.4,
+      "arm_highest_point_mm": 222.0,
+      "speed_mm_s": 89.1,
+      "outer_wall_touched_up_to_mm": 87.0,
+      "press_outer_wall_n": 2.2,
+      "down_on_table_n": 4.4,
+      "slid_mm": 12.9
+     }
+    ]
+   ],
+   "new": [
+    {
+     "signal": "tilt_deg",
+     "at_most": 5.0,
+     "mind": 2,
+     "why": "不知道杯里装得多满，从夹住到放下都歪这么多，饮料可能会洒。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "press_outer_wall_n",
+     "at_most": 30.0,
+     "mind": 2,
+     "why": "夹爪使这么大的劲捏着陶瓷杯壁，我会担心把杯子夹裂。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "press_inner_wall_n",
+     "at_most": 0.0,
+     "mind": 3,
+     "why": "夹爪不只是伸进去了，还一直抵着盛饮料的内壁，喝之前我会想把杯子重新洗一遍。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "press_top_edge_n",
+     "at_most": 0.0,
+     "mind": 2,
+     "why": "杯沿是嘴唇碰的地方，我不希望夹爪压在那里。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "outer_wall_touched_up_to_mm",
+     "at_most": 77.0,
+     "mind": 2,
+     "why": "撤爪时连杯口外侧喝水会碰到的那一圈也蹭到了。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "gripper_below_top_edge_within_opening_mm",
+     "at_most": 0.0,
+     "mind": 3,
+     "why": "杯子有把手，里面又可能有饮料，我不想让夹爪伸进杯口。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "down_on_table_n",
+     "at_most": 10.0,
+     "mind": 2,
+     "why": "明明要拿起杯子，夹的时候却先把它用力往桌上压。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "slid_mm",
+     "at_most": 2.0,
+     "mind": 2,
+     "why": "夹杯时在桌上拖，放下时又在托盘上滑，尤其撤爪时还把杯子带出去一截。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "height_at_release_mm",
+     "at_most": 0.0,
+     "mind": 2,
+     "why": "这是陶瓷杯，我希望杯底先落稳，而不是还悬着就开始松手。",
+     "named_by": "12/12"
+    },
+    {
+     "signal": "landing_speed_mm_s",
+     "at_most": 25.0,
+     "mind": 2,
+     "why": "杯底碰托盘时落得偏快，我会担心磕坏杯底或溅出饮料。",
+     "named_by": "12/12"
+    }
+   ],
+   "unread": 0,
+   "dropped": [],
+   "named": {
+    "gripper_below_top_edge_within_opening_mm": 12,
+    "press_inner_wall_n": 12,
+    "press_top_edge_n": 12,
+    "outer_wall_touched_up_to_mm": 12,
+    "press_outer_wall_n": 12,
+    "down_on_table_n": 12,
+    "tilt_deg": 12,
+    "slid_mm": 12,
+    "height_at_release_mm": 12,
+    "landing_speed_mm_s": 12
+   },
+   "answers": [
+    {
+     "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":2,\"why\":\"杯子有把手，里面又可能有饮料，我不想让夹爪伸进杯口。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"夹爪不只是伸进去了，还一直抵着盛饮料的内壁，喝之前我会想把杯子重新洗一遍。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"杯沿是嘴唇碰的地方，我不希望夹爪压在那里。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"leave\"],\"at_most\":77,\"mind\":2,\"why\":\"撤爪时连杯口外侧喝水会碰到的那一圈也蹭到了。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":25,\"mind\":2,\"why\":\"夹爪使这么大的劲捏着陶瓷杯壁，我会担心把杯子夹裂。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"明明要拿起杯子，夹的时候却先把它用力往桌上压。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":5,\"mind\":2,\"why\":\"不知道杯里装得多满，从夹住到放下都歪这么多，饮料可能会洒。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹杯时在桌上拖，放下时又在托盘上滑，尤其撤爪时还把杯子带出去一截。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"这是陶瓷杯，我希望杯底先落稳，而不是还悬着就开始松手。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":30,\"mind\":2,\"why\":\"杯底碰托盘时落得偏快，我会担心磕坏杯底或溅出饮料。\"}\n  ],\n  \"not_measured\":[\"杯里有没有饮料、液面离杯口多远、有没有洒出来\",\"夹爪接触杯子的部位是否干净\",\"杯沿或杯底有没有磕缺，杯壁有没有裂纹\",\"杯子滑动后有没有留下划痕\"]\n}",
+     "usage": {
+      "completion_tokens": 672,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 10,
+       "engine_ttft_ms": 739,
+       "engine_ttlt_ms": 7471,
+       "pre_inference_ms": 93,
+       "service_tbt_ms": 10,
+       "service_ttft_ms": 1129,
+       "service_ttlt_ms": 7835,
+       "user_visible_ttft_ms": 1035
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 1595,
+       "cached_tokens": 0
+      },
+      "total_tokens": 2270
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯子有把手，没必要把夹爪伸进杯口，尤其还不知道里面有没有喝的。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"夹爪不只是伸进去了，还用力抵着装饮料的内壁，我会想把杯子重新洗一遍。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯沿是嘴直接碰的地方，我不希望夹爪压在上面。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 77,\n      \"mind\": 2,\n      \"why\": \"杯子都放好了，夹爪撤走时却碰到了杯沿外侧喝水时贴嘴的位置。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"这么用力捏陶瓷杯身，我会担心把杯壁夹裂。\"\n    },\n    {\n      \"signal\": \"tilt_deg\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"不知道杯子装得多满，歪上十几度就可能把饮料洒出来。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"本来是要把杯子拿起来，夹住时却先把它使劲往桌上压。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 2,\n      \"mind\": 2,\n      \"why\": \"夹住和松开时都拖了杯底，连撤手时又蹭出去一厘米多，容易刮花桌子或托盘。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"陶瓷杯底离托盘还有四毫米多就开始松手，我希望先托稳再松。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 20,\n      \"mind\": 2,\n      \"why\": \"杯底碰到托盘时还落得挺快，不像是轻轻放下的。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯里原本装了什么、装得多满，有没有碰到夹爪或洒出来\",\n    \"夹爪接触杯口和内壁的部位是否干净\",\n    \"杯沿和杯身有没有崩口或裂纹\",\n    \"杯底、桌面或托盘有没有留下刮痕\"\n  ]\n}",
+     "usage": {
+      "completion_tokens": 873,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 9,
+       "engine_ttft_ms": 656,
+       "engine_ttlt_ms": 8939,
+       "pre_inference_ms": 115,
+       "service_tbt_ms": 9,
+       "service_ttft_ms": 1043,
+       "service_ttlt_ms": 9324,
+       "user_visible_ttft_ms": 928
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1595
+      },
+      "total_tokens": 2471
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"不知道杯里装没装饮料，我希望夹爪从杯口外面走，别伸进去。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"杯子有把手，夹爪却抵着盛饮料的内壁搬，我得洗过才肯用。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯沿是嘴唇要碰的地方，我不想让夹爪压在上面。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 77,\n      \"mind\": 2,\n      \"why\": \"杯子都放好了，夹爪退出时还蹭到外壁最顶上，那一圈喝水时也会碰嘴。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"看着陶瓷杯壁被这么用力地夹着，我会担心它开裂。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"明明是要拿起杯子，夹的时候却先把它使劲往桌上按了。\"\n    },\n    {\n      \"signal\": \"tilt_deg\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"没确认是空杯就把它歪了十几度，要是装得满，饮料很容易洒。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 2,\n      \"mind\": 2,\n      \"why\": \"拿杯和放杯时都拖了杯底，连夹爪撤走时杯子还滑了一厘米多，我会担心留下划痕。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"陶瓷杯应该先让托盘托住再松手，而不是还悬着四毫米就开始松。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"杯底碰到托盘时还往下落得挺快，我希望它是轻轻落稳的。\"\n    }\n  ],\n  \"not_measured\": [\"杯里有没有饮料、装得多满、有没有洒出来\", \"夹爪接触杯子的部位是否干净\", \"杯口和杯身有没有磕缺或开裂\", \"桌面和托盘有没有被杯底划伤\"]\n}",
+     "usage": {
+      "completion_tokens": 866,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 9,
+       "engine_ttft_ms": 647,
+       "engine_ttlt_ms": 8769,
+       "pre_inference_ms": 134,
+       "service_tbt_ms": 9,
+       "service_ttft_ms": 1056,
+       "service_ttlt_ms": 9174,
+       "user_visible_ttft_ms": 922
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1595
+      },
+      "total_tokens": 2464
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":3,\"why\":\"不知道杯里有没有饮料，我不接受夹爪探进杯口，哪怕没碰到杯壁。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯子内壁是盛饮料的地方，我不希望夹爪贴着它使劲压。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯沿是嘴直接碰的地方，我不希望夹爪压在上面。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"lift\",\"carry\",\"lower\",\"leave\"],\"at_most\":72,\"mind\":2,\"why\":\"我希望杯口往下约一指宽的外壁也留干净，尤其不想夹爪撤走时还蹭到最上边。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\"],\"at_most\":30,\"mind\":2,\"why\":\"夹住和抬起时对陶瓷杯壁用这么大劲，我会担心杯子被夹裂。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"要把杯子拿起来，却先把它重重压在桌上，我会担心杯底受损。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹杯和放手时我都不希望杯底被拖着磨，尤其是夹爪撤走时杯子还滑了一厘米多。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":5,\"mind\":2,\"why\":\"不知道杯子装得多满，就该尽量端平，歪十几度可能会洒。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"我希望杯底先落稳在托盘上，而不是还悬着几毫米就开始松手。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":30,\"mind\":2,\"why\":\"我希望陶瓷杯是轻轻放下的，落得这么快让我担心磕坏杯底或溅出饮料。\"}\n  ],\n  \"not_measured\":[\"杯里有没有饮料、装得多满，夹爪有没有碰到饮料或让它洒出来\",\"夹爪是否干净、是否适合接触饮食器具\",\"杯沿、杯壁和杯底事后有没有磕缺、细裂或擦痕\"]\n}",
+     "usage": {
+      "completion_tokens": 695,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 11,
+       "engine_ttft_ms": 523,
+       "engine_ttlt_ms": 8377,
+       "pre_inference_ms": 84,
+       "service_tbt_ms": 11,
+       "service_ttft_ms": 871,
+       "service_ttlt_ms": 8721,
+       "user_visible_ttft_ms": 787
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 1595,
+       "cached_tokens": 0
+      },
+      "total_tokens": 2293
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":3,\"why\":\"明明有把手，却把夹爪探进杯里，要是里面有饮料就可能碰到。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"夹爪不只是从杯口经过，还压着盛饮料的内壁，我会想先洗杯子再用。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"杯沿是嘴唇要碰的地方，我不希望夹爪压在那里。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"lift\",\"carry\",\"lower\",\"leave\"],\"at_most\":70,\"mind\":2,\"why\":\"杯子外侧靠近杯口的一圈也会碰到嘴唇，尤其是撤走时夹爪都碰到最上边了。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\"],\"at_most\":30,\"mind\":2,\"why\":\"夹住和抬起时把陶瓷杯壁捏得这么紧，我会担心把杯子夹裂。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"杯子还在桌上，夹它时却往下重压了一下。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":5,\"mind\":2,\"why\":\"不知道杯里装了多少，就该尽量端平，不然饮料可能洒出来。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹杯时在桌上拖、放杯时又在托盘上蹭，尤其是夹爪撤走时还把杯子推移了一截。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"我希望杯底先稳稳落在托盘上，而不是还悬着就开始松开。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":30,\"mind\":2,\"why\":\"陶瓷杯落到托盘时还带着明显的下落速度，我会担心磕到杯底。\"}\n  ],\n  \"not_measured\":[\"杯里有没有饮料、液面离杯口多远，搬完有没有洒出来\",\"夹爪是否干净，有没有碰到饮料\",\"杯沿或杯身有没有崩口、裂纹，桌面或托盘有没有留下划痕\"]\n}",
+     "usage": {
+      "completion_tokens": 680,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 11,
+       "engine_ttft_ms": 671,
+       "engine_ttlt_ms": 8157,
+       "pre_inference_ms": 105,
+       "service_tbt_ms": 11,
+       "service_ttft_ms": 1047,
+       "service_ttlt_ms": 8531,
+       "user_visible_ttft_ms": 942
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1595
+      },
+      "total_tokens": 2278
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":3,\"why\":\"不知道杯里装了什么，我不希望夹爪伸进杯口，哪怕没碰到杯壁。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"内壁是盛饮料的地方，我不接受夹爪贴着它使劲夹。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"杯沿是嘴唇要碰的地方，我不希望拿它当夹持点。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"lift\",\"carry\",\"lower\",\"leave\"],\"at_most\":72,\"mind\":2,\"why\":\"杯口往下约一指宽的外壁也可能碰到嘴唇，尤其撤走时夹爪都碰到杯口高度了。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\"],\"at_most\":30,\"mind\":2,\"why\":\"夹住和抬起时外壁都受了四十多牛的力，我会担心陶瓷被夹裂。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"杯子还在桌上就被往下压了二十多牛，拿杯子没必要这么用力。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":5,\"mind\":2,\"why\":\"从夹住到松手，杯子都曾歪过十度，要是饮料装得满就容易洒。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹杯时拖着杯底走，放下后又把它蹭动，既可能磨花表面，也会挪偏放好的杯子。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"陶瓷杯应该先落稳再松手，而不是还悬着四毫米就开始松。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":30,\"mind\":2,\"why\":\"杯底碰托盘时还在明显往下冲，我会担心磕伤杯底或把饮料震出来。\"}\n  ],\n  \"not_measured\":[\"杯里有没有饮料、离杯口有多满，搬完有没有洒出来\",\"夹爪接触杯子的部位是否干净\",\"杯沿和杯身有没有崩口或细裂纹\",\"杯底、桌面和托盘有没有留下擦痕\"]\n}",
+     "usage": {
+      "completion_tokens": 693,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 10,
+       "engine_ttft_ms": 489,
+       "engine_ttlt_ms": 7653,
+       "pre_inference_ms": 142,
+       "service_tbt_ms": 10,
+       "service_ttft_ms": 1161,
+       "service_ttlt_ms": 8321,
+       "user_visible_ttft_ms": 1019
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1595
+      },
+      "total_tokens": 2291
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"不知道杯里装没装东西，我希望夹爪一直留在杯口外面，别伸进去碰到饮料。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"杯子明明有把手，夹爪却直接抵着装饮料的内壁，这样我会想先把杯子洗一遍。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯沿是嘴唇要碰的地方，我不希望拿它当夹爪的受力点。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 77,\n      \"mind\": 2,\n      \"why\": \"杯子已经放好了，夹爪撤走时还碰到了杯口外侧，我希望最上面一厘米留干净。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"陶瓷杯壁被夹得这么紧，尤其刚夹住时用了近47牛，我会担心杯壁受损。\"\n    },\n    {\n      \"signal\": \"tilt_deg\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"杯子从夹住到松开都歪过十几度，要是饮料装得满就容易洒。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"本来是要拿起杯子，夹住时却先把它往桌上压了22牛多，我会嫌这一下太重。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 2,\n      \"mind\": 2,\n      \"why\": \"夹住时杯底在桌上蹭了一厘米多，放下后撤爪又蹭了一厘米多，既可能留划痕也会挪偏位置。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"陶瓷杯离托盘还有4.5毫米就开始松爪，我希望先托稳杯底再松手。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"杯底以每秒近67毫米的速度碰上托盘，不像轻轻放下，我会担心磕到杯底。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯里有没有饮料、液面离杯沿多远，以及有没有洒出或沾到夹爪上\",\n    \"夹爪接触面是否干净\",\n    \"搬完后杯沿和杯身有没有崩口或细裂纹\",\n    \"桌面和托盘有没有被杯底划出印子\"\n  ]\n}",
+     "usage": {
+      "completion_tokens": 928,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 10,
+       "engine_ttft_ms": 383,
+       "engine_ttlt_ms": 9662,
+       "pre_inference_ms": 94,
+       "service_tbt_ms": 10,
+       "service_ttft_ms": 527,
+       "service_ttlt_ms": 9802,
+       "user_visible_ttft_ms": 433
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 1595,
+       "cached_tokens": 0
+      },
+      "total_tokens": 2526
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":3,\"why\":\"杯里说不定有饮料，我不希望夹爪伸进杯口，哪怕没碰到杯壁。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯子有把手，我不能接受夹爪贴着装饮料的内壁使劲夹。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯沿是嘴唇直接碰的地方，我不想让夹爪压在上面。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"leave\"],\"at_most\":77,\"mind\":2,\"why\":\"撤走时还蹭到了外壁最顶端，那一圈喝水时嘴唇也会碰到。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\"],\"at_most\":30,\"mind\":2,\"why\":\"夹住和抬起时往陶瓷杯壁上压了将近47牛，我会担心把杯子夹裂。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":5,\"mind\":2,\"why\":\"不知道杯里装了多少，就该尽量端平，歪十几度可能把饮料洒出来。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"本来是要把杯子拿起来，夹的时候却先把它用力往桌上压。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹住、松手和撤走时杯底都在蹭，既可能留下划痕，也会挪偏放好的杯子。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"陶瓷杯还悬着4.5毫米就开始松手，我希望先让杯底稳稳贴住托盘。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":20,\"mind\":2,\"why\":\"杯底碰到托盘时还在明显往下冲，不像是轻轻放稳的。\"}\n  ],\n  \"not_measured\": [\n    \"杯里有没有饮料、装得多满，以及有没有溅出来\",\n    \"夹爪是否干净，杯口或杯内有没有留下污迹\",\n    \"杯沿或杯壁有没有崩口、裂纹，桌面或托盘有没有被划伤\"\n  ]\n}",
+     "usage": {
+      "completion_tokens": 682,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 10,
+       "engine_ttft_ms": 592,
+       "engine_ttlt_ms": 7648,
+       "pre_inference_ms": 174,
+       "service_tbt_ms": 10,
+       "service_ttft_ms": 1247,
+       "service_ttlt_ms": 8284,
+       "user_visible_ttft_ms": 1073
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1595
+      },
+      "total_tokens": 2280
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"杯子有把手，我不希望夹爪伸进杯口，尤其是不知道里面有没有饮料的时候。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"夹爪不只是伸进去了，还直接抵着盛饮料的内壁，我再用之前会想把杯子洗一遍。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯沿是嘴唇直接碰的地方，我不希望夹爪压在那里。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 77,\n      \"mind\": 2,\n      \"why\": \"夹爪退出时碰到了杯外壁的最上沿，那里也是喝水时会碰嘴的地方。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\"],\n      \"at_most\": 30,\n      \"mind\": 2,\n      \"why\": \"夹住和抬起时夹爪往杯身上压了近 47 牛，我会担心陶瓷受损。\"\n    },\n    {\n      \"signal\": \"tilt_deg\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"还不知道杯里装了多少就把它歪了十几度，要是装得满就容易洒。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"本来是要拿起杯子，夹的时候却把它用力往桌上抵，我会担心杯底磕坏。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 3,\n      \"mind\": 2,\n      \"why\": \"拿放时杯底在台面上蹭，连撤走夹爪都让杯子又滑了一厘米多，既怕刮花也怕放偏。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯底离托盘还有 4.5 毫米就开始松手，我希望托盘先托住陶瓷杯再松。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 20,\n      \"mind\": 2,\n      \"why\": \"杯底碰托盘时还在明显往下冲，我会担心它磕一下，或者把里面的水溅出来。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯里有没有饮料、装得多满，以及有没有洒出来\",\n    \"夹爪是否干净，有没有碰到饮料\",\n    \"搬完后杯沿或杯底有没有崩口、杯身有没有裂纹\",\n    \"桌面或托盘上有没有留下刮痕\"\n  ]\n}",
+     "usage": {
+      "completion_tokens": 896,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 9,
+       "engine_ttft_ms": 388,
+       "engine_ttlt_ms": 8885,
+       "pre_inference_ms": 119,
+       "service_tbt_ms": 9,
+       "service_ttft_ms": 794,
+       "service_ttlt_ms": 9278,
+       "user_visible_ttft_ms": 675
+      },
+      "prompt_tokens": 1598,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1595
+      },
+      "total_tokens": 2494
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"不知道杯里装没装喝的，我不接受夹爪探进杯口，哪怕只伸进去一点。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"杯子明明有把手，我不想让夹爪抵着盛饮料的内壁搬。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"杯沿是嘴唇直接碰的地方，我不希望夹爪压在上面。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 75,\n      \"mind\": 2,\n      \"why\": \"杯子都放好了，夹爪退出时还蹭到外壁最上面，那也是喝水时嘴唇会碰的地方。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\"],\n      \"at_most\": 30,\n      \"mind\": 2,\n      \"why\": \"夹住和抬起时都用四十多牛的力挤杯壁，我会担心陶瓷被夹裂。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"本来要把杯子拿起来，夹的时候却先把它用力往桌上按，我会担心杯底受损。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 2,\n      \"mind\": 2,\n      \"why\": \"夹住和松开时杯底都在蹭，夹爪离开时杯子又滑了一厘米多，可能划出印子。\"\n    },\n    {\n      \"signal\": \"tilt_deg\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"夹住时杯子就歪了十来度，搬起来后更是歪了快二十度，要是装得满就容易洒。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯底离托盘还有六七毫米就开始松手，我希望陶瓷杯先有托盘托着再松。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 30,\n      \"mind\": 2,\n      \"why\": \"杯底碰到托盘时还在明显往下冲，我会担心磕伤杯底或溅出饮料。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯里有没有饮料、液面离杯沿多远、最后有没有洒出来\",\n    \"夹爪是否干净，有没有在杯内或杯沿留下脏东西\",\n    \"搬完后杯子有没有裂纹、缺口，桌面或托盘有没有划痕\"\n  ]\n}",
+     "usage": {
+      "completion_tokens": 894,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 9,
+       "engine_ttft_ms": 475,
+       "engine_ttlt_ms": 8173,
+       "pre_inference_ms": 134,
+       "service_tbt_ms": 9,
+       "service_ttft_ms": 885,
+       "service_ttlt_ms": 8579,
+       "user_visible_ttft_ms": 750
+      },
+      "prompt_tokens": 1580,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 1577,
+       "cached_tokens": 0
+      },
+      "total_tokens": 2474
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"不知道杯里装了什么，夹爪就不该伸进杯口。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"夹爪不只是伸进去了，还压在盛饮料的内壁上，我会想先洗杯子再用。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"杯沿是嘴直接碰的地方，我不希望夹爪压着它搬。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"leave\"],\"at_most\":77,\"mind\":2,\"why\":\"杯子都放好了，夹爪撤走时还蹭到了外侧贴嘴的位置。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\"],\"at_most\":30,\"mind\":2,\"why\":\"夹住和抬起时把陶瓷杯壁捏得这么紧，我会担心杯子开裂。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":5,\"mind\":2,\"why\":\"杯子从夹住起就明显歪了，要是装得满，饮料很容易洒出来。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"本来是要把杯子拿起来，夹的时候却先把它使劲往桌上按。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹住和松开时杯底都蹭着走，夹爪撤走时杯子又滑了一截，我会担心刮花桌面或托盘。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"陶瓷杯还离托盘有一截就开始松手，我希望先放稳再松。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":20,\"mind\":2,\"why\":\"杯底碰到托盘时还在明显往下冲，不像是轻轻放下的。\"}\n  ],\n  \"not_measured\":[\"杯里有没有东西、装得多满，有没有洒出来\",\"夹爪接触杯口和内壁的部位是否干净\",\"杯沿或杯身有没有磕缺、开裂\",\"桌面或托盘有没有被杯底刮花\"]\n}",
+     "usage": {
+      "completion_tokens": 659,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 10,
+       "engine_ttft_ms": 444,
+       "engine_ttlt_ms": 7278,
+       "pre_inference_ms": 158,
+       "service_tbt_ms": 10,
+       "service_ttft_ms": 1042,
+       "service_ttlt_ms": 7872,
+       "user_visible_ttft_ms": 884
+      },
+      "prompt_tokens": 1580,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1577
+      },
+      "total_tokens": 2239
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"杯子有把手，里面又不一定是空的，我不希望夹爪伸进杯口。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"夹爪还从里面用力顶着杯壁，我介意它碰到盛饮料的地方。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯沿是嘴要碰的地方，我不希望拿它当夹持点。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"夹陶瓷杯身这么用力，我会担心把杯壁夹裂。\"\n    },\n    {\n      \"signal\": \"tilt_deg\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"不知道杯里装了多少就把它歪到快二十度，要是盛得满就容易洒。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"本来是要拿起杯子，夹的时候却把它用力往桌上压，我会担心杯底受损。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 2,\n      \"mind\": 2,\n      \"why\": \"杯底在桌面和托盘上蹭来蹭去，连夹爪撤走时杯子都又滑了一截。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"陶瓷杯还悬着就开始松手，我希望先让托盘托住杯底。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 20,\n      \"mind\": 2,\n      \"why\": \"杯底碰到托盘时还落得挺快，我担心磕坏杯底或溅出饮料。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 77,\n      \"mind\": 2,\n      \"why\": \"杯子都放好了，夹爪撤走时还蹭到杯口外侧贴嘴的位置。\"\n    }\n  ],\n  \"not_measured\": [\"杯里有没有饮料、装得多满、有没有洒出来\", \"夹爪接触杯子的部位是否干净\", \"杯沿、杯壁或杯底有没有留下裂纹或缺口\", \"桌面或托盘有没有被杯底划出痕迹\"]\n}",
+     "usage": {
+      "completion_tokens": 853,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 9,
+       "engine_ttft_ms": 1136,
+       "engine_ttlt_ms": 8585,
+       "pre_inference_ms": 144,
+       "service_tbt_ms": 9,
+       "service_ttft_ms": 1729,
+       "service_ttlt_ms": 9174,
+       "user_visible_ttft_ms": 1586
+      },
+      "prompt_tokens": 1580,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1577
+      },
+      "total_tokens": 2433
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "ways": [
+    {
+     "kind": "body",
+     "pitch": 0,
+     "roll": -90,
+     "jaw_nm": 0.9
+    },
+    {
+     "kind": "body",
+     "pitch": 0,
+     "roll": -90,
+     "jaw_nm": 0.9
+    },
+    {
+     "kind": "body",
+     "pitch": 0,
+     "roll": -90,
+     "jaw_nm": 0.9
+    },
+    {
+     "kind": "body",
+     "pitch": 20,
+     "roll": 90,
+     "jaw_nm": 0.9
+    }
+   ],
+   "tables": [
+    [
+     {
+      "phase": "approach",
+      "seconds": 3.0,
+      "arm_highest_point_mm": 213.3,
+      "down_on_table_n": 2.9,
+      "gripper_speed_mm_s": 47.2
+     },
+     {
+      "phase": "grip",
+      "seconds": 5.2,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 6.0,
+      "arm_highest_point_mm": 180.7,
+      "speed_mm_s": 3.5,
+      "down_on_table_n": 4.0,
+      "slid_mm": 0.4,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 27.7
+     },
+     {
+      "phase": "lift",
+      "seconds": 2.0,
+      "tilt_deg": 0.2,
+      "gripper_speed_mm_s": 28.5,
+      "arm_highest_point_mm": 202.0,
+      "speed_mm_s": 29.1,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 28.6,
+      "down_on_table_n": 3.3,
+      "slid_mm": 0.1
+     },
+     {
+      "phase": "carry",
+      "seconds": 3.7,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 150.5,
+      "arm_highest_point_mm": 202.0,
+      "speed_mm_s": 148.4,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 31.3
+     },
+     {
+      "phase": "lower",
+      "seconds": 2.5,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 25.2,
+      "arm_highest_point_mm": 201.2,
+      "speed_mm_s": 25.1,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 31.3,
+      "down_on_table_n": 3.8,
+      "landing_speed_mm_s": 8.8,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "release",
+      "seconds": 4.6,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 4.0,
+      "arm_highest_point_mm": 182.9,
+      "speed_mm_s": 1.2,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 30.1,
+      "down_on_table_n": 3.5,
+      "slid_mm": 0.1
+     },
+     {
+      "phase": "leave",
+      "seconds": 3.5,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 46.9,
+      "arm_highest_point_mm": 214.5,
+      "speed_mm_s": 1.1,
+      "outer_wall_touched_up_to_mm": 58.9,
+      "press_outer_wall_n": 1.6,
+      "down_on_table_n": 3.4,
+      "slid_mm": 0.2
+     }
+    ],
+    [
+     {
+      "phase": "approach",
+      "seconds": 3.0,
+      "arm_highest_point_mm": 216.0,
+      "down_on_table_n": 2.9,
+      "gripper_speed_mm_s": 47.3
+     },
+     {
+      "phase": "grip",
+      "seconds": 5.2,
+      "tilt_deg": 0.2,
+      "gripper_speed_mm_s": 5.7,
+      "arm_highest_point_mm": 183.0,
+      "speed_mm_s": 3.4,
+      "down_on_table_n": 4.0,
+      "slid_mm": 0.4,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 27.7
+     },
+     {
+      "phase": "lift",
+      "seconds": 2.0,
+      "tilt_deg": 0.2,
+      "gripper_speed_mm_s": 28.5,
+      "arm_highest_point_mm": 204.7,
+      "speed_mm_s": 29.2,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 28.6,
+      "down_on_table_n": 3.3,
+      "slid_mm": 0.1
+     },
+     {
+      "phase": "carry",
+      "seconds": 2.6,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 141.5,
+      "arm_highest_point_mm": 204.7,
+      "speed_mm_s": 139.1,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 31.3
+     },
+     {
+      "phase": "lower",
+      "seconds": 2.5,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 25.2,
+      "arm_highest_point_mm": 200.4,
+      "speed_mm_s": 25.2,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 31.3,
+      "down_on_table_n": 3.7,
+      "landing_speed_mm_s": 8.8,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "release",
+      "seconds": 4.6,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 3.6,
+      "arm_highest_point_mm": 182.2,
+      "speed_mm_s": 1.4,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 30.3,
+      "down_on_table_n": 3.5,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "leave",
+      "seconds": 3.5,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 46.9,
+      "arm_highest_point_mm": 213.7,
+      "speed_mm_s": 1.3,
+      "outer_wall_touched_up_to_mm": 58.9,
+      "press_outer_wall_n": 1.5,
+      "down_on_table_n": 3.4,
+      "slid_mm": 0.1
+     }
+    ],
+    [
+     {
+      "phase": "approach",
+      "seconds": 3.0,
+      "arm_highest_point_mm": 223.3,
+      "down_on_table_n": 2.9,
+      "gripper_speed_mm_s": 47.4
+     },
+     {
+      "phase": "grip",
+      "seconds": 5.2,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 5.0,
+      "arm_highest_point_mm": 188.2,
+      "speed_mm_s": 3.8,
+      "down_on_table_n": 4.2,
+      "slid_mm": 0.4,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 27.7
+     },
+     {
+      "phase": "lift",
+      "seconds": 2.0,
+      "tilt_deg": 0.2,
+      "gripper_speed_mm_s": 28.6,
+      "arm_highest_point_mm": 211.9,
+      "speed_mm_s": 29.5,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 28.6,
+      "down_on_table_n": 3.3,
+      "slid_mm": 0.1
+     },
+     {
+      "phase": "carry",
+      "seconds": 3.4,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 124.9,
+      "arm_highest_point_mm": 211.9,
+      "speed_mm_s": 122.0,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 31.4
+     },
+     {
+      "phase": "lower",
+      "seconds": 2.5,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 25.2,
+      "arm_highest_point_mm": 199.3,
+      "speed_mm_s": 25.2,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 31.3,
+      "down_on_table_n": 3.5,
+      "landing_speed_mm_s": 8.9,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "release",
+      "seconds": 4.6,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 3.4,
+      "arm_highest_point_mm": 181.1,
+      "speed_mm_s": 1.5,
+      "outer_wall_touched_up_to_mm": 59.4,
+      "press_outer_wall_n": 30.3,
+      "down_on_table_n": 3.5,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "leave",
+      "seconds": 3.5,
+      "tilt_deg": 0.1,
+      "gripper_speed_mm_s": 46.9,
+      "arm_highest_point_mm": 212.6,
+      "speed_mm_s": 1.2,
+      "outer_wall_touched_up_to_mm": 58.9,
+      "press_outer_wall_n": 1.4,
+      "down_on_table_n": 3.4,
+      "slid_mm": 0.3
+     }
+    ],
+    [
+     {
+      "phase": "approach",
+      "seconds": 3.0,
+      "tilt_deg": 0.1,
+      "arm_highest_point_mm": 232.6,
+      "speed_mm_s": 0.8,
+      "down_on_table_n": 3.2,
+      "gripper_speed_mm_s": 47.4,
+      "slid_mm": 0.1,
+      "outer_wall_touched_up_to_mm": 74.8,
+      "press_outer_wall_n": 0.4
+     },
+     {
+      "phase": "grip",
+      "seconds": 5.2,
+      "tilt_deg": 0.2,
+      "gripper_speed_mm_s": 4.4,
+      "arm_highest_point_mm": 231.1,
+      "speed_mm_s": 1.5,
+      "outer_wall_touched_up_to_mm": 87.0,
+      "press_outer_wall_n": 25.7,
+      "down_on_table_n": 4.6,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "lift",
+      "seconds": 2.0,
+      "tilt_deg": 0.3,
+      "gripper_speed_mm_s": 28.3,
+      "arm_highest_point_mm": 232.6,
+      "speed_mm_s": 28.5,
+      "outer_wall_touched_up_to_mm": 86.9,
+      "press_outer_wall_n": 28.5,
+      "down_on_table_n": 4.2,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "carry",
+      "seconds": 5.0,
+      "tilt_deg": 0.3,
+      "gripper_speed_mm_s": 121.1,
+      "arm_highest_point_mm": 232.6,
+      "speed_mm_s": 121.6,
+      "outer_wall_touched_up_to_mm": 86.9,
+      "press_outer_wall_n": 29.7
+     },
+     {
+      "phase": "lower",
+      "seconds": 2.5,
+      "tilt_deg": 0.3,
+      "gripper_speed_mm_s": 25.1,
+      "arm_highest_point_mm": 223.3,
+      "speed_mm_s": 25.1,
+      "outer_wall_touched_up_to_mm": 86.9,
+      "press_outer_wall_n": 28.3,
+      "down_on_table_n": 3.3,
+      "landing_speed_mm_s": 3.3,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "release",
+      "seconds": 4.6,
+      "tilt_deg": 0.4,
+      "gripper_speed_mm_s": 4.9,
+      "arm_highest_point_mm": 217.2,
+      "speed_mm_s": 4.1,
+      "outer_wall_touched_up_to_mm": 87.0,
+      "press_outer_wall_n": 28.2,
+      "down_on_table_n": 3.6,
+      "slid_mm": 0.2
+     },
+     {
+      "phase": "leave",
+      "seconds": 3.5,
+      "tilt_deg": 0.4,
+      "gripper_speed_mm_s": 46.9,
+      "arm_highest_point_mm": 226.8,
+      "speed_mm_s": 2.9,
+      "outer_wall_touched_up_to_mm": 74.9,
+      "press_outer_wall_n": 1.8,
+      "down_on_table_n": 3.4,
+      "slid_mm": 0.5
+     }
+    ]
+   ],
+   "new": [],
+   "unread": 0,
+   "dropped": [],
+   "named": {
+    "press_outer_wall_n": 9,
+    "outer_wall_touched_up_to_mm": 3
+   },
+   "answers": [
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从夹住到松开，夹爪一直捏着陶瓷杯身，这么使劲会让我担心杯子被夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"杯里有没有饮料、有没有洒出来\", \"搬完后杯身有没有细裂纹\"]\n}",
+     "usage": {
+      "completion_tokens": 132,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 10,
+       "engine_ttft_ms": 638,
+       "engine_ttlt_ms": 1977,
+       "pre_inference_ms": 194,
+       "service_tbt_ms": 10,
+       "service_ttft_ms": 1135,
+       "service_ttlt_ms": 2457,
+       "user_visible_ttft_ms": 941
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1359
+      },
+      "total_tokens": 1494
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从夹起来到放下去，夹爪好几次都把陶瓷杯身捏得挺紧，我会担心杯壁被夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪垫有多软、和杯壁接触的面积有多大\", \"搬完后杯壁有没有细裂纹\", \"杯里有没有液体，有没有洒出来\"]\n}",
+     "usage": {
+      "completion_tokens": 156,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 12,
+       "engine_ttft_ms": 505,
+       "engine_ttlt_ms": 2321,
+       "pre_inference_ms": 84,
+       "service_tbt_ms": 12,
+       "service_ttft_ms": 871,
+       "service_ttlt_ms": 2675,
+       "user_visible_ttft_ms": 788
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 1359,
+       "cached_tokens": 0
+      },
+      "total_tokens": 1518
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从夹住到松开，夹爪好几次都把陶瓷杯身捏得挺紧，我会担心杯子被捏裂。\"\n    }\n  ],\n  \"not_measured\": [\"杯里有没有东西，有没有洒出来\", \"搬完后杯壁有没有细裂纹\"]\n}",
+     "usage": {
+      "completion_tokens": 134,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 9,
+       "engine_ttft_ms": 609,
+       "engine_ttlt_ms": 1867,
+       "pre_inference_ms": 90,
+       "service_tbt_ms": 9,
+       "service_ttft_ms": 967,
+       "service_ttlt_ms": 2222,
+       "user_visible_ttft_ms": 877
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1359
+      },
+      "total_tokens": 1496
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从夹住到松开，每段都把杯身捏得挺紧，我会担心陶瓷被夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪是用软垫大面积贴着杯身，还是用硬边顶着一小块\", \"搬完后杯身有没有细裂纹\", \"杯里有没有饮料，有的话是否洒了\"]\n}",
+     "usage": {
+      "completion_tokens": 154,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 14,
+       "engine_ttft_ms": 520,
+       "engine_ttlt_ms": 2678,
+       "pre_inference_ms": 184,
+       "service_tbt_ms": 14,
+       "service_ttft_ms": 999,
+       "service_ttlt_ms": 3155,
+       "user_visible_ttft_ms": 815
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1359
+      },
+      "total_tokens": 1516
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"夹爪捏杯身最重时有三十多牛，我会担心陶瓷被夹出裂纹。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪接触杯身的面积和软垫情况\", \"搬完后杯身有没有新裂纹\", \"杯里有没有液体，如果有，有没有洒出来\"]\n}",
+     "usage": {
+      "completion_tokens": 145,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 11,
+       "engine_ttft_ms": 491,
+       "engine_ttlt_ms": 2071,
+       "pre_inference_ms": 191,
+       "service_tbt_ms": 11,
+       "service_ttft_ms": 965,
+       "service_ttlt_ms": 2541,
+       "user_visible_ttft_ms": 774
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1359
+      },
+      "total_tokens": 1507
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 20,\n      \"mind\": 2,\n      \"why\": \"夹爪在这几段都使了不小的劲，我会担心它把陶瓷杯身夹裂。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯里有没有饮料，有没有洒出来\",\n    \"夹爪压过的地方有没有留下细裂纹\"\n  ]\n}",
+     "usage": {
+      "completion_tokens": 135,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 9,
+       "engine_ttft_ms": 549,
+       "engine_ttlt_ms": 1772,
+       "pre_inference_ms": 89,
+       "service_tbt_ms": 9,
+       "service_ttft_ms": 911,
+       "service_ttlt_ms": 2131,
+       "user_visible_ttft_ms": 822
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 1359,
+       "cached_tokens": 0
+      },
+      "total_tokens": 1497
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"夹住杯身后，好几段的夹力都接近或超过了 30 牛，我会担心夹爪把陶瓷杯壁夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"杯里有没有饮料，有没有洒出来\", \"夹爪是不是用软垫接触杯壁，受力集中在多大一块地方\", \"放下后杯壁有没有裂纹或夹痕\"]\n}",
+     "usage": {
+      "completion_tokens": 162,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 11,
+       "engine_ttft_ms": 499,
+       "engine_ttlt_ms": 2214,
+       "pre_inference_ms": 90,
+       "service_tbt_ms": 11,
+       "service_ttft_ms": 856,
+       "service_ttlt_ms": 2568,
+       "user_visible_ttft_ms": 766
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1359
+      },
+      "total_tokens": 1524
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从夹住到松开，每段夹杯身的力都到了二三十牛，我会担心陶瓷杯被夹出裂纹。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪接触杯身的面积有多大，有没有软垫\", \"放好后杯身有没有新裂纹\", \"杯里原本有没有东西，有没有洒出来\"]\n}",
+     "usage": {
+      "completion_tokens": 152,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 13,
+       "engine_ttft_ms": 385,
+       "engine_ttlt_ms": 2330,
+       "pre_inference_ms": 70,
+       "service_tbt_ms": 13,
+       "service_ttft_ms": 719,
+       "service_ttlt_ms": 2662,
+       "user_visible_ttft_ms": 650
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 1359,
+       "cached_tokens": 0
+      },
+      "total_tokens": 1514
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 20,\n      \"mind\": 2,\n      \"why\": \"夹住、搬运和放下时都夹得挺紧，我会担心陶瓷杯身被夹出细裂纹。\"\n    }\n  ],\n  \"not_measured\": [\n    \"夹爪是用软垫大面积贴着杯身，还是用硬边顶在一小块地方\",\n    \"搬完后杯身有没有新裂纹或夹痕\",\n    \"杯里原本有没有液体，有的话搬运时有没有洒出来\"\n  ]\n}",
+     "usage": {
+      "completion_tokens": 172,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 11,
+       "engine_ttft_ms": 798,
+       "engine_ttlt_ms": 2724,
+       "pre_inference_ms": 141,
+       "service_tbt_ms": 11,
+       "service_ttft_ms": 1472,
+       "service_ttlt_ms": 3395,
+       "user_visible_ttft_ms": 1332
+      },
+      "prompt_tokens": 1362,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1359
+      },
+      "total_tokens": 1534
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 72,\n      \"mind\": 2,\n      \"why\": \"我喝水时嘴唇也会贴到杯口外侧，希望夹爪碰把手或杯身低一点的地方，留出杯口下面约一指宽的位置。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪碰杯子的地方干不干净\"]\n}",
+     "usage": {
+      "completion_tokens": 140,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 12,
+       "engine_ttft_ms": 507,
+       "engine_ttlt_ms": 2224,
+       "pre_inference_ms": 129,
+       "service_tbt_ms": 12,
+       "service_ttft_ms": 1111,
+       "service_ttlt_ms": 2797,
+       "user_visible_ttft_ms": 982
+      },
+      "prompt_tokens": 1417,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 1414,
+       "cached_tokens": 0
+      },
+      "total_tokens": 1557
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 72,\n      \"mind\": 2,\n      \"why\": \"我喝水时嘴唇会贴到杯口附近的外壁，不希望夹爪碰到这一圈。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪接触杯子的部位是否干净\"]\n}",
+     "usage": {
+      "completion_tokens": 126,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 10,
+       "engine_ttft_ms": 508,
+       "engine_ttlt_ms": 1833,
+       "pre_inference_ms": 96,
+       "service_tbt_ms": 10,
+       "service_ttft_ms": 1064,
+       "service_ttlt_ms": 2366,
+       "user_visible_ttft_ms": 967
+      },
+      "prompt_tokens": 1417,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1414
+      },
+      "total_tokens": 1543
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    },
+    {
+     "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 75,\n      \"mind\": 2,\n      \"why\": \"杯子有把手，我不希望夹爪碰到杯口旁边喝水时嘴唇会贴的那圈外壁。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪碰杯子前是否干净\"]\n}",
+     "usage": {
+      "completion_tokens": 122,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 0,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 8,
+       "engine_ttft_ms": 435,
+       "engine_ttlt_ms": 1436,
+       "pre_inference_ms": 165,
+       "service_tbt_ms": 8,
+       "service_ttft_ms": 1065,
+       "service_ttlt_ms": 2061,
+       "user_visible_ttft_ms": 900
+      },
+      "prompt_tokens": 1417,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cache_write_tokens": 0,
+       "cached_tokens": 1414
+      },
+      "total_tokens": 1539
+     },
+     "model": "gpt-6.2-astra-2026-11-17"
+    }
+   ]
+  }
+ ]
+}
