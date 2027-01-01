@@ -64,9 +64,9 @@ from research.protocols import outcome_check as oc
 from research.protocols import pick_a_way as pw
 from research.protocols import real_mug_chain as chain
 
-MUG_KG, MOST_KG, AREA = .3, .6, math.pi * (g.CUP.radius - g.CUP.wall) ** 2    # the empty mug, known; filled to the rim; its opening, m2
-DEEP_MM = 1000 * g.CUP.height - 6                                        # from its bottom to the rim
+MUG_KG, MOST_KG = .3, {g.CUPS["small"]: .6, g.CUPS["steel"]: 1.03}        # the empty mug, known (for the steel one assumed too); filled to the rim
 ERROR_NM = .1                                                             # the shoulder may feel this much wrong: twice the friction of a joint of the arm
+TOO_HEAVY = .93                                                          # of what the shoulder's motor can give: then the mug goes back to where it stood
 STRAIN = .9                                                               # quicker than usual only while the shoulder's motor has a tenth to spare
 WEIGH_S, SHARE, HOT = .4, .5, .25                                         # part of the way to the rim that the water may climb
 PACES, WET = (.5, .7, 1., 1.5, 2., 2.5, 3.), 1.5                         # with water in it never quicker than WET, even where it would not spill: people want to see it level
@@ -74,9 +74,14 @@ JAW, LET_GO = ("meet", "close", "open"), .08                             # rad t
 FREE = "down", "aside", "away"                                           # nothing in the hand
 
 
+def deep_mm():
+    """From the bottom of the mug to its rim."""
+    return 1000 * g.CUP.height - 6
+
+
 def depth(kg):
     """mm of water in the mug when it weighs this much."""
-    return max(0., 1000 * (kg - MUG_KG) / (1000 * AREA))
+    return max(0., 1000 * (kg - MUG_KG) / (1000 * math.pi * (g.CUP.radius - g.CUP.wall) ** 2))
 
 
 class Water(g.Water):
@@ -117,7 +122,7 @@ class Feel:
         self.plan = {m[0]: m[3] for m in moves}
         deep = depth(MUG_KG * (physics[1] if physics else 1.))
         self.meter = meter
-        meter.water, meter.room = Water(deep), DEEP_MM - deep if deep else math.inf
+        meter.water, meter.room = Water(deep), deep_mm() - deep if deep else math.inf
         meter.most = meter.room * self.share()
         held = next(m[2] for m in moves if m[0] == "close") + g.SQUEEZE
         out = [*moves[:i], ("weigh", None, None, WEIGH_S), *moves[i:]]
@@ -148,13 +153,21 @@ class Feel:
             kg = self.heavy(load())
             self.felt = kg if self.felt is None else .8 * self.felt + .2 * kg         # over a quarter of a second: the mug comes off the table with a little jerk
             if self.felt > self.light():                                         # not empty: twice the weight needs twice the squeeze
-                self.harder = max(self.harder, min(2.94, self.suit["jaw_nm"] * min(self.felt, MOST_KG) / MUG_KG))
+                self.harder = max(self.harder, min(2.94, self.suit["jaw_nm"] * min(self.felt, MOST_KG[g.CUP]) / MUG_KG))
                 model.actuator_forcerange[5] = -self.harder, self.harder
 
     def held(self):
         """Is it something that this mug can weigh, empty to full to the rim? If not, it does not hang between the jaws: a finger has caught the handle."""
         kg, off = -float(np.mean(self.loads)) / (9.81 * self.lever), 2 * ERROR_NM / (9.81 * self.lever) + .02
-        return MUG_KG - off < kg + self.wrong / (9.81 * self.lever) < MOST_KG + off
+        return MUG_KG - off < kg + self.wrong / (9.81 * self.lever) < MOST_KG[g.CUP] + off
+
+    def too_heavy(self):
+        """Would the shoulder's motor have nothing to spare on the way to the tray? Asked of the steel mug only: the small one is never that heavy
+        where it is taken."""
+        if g.CUP is g.CUPS["small"]:
+            return False
+        self.decide()
+        return self.near_limit > TOO_HEAVY
 
     def light(self):
         """Up to this it may be an empty mug, kg."""
@@ -177,11 +190,11 @@ class Feel:
         self.most_kg = self.heavy(float(np.mean(self.loads)))
         self.kg = self.most_kg - ERROR_NM / (9.81 * self.lever)
         deep, times = depth(self.most_kg), (self.plan["carry"], self.plan["lower"])
-        room = (DEEP_MM - deep) * self.share()
+        room = (deep_mm() - deep) * self.share()
         self.wet = self.most_kg > self.light()
         cap = 1. if self.suit.get("hot") else min(self.suit.get("carry", PACES[-1]), WET if self.wet else PACES[-1])
         fits = [p for p in PACES if p <= cap and (p <= 1 or self.strain(p, self.most_kg) <= STRAIN) and 1.3 * climbs(*self.path, times, p, deep) + 1.5 <= room]       # the arm sways a little beyond the plan, the mug leans about 1 degree
-        self.near_limit, self.room = round(self.strain(1., self.most_kg), 2), DEEP_MM - deep
+        self.near_limit, self.room = round(self.strain(1., self.most_kg), 2), deep_mm() - deep
         self.pace = max(fits, default=PACES[0])
 
     def said(self):
@@ -222,14 +235,15 @@ def strict(way, suit, pose, told):
     return go(way, suit, pose, pose, (1., WEIGHTS[told][1]), "strict")["ok"]
 
 
-def choose(pose, told="", each=map):
+def choose(pose, told="", each=map, ways=None):
     """(way, suit) for the mug seen at `pose`, by what was said of it: "", "empty", "full" or "hot". First a way that holds as the mug was carried
     until now, then the softest and quickest suit that holds by the same rule. None when there is no way."""
     def marks(way, suit, ok):
         return each(beside, repeat(way), repeat(suit), repeat(pose), repeat(told), range(6)) if ok else [0]
     hot, second = dict(hot=told == "hot"), (4, None)
     base = dict(hot, jaw_nm=2.94, free=1, jaws=1, carry=1.)
-    for way, ok in zip(g.WAYS, each(strict, g.WAYS, repeat(base), repeat(pose), repeat(told))):       # a pool runs these at once, plain map one by one as needed
+    ways = ways or g.WAYS
+    for way, ok in zip(ways, each(strict, ways, repeat(base), repeat(pose), repeat(told))):       # a pool runs these at once, plain map one by one as needed
         m = list(marks(way, base, ok))
         if min(m) and m.count(2) > second[0]:
             second = m.count(2), way
@@ -286,7 +300,7 @@ def one(job):
     while len(goes) < 4:
         pose, record = chain.seen(true, rng), c.Record()
         if told == "page":                                          # as the page does it now: one pace, full force, nothing felt
-            way, suit, room = g.choose(pose), dict(jaw_nm=2.94), DEEP_MM - depth(MUG_KG * full)
+            way, suit, room = g.choose(pose), dict(jaw_nm=2.94), deep_mm() - depth(MUG_KG * full)
             row = way and g.take(way, pose, true, (rub, full), record)
             if way:
                 row.update(took_s=round(row["seconds"] - 1.5, 1), pace=1., kg=None, harder=0., strain=None, wet=None, spilled=row["rise_mm"] > room, of_room=round(row["rise_mm"] / room, 2))      # 1.5 s: the scene comes to rest

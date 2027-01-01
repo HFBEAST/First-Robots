@@ -15,14 +15,18 @@ from research.protocols import outcome_check as oc
 from research.protocols import pull_closer as pc
 from research.protocols import real_mug_chain as chain
 from research.protocols import rim_grasp as rg
+from research.protocols import steel
 from research.protocols import suit
 
 NEAREST, FREE = 270., 30.                    # mm from the arm's axis, mm to the left of its middle: places a person is asked to use
-WHY = dict(tray="杯子站在托盘的位置上", far="离得太远，手臂够不着", near="离手臂太近", handle="试过的抓法都没有把握")
+WHY = dict(tray="杯子站在托盘的位置上", far="离得太远，手臂够不着", near="离手臂太近", handle="试过的抓法都没有把握", behind="把手在杯子背后，够不到，也没有把握把它转过来")
+WHY["no way"] = WHY["handle"]
 
 
-def plan(pose, each=map, told=""):
+def plan(pose, each=map, told="", cup="small"):
     """dict(go, kind, way, suit, tried, why, target). told: "", "empty", "full" or "hot", as in suit.py. `each` may be a process pool's map: same answer, sooner."""
+    if cup == "steel":
+        return plan_steel(pose, each, told)
     tray = ct.gap_mm(oc.SMALL, *pose) <= 2
     way, how = (None if tray else suit.choose(pose, told, each)) or (None, None)
     if way:
@@ -33,6 +37,16 @@ def plan(pose, each=map, told=""):
     why = "tray" if tray else "far" if pc.away(pose) > pc.REACHED else "near" if pc.away(pose) < NEAREST else "handle"
     target = next((t for t in targets(pose) if gentle.choose(t, each)), None)
     return dict(go=False, kind="ask", way=None, tried=len(gentle.WAYS) + len(gentle.DRAGS), why=why, target=target)
+
+
+def plan_steel(pose, each, told):
+    """The same for the big steel mug (steel.py): kind "take", "turn" or "roll", or ask."""
+    tray = steel.beside_tray(pose) <= 2
+    move, way, how = (None, "tray", None) if tray else steel.choose(pose, told, each)
+    tried = len(steel.HOOKS) + len(steel.turns(pose)) + len(steel.rolls(pose))
+    if move:
+        return dict(go=True, kind="take" if move == "lift" else move, way=way, suit=how, tried=tried, why="", target=None)
+    return dict(go=False, kind="ask", way=None, tried=tried, why=way, target=steel.ask(pose, way, told, each))
 
 
 def targets(pose):
@@ -48,7 +62,10 @@ def targets(pose):
 
 def pinch(pose, way):
     """The places that are held, on both sides of the mug or on the handle, in the arm's frame, mm."""
-    if way["kind"] == "bar":
+    if way["kind"] == "roll":
+        x, y = steel.touches_at(pose, way)
+        return [(x, y, way["z"])]
+    if way["kind"] in ("bar", "hook"):
         a = math.radians(pose[2])
         return [(pose[0] + 1000 * mug.HANDLE_OFFSET * math.cos(a), pose[1] + 1000 * mug.HANDLE_OFFSET * math.sin(a), way["z"])]
     a, r = rg.pan((pose[0] / 1000, pose[1] / 1000)) + np.pi / 2, 1000 * gentle.CUP.radius
@@ -56,6 +73,12 @@ def pinch(pose, way):
 
 
 def words(pose, p):
+    if p["kind"] == "take" and p["way"]["kind"] == "hook":
+        return "自己选的提法：像人一样提把手。一根手指平着从把手里穿过去，托住上面那一横，手指不碰杯口。" + suit.before(p["suit"]) + "太重就放回原处，告诉你为什么。预演时故意偏开 5 毫米、10°，换了轻重和滑涩，都没有倒，也没有洒。"
+    if p["kind"] == "turn":
+        return f"把手现在的方向提不稳。先从上面轻轻捏住把手，杯底贴着桌面转约 {abs(math.degrees(p['way']['route'][5])):.0f}°，再看一眼，再提。"
+    if p["kind"] == "roll":
+        return "把手够不着。先用合拢的指尖贴着杯身下面" + ("往回扫" if p["way"]["far"] < 0 else "往外推") + "，杯子会像滚子一样转过来，不碰把手，也不碰杯口。再看一眼，再决定下一步。"
     if p["kind"] == "take":
         how = "平着伸过去" if p["way"]["pitch"] < 5 else "从斜上方越过把手"
         return f"自己选的抓法：{how}，两指从外面夹住杯身，离桌面 {p['way']['z'] / 10:.1f} 厘米，手指不进杯口。" + suit.before(p["suit"]) + "预演时故意偏开 5 毫米、10°，换了轻重和滑涩，杯子都没有倒，也没有洒。"

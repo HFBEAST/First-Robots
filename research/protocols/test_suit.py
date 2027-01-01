@@ -83,7 +83,7 @@ class Suit(unittest.TestCase):
     def test_depth_follows_from_weight(self):
         self.assertEqual(u.depth(u.MUG_KG), 0)
         self.assertEqual(u.depth(.2), 0)
-        self.assertAlmostEqual(u.DEEP_MM - u.depth(u.MUG_KG * g.FULL), g.FREE_MM, delta=2)      # the same full mug as in gentle.py
+        self.assertAlmostEqual(u.deep_mm() - u.depth(u.MUG_KG * g.FULL), g.FREE_MM, delta=2)      # the same full mug as in gentle.py
 
 
 if __name__ == "__main__":

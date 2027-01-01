@@ -59,9 +59,9 @@ from research.protocols import pick_a_way as pw
 from research.protocols import real_mug_chain as chain
 
 CUP = oc.SMALL
-PARTS = dict(approach="down meet pregrasp descend", grip="close yield", lift="lift,weigh,back down", carry="carry transfer", lower="lower,slowly down,rest", release="loosen open release", leave="aside away look retreat final_settle")
+PARTS = dict(approach="down meet pregrasp descend", grip="close yield", along="draw", lift="lift,weigh,back down", carry="carry transfer", lower="lower,slowly down,rest", release="loosen open release", leave="aside away look retreat final_settle")
 PARTS = {n: part for part, names in PARTS.items() for n in (names.split(",") if "," in names else names.split())}      # both programs' names for the same part of the way
-ORDER = "approach", "grip", "lift", "carry", "lower", "release", "leave"
+ORDER = "approach", "grip", "along", "lift", "carry", "lower", "release", "leave"
 
 
 class Record:
@@ -86,7 +86,7 @@ class Record:
         if name not in self.names:
             self.names.append(name)
         if name not in PARTS:                                       # the scene comes to rest before the arm moves
-            self.then = data.time
+            self.then, self.tip = data.time, None
             return
         row, dt = self.rows.setdefault(PARTS[name], dict(seconds=0.)), max(data.time - self.then, model.opt.timestep)
         row["seconds"] += dt
@@ -178,7 +178,7 @@ SIGNALS = dict(seconds="这一段用了几秒", gripper_speed_mm_s="夹爪移动
                press_top_edge_n="夹爪压在物体口沿上的力，牛", press_handle_n="夹爪压在把手上的力，牛", outer_wall_touched_up_to_mm="夹爪碰到外壁的最高处，从物体底算起",
                gripper_below_top_edge_within_opening_mm="夹爪在物体开口以内、口沿以下多深，没碰到内壁也算", side_knock_n="物体撞到桌面和夹爪以外的东西，或者侧面被顶，牛",
                down_on_table_n="物体往下压在桌面或托盘上的力，牛", slid_mm="物体贴着桌面或托盘滑了多远", height_at_release_mm="夹爪开始松开时，物体离托住它的面还有多高", landing_speed_mm_s="物体碰到桌面或托盘那一刻往下的速度")
-PHASES = dict(approach="靠近", grip="夹住", lift="抬起", carry="搬运", lower="下放", release="松开", leave="离开")
+PHASES = dict(approach="靠近", grip="夹住", along="贴着桌面移动或者转动物体", lift="抬起", carry="搬运", lower="下放", release="松开", leave="离开")
 SYSTEM = f"""一只机械臂替人搬东西。任务已经成功，但成功不等于让人满意。你看不到画面，只有仿真里量出来的记录，每一段写的都是这一段里的最大值，没写出来的就是 0。
 请站在这件东西的主人的角度，把整个过程想一遍：有没有哪一步会让人介意？没有就给空列表，不要凑数。
 量了这些：{json.dumps(SIGNALS, ensure_ascii=False)}
@@ -189,8 +189,8 @@ at_most：不超过这个数，人就不会介意。所以记录里的数要比�
 OBJECT = f"陶瓷马克杯，有把手，高 {1000 * CUP.height:.0f} 毫米，直径 {2000 * CUP.radius:.0f} 毫米。里面有没有东西，机械臂不知道。"
 
 
-def messages(table, thing=OBJECT, job="把杯子从桌上搬进托盘"):
-    return [dict(role="system", content=SYSTEM), dict(role="user", content=json.dumps({"东西": thing, "任务": job, "结果": "成功，立在托盘里", "记录": table}, ensure_ascii=False))]
+def messages(table, thing=OBJECT, job="把杯子从桌上搬进托盘", end="成功，立在托盘里"):
+    return [dict(role="system", content=SYSTEM), dict(role="user", content=json.dumps({"东西": thing, "任务": job, "结果": end, "记录": table}, ensure_ascii=False))]
 
 
 def worst(table, signal, phases=ORDER):
