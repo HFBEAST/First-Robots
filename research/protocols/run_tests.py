@@ -1,6 +1,6 @@
 """Run all research tests, eight files at a time, without the faulty processor core of this computer.
 
-`python -B -X utf8 -m research.protocols.run_tests`, with the project's own Python, from the root. Written after a run on all cores broke off
+`python -B -X utf8 -m research.protocols.run_tests`, with the project's own Python, from the root; with names (`... run_tests test_suit`) only those. Written after a run on all cores broke off
 twice in unrelated tests on 31 December 2026: the core's fault was known and written down (research/reports/20261223-cpu-core-fault.md), but
 whoever typed the command had to remember it. The camera tests need another Python, whose path is in research/external/real/python.txt."""
 from concurrent.futures import ThreadPoolExecutor
@@ -37,7 +37,7 @@ def one(name):
 
 if __name__ == "__main__":
     spare_core()                                           # the tests' processes keep it
-    begin, names = time.time(), sorted(p.stem for p in Path(__file__).parent.glob("test_*.py"))
+    begin, names = time.time(), sys.argv[1:] or sorted(p.stem for p in Path(__file__).parent.glob("test_*.py"))
     with ThreadPoolExecutor(8) as pool:
         got = list(pool.map(one, names))
     bad = [(n, text) for n, ok, text in got if ok is False]

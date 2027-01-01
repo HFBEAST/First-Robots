@@ -116,6 +116,7 @@ class Meter:
         self.tilt = self.peak = self.touch = self.push = self.hop = 0.
         self.what = self.where = self.risen = ""
         self.k, self.low = 0, None
+        self.room, self.most = FREE_MM, RISE_MM                      # mm the water has to the rim, and how far it may climb
         self.ring = np.c_[cup.radius * np.cos(np.arange(0, 2 * np.pi, .2)), cup.radius * np.sin(np.arange(0, 2 * np.pi, .2)), np.full(32, -cup.height / 2)]
 
     def axis(self):
@@ -224,9 +225,9 @@ def smooth(f):
     return f ** 3 * (10 - 15 * f + 6 * f * f)
 
 
-def play(model, data, moves, meter, arm, watch=None, stop=None):
+def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None):
     """moves: (name, joint poses or None, jaw or None, seconds). `arm`: model and data of the arm without the mug, which tell what the motors
-    carry of their own. Returns why it was broken off, or ""."""
+    carry of their own. `feel` (suit.py) may change the pace and the squeeze on the way. Returns why it was broken off, or ""."""
     now, dt, more, carried = data.ctrl[:6].copy(), model.opt.timestep, np.zeros(5), None
 
     def load():
@@ -236,6 +237,7 @@ def play(model, data, moves, meter, arm, watch=None, stop=None):
         return float(data.actuator_force[1] - arm[1].qfrc_bias[1])
 
     for name, poses, jaw, seconds in moves:
+        seconds = feel.seconds(name, seconds) if feel else seconds
         rows = np.array([now[:5]] if poses is None else [now[:5], *poses])
         end, steps, aside = now[5] if jaw is None else jaw, max(1, int(seconds / dt)), more[0]
         meter.held |= name in ("meet", "close")
@@ -257,6 +259,8 @@ def play(model, data, moves, meter, arm, watch=None, stop=None):
             mujoco.mj_step(model, data)
             mujoco.mj_forward(model, data)
             meter(name)
+            if feel:
+                feel(name, load, model)
             if watch and k % 5 == 0:
                 watch(model, data, name)
             if meter.lean() > 60:
@@ -323,23 +327,23 @@ def setup(way, seen, true, physics, tray_there=True):
 
 
 def never(m):
-    return m.inside or m.water.rise > FREE_MM
+    return m.inside or m.water.rise > m.room
 
 
 def fails(m):
-    return m.inside or m.peak > oc.HARD_N or m.water.rise > RISE_MM or m.touch > TOUCH_MM_S or m.hop > HOP_MM
+    return m.inside or m.peak > oc.HARD_N or m.water.rise > m.most or m.touch > TOUCH_MM_S or m.hop > HOP_MM
 
 
-def run(model, data, moves, back, meter, reach, watch, trial):
+def run(model, data, moves, back, meter, reach, watch, trial, feel=None):
     """`trial`: a preview, ends as soon as it breaks a limit ("strict") or does what must never happen ("never")."""
     arm, stop = (reach.model, reach.data), {"strict": fails, "never": never}.get(trial)
-    why = play(model, data, moves, meter, arm, watch, stop)
+    why = play(model, data, moves, meter, arm, watch, stop, feel)
     if why == "missed":
         why = play(model, data, back, meter, arm, watch, stop) or why
     return why
 
 
-def take(way, seen, true, physics=None, watch=None, trial=""):
+def take(way, seen, true, physics=None, watch=None, trial="", feel=None):
     """Carry the mug that stands at `true` (mm, degrees), seen at `seen`, into the tray."""
     reach, ready = setup(way, seen, true, physics)
     a, low, up, gap = (seen[0] / 1000, seen[1] / 1000), way["z"] / 1000, way["up"] / 1000, way["gap"] / 1000
@@ -353,12 +357,14 @@ def take(way, seen, true, physics=None, watch=None, trial=""):
     model, data, first, back, last = ready(down)
     moves = [*first, ("lift", lift, None, 2.), ("carry", over, None, max(2.5, length(a, b) / CARRY_M_S)), ("lower", lower, None, 1.5), ("slowly down", slow, None, 12 / DOWN_MM_S), *last(off)]
     meter = Meter(model, data, "body")
-    why = run(model, data, moves, back, meter, reach, watch, trial)
+    if feel:
+        moves = feel.start(moves, meter, reach.model, a, b, up, physics)
+    why = run(model, data, moves, back, meter, reach, watch, trial, feel)
     row = result(model, data, meter, why, b)
     got = mug.contacts(model, data, "body")
     stands = bool(got["tray_support_force_n"] > 0 and got["fixed_jaw_force_n"] == got["moving_jaw_force_n"] == 0 and np.all(tray.margin_xy(model, data) >= 0))
     good = bool(not why and stands and meter.lean() < oc.TILT_DEG and row["off_mm"] <= oc.OFF_MM)
-    return dict(row, good=good, ok=good and not fails(meter), why=why or ("" if good else "not standing in the tray"), seconds=round(sum(m[3] for m in moves), 1))
+    return dict(row, good=good, ok=good and not fails(meter), why=why or ("" if good else "not standing in the tray"), seconds=round(sum(m[3] for m in moves), 1), **(feel.said() if feel else {}))
 
 
 def drag(way, seen, true, physics=None, watch=None, trial="", turn=0):
