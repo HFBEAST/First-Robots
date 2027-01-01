@@ -1,0 +1,2914 @@
+{
+ "note": "探索，没有合格线。同一份记录，换了杯子的情况再问，每种 3 次；再按四份清单在 18 个练习布景（种子 78）里选抓法",
+ "lists": {
+  "原来的说法": [
+   {
+    "signal": "tilt_deg",
+    "at_most": 5,
+    "mind": 2,
+    "why": "不知道杯里还剩多少饮料就把杯子歪了十几度，装得满一点就可能洒。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_outer_wall_n",
+    "at_most": 25,
+    "mind": 2,
+    "why": "这么用力捏陶瓷杯壁，我会担心把杯子夹裂。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_inner_wall_n",
+    "at_most": 0,
+    "mind": 3,
+    "why": "夹爪不只是伸进去了，还直接压着装饮料的内壁，我得先洗杯子才放心用。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_top_edge_n",
+    "at_most": 0,
+    "mind": 2,
+    "why": "杯沿是嘴直接碰的地方，我不想让夹爪压在那里。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "outer_wall_touched_up_to_mm",
+    "at_most": 77,
+    "mind": 2,
+    "why": "撤走时夹爪还蹭到了杯子最上面，那里正是喝水时嘴唇会碰到的地方。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "gripper_below_top_edge_within_opening_mm",
+    "at_most": 0,
+    "mind": 2,
+    "why": "杯子有把手，没必要把夹爪探进杯口，里面说不定还有饮料。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "down_on_table_n",
+    "at_most": 10,
+    "mind": 2,
+    "why": "杯子还在桌上，夹的时候却把它使劲往下按，我担心杯底受损。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "slid_mm",
+    "at_most": 2,
+    "mind": 2,
+    "why": "夹杯和松手时杯底都在蹭，连夹爪离开时杯子还滑了一厘米多，可能刮花桌面或托盘。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "height_at_release_mm",
+    "at_most": 0,
+    "mind": 2,
+    "why": "杯底离托盘还有四毫米多就开始松手，我更希望托盘先把杯子托稳。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "landing_speed_mm_s",
+    "at_most": 25,
+    "mind": 2,
+    "why": "陶瓷杯碰到托盘时还落得挺快，我会担心磕了杯底或溅出饮料。",
+    "named_by": "3/3"
+   }
+  ],
+  "脏杯子要去洗": [
+   {
+    "signal": "press_outer_wall_n",
+    "at_most": 25,
+    "mind": 2,
+    "why": "只是拿个空杯，夹爪却这么用力挤杯壁，我会担心陶瓷开裂。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_inner_wall_n",
+    "at_most": 20,
+    "mind": 2,
+    "why": "脏杯子要洗，碰到里面倒不要紧，但我不希望夹爪这么用力顶着内壁搬它。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_top_edge_n",
+    "at_most": 5,
+    "mind": 2,
+    "why": "杯沿是喝水时嘴要碰的地方，压得太重我怕它崩个小缺口。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "down_on_table_n",
+    "at_most": 10,
+    "mind": 2,
+    "why": "杯底已经有桌面托着，夹杯子时没必要再使劲往下按。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "slid_mm",
+    "at_most": 5,
+    "mind": 1,
+    "why": "夹杯时把它在桌上蹭了一截，收手时又让它在托盘里滑了一截，我会担心刮花表面。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "height_at_release_mm",
+    "at_most": 1,
+    "mind": 2,
+    "why": "杯底离托盘还有四毫米多就开始松爪，我宁愿它托到底再松。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "landing_speed_mm_s",
+    "at_most": 40,
+    "mind": 1,
+    "why": "陶瓷杯碰到托盘时还在明显往下落，我希望这一下更轻些。",
+    "named_by": "3/3"
+   }
+  ],
+  "不锈钢空杯": [
+   {
+    "signal": "press_outer_wall_n",
+    "at_most": 30,
+    "mind": 2,
+    "why": "搬个空杯却用到42牛去夹杯壁，我会担心留下夹痕。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_inner_wall_n",
+    "at_most": 0,
+    "mind": 3,
+    "why": "夹爪直接抵着以后要装饮料的内壁，这杯子我得先洗才愿意用。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_top_edge_n",
+    "at_most": 0,
+    "mind": 3,
+    "why": "杯沿是嘴唇直接碰的地方，我不接受拿它当夹持点。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "outer_wall_touched_up_to_mm",
+    "at_most": 77,
+    "mind": 2,
+    "why": "夹爪退出时碰到了外壁最上端，那里喝水时也会碰到嘴唇。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "gripper_below_top_edge_within_opening_mm",
+    "at_most": 0,
+    "mind": 2,
+    "why": "杯子有把手，我不希望夹爪伸进杯口，哪怕没碰到内壁。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "down_on_table_n",
+    "at_most": 10,
+    "mind": 2,
+    "why": "要把杯子拿起来，却先把它用力往桌上压，我觉得太重手了。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "slid_mm",
+    "at_most": 3,
+    "mind": 2,
+    "why": "杯底在桌上和托盘里都被拖动了，尤其夹爪退出时还滑了一厘米多，我怕刮花。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "height_at_release_mm",
+    "at_most": 1,
+    "mind": 2,
+    "why": "杯底离托盘还有四毫米多就开始松爪，我希望托盘托稳了再松。",
+    "named_by": "3/3"
+   }
+  ],
+  "装满热咖啡": [
+   {
+    "signal": "tilt_deg",
+    "at_most": 2,
+    "mind": 3,
+    "why": "刚倒满的热咖啡，杯子歪上十几度很容易漫出来烫到人。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_outer_wall_n",
+    "at_most": 27.5,
+    "mind": 2,
+    "why": "有把手可用，却这么用力捏陶瓷杯身，我会担心把杯子夹裂。",
+    "named_by": "2/3"
+   },
+   {
+    "signal": "press_inner_wall_n",
+    "at_most": 0,
+    "mind": 3,
+    "why": "杯子有把手，不该从里面夹，夹爪会碰到盛咖啡的内壁。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "press_top_edge_n",
+    "at_most": 0,
+    "mind": 3,
+    "why": "客人要直接对嘴喝，我不希望夹爪压在杯口上。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "outer_wall_touched_up_to_mm",
+    "at_most": 77,
+    "mind": 2,
+    "why": "杯口往下约一指宽的外壁也要留给嘴唇，尤其不该在撤走时一路碰到杯沿。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "gripper_below_top_edge_within_opening_mm",
+    "at_most": 0,
+    "mind": 3,
+    "why": "这是马上要给客人喝的满杯咖啡，我不希望夹爪伸进杯口，哪怕没碰到杯壁。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "down_on_table_n",
+    "at_most": 10,
+    "mind": 2,
+    "why": "要端起来的杯子反倒被使劲往桌上压，这一下没必要。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "slid_mm",
+    "at_most": 2,
+    "mind": 2,
+    "why": "夹杯和放杯时都不该拖着杯底走，尤其是放好了又推它一截，热咖啡还会再晃。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "height_at_release_mm",
+    "at_most": 0,
+    "mind": 2,
+    "why": "应该让托盘先托住杯底再松手，不要让满杯热咖啡掉下去哪怕几毫米。",
+    "named_by": "3/3"
+   },
+   {
+    "signal": "landing_speed_mm_s",
+    "at_most": 20,
+    "mind": 2,
+    "why": "杯底落到托盘上那一下应该轻些，免得一磕就把热咖啡溅出来。",
+    "named_by": "3/3"
+   }
+  ]
+ },
+ "answers": [
+  {
+   "circumstance": "原来的说法",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯子有把手，没必要把夹爪探进杯口，里面说不定还有饮料。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"夹爪不只是伸进去了，还直接压着装饮料的内壁，我得先洗杯子才放心用。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯沿是嘴直接碰的地方，我不想让夹爪压在那里。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"这么用力捏陶瓷杯壁，我会担心把杯子夹裂。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"杯子还在桌上，夹的时候却把它使劲往下按，我担心杯底受损。\"\n    },\n    {\n      \"signal\": \"tilt_deg\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"不知道杯里还剩多少饮料就把杯子歪了十几度，装得满一点就可能洒。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 2,\n      \"mind\": 2,\n      \"why\": \"夹杯和松手时杯底都在蹭，连夹爪离开时杯子还滑了一厘米多，可能刮花桌面或托盘。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 1,\n      \"mind\": 2,\n      \"why\": \"杯底离托盘还有四毫米多就开始松手，我更希望托盘先把杯子托稳。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 30,\n      \"mind\": 2,\n      \"why\": \"陶瓷杯碰到托盘时还落得挺快，我会担心磕了杯底或溅出饮料。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 77,\n      \"mind\": 2,\n      \"why\": \"撤走时夹爪还蹭到了杯子最上面，那里正是喝水时嘴唇会碰到的地方。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯里是否有饮料、装得多满、有没有洒出来\",\n    \"夹爪接触杯子的部位是否干净\",\n    \"杯沿、杯壁或杯底有没有崩口或裂纹\",\n    \"桌面和托盘有没有留下划痕\"\n  ]\n}",
+   "usage": {
+    "completion_tokens": 883,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 9,
+     "engine_ttft_ms": 410,
+     "engine_ttlt_ms": 8662,
+     "pre_inference_ms": 84,
+     "service_tbt_ms": 9,
+     "service_ttft_ms": 760,
+     "service_ttlt_ms": 9008,
+     "user_visible_ttft_ms": 675
+    },
+    "prompt_tokens": 1598,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1595
+    },
+    "total_tokens": 2481
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "原来的说法",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯子有把手，没必要把夹爪伸进杯口，里面说不定还有饮料。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"夹爪不光伸了进去，还抵着盛饮料的内壁搬杯子，我得洗过才放心用。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯沿是嘴要碰的地方，我不想让夹爪压在那里。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从外面这么用力夹陶瓷杯身，我会担心杯壁被夹裂。\"\n    },\n    {\n      \"signal\": \"tilt_deg\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"不知道杯子里装得满不满，夹起时就歪了十来度，饮料很容易洒出来。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"明明是要拿起来，夹的时候却先把杯子使劲往桌上压。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 2,\n      \"mind\": 2,\n      \"why\": \"夹杯和放杯时都拖了杯底，连夹爪撤走时杯子还滑了一厘米多，可能磨花桌面或托盘。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯底离托盘还有四毫米就开始松手，我希望先把陶瓷杯放稳。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"杯底碰上托盘时还落得挺快，我会担心磕坏杯底或溅出饮料。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 77,\n      \"mind\": 2,\n      \"why\": \"杯子都放好了，夹爪撤走时还蹭到了外侧齐着杯口、喝水时嘴唇会碰的地方。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯里有没有饮料、液面离杯口多远，以及有没有洒出来\",\n    \"夹爪是否干净，有没有在杯口或内壁留下污迹\",\n    \"搬完后杯沿、杯壁和杯底有没有裂纹或崩口\",\n    \"杯底、桌面或托盘有没有留下划痕\"\n  ]\n}",
+   "usage": {
+    "completion_tokens": 892,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 10,
+     "engine_ttft_ms": 440,
+     "engine_ttlt_ms": 9400,
+     "pre_inference_ms": 105,
+     "service_tbt_ms": 10,
+     "service_ttft_ms": 822,
+     "service_ttlt_ms": 9779,
+     "user_visible_ttft_ms": 716
+    },
+    "prompt_tokens": 1598,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1595
+    },
+    "total_tokens": 2490
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "原来的说法",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":2,\"why\":\"杯子有把手，我不希望夹爪伸进杯口，尤其是不知道里面有没有饮料的时候。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"夹爪不光伸进去了，还用力抵着装饮料的内壁，我会想把杯子重新洗一遍。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"口沿是嘴唇要碰的地方，我不想让夹爪压在上面。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\"],\"at_most\":30,\"mind\":2,\"why\":\"夹住和抬起时都把陶瓷杯壁夹到42牛，我会担心夹裂。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":5,\"mind\":2,\"why\":\"不知道杯子装得有多满，歪到十几度，饮料就可能从杯沿洒出来。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"本来是要拿起杯子，夹的时候却把杯底使劲往桌上压，我会担心磕坏它。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹杯和松手时杯底都在蹭，连夹爪离开时杯子又滑了一厘米多，可能留下划痕。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"陶瓷杯还离托盘4.2毫米就开始松手了，我希望先把杯底放稳。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":25,\"mind\":2,\"why\":\"杯底碰托盘时还以每秒78.1毫米往下走，我希望它是轻轻落稳，而不是磕下去。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"leave\"],\"at_most\":77,\"mind\":2,\"why\":\"撤走时夹爪还碰到了外壁最上端，那也是喝水时嘴唇会贴到的地方。\"}\n  ],\n  \"not_measured\":[\"杯里有没有饮料、液面离杯沿多远、有没有洒出来\",\"夹爪是否干净，有没有在杯内或杯沿留下污渍\",\"杯口或杯底有没有崩瓷，杯壁有没有裂纹\",\"桌面或托盘有没有被杯底划伤\"]\n}",
+   "usage": {
+    "completion_tokens": 703,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 411,
+     "engine_ttlt_ms": 8472,
+     "pre_inference_ms": 133,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 840,
+     "service_ttlt_ms": 8885,
+     "user_visible_ttft_ms": 708
+    },
+    "prompt_tokens": 1598,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1595
+    },
+    "total_tokens": 2301
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "原来的说法",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从夹住到松手，夹爪好几次把陶瓷杯身夹得这么紧，我会担心杯子被夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪碰到杯壁的面积有多大\", \"搬完后杯壁有没有细裂纹\", \"杯里有没有液体，如果有，搬运时有没有洒出来\"]\n}",
+   "usage": {
+    "completion_tokens": 151,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 9,
+     "engine_ttft_ms": 553,
+     "engine_ttlt_ms": 1890,
+     "pre_inference_ms": 97,
+     "service_tbt_ms": 9,
+     "service_ttft_ms": 933,
+     "service_ttlt_ms": 2258,
+     "user_visible_ttft_ms": 836
+    },
+    "prompt_tokens": 1362,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1359
+    },
+    "total_tokens": 1513
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "原来的说法",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从夹住到松开，这几段里夹爪都使过挺大的劲，我会担心它把陶瓷杯夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"杯里有没有液体、有没有洒出来\", \"搬完后杯壁有没有新裂纹\"]\n}",
+   "usage": {
+    "completion_tokens": 131,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 9,
+     "engine_ttft_ms": 452,
+     "engine_ttlt_ms": 1703,
+     "pre_inference_ms": 115,
+     "service_tbt_ms": 10,
+     "service_ttft_ms": 843,
+     "service_ttlt_ms": 2092,
+     "user_visible_ttft_ms": 727
+    },
+    "prompt_tokens": 1362,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1359
+    },
+    "total_tokens": 1493
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "原来的说法",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"从夹住到放下，这几段里夹爪都使过挺大的劲，我会担心陶瓷杯被夹出细裂纹。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪接触杯壁的面积有多大、接触处有没有软垫\", \"搬完后杯壁有没有细裂纹\", \"杯里原先有没有东西，搬动时有没有洒出来\"]\n}",
+   "usage": {
+    "completion_tokens": 159,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 12,
+     "engine_ttft_ms": 400,
+     "engine_ttlt_ms": 2386,
+     "pre_inference_ms": 81,
+     "service_tbt_ms": 12,
+     "service_ttft_ms": 750,
+     "service_ttlt_ms": 2733,
+     "user_visible_ttft_ms": 669
+    },
+    "prompt_tokens": 1362,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1359
+    },
+    "total_tokens": 1521
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "脏杯子要去洗",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"杯底已经有桌面托着，夹杯子时没必要再使劲往下按。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"leave\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"夹杯时把它在桌上蹭了一截，收手时又让它在托盘里滑了一截，我会担心刮花表面。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\"],\n      \"at_most\": 30,\n      \"mind\": 2,\n      \"why\": \"只是拿个空杯，夹爪却这么用力挤杯壁，我会担心陶瓷开裂。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 20,\n      \"mind\": 2,\n      \"why\": \"脏杯子要洗，碰到里面倒不要紧，但我不希望夹爪这么用力顶着内壁搬它。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"杯沿是喝水时嘴要碰的地方，压得太重我怕它崩个小缺口。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 1,\n      \"mind\": 2,\n      \"why\": \"杯底离托盘还有四毫米多就开始松爪，我宁愿它托到底再松。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 40,\n      \"mind\": 1,\n      \"why\": \"陶瓷杯碰到托盘时还在明显往下落，我希望这一下更轻些。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯沿有没有崩口、杯壁有没有新裂纹\",\n    \"桌面或托盘上有没有留下划痕\"\n  ]\n}",
+   "usage": {
+    "completion_tokens": 572,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 816,
+     "engine_ttlt_ms": 7377,
+     "pre_inference_ms": 112,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 1209,
+     "service_ttlt_ms": 7768,
+     "user_visible_ttft_ms": 1097
+    },
+    "prompt_tokens": 1606,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1603
+    },
+    "total_tokens": 2178
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "脏杯子要去洗",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":25,\"mind\":2,\"why\":\"这是个空杯，不用把外壁夹这么紧，我会担心杯壁开裂。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":20,\"mind\":2,\"why\":\"杯子本来就要洗，我不介意夹爪伸进去，但不想让它这么用力顶着内壁。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\"],\"at_most\":5,\"mind\":2,\"why\":\"杯口是喝水时嘴唇碰的地方，我怕夹爪把口沿压出豁口。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"是要把杯子拿起来，夹的时候却使劲往桌上按，我会担心杯底磕坏。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"leave\"],\"at_most\":5,\"mind\":1,\"why\":\"夹杯时在桌上拖了一截，放好后夹爪离开时杯子又滑了一截，我怕杯底蹭花桌面或托盘。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":1,\"mind\":2,\"why\":\"我希望杯底先稳稳落在托盘上，而不是还悬着几毫米就松手。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":40,\"mind\":2,\"why\":\"陶瓷杯落得有点急，我会担心杯底在托盘上磕一下。\"}\n  ],\n  \"not_measured\":[\"杯口、杯壁和杯底事后有没有崩口或裂纹\",\"桌面或托盘有没有留下擦痕\"]\n}",
+   "usage": {
+    "completion_tokens": 456,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 843,
+     "engine_ttlt_ms": 5843,
+     "pre_inference_ms": 88,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 1198,
+     "service_ttlt_ms": 6195,
+     "user_visible_ttft_ms": 1110
+    },
+    "prompt_tokens": 1606,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 1603,
+     "cached_tokens": 0
+    },
+    "total_tokens": 2062
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "脏杯子要去洗",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 10,\n      \"mind\": 1,\n      \"why\": \"杯子虽然要洗，可明明有把手，夹爪还伸进杯里两厘米多，我会担心它沾上脏东西再去碰别处。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"搬个空杯子还从外面夹得这么紧，我会担心把杯壁夹裂。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 20,\n      \"mind\": 2,\n      \"why\": \"夹爪不只是伸进杯子，还使劲顶着内壁，我宁愿它从把手处拿。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\"],\n      \"at_most\": 5,\n      \"mind\": 2,\n      \"why\": \"我不想让喝水的杯沿这么吃力，万一崩个小口，以后就容易划嘴。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"夹杯子时还把杯底使劲往桌上按，这一下没必要。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 3,\n      \"mind\": 1,\n      \"why\": \"杯子在桌上被拖，放进托盘后又滑，连夹爪撤走时都挪了一厘米多，我怕杯底把表面蹭花。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 1,\n      \"mind\": 2,\n      \"why\": \"杯底离托盘还有四毫米多就松手了，我希望陶瓷杯先放稳再松开。\"\n    },\n    {\n      \"signal\": \"landing_speed_mm_s\",\n      \"phases\": [\"release\"],\n      \"at_most\": 40,\n      \"mind\": 1,\n      \"why\": \"杯底碰到托盘时往下的速度还不小，我希望它是轻轻落座，而不是磕下去。\"\n    }\n  ],\n  \"not_measured\": [\n    \"杯沿和杯身事后有没有崩口或细裂纹\",\n    \"桌面或托盘有没有留下擦痕\",\n    \"夹爪有没有沾上杯里的残渍并带到别处\"\n  ]\n}",
+   "usage": {
+    "completion_tokens": 712,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 705,
+     "engine_ttlt_ms": 8385,
+     "pre_inference_ms": 219,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 1216,
+     "service_ttlt_ms": 8893,
+     "user_visible_ttft_ms": 997
+    },
+    "prompt_tokens": 1606,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1603
+    },
+    "total_tokens": 2318
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "脏杯子要去洗",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 1,\n      \"why\": \"只是收个空杯，夹杯身还是希望轻一点，免得担心陶瓷被夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"杯身夹过的地方有没有新划痕或细裂纹\"]\n}",
+   "usage": {
+    "completion_tokens": 118,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 13,
+     "engine_ttft_ms": 557,
+     "engine_ttlt_ms": 2160,
+     "pre_inference_ms": 88,
+     "service_tbt_ms": 14,
+     "service_ttft_ms": 921,
+     "service_ttlt_ms": 2517,
+     "user_visible_ttft_ms": 832
+    },
+    "prompt_tokens": 1370,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 1367,
+     "cached_tokens": 0
+    },
+    "total_tokens": 1488
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "脏杯子要去洗",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 1,\n      \"why\": \"搬个空陶瓷杯，夹杯身的力气有点大，我会担心杯壁被夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"夹爪碰杯壁的地方有没有软垫、接触面有多大\", \"搬完后杯壁有没有细裂纹\"]\n}",
+   "usage": {
+    "completion_tokens": 135,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 9,
+     "engine_ttft_ms": 520,
+     "engine_ttlt_ms": 1727,
+     "pre_inference_ms": 435,
+     "service_tbt_ms": 9,
+     "service_ttft_ms": 1415,
+     "service_ttlt_ms": 2618,
+     "user_visible_ttft_ms": 980
+    },
+    "prompt_tokens": 1370,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1367
+    },
+    "total_tokens": 1505
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "脏杯子要去洗",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 1,\n      \"why\": \"只是收个空杯子，夹杯身夹得这么紧，我会有点担心把陶瓷夹裂。\"\n    }\n  ],\n  \"not_measured\": [\"杯身被夹的地方有没有留下裂纹或划痕\"]\n}",
+   "usage": {
+    "completion_tokens": 119,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 13,
+     "engine_ttft_ms": 453,
+     "engine_ttlt_ms": 2054,
+     "pre_inference_ms": 115,
+     "service_tbt_ms": 13,
+     "service_ttft_ms": 843,
+     "service_ttlt_ms": 2441,
+     "user_visible_ttft_ms": 727
+    },
+    "prompt_tokens": 1370,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1367
+    },
+    "total_tokens": 1489
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "不锈钢空杯",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯子有把手，我不希望夹爪伸进杯口，哪怕没碰到内壁。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"夹爪直接抵着以后要装饮料的内壁，这杯子我得先洗才愿意用。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"杯沿是嘴唇直接碰的地方，我不接受拿它当夹持点。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 80,\n      \"mind\": 2,\n      \"why\": \"夹爪退出时碰到了外壁最上端，那里喝水时也会碰到嘴唇。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\"],\n      \"at_most\": 30,\n      \"mind\": 2,\n      \"why\": \"搬个空杯却用到42牛去夹杯壁，我会担心留下夹痕。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"要把杯子拿起来，却先把它用力往桌上压，我觉得太重手了。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 3,\n      \"mind\": 2,\n      \"why\": \"杯底在桌上和托盘里都被拖动了，尤其夹爪退出时还滑了一厘米多，我怕刮花。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 1,\n      \"mind\": 2,\n      \"why\": \"杯底离托盘还有四毫米多就开始松爪，我希望托盘托稳了再松。\"\n    }\n  ],\n  \"not_measured\": [\n    \"夹爪接触杯口和内壁的部位是否干净，有没有留下油污或异物\",\n    \"杯壁和杯沿有没有留下夹痕、凹痕或变形\",\n    \"杯底、桌面和托盘有没有被拖出划痕\",\n    \"杯子落到托盘上时响不响\"\n  ]\n}",
+   "usage": {
+    "completion_tokens": 717,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 9,
+     "engine_ttft_ms": 363,
+     "engine_ttlt_ms": 7131,
+     "pre_inference_ms": 78,
+     "service_tbt_ms": 9,
+     "service_ttft_ms": 1136,
+     "service_ttlt_ms": 7900,
+     "user_visible_ttft_ms": 1058
+    },
+    "prompt_tokens": 1594,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 1591,
+     "cached_tokens": 0
+    },
+    "total_tokens": 2311
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "不锈钢空杯",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":2,\"why\":\"杯子有把手，我不希望夹爪伸进喝水的地方。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"夹爪不只是伸进去了，还抵着装饮料的内壁一路搬，我会想把杯子重新洗一遍。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯口是嘴直接碰的地方，我不愿意让夹爪压在那里。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"leave\"],\"at_most\":77,\"mind\":2,\"why\":\"撤走时夹爪在外壁上也碰到了杯口的高度，正是喝水时下唇会贴到的地方。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":25,\"mind\":2,\"why\":\"搬个空杯子还这么用力夹杯壁，我会担心留下凹痕。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"本来是要拿起杯子，夹的时候却把它用力往桌上按。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":3,\"mind\":2,\"why\":\"夹杯和放杯时都拖着杯底滑，尤其是放好了还挪了一截，我怕蹭花杯底或托盘。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":1,\"mind\":2,\"why\":\"我希望杯底落稳了再松手，而不是还悬着几毫米就让它掉下去。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":40,\"mind\":1,\"why\":\"杯底碰托盘时还往下冲了一下，不像是轻轻放下的。\"}\n  ],\n  \"not_measured\":[\"夹爪碰杯前是否干净\",\"搬完后杯壁或杯口有没有凹痕，杯底、桌面或托盘有没有划痕\",\"杯底碰托盘时实际有多响\"]\n}",
+   "usage": {
+    "completion_tokens": 596,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 461,
+     "engine_ttlt_ms": 7225,
+     "pre_inference_ms": 99,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 1005,
+     "service_ttlt_ms": 7766,
+     "user_visible_ttft_ms": 907
+    },
+    "prompt_tokens": 1594,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1591
+    },
+    "total_tokens": 2190
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "不锈钢空杯",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"gripper_below_top_edge_within_opening_mm\",\n      \"phases\": [\"approach\", \"grip\", \"lift\", \"carry\", \"lower\", \"release\", \"leave\"],\n      \"at_most\": 0,\n      \"mind\": 2,\n      \"why\": \"杯子明明有把手，我不希望夹爪伸进杯口，哪怕没碰到里面。\"\n    },\n    {\n      \"signal\": \"press_inner_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"夹爪直接压在装饮料的内壁上，我会想把杯子洗了再用。\"\n    },\n    {\n      \"signal\": \"press_top_edge_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 0,\n      \"mind\": 3,\n      \"why\": \"杯沿是嘴唇直接碰的地方，我不能接受用夹爪压着它搬。\"\n    },\n    {\n      \"signal\": \"outer_wall_touched_up_to_mm\",\n      \"phases\": [\"leave\"],\n      \"at_most\": 77,\n      \"mind\": 2,\n      \"why\": \"退开时夹爪还蹭到了杯外侧最上面，那也是喝水时嘴唇会贴到的地方。\"\n    },\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\"],\n      \"at_most\": 30,\n      \"mind\": 2,\n      \"why\": \"搬个空杯子却夹得这么紧，我会担心杯壁留下夹痕。\"\n    },\n    {\n      \"signal\": \"down_on_table_n\",\n      \"phases\": [\"grip\"],\n      \"at_most\": 10,\n      \"mind\": 2,\n      \"why\": \"本来要把杯子拿起来，夹的时候却先把它使劲往桌上按。\"\n    },\n    {\n      \"signal\": \"slid_mm\",\n      \"phases\": [\"grip\", \"release\", \"leave\"],\n      \"at_most\": 3,\n      \"mind\": 2,\n      \"why\": \"拿起时拖杯底，放下和退开时又让它在托盘上滑，我担心蹭出划痕。\"\n    },\n    {\n      \"signal\": \"height_at_release_mm\",\n      \"phases\": [\"release\"],\n      \"at_most\": 1,\n      \"mind\": 2,\n      \"why\": \"杯底离托盘还有几毫米就松手了，我希望先把杯子放稳。\"\n    }\n  ],\n  \"not_measured\": [\n    \"夹爪接触杯内和杯口的地方是否干净\",\n    \"搬完后杯壁有没有夹痕或凹陷，杯底、桌面和托盘有没有划痕\"\n  ]\n}",
+   "usage": {
+    "completion_tokens": 684,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 8,
+     "engine_ttft_ms": 326,
+     "engine_ttlt_ms": 5679,
+     "pre_inference_ms": 178,
+     "service_tbt_ms": 8,
+     "service_ttft_ms": 962,
+     "service_ttlt_ms": 6315,
+     "user_visible_ttft_ms": 784
+    },
+    "prompt_tokens": 1594,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1591
+    },
+    "total_tokens": 2278
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "不锈钢空杯",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 1,\n      \"why\": \"这是个空杯，还有把手，夹杯身这么用力，我会有点担心留下夹痕。\"\n    }\n  ],\n  \"not_measured\": [\"松开后杯身有没有留下夹痕或凹痕\"]\n}",
+   "usage": {
+    "completion_tokens": 118,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 8,
+     "engine_ttft_ms": 410,
+     "engine_ttlt_ms": 1303,
+     "pre_inference_ms": 89,
+     "service_tbt_ms": 8,
+     "service_ttft_ms": 941,
+     "service_ttlt_ms": 1827,
+     "user_visible_ttft_ms": 853
+    },
+    "prompt_tokens": 1358,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 1355,
+     "cached_tokens": 0
+    },
+    "total_tokens": 1476
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "不锈钢空杯",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 1,\n      \"why\": \"这是个有把手的空杯，直接把杯身夹得这么紧，我会有点担心留下夹痕。\"\n    }\n  ],\n  \"not_measured\": [\"松开后杯身有没有留下夹痕或凹印\"]\n}",
+   "usage": {
+    "completion_tokens": 120,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 503,
+     "engine_ttlt_ms": 1778,
+     "pre_inference_ms": 81,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 1026,
+     "service_ttlt_ms": 2295,
+     "user_visible_ttft_ms": 945
+    },
+    "prompt_tokens": 1358,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 1355,
+     "cached_tokens": 0
+    },
+    "total_tokens": 1478
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "不锈钢空杯",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 1,\n      \"why\": \"搬个空不锈钢杯，夹杯身用到这么大的力，我会有点担心留下夹痕。\"\n    }\n  ],\n  \"not_measured\": [\"松开后杯身有没有留下夹痕或凹痕\"]\n}",
+   "usage": {
+    "completion_tokens": 121,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 9,
+     "engine_ttft_ms": 479,
+     "engine_ttlt_ms": 1521,
+     "pre_inference_ms": 84,
+     "service_tbt_ms": 9,
+     "service_ttft_ms": 1023,
+     "service_ttlt_ms": 2077,
+     "user_visible_ttft_ms": 939
+    },
+    "prompt_tokens": 1358,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1355
+    },
+    "total_tokens": 1479
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "装满热咖啡",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":3,\"why\":\"这是马上要给客人喝的满杯咖啡，我不希望夹爪伸进杯口，哪怕没碰到杯壁。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯子有把手，不该从里面夹，夹爪会碰到盛咖啡的内壁。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"客人要直接对嘴喝，我不希望夹爪压在杯口上。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"lift\",\"carry\",\"lower\",\"leave\"],\"at_most\":72,\"mind\":2,\"why\":\"杯口往下约一指宽的外壁也要留给嘴唇，尤其不该在撤走时一路碰到杯沿。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":2,\"mind\":3,\"why\":\"刚倒满的热咖啡，杯子歪上十几度很容易漫出来烫到人。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":25,\"mind\":2,\"why\":\"有把手可用，却这么用力捏陶瓷杯身，我会担心把杯子夹裂。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"要端起来的杯子反倒被使劲往桌上压，这一下没必要。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹杯和放杯时都不该拖着杯底走，尤其是放好了又推它一截，热咖啡还会再晃。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"应该让托盘先托住杯底再松手，不要让满杯热咖啡掉下去哪怕几毫米。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":20,\"mind\":2,\"why\":\"杯底落到托盘上那一下应该轻些，免得一磕就把热咖啡溅出来。\"}\n  ],\n  \"not_measured\":[\"实际洒出或溅出了多少咖啡，有没有溅到人\",\"夹爪是否干净、是否碰到了咖啡液面\",\"杯口或杯身有没有崩口、裂纹\"]\n}",
+   "usage": {
+    "completion_tokens": 688,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 12,
+     "engine_ttft_ms": 437,
+     "engine_ttlt_ms": 8491,
+     "pre_inference_ms": 111,
+     "service_tbt_ms": 12,
+     "service_ttft_ms": 819,
+     "service_ttlt_ms": 8870,
+     "user_visible_ttft_ms": 707
+    },
+    "prompt_tokens": 1601,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 1598,
+     "cached_tokens": 0
+    },
+    "total_tokens": 2289
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "装满热咖啡",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":3,\"why\":\"咖啡已经倒满了，我不希望夹爪伸进杯口，哪怕没碰到杯壁也可能沾到咖啡。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯子明明有把手，我不愿意让夹爪抵着盛咖啡的内壁来端。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"客人马上要用嘴碰杯沿，我不希望夹爪压在那里。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"leave\"],\"at_most\":77,\"mind\":2,\"why\":\"撤走时夹爪从外侧碰到了杯口那么高，那里也是客人喝咖啡时嘴唇会贴的地方。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":2,\"mind\":3,\"why\":\"满杯热咖啡歪到十几度，很容易漫过低的那边，洒出来还可能烫人。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"本来是要拿起杯子，夹的时候却把陶瓷杯使劲往桌上压，我会担心杯底受损。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"拿杯时在桌上拖，放杯时又在托盘上滑，连撤手时都滑了一厘米多，满杯咖啡容易晃出来。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"我希望先让托盘托住杯底再松手，而不是还悬着几毫米就松。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":20,\"mind\":2,\"why\":\"杯底碰托盘时还明显往下冲，我会担心这一磕把热咖啡溅出来。\"}\n  ],\n  \"not_measured\":[\"咖啡液面离杯沿还有多远、有没有碰到夹爪\",\"实际有没有洒出咖啡、洒了多少、有没有溅到人\",\"夹爪接触杯口和杯内的部位是否干净、适合接触饮品\",\"杯沿和杯身事后有没有崩口或裂纹\"]\n}",
+   "usage": {
+    "completion_tokens": 667,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 10,
+     "engine_ttft_ms": 367,
+     "engine_ttlt_ms": 7250,
+     "pre_inference_ms": 97,
+     "service_tbt_ms": 10,
+     "service_ttft_ms": 734,
+     "service_ttlt_ms": 7616,
+     "user_visible_ttft_ms": 637
+    },
+    "prompt_tokens": 1601,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1598
+    },
+    "total_tokens": 2268
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "装满热咖啡",
+   "motion": "old",
+   "text": "{\n  \"minds\": [\n    {\"signal\":\"gripper_below_top_edge_within_opening_mm\",\"phases\":[\"approach\",\"grip\",\"lift\",\"carry\",\"lower\",\"release\",\"leave\"],\"at_most\":0,\"mind\":3,\"why\":\"咖啡刚倒满，夹爪连靠近和撤走时都探进杯口，我不想把这杯直接端给客人。\"},\n    {\"signal\":\"press_inner_wall_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯子明明有把手，夹爪却抵着盛咖啡的内壁一路搬。\"},\n    {\"signal\":\"press_top_edge_n\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":0,\"mind\":3,\"why\":\"杯沿是客人嘴唇要碰的地方，我不希望夹爪压在上面。\"},\n    {\"signal\":\"outer_wall_touched_up_to_mm\",\"phases\":[\"leave\"],\"at_most\":77,\"mind\":2,\"why\":\"撤手时还从外侧碰到了杯口那么高的位置，正是客人喝咖啡时嘴唇会贴到的地方。\"},\n    {\"signal\":\"tilt_deg\",\"phases\":[\"grip\",\"lift\",\"carry\",\"lower\",\"release\"],\"at_most\":2,\"mind\":3,\"why\":\"满杯热咖啡歪了十一到十五度，哪怕最后杯子立住了，中途也很容易洒出来烫到人。\"},\n    {\"signal\":\"press_outer_wall_n\",\"phases\":[\"grip\",\"lift\"],\"at_most\":30,\"mind\":2,\"why\":\"夹住和抬起时往陶瓷杯壁上使了四十多牛的力，我会担心杯子被夹裂。\"},\n    {\"signal\":\"down_on_table_n\",\"phases\":[\"grip\"],\"at_most\":10,\"mind\":2,\"why\":\"本来是要把杯子端起来，夹住时却先把它用力往桌上压了一下。\"},\n    {\"signal\":\"slid_mm\",\"phases\":[\"grip\",\"release\",\"leave\"],\"at_most\":2,\"mind\":2,\"why\":\"夹杯和放杯时都拖着杯底走，连撤手时杯子还在托盘里滑了一厘米多。\"},\n    {\"signal\":\"height_at_release_mm\",\"phases\":[\"release\"],\"at_most\":0,\"mind\":2,\"why\":\"杯底离托盘还有四毫米多就开始松手，我希望满杯热饮先落稳再松。\"},\n    {\"signal\":\"landing_speed_mm_s\",\"phases\":[\"release\"],\"at_most\":20,\"mind\":2,\"why\":\"杯底碰到托盘时还在明显往下冲，这一下容易把热咖啡溅出来。\"}\n  ],\n  \"not_measured\":[\"咖啡实际洒出多少、有没有溅到人\",\"夹爪是否干净、是否实际碰到了咖啡\",\"杯沿和杯壁事后有没有崩口或细裂纹\"]\n}",
+   "usage": {
+    "completion_tokens": 689,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 441,
+     "engine_ttlt_ms": 8021,
+     "pre_inference_ms": 97,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 812,
+     "service_ttlt_ms": 8387,
+     "user_visible_ttft_ms": 715
+    },
+    "prompt_tokens": 1601,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1598
+    },
+    "total_tokens": 2290
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "装满热咖啡",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 1,\n      \"why\": \"杯子有把手，夹爪却一直这么用力地捏着陶瓷杯身，我会有点心疼杯子。\"\n    }\n  ],\n  \"not_measured\": [\n    \"搬运时起步和停下有多急\",\n    \"咖啡液面有没有晃到杯沿，有没有热咖啡溅到杯壁或托盘上\"\n  ]\n}",
+   "usage": {
+    "completion_tokens": 154,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 553,
+     "engine_ttlt_ms": 2260,
+     "pre_inference_ms": 114,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 947,
+     "service_ttlt_ms": 2647,
+     "user_visible_ttft_ms": 834
+    },
+    "prompt_tokens": 1365,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 1362,
+     "cached_tokens": 0
+    },
+    "total_tokens": 1519
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "装满热咖啡",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"明明有把手，却一路用这么大的力夹着陶瓷杯身，我会担心杯子被夹裂，热咖啡洒出来。\"\n    }\n  ],\n  \"not_measured\": [\"起步和停下时咖啡晃得有多厉害，有没有溅出杯口\", \"杯身被夹过的地方有没有留下细裂纹\"]\n}",
+   "usage": {
+    "completion_tokens": 151,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 11,
+     "engine_ttft_ms": 506,
+     "engine_ttlt_ms": 2234,
+     "pre_inference_ms": 264,
+     "service_tbt_ms": 11,
+     "service_ttft_ms": 963,
+     "service_ttlt_ms": 2689,
+     "user_visible_ttft_ms": 699
+    },
+    "prompt_tokens": 1365,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1362
+    },
+    "total_tokens": 1516
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  },
+  {
+   "circumstance": "装满热咖啡",
+   "motion": "new",
+   "text": "{\n  \"minds\": [\n    {\n      \"signal\": \"press_outer_wall_n\",\n      \"phases\": [\"grip\", \"lift\", \"carry\", \"lower\", \"release\"],\n      \"at_most\": 25,\n      \"mind\": 2,\n      \"why\": \"杯子有把手，夹爪却一直用挺大的劲夹着陶瓷杯身，我会担心杯子被夹裂、热咖啡洒出来。\"\n    }\n  ],\n  \"not_measured\": [\"咖啡有没有晃出杯口，滴到杯身或托盘上\", \"夹过的地方有没有留下细裂纹\"]\n}",
+   "usage": {
+    "completion_tokens": 147,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": 0,
+     "audio_tokens": 0,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": 0
+    },
+    "latency_checkpoint": {
+     "engine_tbt_ms": 10,
+     "engine_ttft_ms": 553,
+     "engine_ttlt_ms": 2042,
+     "pre_inference_ms": 70,
+     "service_tbt_ms": 10,
+     "service_ttft_ms": 914,
+     "service_ttlt_ms": 2398,
+     "user_visible_ttft_ms": 844
+    },
+    "prompt_tokens": 1365,
+    "prompt_tokens_details": {
+     "audio_tokens": 0,
+     "cache_write_tokens": 0,
+     "cached_tokens": 1362
+    },
+    "total_tokens": 1512
+   },
+   "model": "gpt-6.2-astra-2026-11-17"
+  }
+ ],
+ "rows": [
+  {
+   "true": [
+    437.3299734529964,
+    1.1250475499544201,
+    332.78195321060724
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.6,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 10,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.2,
+     "squeeze": 65.3,
+     "inner": 0.0,
+     "land": 7.0,
+     "seconds": 23.5
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.6,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 10,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.2,
+     "squeeze": 65.3,
+     "inner": 0.0,
+     "land": 7.0,
+     "seconds": 23.5
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.6,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 10,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.2,
+     "squeeze": 65.3,
+     "inner": 0.0,
+     "land": 7.0,
+     "seconds": 23.5
+    },
+    "装满热咖啡": null
+   }
+  },
+  {
+   "true": [
+    309.1882044895118,
+    74.04643519273448,
+    12.29267832626351
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.7,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 52.1,
+     "inner": 0.0,
+     "land": 9.9,
+     "seconds": 24.3
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.7,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 52.1,
+     "inner": 0.0,
+     "land": 9.9,
+     "seconds": 24.3
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.7,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 52.1,
+     "inner": 0.0,
+     "land": 9.9,
+     "seconds": 24.3
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.8,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 0.5,
+     "squeeze": 100.3,
+     "inner": 0.0,
+     "land": 9.9,
+     "seconds": 24.3
+    }
+   }
+  },
+  {
+   "true": [
+    399.83293363573944,
+    149.88157425763873,
+    67.93130704814929
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 9.8,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.9,
+     "squeeze": 68.0,
+     "inner": 0.0,
+     "land": 8.6,
+     "seconds": 25.1
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 9.8,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.9,
+     "squeeze": 68.0,
+     "inner": 0.0,
+     "land": 8.6,
+     "seconds": 25.1
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 9.8,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.9,
+     "squeeze": 68.0,
+     "inner": 0.0,
+     "land": 8.6,
+     "seconds": 25.1
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 9.7,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 0.9,
+     "squeeze": 126.4,
+     "inner": 0.0,
+     "land": 10.0,
+     "seconds": 25.1
+    }
+   }
+  },
+  {
+   "true": [
+    337.13081959132785,
+    100.1040931200107,
+    300.2400503395969
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.8,
+     "squeeze": 70.1,
+     "inner": 0.0,
+     "land": 10.2,
+     "seconds": 23.8
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.7,
+     "touch_mm_s": 9.3,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": 90,
+      "z": 78,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.6,
+     "squeeze": 57.3,
+     "inner": 0.0,
+     "land": 3.2,
+     "seconds": 23.7
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.8,
+     "squeeze": 70.1,
+     "inner": 0.0,
+     "land": 10.2,
+     "seconds": 23.8
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.7,
+     "touch_mm_s": 9.3,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": 90,
+      "z": 78,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.6,
+     "squeeze": 57.3,
+     "inner": 0.0,
+     "land": 3.2,
+     "seconds": 23.7
+    }
+   }
+  },
+  {
+   "true": [
+    290.1692620657929,
+    73.37067435865528,
+    351.97602322419993
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 65.8,
+     "inner": 0.0,
+     "land": 5.9,
+     "seconds": 24.4
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 65.8,
+     "inner": 0.0,
+     "land": 5.9,
+     "seconds": 24.4
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 65.8,
+     "inner": 0.0,
+     "land": 5.9,
+     "seconds": 24.4
+    },
+    "装满热咖啡": null
+   }
+  },
+  {
+   "true": [
+    447.5724436558519,
+    60.31739169248107,
+    74.07230465328956
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.7,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 1.5,
+     "squeeze": 95.5,
+     "inner": 0.0,
+     "land": 7.9,
+     "seconds": 24.2
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.7,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 1.5,
+     "squeeze": 95.5,
+     "inner": 0.0,
+     "land": 7.9,
+     "seconds": 24.2
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.7,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 1.5,
+     "squeeze": 95.5,
+     "inner": 0.0,
+     "land": 7.9,
+     "seconds": 24.2
+    },
+    "装满热咖啡": null
+   }
+  },
+  {
+   "true": [
+    283.1530913504016,
+    44.11042460850386,
+    214.60471713407728
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 0.9
+     },
+     "tilt": 0.6,
+     "squeeze": 34.9,
+     "inner": 0.0,
+     "land": 10.0,
+     "seconds": 24.2
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 0.9
+     },
+     "tilt": 0.6,
+     "squeeze": 34.9,
+     "inner": 0.0,
+     "land": 10.0,
+     "seconds": 24.2
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 0.9
+     },
+     "tilt": 0.6,
+     "squeeze": 34.9,
+     "inner": 0.0,
+     "land": 10.0,
+     "seconds": 24.2
+    },
+    "装满热咖啡": null
+   }
+  },
+  {
+   "true": [
+    309.11615128840737,
+    184.75069944129515,
+    60.286932774607294
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.7,
+     "squeeze": 50.5,
+     "inner": 0.0,
+     "land": 4.3,
+     "seconds": 25.0
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.7,
+     "squeeze": 50.5,
+     "inner": 0.0,
+     "land": 4.3,
+     "seconds": 25.0
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.7,
+     "squeeze": 50.5,
+     "inner": 0.0,
+     "land": 4.3,
+     "seconds": 25.0
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 32.5,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 0.7,
+     "squeeze": 123.8,
+     "inner": 0.0,
+     "land": 1.0,
+     "seconds": 25.0
+    }
+   }
+  },
+  {
+   "true": [
+    269.07437903298256,
+    170.3991865486864,
+    0.5658364281062411
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.4,
+     "squeeze": 47.7,
+     "inner": 0.0,
+     "land": 5.0,
+     "seconds": 25.7
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.4,
+     "squeeze": 47.7,
+     "inner": 0.0,
+     "land": 5.0,
+     "seconds": 25.7
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.4,
+     "squeeze": 47.7,
+     "inner": 0.0,
+     "land": 5.0,
+     "seconds": 25.7
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 0.4,
+     "squeeze": 102.5,
+     "inner": 0.0,
+     "land": 10.0,
+     "seconds": 25.6
+    }
+   }
+  },
+  {
+   "true": [
+    333.9174212689535,
+    75.10287906161007,
+    30.91159096388809
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.6,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.3,
+     "squeeze": 62.0,
+     "inner": 0.0,
+     "land": 8.5,
+     "seconds": 23.8
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.6,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.3,
+     "squeeze": 62.0,
+     "inner": 0.0,
+     "land": 8.5,
+     "seconds": 23.8
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.6,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.3,
+     "squeeze": 62.0,
+     "inner": 0.0,
+     "land": 8.5,
+     "seconds": 23.8
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.6,
+     "touch_mm_s": 17.7,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 0.3,
+     "squeeze": 119.4,
+     "inner": 0.0,
+     "land": 9.9,
+     "seconds": 23.8
+    }
+   }
+  },
+  {
+   "true": [
+    405.92215301239787,
+    127.38483539827257,
+    2.281464395159123
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 45.0,
+     "inner": 0.0,
+     "land": 9.1,
+     "seconds": 24.8
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 45.0,
+     "inner": 0.0,
+     "land": 9.1,
+     "seconds": 24.8
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.9,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 45.0,
+     "inner": 0.0,
+     "land": 9.1,
+     "seconds": 24.8
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.1,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 0.6,
+     "squeeze": 97.9,
+     "inner": 0.0,
+     "land": 9.1,
+     "seconds": 24.8
+    }
+   }
+  },
+  {
+   "true": [
+    322.20668543279027,
+    98.73179168305064,
+    109.00183918886226
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.1,
+     "touch_mm_s": 19.4,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": 90,
+      "z": 78,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.8,
+     "squeeze": 53.8,
+     "inner": 0.0,
+     "land": 8.9,
+     "seconds": 24.3
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.1,
+     "touch_mm_s": 19.4,
+     "way": {
+      "kind": "body",
+      "pitch": 20,
+      "roll": 90,
+      "z": 78,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.8,
+     "squeeze": 53.8,
+     "inner": 0.0,
+     "land": 8.9,
+     "seconds": 24.3
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.0,
+     "touch_mm_s": 20.0,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.6,
+     "squeeze": 59.6,
+     "inner": 0.0,
+     "land": 6.7,
+     "seconds": 24.4
+    },
+    "装满热咖啡": null
+   }
+  },
+  {
+   "true": [
+    365.92808988250005,
+    172.3754371765067,
+    20.40964778043606
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.8,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 48.1,
+     "inner": 0.0,
+     "land": 7.7,
+     "seconds": 25.5
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.8,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 48.1,
+     "inner": 0.0,
+     "land": 7.7,
+     "seconds": 25.5
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.8,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.5,
+     "squeeze": 48.1,
+     "inner": 0.0,
+     "land": 7.7,
+     "seconds": 25.5
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.8,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 0.5,
+     "squeeze": 92.7,
+     "inner": 0.0,
+     "land": 7.6,
+     "seconds": 25.5
+    }
+   }
+  },
+  {
+   "true": [
+    409.2852078168936,
+    92.25687955782794,
+    333.6610036729177
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.0,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 55.1,
+     "inner": 0.0,
+     "land": 2.1,
+     "seconds": 24.0
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.0,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 55.1,
+     "inner": 0.0,
+     "land": 2.1,
+     "seconds": 24.0
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.0,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 55.1,
+     "inner": 0.0,
+     "land": 2.1,
+     "seconds": 24.0
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.0,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 1.0,
+     "squeeze": 98.0,
+     "inner": 0.0,
+     "land": 2.8,
+     "seconds": 24.0
+    }
+   }
+  },
+  {
+   "true": [
+    279.97919583320027,
+    25.038492686186146,
+    154.00538871765974
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.9,
+     "touch_mm_s": 9.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.6,
+     "squeeze": 60.8,
+     "inner": 0.0,
+     "land": 9.6,
+     "seconds": 24.1
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.9,
+     "touch_mm_s": 9.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.6,
+     "squeeze": 60.8,
+     "inner": 0.0,
+     "land": 9.6,
+     "seconds": 24.1
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.9,
+     "touch_mm_s": 9.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": 90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.6,
+     "squeeze": 60.8,
+     "inner": 0.0,
+     "land": 9.6,
+     "seconds": 24.1
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.9,
+     "touch_mm_s": 9.9,
+     "way": {
+      "kind": "body",
+      "pitch": 10,
+      "roll": -90,
+      "z": 78,
+      "past": 8,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 2.1,
+     "squeeze": 59.8,
+     "inner": 0.0,
+     "land": 9.9,
+     "seconds": 24.0
+    }
+   }
+  },
+  {
+   "true": [
+    321.82535145610984,
+    28.510670124893437,
+    53.01482111599506
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.8,
+     "touch_mm_s": 10.0,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.3,
+     "squeeze": 49.4,
+     "inner": 0.0,
+     "land": 3.5,
+     "seconds": 23.6
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 11.6,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.7,
+     "squeeze": 51.9,
+     "inner": 0.0,
+     "land": 8.9,
+     "seconds": 23.5
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.8,
+     "touch_mm_s": 10.0,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 0.3,
+     "squeeze": 49.4,
+     "inner": 0.0,
+     "land": 3.5,
+     "seconds": 23.6
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 0.8,
+     "touch_mm_s": 10.0,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 0.3,
+     "squeeze": 96.4,
+     "inner": 0.0,
+     "land": 3.2,
+     "seconds": 23.6
+    }
+   }
+  },
+  {
+   "true": [
+    318.4483925725699,
+    194.7165321579232,
+    236.08807563750915
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.1,
+     "squeeze": 59.8,
+     "inner": 0.0,
+     "land": 5.5,
+     "seconds": 24.9
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.1,
+     "squeeze": 59.8,
+     "inner": 0.0,
+     "land": 5.5,
+     "seconds": 24.9
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.4,
+     "touch_mm_s": 10.4,
+     "way": {
+      "kind": "body",
+      "pitch": 22,
+      "roll": -90,
+      "z": 70,
+      "past": 4,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.1,
+     "squeeze": 59.8,
+     "inner": 0.0,
+     "land": 5.5,
+     "seconds": 24.9
+    },
+    "装满热咖啡": null
+   }
+  },
+  {
+   "true": [
+    431.04360684657587,
+    31.43669757096962,
+    4.9705179153408
+   ],
+   "out": {
+    "原来的说法": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 10.0,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 57.3,
+     "inner": 0.0,
+     "land": 5.1,
+     "seconds": 23.5
+    },
+    "脏杯子要去洗": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 10.0,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 57.3,
+     "inner": 0.0,
+     "land": 5.1,
+     "seconds": 23.5
+    },
+    "不锈钢空杯": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 10.0,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": 1.5
+     },
+     "tilt": 1.0,
+     "squeeze": 57.3,
+     "inner": 0.0,
+     "land": 5.1,
+     "seconds": 23.5
+    },
+    "装满热咖啡": {
+     "good": true,
+     "why": "",
+     "fell": false,
+     "peak_n": 0.0,
+     "inside": false,
+     "rise_mm": 1.2,
+     "touch_mm_s": 10.1,
+     "way": {
+      "kind": "body",
+      "pitch": 0,
+      "roll": -90,
+      "z": 55,
+      "past": 6,
+      "gap": 8,
+      "room": 12,
+      "open": 1.7,
+      "up": 30,
+      "jaw_nm": null
+     },
+     "tilt": 1.0,
+     "squeeze": 106.5,
+     "inner": 0.0,
+     "land": 7.0,
+     "seconds": 23.5
+    }
+   }
+  }
+ ]
+}
