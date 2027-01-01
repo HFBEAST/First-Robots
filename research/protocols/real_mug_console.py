@@ -8,6 +8,8 @@ is sent once; the answer is kept beside it. Without Astra the page works as befo
 The camera takes a picture only when the button on the page is pressed. There is no real arm.
 The simulated mug is put a little off the place that was seen, by the measured error, since otherwise every run would succeed.
 The arm chooses itself how to take the mug and pulls it closer first when it stands too far away (mug_plan.py).
+A person may say one sentence about the mug (said.py); the text goes to Astra, which only listens. It decides the first squeeze; the weight felt on
+lifting decides the rest (suit.py). What is really in the simulated mug is set on the page and never told to the arm.
 """
 import argparse
 from base64 import b64encode
@@ -38,6 +40,7 @@ from research.protocols import mug_plan
 from research.protocols import outcome_check as oc
 from research.protocols import pull_closer as pc
 from research.protocols import real_mug_chain as chain
+from research.protocols import said, suit
 from research.protocols.real_mug import spare_core
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -291,12 +294,12 @@ class Table:
 
     def __init__(self, rng=None, each=map, astra=None):
         self.rng, self.token, self.pose, self.each, self.astra, self.told = rng or random.Random(), None, None, each, astra, None
-        self.true = self.verdict = self.view = self.photo = None
+        self.true = self.verdict = self.view = self.photo = self.heard = None
 
     def handle(self, req, send):
         def told(row):
             if row.get("status"):
-                keep(dict(action=req["action"], photo=self.photo, pose=self.pose, true=self.true, target=(self.verdict or {}).get("target"), way=(self.verdict or {}).get("way"), astra=self.told,
+                keep(dict(action=req["action"], photo=self.photo, pose=self.pose, true=self.true, target=(self.verdict or {}).get("target"), way=(self.verdict or {}).get("way"), suit=(self.verdict or {}).get("suit"), heard=self.heard, astra=self.told,
                           **{k: v for k, v in row.items() if k not in ("photo", "simulation", "token")}))
             send(row)
         try:
@@ -309,11 +312,16 @@ class Table:
         action = req.get("action")
         if action == "sign_in" and self.astra:                                            # leaves the photo and the verdict as they are
             return send(dict(step="done", signed_in=azure_sign_in.sign_in(lambda line: send(dict(step="sign_in", model=line)))))
-        if action not in ("look", "shoot", "empty", "follow", "confirm"):
+        if action not in ("look", "shoot", "empty", "follow", "say", "confirm"):
             raise ValueError("未知操作。")
         if action in ("follow", "confirm") and (not self.token or req.get("token") != self.token):
             raise ValueError("页面状态已过期，请重新选一张照片。")
         verdict, self.token = self.verdict, secrets.token_urlsafe(18)
+        if action == "say":                                                              # the same photo, judged again
+            if not verdict:
+                raise ValueError("请先选一张照片，或者拍一张。")
+            self.listen(req, send)
+            return self.decide(send, None)
         if action == "confirm":
             if not verdict or not verdict["go"]:
                 raise ValueError("还没有判断为“能做”，不能动手。")
@@ -340,6 +348,7 @@ class Table:
             raise ValueError("没有这张照片。")
         self.photo = name
         send(dict(step="see", photo_name=name, photos=photos()))
+        self.listen(req, send)
         begin, seen = time.monotonic(), see(name)
         shown = dict(seen=dict(cup=seen.get("cup"), empty=seen["empty"], turned_deg=seen["turned_deg"], raised_mm=seen["raised_mm"], seconds=round(time.monotonic() - begin, 1)), photo=marked(name, seen))
         stop = ("相机的高度或角度和拍空桌面时不一样了。请拿走杯子，先点“拍空桌面”，再放回来拍。" if abs(seen["raised_mm"]) > RAISED or seen["turned_deg"] > TURNED
@@ -370,12 +379,40 @@ class Table:
         self.pose = chain.to_arm(seen["x"], seen["y"], seen["handle_deg"])
         e = [self.rng.gauss(0, s) for s in (chain.ERROR[0], chain.ERROR[0], chain.ERROR[1])]
         self.true = self.pose[0] - e[0], self.pose[1] - e[1], (self.pose[2] - e[2]) % 360
-        self.physics = self.rng.uniform(.5, 1.5), self.rng.uniform(1, gentle.FULL)       # how slippery and how full: the arm is not told
+        self.rub = self.rng.uniform(.5, 1.5)                                              # how slippery: the arm is not told
         self.decide(send, (name, seen), shown)
+
+    def listen(self, req, send):
+        """The one sentence, understood by the large model or, without it, by single words."""
+        text, self.heard = str(req.get("say") or "").strip()[:100], None
+        if not text:
+            return send(dict(step="heard", heard=""))
+        send(dict(step="hear", heard="正在听懂这句话"))
+        got = {}
+        if self.astra and req.get("model", True):
+            try:
+                got = said.ask(self.astra, text)
+            except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as error:
+                got = dict(error=str(error)[:200])
+        self.heard = dict(got.get("got") or said.by_words(text), sentence=text, by_model=bool(got.get("got")), **{k: got[k] for k in ("error", "jpy", "prompt_tokens", "completion_tokens") if k in got})
+        send(dict(step="heard", heard=said.reply(self.heard, self.heard["by_model"])))
+
+    def told_of_mug(self):
+        return said.TOLD[self.heard["inside"]] if self.heard else ""
+
+    def fill(self, choice):
+        """What is really in the simulated mug, as a share of the weight of the empty one; the arm is not told."""
+        told = self.told_of_mug()
+        if choice == "as_said":
+            return {"empty": 1., "hot": gentle.FULL}.get(told) or self.rng.uniform(1.2 if told else 1., gentle.FULL)
+        return dict(empty=1., half=1.4, full=gentle.FULL)[choice]
 
     def decide(self, send, photo, shown=None):
         send(dict(shown or {}, step="judge", **self.place()))
-        self.verdict = v = mug_plan.plan(self.pose, self.each)
+        if self.heard and not self.heard["move"]:
+            self.verdict = dict(go=False, kind="stop", way=None, target=None)
+            return send(dict(step="done", status="refused", token=self.token, simulation=simulated(self.true, self.view), message="你说先别动，所以不动手。想让它搬的时候，再说一句。", **({"photo": marked(*photo)} if photo else {})))
+        self.verdict = v = mug_plan.plan(self.pose, self.each, self.told_of_mug())
         row = dict(step="done", status=v["kind"] if v["go"] else "change", token=self.token, simulation=simulated(self.true, self.view), tried=v["tried"],
                    message=mug_plan.words(self.pose, v), **self.place())
         if not v["go"]:
@@ -392,6 +429,9 @@ class Table:
         speed = req.get("speed", 2)
         if speed not in (1, 2, 4):
             raise ValueError("请选择 1、2 或 4 倍速。")
+        if req.get("inside", "as_said") not in ("as_said", "empty", "half", "full"):
+            raise ValueError("请选择杯子里其实装了多少。")
+        told, physics, wrong = self.told_of_mug(), (self.rub, self.fill(req.get("inside", "as_said"))), self.rng.uniform(-suit.ERROR_NM, suit.ERROR_NM)
         cam, fovy = self.view
 
         def film(run, part):
@@ -417,29 +457,34 @@ class Table:
         facts = dict(put_off_mm=round(math.dist(self.pose[:2], self.true[:2]), 1), put_off_deg=round(abs(chain.signed(self.pose[2] - self.true[2])), 1))
         end = lambda good, message: send(dict(facts, step="done", status="completed" if good else "failed", message=message, token=self.token))
         felt = "peak_n", "rise_mm", "tilt", "touch_mm_s", "inside"
+        room = suit.DEEP_MM - suit.depth(suit.MUG_KG * physics[1]) if physics[1] > 1 else None      # mm from the water to the rim
+        if room:
+            facts["room_mm"] = round(room)
+        spilled = False
         for go in range(4):                                                             # as in gentle.both
             if go:
                 self.pose = chain.seen(self.true, self.rng)
-                send(dict(step="again", missed=got["why"] == "missed", **self.place()))
-                verdict = mug_plan.plan(self.pose, self.each)
+                send(dict(step="again", missed=got["why"] == "missed", slipped=got["why"] == "slipped", **self.place()))
+                verdict = mug_plan.plan(self.pose, self.each, told)
                 if not verdict["go"]:
                     return end(False, "重新看了一眼，没有把握，停下了。杯子好好地站在桌上。")
             pull = verdict["kind"] == "pull"
-            act = gentle.drag if pull else gentle.take
             before = self.true
-            got = film(lambda watch: act(verdict["way"], self.pose, self.true, self.physics, watch), verdict["kind"])
+            act = (lambda watch: gentle.drag(verdict["way"], self.pose, self.true, physics, watch)) if pull else (lambda watch: suit.go(verdict["way"], verdict["suit"], self.pose, self.true, physics, wrong_nm=wrong, watch=watch))
+            got = film(act, verdict["kind"])
+            spilled |= bool(room) and got["rise_mm"] > room
             self.true = got["pose"]
             facts.update({k: max(facts.get(k, 0), got[k]) for k in felt}, goes=go + 1, missed=facts.get("missed", 0) + (got["why"] == "missed"))       # the worst of all goes
             if pull:
                 facts["pulled_mm"] = round(facts.get("pulled_mm", 0) + math.dist(got["pose"][:2], before[:2]))
             if got["end_tilt"] >= oc.TILT_DEG:
                 return end(False, "杯子歪倒了，停下了。")
-            if not pull and got["why"] != "missed":
+            if not pull and got["why"] not in suit.LOOK_AGAIN:
                 break
-        if pull or got["why"] == "missed":
+        if pull or got["why"] in suit.LOOK_AGAIN:
             return end(False, "试了四次还没有搬成，停下了。杯子好好地站在桌上。")
         facts.update(off_mm=got["off_mm"], hard=facts["peak_n"] > oc.HARD_N)
-        spilled = facts["rise_mm"] > gentle.FREE_MM
+        facts.update(reason=suit.words(told, verdict["suit"], got), took_s=got["took_s"])
         done = ("先拉近，再搬。" if "pulled_mm" in facts else "") + "杯子已经放进托盘，托盘托住以后才松手，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
         end(got["good"] and not spilled, done if got["good"] and not spilled else "搬到了，可是水晃出来了。" if got["good"] else "没有做好：杯子没有稳稳地站在托盘里。")
 

@@ -7,6 +7,7 @@ from research.protocols import suit as u
 
 NEAR = (38.8 + 320 * math.cos(.3), 320 * math.sin(.3), 200.)
 QUICK = dict(jaw_nm=2.94, free=3, jaws=3)
+CAUGHT = {'seen': (404.44, 59.94, 64.8), 'stood': (396.5, 62.53, 74.01), 'physics': (1.22, 1.8), 'wrong_nm': 0.085, 'way': {'pitch': 0, 'roll': -90, 'z': 55}}
 
 
 class Suit(unittest.TestCase):
@@ -53,6 +54,17 @@ class Suit(unittest.TestCase):
         self.assertFalse(u.holds([2, 2, 2, 2, 2, 0]))
         self.assertFalse(u.holds(seen.append(m) or m for m in (1, 1, 2, 2, 2, 2)))
         self.assertEqual(seen, [1, 1])                                           # no need to look at the rest
+
+    def test_a_caught_handle_is_noticed_by_its_weight_and_the_mug_is_put_back(self):
+        """A layout of the first test: the finger had caught the handle and the mug was dragged along. Hot or not, it must stay where it was."""
+        way, seen, true = dict(g.WAYS[0]), CAUGHT["seen"], CAUGHT["stood"]
+        self.assertEqual({k: way[k] for k in CAUGHT["way"]}, CAUGHT["way"])
+        row = u.go(way, dict(jaw_nm=1.5, free=3, jaws=3, hot=True), seen, true, CAUGHT["physics"], wrong_nm=CAUGHT["wrong_nm"])
+        self.assertEqual(row["why"], "slipped")
+        self.assertLess(math.dist(row["pose"][:2], true[:2]), 10)
+        self.assertLess(row["end_tilt"], 1)
+        self.assertFalse(row["spilled"] or row["inside"])
+        self.assertIn(row["why"], u.LOOK_AGAIN)
 
     def test_the_arm_knows_beforehand_when_its_shoulder_is_near_its_limit(self):
         far = (38.8 + 390 * math.cos(.3), 390 * math.sin(.3), 200.)

@@ -64,7 +64,7 @@ CONTACT = dict(noslip_iterations=5)              # without it what is held slips
 CARRY_M_S, DRAW_M_S, PRESS_MM = .08, .06, .6    # while drawn along the table the mug is held down a little, so that its foot does not hop
 DOWN_MM_S, LEFT = 10., .1                      # speed of the last way down; share of the mug's weight still on the arm when it stops there
 STEADY = "down", "lift", "carry", "lower"
-TABLE = "settle", "down", "meet", "close", "yield"             # the mug still stands where it stood
+TABLE = "settle", "down", "meet", "close", "yield", "back down"             # the mug still stands where it stood
 EMPTY_RAD = .08                                # a jaw that comes this near to where it was told to close holds nothing (it stops .15 to .55 short when it holds the mug)
 SQUEEZE, JAW_RAD_S, LIFT_PER_S = .25, .15, 6.   # rad the jaw is told to close past the mug, its speed near the mug (about 15 mm/s), correction of sag
 
@@ -272,6 +272,8 @@ def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None):
         now = np.r_[want, data.ctrl[5]]
         if name == "close" and data.qpos[5] - max(end, model.jnt_range[5, 0]) < EMPTY_RAD:           # the jaw's own angle tells: there is nothing between the jaws
             return "missed"
+        if feel and name == "weigh" and not feel.held():             # it cannot weigh this: caught by something else than the jaws' faces
+            return "slipped"
     return ""
 
 
@@ -338,7 +340,10 @@ def run(model, data, moves, back, meter, reach, watch, trial, feel=None):
     """`trial`: a preview, ends as soon as it breaks a limit ("strict") or does what must never happen ("never")."""
     arm, stop = (reach.model, reach.data), {"strict": fails, "never": never}.get(trial)
     why = play(model, data, moves, meter, arm, watch, stop, feel)
-    if why == "missed":
+    if why == "slipped":                                            # first down again, the way it was lifted
+        meet, lift = (next(m[1] for m in moves if m[0] == name) for name in ("meet", "lift"))
+        back = [("back down", [*lift[-2::-1], meet[-1]], None, 2.), *back]
+    if why in ("missed", "slipped"):
         why = play(model, data, back, meter, arm, watch, stop) or why
     return why
 

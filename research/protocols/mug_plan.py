@@ -1,6 +1,7 @@
 """What the arm intends to do with the mug it saw, in one answer: take it like this, pull it closer first, or ask a person and for what.
 
-The choosing is in gentle.py: from outside, level, softly (PD-20261231-41); this puts it in order and into words. A person is asked only when
+The choosing is in gentle.py: from outside, level, softly (PD-20261231-41), and in suit.py: how hard to squeeze and how quickly to go, by what was
+said of the mug and by its weight (PD-20270101-44). This puts it in order and into words. A person is asked only when
 the arm found nothing itself, and then only for what is needed: the handle stays as it is unless turning it is what helps.
 """
 import math
@@ -14,17 +15,18 @@ from research.protocols import outcome_check as oc
 from research.protocols import pull_closer as pc
 from research.protocols import real_mug_chain as chain
 from research.protocols import rim_grasp as rg
+from research.protocols import suit
 
 NEAREST, FREE = 270., 30.                    # mm from the arm's axis, mm to the left of its middle: places a person is asked to use
 WHY = dict(tray="杯子站在托盘的位置上", far="离得太远，手臂够不着", near="离手臂太近", handle="试过的抓法都没有把握")
 
 
-def plan(pose, each=map):
-    """dict(go, kind, way, tried, why, target). `each` may be a process pool's map: same answer, sooner."""
+def plan(pose, each=map, told=""):
+    """dict(go, kind, way, suit, tried, why, target). told: "", "empty", "full" or "hot", as in suit.py. `each` may be a process pool's map: same answer, sooner."""
     tray = ct.gap_mm(oc.SMALL, *pose) <= 2
-    way = None if tray else gentle.choose(pose, each)
+    way, how = (None if tray else suit.choose(pose, told, each)) or (None, None)
     if way:
-        return dict(go=True, kind="take", way=way, tried=len(gentle.WAYS), why="", target=None)
+        return dict(go=True, kind="take", way=way, suit=how, tried=len(gentle.WAYS), why="", target=None)
     first = None if tray else gentle.choose_drag(pose, each)
     if first:
         return dict(go=True, kind="pull", way=first, tried=len(gentle.WAYS) + len(gentle.DRAGS), why="", target=None)
@@ -56,7 +58,7 @@ def pinch(pose, way):
 def words(pose, p):
     if p["kind"] == "take":
         how = "平着伸过去" if p["way"]["pitch"] < 5 else "从斜上方越过把手"
-        return f"自己选的抓法：{how}，两指从外面夹住杯身，离桌面 {p['way']['z'] / 10:.1f} 厘米，手指不进杯口。端平了慢慢搬，等托盘托住了才松手。预演时故意偏开 5 毫米、10°，换了轻重和滑涩，杯子都没有倒，也没有洒。"
+        return f"自己选的抓法：{how}，两指从外面夹住杯身，离桌面 {p['way']['z'] / 10:.1f} 厘米，手指不进杯口。" + suit.before(p["suit"]) + "预演时故意偏开 5 毫米、10°，换了轻重和滑涩，杯子都没有倒，也没有洒。"
     if p["kind"] == "pull":
         x, y, _ = pc.target(pose)
         how = "夹住把手" if p["way"]["kind"] == "bar" else "从外面夹住杯身"

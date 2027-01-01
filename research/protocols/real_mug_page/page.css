@@ -30,3 +30,6 @@ figure .timeline{border:0;box-shadow:none;border-radius:0}
 .use{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
 #model{margin-top:10px}#sentBox{margin-top:6px;font-size:13px}#sent{display:block;width:100%;margin-top:8px;border-radius:8px}
 @media(max-width:560px){.pick .row{flex-wrap:wrap}}
+.tell{margin-top:12px;gap:10px;align-items:center}.tell label,.inside label{font-size:14px;white-space:nowrap}.tell input{flex:1;min-width:0;font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:9px}
+#heard:empty,#reason:empty{display:none}#heard{margin:8px 0 0}#reason{margin:6px 0}.inside{align-items:center;gap:10px}.inside select{flex:1}
+@media(max-width:560px){.tell{flex-wrap:wrap}.tell input{flex-basis:100%}}

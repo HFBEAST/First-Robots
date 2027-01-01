@@ -18,8 +18,9 @@ from research.protocols import real_mug_chain as chain
 from research.protocols import real_mug_console as console
 from research.protocols import pull_closer as pc
 from research.protocols import rim_grasp as rg
+from research.protocols import suit
 
-SCENE = mug.scene
+SCENE, SUIT = mug.scene, dict(jaw_nm=1.2, free=3, jaws=3, hot=False)
 COLOUR = dict(turn=[[1, 0, 0], [0, -1, 0], [0, 0, -1]], shift=[0, 200, 600], lens=[1000, 0])      # straight down, 600 mm above (0, 200)
 SMALL = dict(photo="a", empty="empty1", turned_deg=0., raised_mm=0., mug=True, colour=COLOUR, cup="small", x=10., y=304., handle_deg=120., other=False, other_points=0)
 
@@ -67,7 +68,7 @@ class PlanTests(unittest.TestCase):
     def plan(self, pose, way=None, pull=None, good=lambda pose: True):
         def choose(p, each=map):
             return way if p == pose else gentle.WAYS[0] if good(p) else None
-        with mock.patch.object(gentle, "choose", choose), mock.patch.object(gentle, "choose_drag", lambda p, each=map: pull), mock.patch.object(ct, "gap_mm", lambda cup, x, y, yaw: 0 if y < -30 else 9):
+        with mock.patch.object(gentle, "choose", choose), mock.patch.object(suit, "choose", lambda p, told, each=map: way and (way, SUIT)), mock.patch.object(gentle, "choose_drag", lambda p, each=map: pull), mock.patch.object(ct, "gap_mm", lambda cup, x, y, yaw: 0 if y < -30 else 9):
             return mug_plan.plan(pose)
 
     def test_take_pull_or_ask(self):
@@ -94,8 +95,8 @@ class PlanTests(unittest.TestCase):
             self.assertAlmostEqual(x, 350, delta=5)
         (x, y, z), = mug_plan.pinch(pose, handle)
         self.assertEqual((round(x), round(y)), (424, 0))
-        self.assertIn("平着伸过去", mug_plan.words(pose, dict(kind="take", way=level)))
-        self.assertIn("越过把手", mug_plan.words(pose, dict(kind="take", way=over)))
+        self.assertIn("平着伸过去", mug_plan.words(pose, dict(kind="take", way=level, suit=SUIT)))
+        self.assertIn("越过把手", mug_plan.words(pose, dict(kind="take", way=over, suit=SUIT)))
         self.assertIn("夹住把手", mug_plan.words((450., 60., 185.), dict(kind="pull", way=handle)))
 
     def test_a_pull_by_the_rim_goes_before_one_by_the_handle(self):
@@ -157,7 +158,7 @@ class ConsoleTests(unittest.TestCase):
         table, out = console.Table(random.Random(1)), []
         with mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "see", lambda name: seen), \
                 mock.patch.object(console, "marked", lambda *a, **k: "jpg"), mock.patch.object(console, "simulated", lambda *a: "jpg"), \
-                mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=passes, kind="take" if passes else "ask", way=gentle.WAYS[0] if passes else None, tried=1,
+                mock.patch.object(mug_plan, "plan", lambda pose, each, told="": dict(go=passes, kind="take" if passes else "ask", way=gentle.WAYS[0] if passes else None, suit=SUIT, tried=1,
                                                                             why="" if passes else "far", target=None if passes else chain.MIDDLE)):
             table.handle(dict(action="look", photo="a"), out.append)
         return table, out
@@ -182,16 +183,44 @@ class ConsoleTests(unittest.TestCase):
                 table.handle(request, out.append)
 
     def test_jaws_that_closed_on_nothing_are_told_and_the_arm_looks_again(self):
-        row = dict(peak_n=0., rise_mm=1.4, tilt=.5, touch_mm_s=0., inside=False, end_tilt=.1, off_mm=99., good=False, why="missed")
+        row = dict(peak_n=0., rise_mm=1.4, tilt=.5, touch_mm_s=0., inside=False, end_tilt=.1, off_mm=99., good=False, why="missed", kg=.5, wet=True, harder=0., pace=1.5, strain=.7, took_s=14.)
         for rows, status, goes in (([row, dict(row, why="", good=True, touch_mm_s=20., off_mm=4.)], "completed", 2), ([row] * 4, "failed", 4), ([dict(row, end_tilt=60.)], "failed", 1),
                                    ([dict(row, why="", good=True, rise_mm=20.)], "failed", 1)):
             table, out = self.look(SMALL)
             left = [dict(r, pose=table.true) for r in rows]
-            with mock.patch.object(gentle, "take", lambda *a: left.pop(0)), \
-                    mock.patch.object(mug_plan, "plan", lambda pose, each: dict(go=True, kind="take", way=gentle.WAYS[0], tried=1, why="", target=None)):
-                table.handle(dict(action="confirm", token=table.token), out.append)
+            with mock.patch.object(suit, "go", lambda *a, **k: left.pop(0)), \
+                    mock.patch.object(mug_plan, "plan", lambda pose, each, told="": dict(go=True, kind="take", way=gentle.WAYS[0], suit=SUIT, tried=1, why="", target=None)):
+                table.handle(dict(action="confirm", token=table.token, inside="full"), out.append)
             self.assertEqual((out[-1]["status"], out[-1]["goes"], left), (status, goes, []))
             self.assertEqual([e["missed"] for e in out if e.get("step") == "again"], [True] * (goes - 1))
+
+    def test_one_sentence_changes_the_judgement_and_a_stop_is_a_stop(self):
+        table, out = self.look(SMALL)
+        asked = []
+
+        def plan(pose, each, told=""):
+            asked.append(told)
+            return dict(go=True, kind="take", way=gentle.WAYS[0], suit=SUIT, tried=1, why="", target=None)
+        with mock.patch.object(mug_plan, "plan", plan), mock.patch.object(console, "simulated", lambda *a: "jpg"):
+            for text, told in (("这是客人的热咖啡", "hot"), ("空的，要拿去洗", "empty"), ("", "")):
+                table.handle(dict(action="say", say=text), out.append)
+                self.assertEqual((asked[-1], out[-1]["status"]), (told, "take"))
+            self.assertEqual((table.fill("as_said") >= 1, table.fill("empty"), table.fill("full")), (True, 1., gentle.FULL))
+            table.handle(dict(action="say", say="先别动"), out.append)
+            self.assertEqual((out[-1]["status"], len(asked)), ("refused", 3))
+            with self.assertRaisesRegex(ValueError, "不能动手"):
+                table.handle(dict(action="confirm", token=table.token), out.append)
+            table.handle(dict(action="say", say="里面是空的"), out.append)                 # and it may be taken back
+            self.assertEqual((out[-1]["status"], table.fill("as_said")), ("take", 1.))
+
+    def test_the_large_model_listens_when_it_can(self):
+        table, out = self.look(SMALL)
+        answers = ['{"inside": "hot", "quote": "刚泡的", "move": true, "cannot": []}', '{"inside": "empty", "quote": "没有说过的话", "move": true, "cannot": []}', "？"]
+        table.astra = lambda content: dict(text=answers.pop(0), usage=dict(prompt_tokens=300, completion_tokens=20), model="m")
+        for told, by_model in (("hot", True), ("", True), ("", False)):
+            table.listen(dict(say="刚泡的"), out.append)
+            self.assertEqual((table.told_of_mug() if by_model else "", table.heard["by_model"]), (told, by_model))
+        self.assertIn("没有用大模型", out[-1]["heard"])
 
     def picture(self, name, at, **note):
         folder = console.REAL / name
