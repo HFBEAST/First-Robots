@@ -46,6 +46,15 @@ Second and last check: the same conditions, FINAL other layouts.
 Its result, 2 January 2027 (seed 2027010105, 20270101-steel-2.json): all 9 met. Of 120, 95 came to the tray, 22 were put back for their weight, two
 were given up standing, one ended leaning on the jaws after a turn. But only 23 went without a person: between 270 and 340 mm the arm manages half of
 the layouts alone, elsewhere nearly none. It turns the mug but cannot move it nearer. An empty mug was tipped 36 degrees in a turn and came back.
+Then the arm was taught to move the mug (2 January 2027, mug_moves.py): in 97 of these 120 a person had been asked, most often with the mug against the
+tray, because every sweep rolls it 25 mm that way, or too near or too far. Now it pushes the mug away from the tray or from itself, pulls it nearer by
+the handle, and picks the order by counting back how many goes each place is from a lift. Two things came out on the way. The friction between mug and
+table had been the simulator's own default, 1, and up to 1.5, which wedges a pushed mug against the table; it is .2 to .6 now (gentle.on_table gives
+the sources). And a table with only the average of what a push does led the arm into a corner, the handle where the fingers must come down; with a
+slippery and a rough table and a handle seen wrong in the count it goes round that. Of 39 layouts with the mug within reach that had needed a person
+16 went without one; of ten that had not, eight still did; a place that the count puts more than 8 goes away is asked for at once.
+Check of this, conditions fixed before its run, once: FINAL other layouts, both cases, the conditions above, and at least 36 of the 120 through without a
+person (23 before; about 45 expected).
 Only reported: how many get to the tray or are put back for their weight, with and without a person; how often the arm gave up with the mug standing.
 `python -m research.protocols.steel pilot COUNT SEED CASE,CASE` or `... final`
 """
@@ -65,6 +74,7 @@ import numpy as np
 
 from research.protocols import cup_types as ct
 from research.protocols import gentle as g
+from research.protocols import mug_moves as mm
 from research.protocols import outcome_check as oc
 from research.protocols import real_mug_chain as chain
 from research.protocols import rim_grasp as rg
@@ -79,13 +89,12 @@ SHUT, FIST, ASIDE, OFF = -.15, (.007, .018, -.013), .012, .03   # the closed fin
 WRIST, SKEW = 2.7, .55                           # rad: as far as the wrist turns; the jaws may stand that much askew on the bar, which they hold loosely
 JAW_NM = .4                                      # held loosely: the slanted hand turns about another axis than the mug
 CLEAR_MM, BESIDE_MM = 1., 7.                     # the hand stays this far from the body of the mug; coming down for a sweep three times as far, and BESIDE_MM from the handle, which may be 7 degrees elsewhere
-FULL, GOES = 2.95, 6                             # four fifths full, of its weight when empty (300 g, assumed); so often the arm tries
+FULL, GOES = 2.95, 8                             # four fifths full, of its weight when empty (300 g, assumed); so often the arm tries
 CASES = dict(empty=("empty", 1.), nothing=("", None))
-FINAL, RESULT = (60, 2027010105), Path("research/reports/20270101-steel-2.json")
-HELD, RIGHT = (82, -110), -30                                  # degrees: between these, away from the arm, the handle is out of reach from above
+FINAL, RESULT, ALONE = (60, 2027010201), Path("research/reports/20270102-move.json"), 36
+HELD = -115                                     # degrees: from here, and from SIDE on the other way, the handle is on the arm's side and in reach from above
 TRAY_HALF, TRAY_MM = (105, 76), 12              # mm: half the tray; a swept mug stays so far from it
 TOO_FAR = 395                                    # mm from the arm's axis: nothing tried in practice reached farther
-LEAST = 12                                       # degrees: a turn that gets less far is not worth a go, unless that is all that is missing
 
 
 def polar(pose):
@@ -228,7 +237,7 @@ def rolled(way, seen, true, physics=None, watch=None, trial=""):
     why = g.run(model, data, moves, [], meter, reach, watch, trial)
     row = g.result(model, data, meter, why, seen[:2])
     by = (row["pose"][2] - true[2] + 180) % 360 - 180
-    good = bool(not why and meter.lean() < oc.TILT_DEG and rest(row["pose"], turning(way)) < rest(true, turning(way)) - LEAST and beside_tray(row["pose"]) > TRAY_MM)
+    good = bool(not why and meter.lean() < oc.TILT_DEG and nearer(true, row["pose"]) and beside_tray(row["pose"]) > TRAY_MM)
     return dict(row, by=round(by), good=good, ok=good and not g.fails(meter), why=why or ("" if good else "not turned"), seconds=round(sum(m[3] for m in moves), 1))
 
 
@@ -236,23 +245,6 @@ def beside_tray(pose):
     """mm between the round body of the mug and the tray."""
     x, y = (max(abs(p - 1000 * c) - h, 0) for p, c, h in zip(pose, chain.TRAY, TRAY_HALF))
     return math.hypot(x, y) - 1000 * g.CUPS["steel"].radius
-
-
-def rest(pose, sign=1):
-    """How much is missing before the mug can be lifted when it is turned to the left (sign 1) or to the right (-1), about in degrees of a sweep.
-    A millimetre too far or too near counts as one; where the handle can be held from above, the way is short."""
-    r, _, side = polar(pose)
-    if liftable(pose):
-        return 0.
-    far = max(0., r - FAR - 5, NEAR - 15 - r)
-    if HELD[1] < side < HELD[0]:
-        return 45 + (HELD[0] - side if sign > 0 else side - HELD[1]) + far
-    return 20 + abs((side - SIDE + 180) % 360 - 180) / 6 + far
-
-
-def turning(way):
-    """1 when this sweep turns the mug to the left, -1 to the right."""
-    return -way["side"] * int(math.copysign(1, way["far"]))
 
 
 SWEEPS = [(1, 5, -70, 31, (25, 45, 65)), (1, 5, -40, 31, (25, 45)), (-1, 5, -70, 155, (25, 45, 65)), (-1, 5, -40, 155, (25, 45)),
@@ -315,9 +307,9 @@ def route(way, seen, clear=CLEAR_MM):
     return start, path, off, (near, held), end, by * share
 
 
-def nearer(before, after, least=5):
-    """Whether a turn was worth it: now it can be lifted, or much less is missing."""
-    return liftable(after) or rest(after) < rest(before) - least
+def nearer(before, after, least=.1):
+    """Whether a go was worth it: now it can be lifted, or fewer goes are missing."""
+    return liftable(after) or mm.goes(after) < mm.goes(before) - least
 
 
 def turned(way, seen, true, physics=None, watch=None, trial=""):
@@ -338,9 +330,14 @@ def turned(way, seen, true, physics=None, watch=None, trial=""):
 
 
 def turns(pose):
-    """Ways to turn it, the shorter way round first."""
-    by = (SIDE - polar(pose)[2] + 180) % 360 - 180
-    return [dict(kind="bar", cup="steel", on="top", roll=0, pitch=p, side=side, z=z, gap=12, room=16, open=1., up=30, by=d, flip=flip, jaw_nm=JAW_NM) for d in sorted((by, by - math.copysign(360, by)), key=abs) for z in (97, 104) for p in (70, 60, 52, 45, 37, 30) for side in (1, -1) for flip in (False, True)]
+    """Ways to turn it, the shorter way round first. Where it stands too far away it is pulled nearer as well: with the jaws farther open, which
+    forgives a handle seen wrong, and also without turning."""
+    r, _, side = polar(pose)
+    by = (SIDE - side + 180) % 360 - 180
+    bar = dict(kind="bar", cup="steel", on="top", roll=0, room=16, open=1., up=30, jaw_nm=JAW_NM)
+    if r > FAR + 5:
+        return [dict(bar, pitch=p, side=side, z=104, gap=gap, by=d, flip=False) for d in (by, 0.) for p in (52, 45, 37) for gap in (18, 24) for side in (1, -1)]
+    return [dict(bar, pitch=p, side=side, z=z, gap=12, by=d, flip=flip) for d in sorted((by, by - math.copysign(360, by)), key=abs) for z in (97, 104) for p in (70, 60, 52, 45, 37, 30) for side in (1, -1) for flip in (False, True)]
 
 
 HOOKS = [dict(kind="hook", cup="steel", pitch=0, roll=roll, z=111, past=past, gap=8, room=14, open=1., up=30, over=40) for roll, past in ((6, 4), (3, 4), (6, 0))]
@@ -352,33 +349,32 @@ def routed(way, pose):
 
 
 def choose_turn(pose, each=map):
-    """The turn with the handle between the jaws that gets farthest, of those that fit beside the mug by their shapes and hold in the previews, or None."""
-    for z in (97, 104):
+    """The turn with the handle between the jaws that gets farthest, of those that fit beside the mug by their shapes and hold in the previews, or
+    None. From far away, and with the handle on the right, it may close on nothing in half of them: then the mug stands where it stood, and the
+    arm looks again."""
+    r, _, side = polar(pose)
+    far = r > FAR + 5
+    for z in (104,) if far else (97, 104):
         ways = [w for w in each(routed, [w for w in turns(pose) if w["z"] == z], repeat(pose)) if w]
-        ways.sort(key=lambda w: (round(rest((1000 * w["route"][4][0], 1000 * w["route"][4][1], pose[2] + math.degrees(w["route"][5]))) / 5), abs(w["by"]) > 200, abs(w["pitch"] - 60)))
-        way = g.best(turned, ways[:6], pose, each, 5)
+        ways.sort(key=lambda w: (round(2 * mm.goes((1000 * w["route"][4][0], 1000 * w["route"][4][1], pose[2] + math.degrees(w["route"][5])))), abs(w["by"]) > 200, abs(w["pitch"] - 60)))
+        way = g.best(turned, ways[:6], pose, each, 3 if far or side < 0 else 5)
         if way:
             return way
     return None
 
 
-def choose_roll(pose, each=map):
-    """The sweep that brings the handle nearest to where it can be held, by trying all that fit beside the mug in the previews, or None. The
-    shorter way round first; to the right counts double, because there the tray is in the way of the hand. To the right only when it is not
-    far that way: otherwise it would go back and forth."""
-    signs = sorted((1, -1), key=lambda s: rest(pose, s) * (1 if s > 0 else 2)) if not RIGHT < polar(pose)[2] < HELD[0] else (1,)
-    for sign in signs:
-        ways = [w for w in each(routed, [w for w in rolls(pose) if turning(w) == sign], repeat(pose)) if w]
-        rows = each(rolled, ways, repeat(pose), repeat(pose), repeat((1., FULL)), repeat(None), repeat("strict"))
-        ends = sorted((rest(r["pose"], sign), k) for k, r in enumerate(rows) if r["ok"])
-        way = g.best(rolled, [ways[k] for _, k in ends][:6], pose, each, 5)
-        if way:
-            return way
-    return None
+def choose_push(pose, each=map):
+    """The push or sweep after which the fewest goes are missing, of those that the table says lead on, by trying them in the previews, or None.
+    Beside the place where the mug was seen it may do less than hoped, as long as the mug stands safe in all of them: the arm looks again."""
+    ways = [w for w in each(routed, mm.onward(pose), repeat(pose)) if w]
+    rows = each(rolled, ways, repeat(pose), repeat(pose), repeat((1., FULL)), repeat(None), repeat("strict"))
+    ends = sorted((mm.goes(r["pose"]), k) for k, r in enumerate(rows) if r["ok"])
+    return g.best(rolled, [ways[k] for _, k in ends][:4], pose, each, 1)
 
 
-def choose(pose, told="", each=map):
-    """(move, way, suit) for the mug seen at `pose`; move is "lift", "turn" or "pull", or None, and then `way` says why."""
+def choose(pose, told="", each=map, left=GOES):
+    """(move, way, suit) for the mug seen at `pose`; move is "lift", "turn", "roll" or "push", or None, and then `way` says why. `left`: so many goes
+    it has left; when the table says that these are not enough it is better to ask."""
     r, _, side = polar(pose)
     if NEAR - 27 <= r <= FAR + 17 and abs(side - SIDE) <= 24:           # a little wider than what surely works: the previews decide
         found = s.choose(pose, told, each, HOOKS)
@@ -386,10 +382,14 @@ def choose(pose, told="", each=map):
             return "lift", *found
     if r > TOO_FAR:
         return None, "far", None
-    for move, find in (("turn", choose_turn), ("roll", choose_roll)):
-        way = None if move == "turn" and HELD[1] + 5 < side < SIDE else find(pose, each)          # held from above only on the arm's side of it, where the hand comes away freely
-        if way:
-            return move, way, None
+    if mm.goes(pose) > left:
+        return None, "long", None
+    way = choose_turn(pose, each) if r >= NEAR - 15 and (side >= SIDE or side <= HELD) else None          # held from above only on the arm's side of it, where the hand comes away freely
+    if way:
+        return "turn", way, None
+    way = choose_push(pose, each)
+    if way:
+        return "push" if way["far"] > 0 else "roll", way, None
     return None, "behind" if -100 < side < 75 else "far" if r > FAR else "near" if r < NEAR - 30 else "no way", None
 
 
@@ -414,18 +414,19 @@ def one(job, each=map, run=lambda f, *a: f(*a)):
     rng, begin, start, goes = random.Random(seed), time.time(), true, []
     rub, some, wrong_nm = rng.uniform(.5, 1.5), rng.uniform(1.2, FULL), rng.uniform(-s.ERROR_NM, s.ERROR_NM)
     told, full = CASES[case]
-    full, why, asked = full or some, "", []
-    while len(goes) < GOES:
+    full, why, asked, since = full or some, "", [], 0                     # since: goes since the start or since a person helped
+    while since < GOES:
         pose = chain.seen(true, rng)
-        move, way, suit = choose(pose, told, each)
+        move, way, suit = choose(pose, told, each, GOES - since)
         if not move:
             why = way
             target = None if len(asked) == 2 else ask(pose, "behind" if asked else why, told, each)
             if not target:
                 break
-            asked, true, why = [*asked, why], chain.followed(true, pose, target, rng), ""
+            asked, true, why, since = [*asked, why], chain.followed(true, pose, target, rng), "", 0
             continue
         row = run(s.go, way, suit, pose, true, (rub, full), "", wrong_nm) if move == "lift" else run(turned if move == "turn" else rolled, way, pose, true, (rub, full))
+        since += 1
         goes.append(dict(row, move=move, way={k: v for k, v in way.items() if k != "route"}, suit=suit, seen=pose, stood=true))
         true = row["pose"]
         if row["end_tilt"] >= oc.TILT_DEG or move == "lift" and row["why"] not in s.LOOK_AGAIN:
@@ -496,7 +497,8 @@ if __name__ == "__main__":
     rows = every(starts(seed, count), cases)
     if final:
         total = summary(rows)
-        RESULT.write_text(json.dumps(dict(seed=seed, met=met(total), summary=total, rows=rows), ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
-        print(json.dumps(met(total)))
+        alone = sum(x["through_alone"] for x in total.values())
+        RESULT.write_text(json.dumps(dict(seed=seed, met=dict(met(total), alone=alone >= ALONE), alone=alone, summary=total, rows=rows), ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+        print(json.dumps(met(total)), "alone", alone)
     report(rows)
     print("%.0f s, slowest %.0f s" % (time.time() - begin, max(r["seconds"] for r in rows)))

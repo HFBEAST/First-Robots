@@ -72,12 +72,12 @@ function update(e, action) {
   if (e.step === 'judge') mood('verdict', '正在试各种抓法');
   if (e.step === 'move') {
     const [title, i] = phases[e.phase] || ['', -1];
-    show('phase', ({pull:'先拉近：', turn:'先转把手：', roll:'先把杯子扫过来：'}[e.part] || '') + title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
+    show('phase', ({pull:'先拉近：', turn:'先转把手：', roll:'先把杯子扫过来：', push:'先把杯子推开：'}[e.part] || '') + title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
   }
-  if (e.step === 'again') { mood('result', e.missed ? '夹空了，退开重新看' : e.slipped ? '掂着不对，像是勾住了把手，放回去重新看' : e.turned ? '转好了，重新看一眼' : '重新看一眼，再选抓法'); progress(-1); }
+  if (e.step === 'again') { mood('result', e.missed ? '夹空了，退开重新看' : e.slipped ? '掂着不对，像是勾住了把手，放回去重新看' : e.turned ? '转好了，重新看一眼' : e.moved ? '推开了，重新看一眼' : '重新看一眼，再选抓法'); progress(-1); }
   if (e.status === 'refused') { mood('verdict', '不动手', 'wait'); show('message', e.message); }
   if (e.status === 'empty') { mood('verdict', '空桌面可以用', 'good'); show('message', e.message); }
-  const can = {take:'能做', pull:'能做，要先拉近', turn:'能做，要先转把手', roll:'能做，要先把杯子转过来'}[e.status];
+  const can = {take:'能做', pull:'能做，要先拉近', turn:'能做，要先转把手', roll:'能做，要先把杯子转过来', push:'能做，要先把杯子推开一点'}[e.status];
   if (can) { ready = true; mood('verdict', can, 'good'); show('message', e.message); }
   if (e.status === 'change') { canFollow = e.can_follow; mood('verdict', '要请你帮忙：' + e.why, 'wait'); show('message', e.message); if (action === 'confirm') { mood('result', '停下了，要请你帮忙', 'wait'); show('phase', ''); progress(-1); } }
   if (e.status === 'completed' || e.status === 'failed' || e.status === 'put_back') {

@@ -12,6 +12,7 @@ import numpy as np
 from first_robots import mug
 from research.protocols import cup_types as ct
 from research.protocols import gentle
+from research.protocols import mug_moves as mm
 from research.protocols import mug_plan
 from research.protocols import pick_a_way as pw
 from research.protocols import real_mug_chain as chain
@@ -159,7 +160,7 @@ class ConsoleTests(unittest.TestCase):
         table, out = console.Table(random.Random(1)), []
         with mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "see", lambda name: seen), \
                 mock.patch.object(console, "marked", lambda *a, **k: "jpg"), mock.patch.object(console, "simulated", lambda *a: "jpg"), \
-                mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small": dict(go=passes, kind="take" if passes else "ask", way=gentle.WAYS[0] if passes else None, suit=SUIT, tried=1,
+                mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None: dict(go=passes, kind="take" if passes else "ask", way=gentle.WAYS[0] if passes else None, suit=SUIT, tried=1,
                                                                             why="" if passes else "far", target=None if passes else chain.MIDDLE)):
             table.handle(dict(action="look", photo="a"), out.append)
         return table, out
@@ -190,7 +191,7 @@ class ConsoleTests(unittest.TestCase):
             table, out = self.look(SMALL)
             left = [dict(r, pose=table.true) for r in rows]
             with mock.patch.object(suit, "go", lambda *a, **k: left.pop(0)), \
-                    mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small": dict(go=True, kind="take", way=gentle.WAYS[0], suit=SUIT, tried=1, why="", target=None)):
+                    mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None: dict(go=True, kind="take", way=gentle.WAYS[0], suit=SUIT, tried=1, why="", target=None)):
                 table.handle(dict(action="confirm", token=table.token, inside="full"), out.append)
             self.assertEqual((out[-1]["status"], out[-1]["goes"], left), (status, goes, []))
             self.assertEqual([e["missed"] for e in out if e.get("step") == "again"], [True] * (goes - 1))
@@ -198,16 +199,18 @@ class ConsoleTests(unittest.TestCase):
     def test_the_big_mug_is_turned_first_and_put_back_when_it_is_too_heavy(self):
         row = dict(peak_n=0., rise_mm=4., tilt=.5, touch_mm_s=0., inside=False, end_tilt=.1, off_mm=99., good=True, why="", kg=None)
         heavy = dict(row, good=False, why="heavy", kg=.844, wet=True, harder=0., pace=1., strain=1.08, took_s=5.)
-        ways = [dict(go=True, kind="roll", way=dict(steel.rolls(None)[0], route=()), suit=None, tried=9, why="", target=None), dict(go=True, kind="take", way=steel.HOOKS[0], suit=SUIT, tried=9, why="", target=None)]
-        for after, status in ((ways[1], "put_back"), (dict(go=False, kind="ask", way=None, tried=9, why="behind", target=(320., 90., 100.)), "change")):
-            plans = [ways[0], after]
-            with mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small": plans.pop(0)), mock.patch.object(console, "simulated", lambda *a: "jpg"):
+        first = lambda kind: dict(go=True, kind=kind, way=dict(next(p["way"] for p in mm.pushes() if (p["way"]["far"] > 0) == (kind == "push")), route=()), suit=None, tried=9, why="", target=None)
+        lift = dict(go=True, kind="take", way=steel.HOOKS[0], suit=SUIT, tried=9, why="", target=None)
+        for kind, after, status in (("roll", lift, "put_back"), ("push", lift, "put_back"), ("roll", dict(go=False, kind="ask", way=None, tried=9, why="long", target=(320., 90., 100.)), "change")):
+            plans = [first(kind), after]
+            self.assertIn(dict(roll="往回扫", push="推约")[kind], mug_plan.words((300., 90., 20.), plans[0]))
+            with mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None: plans.pop(0)), mock.patch.object(console, "simulated", lambda *a: "jpg"):
                 table, out = self.look(dict(SMALL, cup="steel"))
                 table.verdict = plans.pop(0)
                 with mock.patch.object(steel, "rolled", lambda way, seen, true, *a: dict(row, pose=true)), mock.patch.object(suit, "go", lambda *a, **k: dict(heavy, pose=table.true)):
                     table.handle(dict(action="confirm", token=table.token, inside="full"), out.append)
-            self.assertEqual((out[-1]["status"], out[-1].get("rolls"), plans), (status, 1, []), out[-1])
-            self.assertTrue(next(e for e in out if e.get("step") == "again")["turned"])
+            self.assertEqual((out[-1]["status"], out[-1].get(dict(push="pushes", roll="rolls")[kind]), plans), (status, 1, []), out[-1])
+            self.assertTrue(next(e for e in out if e.get("step") == "again")[dict(roll="turned", push="moved")[kind]])
         self.assertTrue(out[-1]["can_follow"])                                          # the arm stopped half way: a person may help, and it goes on from there
 
     def test_one_sentence_changes_the_judgement_and_a_stop_is_a_stop(self):

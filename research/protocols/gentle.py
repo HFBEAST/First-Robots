@@ -374,6 +374,22 @@ def setting(way, true, tray_there=True):
     return task
 
 
+SLIDE = .4                                       # friction of the steel mug on the table; with the usual half to one and a half times this, .2 to .6
+
+
+def on_table(model):
+    """The friction between table and mug by itself. It was 1, the simulator's own default, and up to 1.5 in the checks: then a finger that pushes the
+    mug wedges it against the table, as two frictions whose product is above 1 do. Yu et al. (2016) measured .24 to .28 for stainless steel on
+    plywood and .12 to .16 on plastics; handbooks give up to .5 for metal on wood. The
+    fingers' friction is left as it was, and so is the small mug, which is not pushed."""
+    for i in range(model.ngeom):
+        name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, i) or ""
+        if name == "floor":
+            model.geom_priority[i], model.geom_friction[i, 0] = 1, SLIDE
+        elif model.geom_priority[i] == 1:                     # the hand: its own friction goes before the table's
+            model.geom_priority[i] = 2
+
+
 def scene(task, start, yaw):
     """The mug, touched from outside only, is one round body. As 24 flat walls it jerked whenever a finger slipped over an edge between two."""
     spec = mujoco.MjSpec.from_file(str(task["model"]))
@@ -387,6 +403,8 @@ def scene(task, start, yaw):
     g.pos = [0, 0, .002]                                                    # it stands on its foot, body_base
     g.friction, g.condim, g.rgba = [1, .005, .0001], 6, [1, 1, 1, 0]
     model = spec.compile()
+    if CUP is CUPS["steel"]:
+        on_table(model)
     for name, value in CONTACT.items():
         setattr(model.opt, name, value)
     data = mujoco.MjData(model)
