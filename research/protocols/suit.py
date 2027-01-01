@@ -217,23 +217,26 @@ def holds(marks, enough=5):
     return True
 
 
+def strict(way, suit, pose, told):
+    """Does it keep all limits where the mug was seen?"""
+    return go(way, suit, pose, pose, (1., WEIGHTS[told][1]), "strict")["ok"]
+
+
 def choose(pose, told="", each=map):
     """(way, suit) for the mug seen at `pose`, by what was said of it: "", "empty", "full" or "hot". First a way that holds as the mug was carried
     until now, then the softest and quickest suit that holds by the same rule. None when there is no way."""
-    def marks(way, suit):
-        if not go(way, suit, pose, pose, (1., WEIGHTS[told][1]), "strict")["ok"]:
-            return [0]
-        return each(beside, repeat(way), repeat(suit), repeat(pose), repeat(told), range(6))
+    def marks(way, suit, ok):
+        return each(beside, repeat(way), repeat(suit), repeat(pose), repeat(told), range(6)) if ok else [0]
     hot, second = dict(hot=told == "hot"), (4, None)
     base = dict(hot, jaw_nm=2.94, free=1, jaws=1, carry=1.)
-    for way in g.WAYS:
-        m = list(marks(way, base))
+    for way, ok in zip(g.WAYS, each(strict, g.WAYS, repeat(base), repeat(pose), repeat(told))):       # a pool runs these at once, plain map one by one as needed
+        m = list(marks(way, base, ok))
         if min(m) and m.count(2) > second[0]:
             second = m.count(2), way
         if m.count(2) == 6:
             break
     way, suits = second[1], [dict(s, **hot, **({"jaws": 1} if hot["hot"] else {})) for s in SUITS]       # hot: nor does it hurry beside the mug
-    return way and (way, next((s for s in suits if holds(marks(way, s))), base))
+    return way and (way, next((s for s, ok in zip(suits, each(strict, repeat(way), suits, repeat(pose), repeat(told))) if holds(marks(way, s, ok))), base))
 
 
 def squeeze(suit):
