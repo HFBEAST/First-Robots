@@ -3,7 +3,7 @@
 The arm could turn the big mug but not move it (research/reports/20270101-steel.md): in 97 of 120 runs a person was asked. A mug was too near, too
 far, or it had rolled against the tray, because each sweep that brings the handle round also takes the mug 25 mm towards the tray. Tried on
 2 January 2027 in short runs: pushed low from the front it slides 50 to 75 mm away from the arm; pushed from the tray's side 55 mm to the left, even
-with 24 mm between mug and tray; neither leans it more than 3 degrees. Pulled by its round side from behind: the hand does not get there. Pulled by
+with 24 mm between mug and tray; neither leans it more than a degree. Pulled by its round side from behind: the hand does not get there. Pulled by
 the handle: works from far away when the handle is on the arm's side, and a miss leaves the mug standing.
 
 So that the arm need not try every order of these, a table says what each push does (`measure`, simulated at three distances, light and heavy) and
@@ -30,7 +30,7 @@ TABLE = Path(__file__).with_suffix(".json")
 FAR_MM, OUT_DEG, SIDE_DEG = np.arange(230, 396, 15), np.arange(0, 53, 4), np.arange(-180, 180, 5)
 MOST = 20.                                                    # goes: there is no way
 R, OUT, SIDE = np.arange(225., 396, 10), np.arange(-2., 51, 4), np.arange(-180., 180, 10)      # the places counted back from: mm, degrees, degrees
-TURN, DRAG, WRONG = 1.3, 1.6, 1.5                             # goes that a turn and a pull by the handle take, misses counted in; so many more with the handle on the right, where the jaws may push it over
+TURN, DRAG = 1.3, 1.6                                         # goes that a turn and a pull by the handle take, misses counted in
 GAPS = (22, 35, 50, 70, 95)                                   # mm between mug and tray: tried for each push, because the hand or its camera may meet the tray
 
 
@@ -107,9 +107,8 @@ def count(table):
     r, out, side = np.meshgrid(R, OUT, SIDE, indexing="ij")
     aside = abs(side - s.SIDE)
     v = np.where((r >= s.NEAR - 15) & (r <= s.FAR + 5) & (aside <= 18), lift(r), np.where((r >= s.NEAR - 20) & (r <= s.FAR + 15) & (aside <= 23), 1.9, MOST))
-    arm = (side >= s.SIDE) | (side <= -120)                    # the handle on the arm's side: there the jaws hold it from above
-    wrong = WRONG * (side < 0)
-    turn = np.where(arm & (r >= s.NEAR - 15) & (r <= s.FAR + 5), TURN + wrong + 1, MOST)
+    arm = (side >= s.SIDE) | (side <= s.HELD)                  # the handle to the left and on the arm's side: there the jaws hold it from above
+    turn = np.where(arm & (r >= s.NEAR - 15) & (r <= s.FAR + 5), TURN + 1, MOST)
     left = (s.SIDE - side + 180) % 360 - 180
     drags = arm & (r > s.FAR + 5), (np.maximum(r - 40, 310), out, side + np.clip(left, -30, 30))
     steps = []
@@ -118,7 +117,7 @@ def count(table):
         steps.append((fits(p, r, side) & allowed(*new[:2], s.TRAY_MM) & allowed(r, out, p["room"] - 4), p))
     v = np.minimum(v, turn)
     for _ in range(30):
-        new = np.minimum(v, np.where(drags[0], DRAG + wrong + between(v, *drags[1]), MOST))
+        new = np.minimum(v, np.where(drags[0], DRAG + between(v, *drags[1]), MOST))
         for ok, p in steps:
             new = np.minimum(new, np.where(ok, 1 + after(v, p, r, out, side), MOST))
         if np.abs(new - v).max() < .01:

@@ -55,6 +55,12 @@ slippery and a rough table and a handle seen wrong in the count it goes round th
 16 went without one; of ten that had not, eight still did; a place that the count puts more than 8 goes away is asked for at once.
 Check of this, conditions fixed before its run, once: FINAL other layouts, both cases, the conditions above, and at least 36 of the 120 through without a
 person (23 before; about 45 expected).
+Result: the nine conditions above met again, this one not: 30 of 120, and 22, not 23, had been the number before counted in the same way. 106 to the tray,
+14 put back as too heavy, none ended badly. 44 of the 120 began out of reach, where nobody but a person can help; of the 76 within reach 30 went alone.
+Once a half empty mug leaned 58 degrees and came down again: turned by its handle from above with the handle to the right rear, a way that was new. With
+the handle there, -126 to -144 degrees, 4 of 6 such turns knocked, practice counted in; straight at the arm, -160 or so, none of 3. So it is no longer done beyond HELD. This
+was changed after the check; of its layouts only the five runs with such a turn were played again: no lean, one more of them asks. No second check.
+Open: once of 153 lifts the forearm met the shoulder on the way back from the tray, 89 N, with nothing in the hand.
 Only reported: how many get to the tray or are put back for their weight, with and without a person; how often the arm gave up with the mug standing.
 `python -m research.protocols.steel pilot COUNT SEED CASE,CASE` or `... final`
 """
@@ -92,7 +98,7 @@ CLEAR_MM, BESIDE_MM = 1., 7.                     # the hand stays this far from 
 FULL, GOES = 2.95, 8                             # four fifths full, of its weight when empty (300 g, assumed); so often the arm tries
 CASES = dict(empty=("empty", 1.), nothing=("", None))
 FINAL, RESULT, ALONE = (60, 2027010201), Path("research/reports/20270102-move.json"), 36
-HELD = -115                                     # degrees: from here, and from SIDE on the other way, the handle is on the arm's side and in reach from above
+HELD = -165                                     # degrees: the handle straight at the arm or up to here past that may be held from above to turn the mug; at -126 to -144 4 of 6 knocked
 TRAY_HALF, TRAY_MM = (105, 76), 12              # mm: half the tray; a swept mug stays so far from it
 TOO_FAR = 395                                    # mm from the arm's axis: nothing tried in practice reached farther
 
