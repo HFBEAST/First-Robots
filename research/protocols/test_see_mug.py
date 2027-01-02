@@ -49,6 +49,40 @@ class SeeMugTests(unittest.TestCase):
             z, W = self.wall(60., 300., 39., 87., [thing(x)])
             self.assertEqual(len(sm.others("small", 60., 300., z, W, work)), count)
 
+    def picture(self, inside, high, measured=True):
+        """(depth, points, depth of the empty table) with one upright thing: `inside` says which places of the table it stands on."""
+        c, ex, ey, n = self.frame
+        far = (c @ n) / (sm.RAY @ n)
+        q = sm.RAY * far[..., None] - c
+        W, hit = np.stack([q @ ex, q @ ey, 0 * far], -1), np.zeros(far.shape, bool)
+        for h in np.arange(high, 0, -1.):                          # a ray comes from above: the highest place where it is inside is the one that is seen
+            t = ((c + h * n) @ n) / (sm.RAY @ n)
+            q = sm.RAY * t[..., None] - c
+            x, y = q @ ex, q @ ey
+            new = ~hit & (t > 0) & inside(x, y)
+            W[new], hit = np.stack([x, y, h + 0 * x], -1)[new], hit | new
+        z = np.where(hit & ((W[..., 2] > high - 15) | (not measured)), 0, far)      # no match near its top edge, as with the two mugs, or none at all
+        cut = np.s_[sm.Y0:sm.Y1, sm.X0:sm.X1]
+        return z[cut].astype(np.float32), W[cut], far.astype(np.float32)
+
+    def test_a_thing_gets_its_floor_plan_and_its_height(self):
+        for inside, high, kind, sides in ((lambda x, y: np.hypot(x + 60, y - 290) < 40, 100, "can", (40, 40)), (lambda x, y: (abs(x + 60) < 60) & (abs(y - 280) < 30), 60, "box", (60, 30))):
+            z, W, empty = self.picture(inside, high)
+            (t,) = sm.patches("small", 150., 300., 90., z, W, self.frame, empty)
+            self.assertEqual(t["kind"], kind)
+            self.assertAlmostEqual(t["high"], high, delta=8)
+            at = -60, 290 if kind == "can" else 280
+            self.assertLess(np.hypot(t["x"] - at[0], t["y"] - at[1]), 14, t)                     # its back is not seen: rather too far back than too short
+            for got, true in zip(sorted((t["a"], t["b"])), sorted(sides)):
+                self.assertTrue(-3 < got - true < 16, t)
+
+    def test_a_thing_without_depth_has_no_height_and_an_unchanged_place_is_no_thing(self):
+        z, W, empty = self.picture(lambda x, y: np.hypot(x + 60, y - 290) < 30, 60, measured=False)
+        (t,) = sm.patches("small", 150., 300., 90., z, W, self.frame, empty)
+        self.assertIsNone(t["high"])
+        self.assertEqual(sm.patches("small", 150., 300., 90., z, W, self.frame, empty, np.zeros(empty.shape)), [])
+        self.assertEqual(sm.patches("small", -60., 290., None, z, W, self.frame, empty), [])           # what the mug hides is the mug's
+
     def test_a_moved_camera_is_noticed(self):
         self.assertEqual(sm.moved(self.frame, self.frame), (0., 0.))
         b = np.radians(29)

@@ -48,6 +48,7 @@ import numpy as np
 
 from first_robots import mug, tray
 from research.protocols import cup_types as ct
+from research.protocols import others
 from research.protocols import outcome_check as oc
 from research.protocols import real_mug_chain as chain
 from research.protocols import rim_grasp as rg
@@ -63,8 +64,9 @@ FREE_MM, FULL = 17., 1.8                       # room above the water, the mug i
 RISE_MM, TOUCH_MM_S, HOP_MM = 8.5, 50., .5     # limits, see the report: half of that room; as if dropped from 0.13 mm; foot above the table while drawn along it
 ROOM = dict(small=(FREE_MM, RISE_MM), steel=(26., 13.))      # the steel mug is deeper: when four fifths full there are 26 mm above the water
 CONTACT = dict(noslip_iterations=5)              # without it what is held slips slowly out of the jaws however hard they press (MuJoCo manual)
-CARRY_M_S, DRAW_M_S, PRESS_MM = .08, .06, .6    # while drawn along the table the mug is held down a little, so that its foot does not hop
+CARRY_M_S, LIFT_M_S, DRAW_M_S, PRESS_MM = .08, .03, .06, .6    # while drawn along the table the mug is held down a little, so that its foot does not hop
 DOWN_MM_S, LEFT = 10., .1                      # speed of the last way down; share of the mug's weight still on the arm when it stops there
+HOME = np.array([0., -.695, -1.09, .742, 0.])  # the arm upright, its hand above its own foot, 82 mm round: where it starts and ends when other things are on the table
 LINK, BACKS = .067, (.08, .06, .045)          # of the steel mug: from its axis to the middle of the top bar of the handle; the hand comes from that far before it, if it can. It goes back .045: beside the tray the forearm met the shoulder with .08 and once with .06
 STEADY = "down", "lift", "carry", "lower"
 TABLE = "settle", "down", "meet", "close", "yield", "back down"             # the mug still stands where it stood
@@ -129,7 +131,7 @@ class Meter:
         self.inside = self.held = self.stands = False
         self.tilt = self.peak = self.touch = self.push = self.hop = 0.
         self.what = self.where = self.risen = ""
-        self.k, self.low = 0, None
+        self.k, self.low, self.others = 0, None, others.Watch(model, data)
         self.room, self.most = FREE_MM, RISE_MM                      # mm the water has to the rim, and how far it may climb
         self.ring = np.c_[cup.radius * np.cos(np.arange(0, 2 * np.pi, .2)), cup.radius * np.sin(np.arange(0, 2 * np.pi, .2)), np.full(32, -cup.height / 2)]
 
@@ -160,6 +162,9 @@ class Meter:
         self.low, self.stands, self.k = low, support > 0, self.k + 1
         if self.k % 5 == 0:
             blocked = {frozenset(map(str, r[:2])) for r in got["forbidden_penetrations"]}
+            if self.others.geoms:
+                self.others(name)
+                blocked = {pair for pair in blocked if not self.others.own(pair)}
             if blocked:
                 force, each = 0., np.zeros(6)
                 for i, c in enumerate(data.contact):
@@ -238,11 +243,11 @@ class Reach:
         return q[:5].copy()
 
 
-def line(a, b, n):
-    """Places between two places of the mug, m, turning about the arm's own axis."""
+def line(a, b, n, aside=0.):
+    """Places between two places of the mug, m, turning about the arm's own axis; `aside`: so far out (or in) in the middle, round something."""
     ra, rb = (math.hypot(p[0] - BASE, p[1]) for p in (a, b))
     ta, tb = (math.atan2(p[1], p[0] - BASE) for p in (a, b))
-    return [(BASE + (ra + (rb - ra) * f) * math.cos(ta + (tb - ta) * f), (ra + (rb - ra) * f) * math.sin(ta + (tb - ta) * f)) for f in np.linspace(0, 1, n)]
+    return [(BASE + (ra + (rb - ra) * f + aside * math.sin(math.pi * f)) * math.cos(ta + (tb - ta) * f), (ra + (rb - ra) * f + aside * math.sin(math.pi * f)) * math.sin(ta + (tb - ta) * f)) for f in np.linspace(0, 1, n)]
 
 
 def width(model, pose, way):
@@ -369,7 +374,7 @@ def setting(way, true, tray_there=True):
     s = ct.session_for(CUP, true[2], {"body": way})
     task = dict(s.task)
     if tray_there:
-        task["tray_xy_m"] = TRAY
+        task["tray_xy_m"], task["others"] = TRAY, way.get("others", ())
     task["cylinder"] = dict(task["cylinder"], initial_center_world_m=[true[0] / 1000, true[1] / 1000, task["cylinder"]["initial_center_world_m"][2]])
     return task
 
@@ -402,6 +407,7 @@ def scene(task, start, yaw):
     g.name, g.type, g.size, g.mass = "body_round", mujoco.mjtGeom.mjGEOM_CYLINDER, [CUP.radius, CUP.height / 2 - .002, 0], 0
     g.pos = [0, 0, .002]                                                    # it stands on its foot, body_base
     g.friction, g.condim, g.rgba = [1, .005, .0001], 6, [1, 1, 1, 0]
+    others.add(spec, task.get("others", ()))
     model = spec.compile()
     if CUP is CUPS["steel"]:
         on_table(model)
@@ -411,6 +417,11 @@ def scene(task, start, yaw):
     data.qpos[:6] = data.ctrl[:] = start
     mujoco.mj_forward(model, data)
     return model, data
+
+
+def jaws(model, down, way, seen):
+    """Jaw angles, rad: beside the mug before they close, and when both hold it. `down`: the joint angles on the way to it."""
+    return width(model, down[1], way) if CUP is CUPS["small"] else Shapes(way, seen).jaws(down[-1]) or (way["open"], way["open"])
 
 
 def setup(way, seen, true, physics, tray_there=True):
@@ -423,24 +434,30 @@ def setup(way, seen, true, physics, tray_there=True):
 
     def ready(down):
         """The scene with the arm above the mug, and the first moves: go down, bring the fixed jaw to the mug, close, give way."""
-        near, held = width(model, down[1], way) if CUP is CUPS["small"] else Shapes(way, seen).jaws(down[-1]) or (way["open"], way["open"])
+        near, held = jaws(model, down, way, seen)
         shut = (near - held + SQUEEZE) / JAW_RAD_S
-        m, data = scene(task, [*down[0], near], true[2])
+        m, data = scene(task, [*(HOME if "come" in way else down[0]), near], true[2])
         m = perturbed(m, *physics) if physics else m
         if way.get("jaw_nm"):                                            # the jaw's motor can be told its greatest torque (a register of the STS3215)
             m.actuator_forcerange[5] = -way["jaw_nm"], way["jaw_nm"]
-        first = [("settle", None, None, 1.), ("down", down[1:-1], None, 1. + len(down) / 3), ("meet", down[-1:], None, 1.), ("close", None, held - SQUEEZE, shut), ("yield", None, None, .6)]
-        back = [("loosen", None, near, shut), ("away", down[-2::-1], None, 1. + len(down) / 3), ("look", None, None, .5)]      # nothing held: open and leave the way it came
-        return m, data, first, back, lambda off: [("rest", None, None, .4), ("loosen", None, near, shut), ("aside", off[:1], None, 1.), ("away", off[1:], None, 2.), ("look", None, None, .5)]
+        come, go = ([(name, [*way[name], end], None, travel([HOME if name == "come" else down[0], *way[name], end]))] if "come" in way else [] for name, end in (("come", down[0]), ("go", HOME)))
+        first = [("settle", None, None, 1.), *come, ("down", down[1:-1], None, 1. + len(down) / 3), ("meet", down[-1:], None, 1.), ("close", None, held - SQUEEZE, shut), ("yield", None, None, .6)]
+        back = [("loosen", None, near, shut), ("away", down[-2::-1], None, 1. + len(down) / 3), *([("go", [*way["come"][::-1], HOME], None, come[0][3])] if come else []), ("look", None, None, .5)]      # nothing held: open and leave the way it came
+        return m, data, first, back, lambda off: [("rest", None, None, .4), ("loosen", None, near, shut), ("aside", off[:1], None, 1.), ("away", off[1:], None, 2.), *([(*go[0][:3], travel([off[-1], *way["go"], HOME]))] if go else []), ("look", None, None, .5)]
     return reach, ready
 
 
+def travel(poses):
+    """Seconds for a way through these joint angles with nothing in the hand."""
+    return 1. + sum(float(np.abs(np.subtract(a, b)).max()) for a, b in zip(poses, poses[1:])) / .8
+
+
 def never(m):
-    return m.inside or m.water.rise > m.room
+    return m.inside or m.water.rise > m.room or m.others.force > 0
 
 
 def fails(m):
-    return m.inside or m.peak > oc.HARD_N or m.water.rise > m.most or m.touch > TOUCH_MM_S or m.hop > HOP_MM
+    return m.others.force > 0 or m.inside or m.peak > oc.HARD_N or m.water.rise > m.most or m.touch > TOUCH_MM_S or m.hop > HOP_MM
 
 
 def run(model, data, moves, back, meter, reach, watch, trial, feel=None):
@@ -455,24 +472,33 @@ def run(model, data, moves, back, meter, reach, watch, trial, feel=None):
     return why
 
 
-def take(way, seen, true, physics=None, watch=None, trial="", feel=None):
-    """Carry the mug that stands at `true` (mm, degrees), seen at `seen`, into the tray."""
-    reach, ready = setup(way, seen, true, physics)
+def route(reach, way, seen):
+    """Joint angles for taking the mug seen at `seen` to the tray: down, lift, over, lower, slow, off; the places a and b, m; the height of the hold. Poses may be None.
+    A way round other things (others.py) may lift higher, go round in the middle and set the mug down a little beside the middle of the tray."""
     a, low, up, gap = (seen[0] / 1000, seen[1] / 1000), way["z"] / 1000, way["up"] / 1000, way["gap"] / 1000
     over = way.get("over", way["up"] + 20) / 1000                    # from there it comes down to the mug and there it leaves: higher beside a tall one
     b = tuple(rg.landing(a, TRAY, seen[2])) if CUP is CUPS["small"] else TRAY           # the steel mug's handle ends above the wall of the tray
+    b = b[0] + way.get("spot", 0) / 1000, b[1]
     deep = .006 if CUP is CUPS["small"] else .018                    # held by its handle it leans: one edge comes down first, and the arm goes on until it stands flat
     hook = way["kind"] == "hook"                                     # beside the mug first, then straight into the handle
     beside = lambda at, *heights, backs=BACKS: next((p for p in ([reach(at, h, gap, back) for h in heights] for back in backs) if all(q is not None for q in p)), [None])
     into = beside(a, low + over, low) if hook else [reach(a, low + over, gap)]
-    poses = [[*into, reach(a, low, gap), reach(a, low)], [reach(a, low + h) for h in np.linspace(0, up, 5)[1:]], [reach(c, low + up) for c in line(a, b, 13)[1:]],
+    poses = [[*into, reach(a, low, gap), reach(a, low)], [reach(a, low + h) for h in np.linspace(0, up, 5)[1:]], [reach(c, low + up) for c in line(a, b, 13, way.get("round", 0) / 1000)[1:]],
              [reach(b, h) for h in np.linspace(low + up, low + tray.BED + .006, 4)[1:]], [reach(b, h) for h in np.linspace(low + tray.BED + .006, low + tray.BED - deep, 5)[1:]],
              [reach(b, low + tray.BED, gap), *beside(b, low + tray.BED, low + tray.BED + over, backs=BACKS[2:])] if hook else [reach(b, h, gap) for h in np.linspace(low + tray.BED, low + tray.BED + over, 4)]]               # last: first aside, off the fixed jaw, then up
+    return poses, a, b, low, deep
+
+
+def take(way, seen, true, physics=None, watch=None, trial="", feel=None):
+    """Carry the mug that stands at `true` (mm, degrees), seen at `seen`, into the tray."""
+    reach, ready = setup(way, seen, true, physics)
+    poses, a, b, low, deep = route(reach, way, seen)
     if any(q is None for part in poses for q in part):
         return dict(ok=False, good=False, why="far")
+    up, hook = way["up"] / 1000, way["kind"] == "hook"
     down, lift, over, lower, slow, off = poses
     model, data, first, back, last = ready(down)
-    moves = [*first, ("lift", lift, None, 2.), ("carry", over, None, max(2.5, length(a, b) / CARRY_M_S)), ("lower", lower, None, 1.5), ("slowly down", slow, None, (6 + 1000 * deep) / DOWN_MM_S), *last(off)]
+    moves = [*first, ("lift", lift, None, max(2., up / LIFT_M_S)), ("carry", over, None, max(2.5, (length(a, b) + 2 * abs(way.get("round", 0)) / 1000) / CARRY_M_S)), ("lower", lower, None, max(1.5, up / LIFT_M_S)), ("slowly down", slow, None, (6 + 1000 * deep) / DOWN_MM_S), *last(off)]
     part = "body" if way["kind"] == "body" else "handle"
     meter = Meter(model, data, part)
     meter.hooked = hook
@@ -486,14 +512,22 @@ def take(way, seen, true, physics=None, watch=None, trial="", feel=None):
     return dict(row, good=good, ok=good and not fails(meter), why=why or ("" if good else "not standing in the tray"), seconds=round(sum(m[3] for m in moves), 1), **(feel.said() if feel else {}))
 
 
+def drag_route(reach, way, seen, turn=0):
+    """Joint angles for drag: down, draw, off; the places a and b, m. Poses may be None."""
+    from research.protocols import pull_closer as pc
+
+    goal = pc.target(seen, turn)
+    a, b, low, up, gap = (seen[0] / 1000, seen[1] / 1000), (goal[0] / 1000, goal[1] / 1000), way["z"] / 1000, way["up"] / 1000, way["gap"] / 1000
+    poses = [[reach(a, low + up + .02, gap), reach(a, low, gap), reach(a, low)], [reach(c, low - PRESS_MM / 1000) for c in line(a, b, 25)[1:]], [reach(b, h, gap) for h in np.linspace(low, low + up + .02, 4)]]
+    return poses, a, b
+
+
 def drag(way, seen, true, physics=None, watch=None, trial="", turn=0):
     """Pull the mug closer by its handle, its foot on the table all the way. The hand is on the handle, so nothing but the handle is touched."""
     from research.protocols import pull_closer as pc
 
     reach, ready = setup(way, seen, true, physics)
-    goal = pc.target(seen, turn)
-    a, b, low, up, gap = (seen[0] / 1000, seen[1] / 1000), (goal[0] / 1000, goal[1] / 1000), way["z"] / 1000, way["up"] / 1000, way["gap"] / 1000
-    poses = [[reach(a, low + up + .02, gap), reach(a, low, gap), reach(a, low)], [reach(c, low - PRESS_MM / 1000) for c in line(a, b, 25)[1:]], [reach(b, h, gap) for h in np.linspace(low, low + up + .02, 4)]]
+    poses, a, b = drag_route(reach, way, seen, turn)
     if any(q is None for part in poses for q in part):
         return dict(ok=False, good=False, why="far")
     model, data, first, back, last = ready(poses[0])
@@ -514,7 +548,7 @@ def result(model, data, m, why, aim):
     turn = data.xmat[m.body].reshape(3, 3)
     return dict(inside=m.inside, rise_mm=round(m.water.rise, 1), risen=m.risen, tilt=round(m.tilt, 1), touch_mm_s=round(m.touch, 1), touched=m.where, hop_mm=round(m.hop, 2), push_n=round(m.push, 1), peak_n=round(m.peak, 1), what=m.what,
                 off_mm=round(1000 * math.dist(data.xpos[m.body][:2], aim), 1), end_tilt=round(m.lean(), 1),
-                pose=(1000 * float(data.xpos[m.body][0]), 1000 * float(data.xpos[m.body][1]), math.degrees(math.atan2(turn[1, 0], turn[0, 0])) % 360))
+                **(m.others.result() if m.others.geoms else {}), pose=(1000 * float(data.xpos[m.body][0]), 1000 * float(data.xpos[m.body][1]), math.degrees(math.atan2(turn[1, 0], turn[0, 0])) % 360))
 
 
 def body(pitch, roll, z, past):

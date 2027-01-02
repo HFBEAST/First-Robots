@@ -235,9 +235,10 @@ def strict(way, suit, pose, told):
     return go(way, suit, pose, pose, (1., WEIGHTS[told][1]), "strict")["ok"]
 
 
-def choose(pose, told="", each=map, ways=None):
+def choose(pose, told="", each=map, ways=None, among=None):
     """(way, suit) for the mug seen at `pose`, by what was said of it: "", "empty", "full" or "hot". First a way that holds as the mug was carried
-    until now, then the softest and quickest suit that holds by the same rule. None when there is no way."""
+    until now, then the softest and quickest suit that holds by the same rule. None when there is no way. `among`: these suits
+    instead of SUITS; with none of them it keeps the full squeeze and the usual pace."""
     def marks(way, suit, ok):
         return each(beside, repeat(way), repeat(suit), repeat(pose), repeat(told), range(6)) if ok else [0]
     hot, second = dict(hot=told == "hot"), (4, None)
@@ -249,7 +250,7 @@ def choose(pose, told="", each=map, ways=None):
             second = m.count(2), way
         if m.count(2) == 6:
             break
-    way, suits = second[1], [dict(s, **hot, **({"jaws": 1} if hot["hot"] else {})) for s in SUITS]       # hot: nor does it hurry beside the mug
+    way, suits = second[1], [dict(s, **hot, **({"jaws": 1} if hot["hot"] else {})) for s in (SUITS if among is None else among)]       # hot: nor does it hurry beside the mug
     return way and (way, next((s for s, ok in zip(suits, each(strict, repeat(way), suits, repeat(pose), repeat(told))) if holds(marks(way, s, ok))), base))
 
 

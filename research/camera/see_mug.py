@@ -32,6 +32,7 @@ V, U = np.mgrid[:HIGH, :WIDE]
 RAY = np.stack([(U - 319.5) / F, (V - 239.5) / F, np.ones((HIGH, WIDE))], -1)
 Y0, Y1, X0, X1 = 100, 370, 120, 540                               # the part of the picture that is matched
 CROWD = 400                                                       # three photos of the mug alone: 21 to 102, one with a paper roll: 3932
+LOW_MM, MOST_MM, EDGE_MM, SMALL_PX, THIN_MM = 14., 170., 15., 300, 22.           # lower than this it is no height, and near 200 mm the match only ran into its limit; so much of its top edge the match does not see (two mugs: 15 and 20 mm); smaller patches and thinner floor plans are left out
 COVER = .3                                                        # least fit of a handle to what is hidden; right answers so far .36 to .84, a wrong one .16
 NEAR, FAR, ROWS, LIMIT = -32, 4, 9, .55                           # shift range in px, rows between depth and infrared, least match
 # The colour camera seen from the depth camera, fixed in the housing: from push1, checked on small0 and cup2.
@@ -259,6 +260,77 @@ def others(cup, x, y, z, W, work):
     return q[np.hypot(q[:, 0] - x, q[:, 1] - y) > R + out + 15]
 
 
+def brighter(look, empty):
+    """How differently bright each point of the infrared picture is from the one of the empty table, as a ratio's logarithm."""
+    a, b = (cv2.GaussianBlur(infrared(f), (0, 0), 4) for f in (look, empty))
+    q = np.log((a + 5) / (b + 5))
+    return abs(q - np.median(q[Y0:Y1, X0:X1]))
+
+
+def prism(ring, low, high):
+    return np.vstack([np.c_[ring, np.full(len(ring), h)] for h in (low, high)])
+
+
+def outline(cup, x, y, deg, frame):
+    """Where the mug hides the table in the whole picture; with its handle all round when its direction is not known."""
+    R, H, out = CUPS[cup]
+    ring = lambda r: np.array([x, y]) + r * np.c_[np.cos(np.arange(0, 2 * np.pi, .15)), np.sin(np.arange(0, 2 * np.pi, .15))]
+    over = lambda p: hull(np.stack(project(p, frame), -1))
+    if deg is None:
+        return over(prism(ring(R), 0, H)) | over(prism(ring(R + out), .1 * H, .92 * H))
+    a = np.radians(deg)
+    u, v = np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)])
+    return over(prism(ring(R), 0, H)) | over(prism(np.array([np.array([x, y]) + p * u + q * v for p in (R - 5, R + out + 2) for q in (-9, 9)]), .1 * H, .92 * H))
+
+
+def patches(cup, x, y, deg, z, W, frame, empty, changed=None):
+    """What else stands on the table: every patch that was bare when it was empty and is no longer, and that the mug does not hide. Where the camera
+    measured enough of it, its height; its floor plan is all places whose column, up to that height, lies behind the patch. That is rather too
+    large than too small. A thing that gives no height (dark, shiny, clear, or lower than LOW_MM) is given as None high, and its floor plan then
+    reaches too far back. `changed`: how much brighter or darker every point of the infrared picture is than it was: an edge of paper that is only badly
+    matched looks as before. mm and degrees, table frame: kind "can" (a: radius) or "box" (a, b: half its sides)."""
+    whole = lambda m: np.pad(m, ((Y0, HIGH - Y1), (X0, WIDE - X1)))
+    h = np.where(z > 0, W[..., 2], -99.).astype(np.float32)
+    firm = ((z > 0) & (abs(h - cv2.medianBlur(h, 5)) < 5)).astype(np.float32)
+    firm = whole((firm > 0) & (cv2.boxFilter(firm, -1, (9, 9)) > .6))
+    before = plane(empty)
+    table = ((empty > 0) & (abs((RAY * empty[..., None] - before[0]) @ before[3]) < 14)).astype(np.uint8)
+    table = cv2.erode(cv2.morphologyEx(table, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), np.ones((15, 15), np.uint8))
+    patch = (whole(~((z > 0) & (abs(h) < 9))) & (table > 0)).astype(np.uint8)
+    patch[cv2.dilate(outline(cup, x, y, deg, frame), np.ones((23, 23), np.uint8)) > 0] = 0
+    count, label, stats, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(patch, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)), connectivity=4)
+    h, out = whole(h), []
+    for k in range(1, count):
+        m = label == k
+        if stats[k, 4] < SMALL_PX or min(stats[k, 2:4]) < 12:
+            continue
+        if changed is not None and (changed[m] > .2).mean() < .3:
+            continue
+        up = h[m & firm & (h > LOW_MM)]
+        high = float(np.percentile(up[up < MOST_MM], 97)) if (up < MOST_MM).sum() >= max(100, .5 * len(up)) else None
+        v, u = np.nonzero(m)
+        ray = RAY[v, u]
+        q = ray * ((frame[0] @ frame[3]) / (ray @ frame[3]))[:, None] - frame[0]
+        gx, gy = np.meshgrid(np.arange((q @ frame[1]).min() - 5, (q @ frame[1]).max() + 5, 3.), np.arange((q @ frame[2]).min() - 60, (q @ frame[2]).max() + 5, 3.))
+        wide, inside = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)), np.zeros(gx.shape, bool)
+        for top in ((0,) if high is None else (float(np.percentile(up[up < MOST_MM], 80)), high, high + EDGE_MM)):
+            column = np.ones(gx.shape, bool)
+            for part in (0, .5, 1):
+                a, b = project(np.stack([gx, gy, np.full(gx.shape, part * top)], -1), frame)
+                column &= wide[b.round().astype(int).clip(0, HIGH - 1), a.round().astype(int).clip(0, WIDE - 1)] > 0
+            inside |= column
+        p = np.stack([gx[inside], gy[inside]], -1).astype(np.float32).reshape(-1, 1, 2)
+        if len(p) < 20:                                           # no upright thing fits there: an edge of the paper, badly matched
+            continue
+        (cx, cy), r = cv2.minEnclosingCircle(p)
+        (bx, by), sides, turn = cv2.minAreaRect(p)
+        if min(sides) < THIN_MM:
+            continue
+        like = dict(kind="can", x=cx, y=cy, a=r, b=r, turn=0.) if np.pi * r * r < 1.15 * max(sides[0] * sides[1], 9 * len(p)) else dict(kind="box", x=bx, y=by, a=sides[0] / 2, b=sides[1] / 2, turn=turn)
+        out.append({**{n: t if isinstance(t, str) else round(float(t), 1) for n, t in like.items()}, "high": None if high is None else round(high + EDGE_MM, 1)})
+    return out
+
+
 def see(look, empty, work, pool=None):
     z, W, frame = surface(look, empty, pool)
     c, n = frame[0], frame[3]
@@ -273,7 +345,7 @@ def see(look, empty, work, pool=None):
     x, y = fits[cup]["x"], fits[cup]["y"]
     a, cover = handle(cup, x, y, look, empty, z, W, frame)
     rest = others(cup, x, y, z, W, work)
-    return dict(out, cup=cup, x=round(x, 1), y=round(y, 1), handle_deg=a, handle_cover=round(cover, 2), other_points=len(rest), other=len(rest) > CROWD)
+    return dict(out, cup=cup, x=round(x, 1), y=round(y, 1), handle_deg=a, handle_cover=round(cover, 2), other_points=len(rest), other=len(rest) > CROWD, things=[t for t in patches(cup, x, y, a, z, W, frame, depth(empty), brighter(look, empty)) if t["high"] or t["y"] > work[2] - 20])      # nearer to the camera the bare wood is matched badly
 
 
 if __name__ == "__main__":

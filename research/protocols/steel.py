@@ -201,10 +201,11 @@ def rolled(way, seen, true, physics=None, watch=None, trial=""):
     start, path, off = found
     task = g.setting(way, true)
     reach = g.Reach(arm(str(task["model"])), way, task["side_pose_ik"], [*start[0], SHUT], seen[2])
-    model, data = g.scene(task, [*start[0], SHUT], true[2])
+    come, go = ([(name, [*way[name], end], None, g.travel([at, *way[name], end]))] if "come" in way else [] for name, at, end in (("come", g.HOME, start[0]), ("go", off[-1], g.HOME)))
+    model, data = g.scene(task, [*(g.HOME if come else start[0]), SHUT], true[2])
     model = perturbed(model, *physics) if physics else model
-    moves = [("settle", None, None, 1.), ("down", start[1:], None, 2.), ("meet", path[:1], None, 1.), ("draw", path[1:], None, math.hypot(way["far"], way["press"]) / 1000 / g.DRAW_M_S),
-             ("aside", off[:1], None, 1.), ("away", off[1:], None, 2.), ("look", None, None, .5)]
+    moves = [("settle", None, None, 1.), *come, ("down", start[1:], None, 2.), ("meet", path[:1], None, 1.), ("draw", path[1:], None, math.hypot(way["far"], way["press"]) / 1000 / g.DRAW_M_S),
+             ("aside", off[:1], None, 1.), ("away", off[1:], None, 2.), *go, ("look", None, None, .5)]
     meter = g.Meter(model, data, "body")
     why = g.run(model, data, moves, [], meter, reach, watch, trial)
     row = g.result(model, data, meter, why, seen[:2])
@@ -237,18 +238,25 @@ def hooks(pose):
     return HOOKS if polar(pose)[2] > 0 else FROM_RIGHT
 
 
-def hauled(way, seen, true, physics=None, watch=None, trial=""):
-    """The finger through the handle as for a lift, but the mug stays on its foot and is drawn straight towards the arm, to where the arm is strong
-    enough for a full one."""
-    reach, ready = g.setup(way, seen, true, physics)
-    r, out, _ = polar(seen)
+def haul_route(reach, way, seen):
+    """Joint angles for hauled: down, draw, off; the places a and b, m. Poses may be None."""
+    _, out, _ = polar(seen)
     a, low, gap, over = (seen[0] / 1000, seen[1] / 1000), way["z"] / 1000, way["gap"] / 1000, way["over"] / 1000
     b = g.BASE + FAR / 1000 * math.cos(math.radians(out)), FAR / 1000 * math.sin(math.radians(out))
     beside = lambda at, *heights, backs=g.BACKS: next((p for p in ([reach(at, h, gap, back) for h in heights] for back in backs) if all(q is not None for q in p)), [None])
     start = [*beside(a, low + over, low), reach(a, low, gap), reach(a, low)]
     path, off = [reach(c, low + way["ease"] / 1000) for c in g.line(a, b, 13)[1:]], [reach(b, low, gap), *beside(b, low, low + over, backs=g.BACKS[2:])]
+    return (start, path, off), a, b
+
+
+def hauled(way, seen, true, physics=None, watch=None, trial=""):
+    """The finger through the handle as for a lift, but the mug stays on its foot and is drawn straight towards the arm, to where the arm is strong
+    enough for a full one."""
+    reach, ready = g.setup(way, seen, true, physics)
+    (start, path, off), _, b = haul_route(reach, way, seen)
     if any(q is None for q in start + path + off):
         return dict(ok=False, good=False, why="far")
+    r = polar(seen)[0]
     model, data, first, back, last = ready(start)
     moves = [*first, ("haul", path, None, max(1.5, (r - FAR) / 1000 / g.DRAW_M_S)), *last(off)]
     meter = g.Meter(model, data, "handle")

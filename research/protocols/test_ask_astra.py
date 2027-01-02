@@ -99,7 +99,7 @@ class PageTests(unittest.TestCase):
             return png.getvalue(), CUT
         with mock.patch.object(console, "REAL", real), mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "marked", lambda *a, **k: "jpg"), \
                 mock.patch.object(console, "see", lambda name: dict(SEEN, handle_deg=depth, **(change or {}))), mock.patch.object(console, "cut_out", cut_out), \
-                mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None: dict(go=True, kind="take", way=gentle.WAYS[0], suit=dict(jaw_nm=1.2), tried=1, why="", target=None)):
+                mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None, heavy=False: dict(go=True, kind="take", way=gentle.WAYS[0], suit=dict(jaw_nm=1.2), tried=1, why="", target=None)):
             for _ in range(req.pop("times", 1)):
                 table.handle(dict(action="look", photo="a", **req), out.append)
             self.log = [json.loads(line) for line in (real / "page-log.jsonl").read_text(encoding="utf-8").splitlines()]

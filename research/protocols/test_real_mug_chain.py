@@ -10,6 +10,7 @@ import mujoco
 import numpy as np
 
 from first_robots import mug
+from research.protocols import among_page
 from research.protocols import cup_types as ct
 from research.protocols import gentle
 from research.protocols import mug_moves as mm
@@ -160,7 +161,7 @@ class ConsoleTests(unittest.TestCase):
         table, out = console.Table(random.Random(1)), []
         with mock.patch.object(console, "photos", lambda: [dict(name="a", at="")]), mock.patch.object(console, "see", lambda name: seen), \
                 mock.patch.object(console, "marked", lambda *a, **k: "jpg"), mock.patch.object(console, "simulated", lambda *a: "jpg"), \
-                mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None: dict(go=passes, kind="take" if passes else "ask", way=gentle.WAYS[0] if passes else None, suit=SUIT, tried=1,
+                mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None, heavy=False: dict(go=passes, kind="take" if passes else "ask", way=gentle.WAYS[0] if passes else None, suit=SUIT, tried=1,
                                                                             why="" if passes else "far", target=None if passes else chain.MIDDLE)):
             table.handle(dict(action="look", photo="a"), out.append)
         return table, out
@@ -173,6 +174,55 @@ class ConsoleTests(unittest.TestCase):
             self.assertIn(word, out[-1]["message"])
             with self.assertRaisesRegex(ValueError, "不能动手"):
                 table.handle(dict(action="confirm", token=table.token), out.append)
+
+    def test_other_things_are_gone_round_pushed_or_named_one_by_one(self):
+        roll = dict(kind="can", x=-150., y=300., a=50., b=50., turn=0., high=115.)
+        bottle = dict(kind="box", x=150., y=220., a=30., b=20., turn=0., high=None)
+        told = dict(ok=True, others=[dict(name="卷纸", x=-145, y=310), dict(name="小瓶子", x=152, y=215)])
+        rows, names, kept, lost = among_page.from_photo(dict(SMALL, things=[roll, bottle]), told)
+        self.assertEqual((names, kept, lost), (["卷纸", "小瓶子"], {1}, []))
+        self.assertAlmostEqual(2 * rows[0][6], .115)
+        self.assertGreater(2 * rows[1][6], .2)                                              # no height: never over it
+        np.testing.assert_allclose(rows[0][1:3], (.366, .24))
+        self.assertEqual(among_page.from_photo(dict(SMALL, things=[roll, bottle]), dict(ok=True, others=[dict(name="手机", x=152, y=215)]))[2], set())
+        self.assertEqual(among_page.from_photo(SMALL, told)[3], ["卷纸", "小瓶子"])           # named, but its size is not known
+        everywhere, nowhere = (lambda x, y: True), (lambda x, y: False)
+        other = dict(told, others=told["others"][:1])                                       # the model saw the place and names nothing there
+        self.assertEqual([len(among_page.believed(dict(SMALL, things=[roll, bottle]), t, s)) for t, s in ((told, everywhere), (other, everywhere), (other, nowhere), (dict(other, ok=False), everywhere), (None, everywhere))], [2, 1, 2, 2, 2])
+        self.assertTrue(among_page.changed(SMALL, [("box", .37, .08, .1, .03, .03, .1, 0.)]))
+        says = {}
+        for move, way in (("lift", dict(gentle.WAYS[1], up=90, round=40)), ("shove", dict(thing=0, turn=40., far=60, path=[np.zeros(5)])), ("ask", [0]), (None, "")):
+            with mock.patch.object(among_page.among, "decide", lambda *a, **k: (move, way, SUIT)), mock.patch.object(among_page.among, "free_place", lambda *a: None):
+                table, out = self.look(dict(SMALL, things=[roll]))
+            says[move] = out[-1]
+            self.assertEqual(len(table.real), 1)
+        self.assertEqual([says[m]["status"] for m in ("lift", "shove", "ask", None)], ["take", "shove", "change", "change"])
+        self.assertIn("绕开 4 厘米", says["lift"]["message"])
+        self.assertIn("推开约 6 厘米", says["shove"]["message"])
+        self.assertIn("请只拿走", says["ask"]["message"])
+        self.assertEqual((says["ask"]["can_follow"], says[None]["can_follow"]), (True, False))
+
+    def test_nothing_may_stand_where_the_tray_belongs(self):
+        with mock.patch.object(among_page.among, "decide", lambda *a, **k: ("lift", gentle.WAYS[1], SUIT)):
+            table, out = self.look(dict(SMALL, things=[dict(kind="can", x=170., y=300., a=40., b=40., turn=0., high=60.)]))
+        self.assertEqual((out[-1]["status"], out[-1]["can_follow"]), ("change", True))
+        self.assertIn("站在要放托盘的地方", out[-1]["message"])
+
+    def test_what_was_asked_for_is_taken_away_and_the_rest_stays(self):
+        things = [dict(kind="can", x=x, y=y, a=40., b=40., turn=0., high=h) for x, y, h in ((-160., 300., 100.), (170., 120., 60.))]
+        with mock.patch.object(among_page.among, "decide", lambda *a, **k: ("ask", [0], None)):
+            table, out = self.look(dict(SMALL, things=things))
+            here = table.true
+            with mock.patch.object(console, "simulated", lambda *a: "jpg"), mock.patch.object(among_page.among, "decide", lambda *a, **k: ("lift", gentle.WAYS[1], SUIT)):
+                table.handle(dict(action="follow", token=table.token), out.append)
+        self.assertEqual((len(table.real), table.names, table.true), (1, ["一样 6 厘米高的东西"], here))
+        row = dict(peak_n=0., rise_mm=1., tilt=.5, touch_mm_s=0., inside=False, end_tilt=.1, off_mm=3., good=True, why="", kg=.5, wet=True, harder=0., pace=1.5, strain=.7, took_s=14., pose=here, thing_n=0., knocked_mm=0., thing_lean=0., things=[(.3, .1, .03, 0.)])
+        for more, status in (({}, "completed"), (dict(thing_lean=80.), "failed"), (dict(knocked_mm=40.), "failed")):
+            with mock.patch.object(among_page.among, "decide", lambda *a, **k: ("lift", gentle.WAYS[1], SUIT)), mock.patch.object(console, "simulated", lambda *a: "jpg"):
+                table.handle(dict(action="say", say=""), out.append)
+                with mock.patch.object(suit, "go", lambda *a, **k: dict(row, **more)):
+                    table.handle(dict(action="confirm", token=table.token, inside="empty"), out.append)
+            self.assertEqual(out[-1]["status"], status)
 
     def test_no_motion_without_a_fresh_go_ahead(self):
         table, out = self.look(SMALL, passes=False)
@@ -222,7 +272,7 @@ class ConsoleTests(unittest.TestCase):
         table, out = self.look(SMALL)
         asked = []
 
-        def plan(pose, each, told="", cup="small"):
+        def plan(pose, each, told="", cup="small", left=None, heavy=False):
             asked.append(told)
             return dict(go=True, kind="take", way=gentle.WAYS[0], suit=SUIT, tried=1, why="", target=None)
         with mock.patch.object(mug_plan, "plan", plan), mock.patch.object(console, "simulated", lambda *a: "jpg"):
@@ -239,7 +289,7 @@ class ConsoleTests(unittest.TestCase):
                 table.handle(dict(action="confirm", token=table.token), out.append)
             stood, table.pose, table.true, table.verdict = table.stood, None, (0., 0., 0.), None       # as after a motion: the photo counts again
             table.handle(dict(action="say", say="里面是空的"), out.append)                 # and it may be taken back
-            self.assertEqual((table.pose, table.true), stood)
+            self.assertEqual(table.standing(), stood)
             self.assertEqual((out[-1]["status"], table.fill("as_said")), ("take", 1.))
 
     def test_the_large_model_listens_when_it_can(self):

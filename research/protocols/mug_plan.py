@@ -22,6 +22,7 @@ from research.protocols import suit
 NEAREST, FREE = 270., 30.                    # mm from the arm's axis, mm to the left of its middle: places a person is asked to use
 WHY = dict(tray="杯子站在托盘的位置上", far="离得太远，手臂够不着", near="离手臂太近", handle="试过的抓法都没有把握", behind="把手在杯子背后，够不到，也没有把握把它转过来")
 WHY["no way"] = "把手现在的方向提不了，推的话，杯子会跑到手臂够不到的地方"
+WHY.update(tray="放托盘的地方要空出来", things="桌上有东西挡着", mug="杯子在这儿，自己拿不了")
 WHY["long"] = "自己试了几次，还没有到好提的位置"
 
 
