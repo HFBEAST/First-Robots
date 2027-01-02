@@ -530,6 +530,7 @@ class Table:
             before = self.true
             move = {"take": "lift", "pull": "drag"}.get(verdict["kind"], verdict["kind"])
             got = film(lambda watch: among.play(move, verdict["way"], verdict.get("suit"), self.pose, self.true, self.real, physics, wrong, self.rows, watch, among.eye(self.rng)), verdict["kind"])
+            got = dict(got, peak_n=max(got["peak_n"], got.get("hand_n", 0)))                     # the open hand on what it came to hold counts as well
             gone.append(dict(way=verdict["way"], why=got["why"]))
             if got["why"] in ("askew", "left behind", "blocked"):
                 facts["again"] = facts.get("again", 0) + 1

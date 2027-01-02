@@ -223,6 +223,11 @@ class ConsoleTests(unittest.TestCase):
                 with mock.patch.object(suit, "go", lambda *a, **k: dict(row, **more)):
                     table.handle(dict(action="confirm", token=table.token, inside="empty"), out.append)
             self.assertEqual(out[-1]["status"], status)
+        with mock.patch.object(among_page.among, "decide", lambda *a, **k: ("lift", gentle.WAYS[1], SUIT)), mock.patch.object(console, "simulated", lambda *a: "jpg"):
+            table.handle(dict(action="say", say=""), out.append)
+            with mock.patch.object(suit, "go", lambda *a, **k: dict(row, hand_n=12.)):
+                table.handle(dict(action="confirm", token=table.token, inside="empty"), out.append)
+        self.assertEqual((out[-1]["peak_n"], out[-1]["hard"]), (12., True))                 # the open hand pressed on the mug: said as well
 
     def test_no_motion_without_a_fresh_go_ahead(self):
         table, out = self.look(SMALL, passes=False)
