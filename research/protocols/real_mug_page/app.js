@@ -74,7 +74,7 @@ function update(e, action) {
     const [title, i] = phases[e.phase] || ['', -1];
     show('phase', ({pull:'先拉近：', haul:'先勾着把手拖近：', push:'先推杯身，让把手转过来：', shove:'先把挡路的东西推开：'}[e.part] || '') + title + '　' + e.seconds.toFixed(1) + ' 秒'); progress(i);
   }
-  if (e.step === 'again') { mood('result', e.missed ? '夹空了，退开重新看' : e.slipped ? '掂着不对，像是勾住了把手，放回去重新看' : e.askew ? '提起来看了一眼，歪了约 ' + e.askew + '°，放回去重来' : e.behind ? '拖了一点就看，杯子没跟着走，松手重来' : e.heavy ? '太重，这么远端不过去，先放回，准备拖近' : e.shoved ? '推开了，重新看一眼' : e.moved ? '推好了，重新看一眼' : e.hauled ? '拖近了，重新看一眼' : '重新看一眼，再选抓法'); progress(-1); }
+  if (e.step === 'again') { mood('result', e.missed ? '夹空了，退开重新看' : e.blocked ? '还没到位就碰到了，轻轻停住，退回去重新看' : e.slipped ? '掂着不对，像是勾住了把手，放回去重新看' : e.askew ? '提起来看了一眼，歪了约 ' + e.askew + '°，放回去重来' : e.behind ? '拖了一点就看，杯子没跟着走，松手重来' : e.heavy ? '太重，这么远端不过去，先放回，准备拖近' : e.shoved ? '推开了，重新看一眼' : e.moved ? '推好了，重新看一眼' : e.hauled ? '拖近了，重新看一眼' : '重新看一眼，再选抓法'); progress(-1); }
   if (e.status === 'refused') { mood('verdict', '不动手', 'wait'); show('message', e.message); }
   if (e.status === 'empty') { mood('verdict', '空桌面可以用', 'good'); show('message', e.message); }
   const can = {take:'能做', pull:'能做，要先拉近', haul:'能做，要先拖近', push:'能做，要先把杯子推转过来', shove:'能做，要先推开挡路的东西'}[e.status];

@@ -210,7 +210,7 @@ class Feel:
 
 WEIGHTS = {"": (1., g.FULL), "empty": (1., 1.), "full": (1.4, g.FULL), "hot": (1.4, g.FULL)}       # of an empty mug; what the previews try, by what was said
 TORQUES, QUICK, SPARE = (.9, 1.2, 1.5, 2.2, 2.94), (3, 2), .7          # Nm; paces without the mug; a softer squeeze must still hold with a jaw this much weaker
-LOOK_AGAIN = "missed", "slipped", "askew", "left behind"                                   # nothing is lost: the mug stands on the table
+LOOK_AGAIN = "missed", "blocked", "slipped", "askew", "left behind"                                   # nothing is lost: the mug stands on the table
 SUITS = sorted((dict(jaw_nm=nm, free=q, jaws=q) for nm in TORQUES for q in QUICK), key=lambda s: s["jaw_nm"] / 2.94 + 12 / s["free"] / 24)       # the softest and quickest first: a share of force counts as much as a share of time
 
 

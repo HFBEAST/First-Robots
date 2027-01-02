@@ -85,10 +85,14 @@ class SecondLook(unittest.TestCase):
 
     def test_a_mug_that_does_not_come_along_is_let_go(self):
         seen, true, physics = BEHIND
-        row = g.drag(DRAG, seen, true, physics, eye=SURE)
+        light = g.drag(DRAG, seen, true, physics, eye=SURE)                                         # stops at the handle already
+        self.assertEqual(light["why"], "blocked")
+        self.assertLess(math.dist(light["pose"][:2], true[:2]), 5)
+        with patch.object(g, "REACHING_LIGHT", False):
+            row, blind = (g.drag(DRAG, seen, true, physics, eye=eye) for eye in (SURE, None))
         self.assertEqual(row["why"], "left behind")
         self.assertLess(row["end_tilt"], 1)
-        self.assertEqual(g.drag(DRAG, seen, true, physics)["why"], "tipped:draw")                   # without the look
+        self.assertEqual(blind["why"], "tipped:draw")                                               # without the look
 
     def test_a_mug_that_comes_along_is_drawn_to_the_end(self):
         pose = 451.7, 133.7, 176.

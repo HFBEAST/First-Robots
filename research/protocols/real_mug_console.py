@@ -518,7 +518,7 @@ class Table:
         for go in range(most):                      # as in gentle.both and steel.one
             if go:
                 self.look()
-                send(dict(step="again", shoved=verdict["kind"] == "shove", missed=got["why"] == "missed", slipped=got["why"] == "slipped", heavy=got["why"] == "heavy", askew=got["why"] == "askew" and round(got["hung"]), behind=got["why"] == "left behind", moved=verdict["kind"] == "push", hauled=verdict["kind"] == "haul", **self.place()))
+                send(dict(step="again", shoved=verdict["kind"] == "shove", missed=got["why"] == "missed", blocked=got["why"] == "blocked", slipped=got["why"] == "slipped", heavy=got["why"] == "heavy", askew=got["why"] == "askew" and round(got["hung"]), behind=got["why"] == "left behind", moved=verdict["kind"] == "push", hauled=verdict["kind"] == "haul", **self.place()))
                 verdict = self.plan(most - go, heavy, among.worn(gone))
                 if not verdict["go"] and got["why"] == "heavy":                          # and no way to bring it nearer
                     break
@@ -531,7 +531,7 @@ class Table:
             move = {"take": "lift", "pull": "drag"}.get(verdict["kind"], verdict["kind"])
             got = film(lambda watch: among.play(move, verdict["way"], verdict.get("suit"), self.pose, self.true, self.real, physics, wrong, self.rows, watch, among.eye(self.rng)), verdict["kind"])
             gone.append(dict(way=verdict["way"], why=got["why"]))
-            if got["why"] in ("askew", "left behind"):
+            if got["why"] in ("askew", "left behind", "blocked"):
                 facts["again"] = facts.get("again", 0) + 1
             spilled |= bool(room) and got["rise_mm"] > room
             self.true = got["pose"]
@@ -563,7 +563,7 @@ class Table:
         facts.update(off_mm=got["off_mm"], hard=facts["peak_n"] > oc.HARD_N)
         facts.update(reason=suit.words(told, verdict["suit"], got), took_s=got["took_s"])
         first = "、".join(f"{word}{facts[k]}次" for k, word in (("shoves", "推开挡路的东西"), ("pushes", "推着杯身转了"), ("hauls", "勾着把手拖近了")) if k in facts)
-        once = f"{facts['again']} 次刚动一点就看出没拿好，放回去重来了。" if "again" in facts else ""
+        once = f"{facts['again']} 次没拿好，退回去重来了。" if "again" in facts else ""
         aside = math.dist(got["beside"], self.pose[:2]) if got.get("beside") else 0
         level = abs(got.get("levelled", 0.))
         once += f"提起来看了一眼，杯子往旁边歪了 {level:.0f}°，转手腕端平了再走。" if level >= 3 else f"提起来看了一眼，杯子挂偏了 {aside:.0f} 毫米，放的时候按杯子改了落点。" if aside >= 5 else ""

@@ -36,7 +36,7 @@ close, so it went unnoticed. Mended after the check (play), replayed on that mug
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from itertools import takewhile
+from itertools import dropwhile, takewhile
 import copy
 import json
 import math
@@ -85,6 +85,10 @@ ASKEW_DEG, LEVEL_DEG, LEVELLED = 8., 12., .6     # LEVELLED: the part of the way
 BESIDE_MM = 30.                                  # at most so far the hand goes beside its usual place, so that the mug and not the hand comes to the middle of the tray
 FLAT_MM = 4., 8., 12., 16., 20., 24., 28.       # as at the tray: what hangs askew touches down with one edge, and the hand goes on until it stands, as far as its lean says
 LOOK_MM, FOLLOWS = 25., .6                      # drawn so far, it looks as well: a mug that came along less than this share of the way is not held, and would be pulled over
+# On the way to the mug with open jaws the arm pushes no harder than LIGHT_NM beyond its own weight, and a joint that stays BEHIND has met something
+REACHING, LIGHT_NM, BEHIND_DEG, BEHIND_S = ("down", "meet"), .6, 2., .25
+CAUGHT_DEG = 4.                                  # so far pushed away while the jaws close, a finger has caught below the handle and lifts the mug
+REACHING_LIGHT = True                            # False: as it was before, to compare (light_hand.py)
 SQUEEZE, JAW_RAD_S, LIFT_PER_S = .25, .15, 6.   # rad the jaw is told to close past the mug, its speed near the mug (about 15 mm/s), correction of sag
 
 
@@ -141,7 +145,7 @@ class Meter:
         self.model, self.data, self.part, self.cup = model, data, part, cup
         self.body, self.points, self.water = model.body("task_cylinder").id, points_of(model), Water(cup)
         self.inside = self.held = self.stands = False
-        self.tilt = self.peak = self.touch = self.push = self.hop = self.hung = 0.      # hung: its lean as the camera saw it when the arm stood still
+        self.tilt = self.peak = self.touch = self.push = self.hop = self.hung = self.hand = 0.      # hung: its lean as the camera saw it when the arm stood still; hand: how hard the open hand pressed on what it came to hold, N
         self.what = self.where = self.risen = ""
         self.beside, self.levelled = None, 0.                            # where its foot hung, when the hand sets it down by that; degrees the wrist turned to level it
         self.stood, self.came = None, 0.                                # where it stood before it was drawn, and how far it had come along at the look, mm
@@ -165,6 +169,13 @@ class Meter:
         low = float(place[:, 2].min())
         got = mug.contacts(model, data, self.part)
         support = got["floor_support_force_n"] + got["tray_support_force_n"]
+        if name in REACHING and got["fixed_jaw_force_n"] + got["moving_jaw_force_n"] > 0:
+            force, each = 0., np.zeros(6)
+            for i, c in enumerate(data.contact):
+                if {self.body, int(model.geom_bodyid[c.geom1]), int(model.geom_bodyid[c.geom2])} - set(self.points) == {self.body}:
+                    mujoco.mj_contactForce(model, data, i, each)
+                    force += float(np.linalg.norm(each[:3]))
+            self.hand = max(self.hand, force)
         if self.held:                                               # from the moment the jaws close
             rise = self.water.rise
             self.water.step(np.array(data.qvel[6:9]), self.axis(), dt)
@@ -197,6 +208,10 @@ class Meter:
                 q = (p @ data.xmat[b].reshape(3, 3).T + data.xpos[b] - data.xpos[self.body]) @ turn
                 if bool(((np.hypot(q[:, 0], q[:, 1]) < inner) & (abs(q[:, 2]) < self.cup.height / 2)).any()):
                     self.inside = True
+            for c in data.contact:                                     # the mouth is closed by a lid here: a finger that rests on it would be inside a real mug
+                if {self.body, int(model.geom_bodyid[c.geom1]), int(model.geom_bodyid[c.geom2])} - set(self.points) == {self.body} and c.dist <= 0:
+                    at = (c.pos - data.xpos[self.body]) @ turn
+                    self.inside |= bool(math.hypot(at[0], at[1]) < inner and at[2] > self.cup.height / 2 - .002)
 
 
 class Reach:
@@ -206,6 +221,12 @@ class Reach:
         self.model, self.way, self.data, self.frame = model, way, mujoco.MjData(model), model.site("gripperframe").id
         self.settings = dict(settings, pitch_down_rad=math.radians(way["pitch"]), wrist_roll_rad=math.radians(way["roll"]))
         self.q, self.yaw, self.first = np.array(start, float), math.radians(yaw), None
+
+    def tip(self, q):
+        """Where the finger tips are, m."""
+        self.data.qpos[:5] = q
+        mujoco.mj_kinematics(self.model, self.data)
+        return self.data.site_xpos[self.frame].copy()
 
     def touches(self, centre, heading, fixed):
         """Where the fixed jaw meets the mug that stands at `centre`."""
@@ -345,7 +366,8 @@ def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None, eye=N
         mujoco.mj_forward(*arm)
         return float(data.actuator_force[1] - arm[1].qfrc_bias[1])
 
-    hooked = getattr(meter, "hooked", False)
+    hooked, strong, taking = getattr(meter, "hooked", False), model.actuator_forcerange[:5].copy(), any(m[0] == "close" for m in moves)
+    been = [now[:5].copy()]                                            # where the arm came by, to go back the same way
     for name, poses, jaw, seconds in moves:
         poses = other.get(name, poses)
         seconds = feel.seconds(name, seconds) if feel else seconds
@@ -356,6 +378,8 @@ def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None, eye=N
             meter.stood = data.xpos[meter.body][:2].copy()
         if name == "lower":
             carried = load()
+        light, closing = (REACHING_LIGHT and taking and not hooked and name in names for names in (REACHING, ("close",)))
+        behind = 0
         for k in range(steps):
             f = (k + 1) / steps
             s = (f if name == "slowly down" else smooth(f)) * (len(rows) - 1)
@@ -369,6 +393,8 @@ def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None, eye=N
                 more[1:] = np.clip(more[1:] + LIFT_PER_S * dt * (want - data.qpos[:5])[1:], -.12, .12)
             data.ctrl[:5] = np.clip(want + more, model.actuator_ctrlrange[:5, 0], model.actuator_ctrlrange[:5, 1])
             data.ctrl[5] = now[5] + (f if name in ("close", "loosen") else smooth(f)) * (end - now[5])
+            if light:
+                model.actuator_forcerange[:5] = np.clip((data.qfrc_bias + model.dof_damping * data.qvel)[:5, None] + [-LIGHT_NM, LIGHT_NM], -strong[:, 1:], strong[:, 1:])
             mujoco.mj_step(model, data)
             mujoco.mj_forward(model, data)
             meter(name)
@@ -380,10 +406,22 @@ def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None, eye=N
                 return "tipped:" + name
             if stop and stop(meter):
                 return "stop:" + name
+            if REACHING_LIGHT and name in ("back down", "further down") and not hooked and k % 5 == 0 and empty(model, data, meter):
+                data.ctrl[:5] = data.qpos[:5]
+                return "gone"
             if name == "slowly down" and load() / carried < LEFT:        # the table carries the mug: only now may the jaws open
                 break
+            behind = behind + 1 if (light or closing) and np.degrees(abs(want - data.qpos[:5]).max()) > (BEHIND_DEG if light else CAUGHT_DEG) else 0
+            if behind * dt >= BEHIND_S:                                 # the hand sits on the mug, or on something else: not one step further, and back the way it came
+                data.ctrl[:5], meter.passed = data.qpos[:5], [*been, *rows[1:i + 1]][::-1]
+                break
         now = np.r_[want, data.ctrl[5]]
-        if name == "close" and empty(model, data, meter):
+        been.extend(rows[1:])
+        if light:
+            model.actuator_forcerange[:5] = strong
+            if behind * dt >= BEHIND_S:
+                return "blocked"
+        if name == "close" and (behind * dt >= BEHIND_S or empty(model, data, meter)):
             return "missed"
         if feel and name == "weigh":
             if not feel.held():                                          # it cannot weigh this: caught by something else than the jaws' faces
@@ -507,15 +545,21 @@ def run(model, data, moves, back, meter, reach, watch, trial, feel=None, eye=Non
     preview, ends as soon as it breaks a limit ("strict") or does what must never happen ("never")."""
     arm, stop = (reach.model, reach.data), {"strict": fails, "never": never}.get(trial)
     why = play(model, data, moves, meter, arm, watch, stop, feel, eye, anew)
-    if why == "slipped" and not meter.hooked and empty(model, data, meter):       # the mug slid out below and the jaws shut above its mouth: down again and they would be in it
-        back = [("away", back[1][1][-1:], None, 1.5), back[0], *back[2:]]
+    above = [("away", back[1][1][-1:], None, 1.5), back[0], *back[2:]] if back else []      # the mug slid out below and the jaws shut above its mouth: farther down they would be in it
+    if why == "slipped" and not meter.hooked and empty(model, data, meter):
+        back = above
     elif why in PUT_BACK:                                           # first back, the way it was lifted or drawn
         meet, lift = (next(m[1] for m in moves if m[0] in names) for names in (("meet",), ("lift", "draw")))
         flat = flat[:math.ceil(2000 * meter.cup.radius * math.sin(math.radians(min(meter.hung, 20))) / FLAT_MM[0])] if why == "askew" else []
         on = [("further down", flat, None, FLAT_MM[len(flat) - 1] / DOWN_MM_S)] if flat else []
         back = [("back down", [*lift[-2::-1], meet[-1]], None, 2.), *on, *back]
-    if why in ("missed", *PUT_BACK):
-        why = play(model, data, back, meter, arm, watch, stop) or why
+    elif why == "blocked":                                          # nothing to open, straight back
+        height = lambda q: reach.tip(q)[2]
+        up = list(dropwhile(lambda q: height(q) <= height(data.qpos[:5]), meter.passed))
+        back = [("away", up, None, 1. + travel([data.ctrl[:5], *up])), back[-1]]
+    if why in ("missed", "blocked", *PUT_BACK):
+        then = play(model, data, back, meter, arm, watch, stop)
+        why = (play(model, data, above, meter, arm, watch, stop) if then == "gone" else then) or why
     return why
 
 
@@ -640,13 +684,13 @@ def length(a, b):
 
 def result(model, data, m, why, aim):
     turn = data.xmat[m.body].reshape(3, 3)
-    return dict(inside=m.inside, rise_mm=round(m.water.rise, 1), risen=m.risen, tilt=round(m.tilt, 1), touch_mm_s=round(m.touch, 1), touched=m.where, hop_mm=round(m.hop, 2), hung=round(m.hung, 1), beside=m.beside, levelled=round(m.levelled, 1), came=round(m.came, 1), push_n=round(m.push, 1), peak_n=round(m.peak, 1), what=m.what,
+    return dict(inside=m.inside, rise_mm=round(m.water.rise, 1), risen=m.risen, tilt=round(m.tilt, 1), touch_mm_s=round(m.touch, 1), touched=m.where, hop_mm=round(m.hop, 2), hung=round(m.hung, 1), beside=m.beside, levelled=round(m.levelled, 1), came=round(m.came, 1), push_n=round(m.push, 1), peak_n=round(m.peak, 1), what=m.what, hand_n=round(m.hand, 1),
                 off_mm=round(1000 * math.dist(data.xpos[m.body][:2], aim), 1), end_tilt=round(m.lean(), 1),
                 **(m.others.result() if m.others.geoms else {}), pose=(1000 * float(data.xpos[m.body][0]), 1000 * float(data.xpos[m.body][1]), math.degrees(math.atan2(turn[1, 0], turn[0, 0])) % 360))
 
 
 def body(pitch, roll, z, past):
-    return dict(kind="body", pitch=pitch, roll=roll, z=z, past=past, gap=8, room=12, open=1.7, up=30)
+    return dict(kind="body", pitch=pitch, roll=roll, z=z, past=past, gap=20, room=6, open=1.7, up=30)
 
 
 # From outside, both jaws beside the mug. The lower the hold the sooner it is tried: people drink from the rim. The slanted ones go over the handle.

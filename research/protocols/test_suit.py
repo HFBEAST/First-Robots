@@ -1,6 +1,7 @@
 """Pace and squeeze that suit what is in the mug."""
 import math
 import unittest
+from unittest.mock import patch
 
 from research.protocols import gentle as g
 from research.protocols import suit as u
@@ -59,7 +60,10 @@ class Suit(unittest.TestCase):
         """A layout of the first test: the finger had caught the handle and the mug was dragged along. Hot or not, it must stay where it was."""
         way, seen, true = dict(g.WAYS[0]), CAUGHT["seen"], CAUGHT["stood"]
         self.assertEqual({k: way[k] for k in CAUGHT["way"]}, CAUGHT["way"])
-        row = u.go(way, dict(jaw_nm=1.5, free=3, jaws=3, hot=True), seen, true, CAUGHT["physics"], wrong_nm=CAUGHT["wrong_nm"])
+        go = lambda way: u.go(way, dict(jaw_nm=1.5, free=3, jaws=3, hot=True), seen, true, CAUGHT["physics"], wrong_nm=CAUGHT["wrong_nm"])
+        self.assertTrue(go(way)["good"])                                         # the wide hand of 2 January does not catch it
+        with patch.object(g, "REACHING_LIGHT", False):                           # as the hand was then
+            row = go(dict(way, gap=8, room=12))
         self.assertEqual(row["why"], "slipped")
         self.assertLess(math.dist(row["pose"][:2], true[:2]), 10)
         self.assertLess(row["end_tilt"], 1)

@@ -144,8 +144,8 @@ def hold(way):
 
 
 def worn(goes):
-    """Holds on which the mug hung askew, or from which it was left behind, twice since a person moved it: another one is tried then."""
-    return {h for h, n in Counter(hold(d["way"]) for d in goes if d["why"] in ("askew", "left behind")).items() if n > 1}
+    """Holds on which the mug hung askew, from which it was left behind, or at which the hand came down on it, twice since a person moved it: another one is tried then."""
+    return {h for h, n in Counter(hold(d["way"]) for d in goes if d["why"] in ("askew", "left behind", "blocked")).items() if n > 1}
 
 
 def look(things, rng):
