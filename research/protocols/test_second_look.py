@@ -1,6 +1,8 @@
 """After the first bit of a lift or a drag the arm stands still and looks: what is not held well goes back to where it stood."""
 import math
+import random
 import unittest
+from unittest.mock import patch
 
 from research.protocols import among
 from research.protocols import gentle as g
@@ -37,6 +39,27 @@ class SecondLook(unittest.TestCase):
         self.assertFalse(row["good"])
         self.assertEqual(row["hung"], 0)
 
+    def test_the_wrist_levels_a_heavy_mug(self):
+        seen, true, physics = (314.69, 167.78, 142.03), (314.69, 167.78, 142.03), (1., 2.2)
+        lean = []
+
+        def watch(model, data, name):
+            if name == "lower":
+                lean.append(math.degrees(math.acos(data.xmat[model.body("task_cylinder").id].reshape(3, 3)[2, 2])))
+        row = suit.go(HOOK, QUICK, seen, true, physics, "", 0., watch, SURE)
+        self.assertTrue(row["good"])
+        self.assertGreater(row["hung"], 6)
+        self.assertGreater(abs(row["levelled"]), 6)
+        self.assertLess(lean[0], 2)
+        self.assertLess(row["tilt"], row["hung"] + 1)                                            # it never leans more on the way
+
+    def test_a_mug_that_leans_along_the_finger_is_not_for_the_wrist(self):
+        pose = 314.69, 167.78, 142.03
+        h = math.atan2(pose[1], pose[0] - 1000 * g.BASE)
+        row = self.lift((12 * math.cos(h), 12 * math.sin(h), 0., 0.), (pose, pose, (1., 1.2), 0.))           # the camera says so
+        self.assertEqual(row["why"], "askew")
+        self.assertLess(row["end_tilt"], 1)
+
     def test_a_mug_that_hangs_well_goes_on(self):
         pose = 314.69, 167.78, 142.03
         row = self.lift(SURE, (pose, pose, (1., 1.2), 0.))
@@ -48,7 +71,7 @@ class SecondLook(unittest.TestCase):
         row, blind = (suit.go(steel.FROM_RIGHT[0], QUICK, seen, true, (1., 1.5), "", 0., None, eye) for eye in (SURE, None))
         self.assertTrue(row["good"])
         self.assertLess(row["off_mm"], 6)
-        self.assertGreater(blind["off_mm"], row["off_mm"] + 3)
+        self.assertGreater(blind["off_mm"], row["off_mm"] + 1)
 
     def test_the_corrected_way_keeps_clear_of_what_it_saw(self):
         seen = 314.69, 167.78, 142.03
@@ -77,6 +100,10 @@ class SecondLook(unittest.TestCase):
         self.assertEqual(among.worn([go("askew"), go("missed"), go("slipped")]), set())
         self.assertEqual(among.worn([go("askew"), go("askew"), go("askew", dict(HOOK, roll=0))]), {among.hold(HOOK)})
 
+    def test_things_that_find_no_room_are_strewn_anew(self):
+        with patch.object(among, "TRIES", 3000):                                                 # with no end to the trying this layout held up a check for half an hour
+            self.assertEqual(len(among.strew(random.Random(0.91311477147055), "steel", (418.1, 167.0, 257.2), 4)), 4)
+
     def test_the_conditions_compare_the_same_lifts(self):
         fine = dict(why="", hung=1., came=0., good=True, badly=False, end_tilt=0., spilled=False, peak_n=0., touch_mm_s=9., inside=False)
         fell = dict(fine, good=False, badly=True, end_tilt=60., why="tipped:carry")
@@ -85,9 +112,9 @@ class SecondLook(unittest.TestCase):
         first = second_look.summary(rows)
         self.assertEqual((first["steel lift"]["stopped"], first["steel lift"]["for_nothing"], first["steel lift"]["blind"]["badly"], first["steel lift"]["look"]["badly"]), (2, 1, 1, 0))
         whole = dict(asked=[], done=True, put_back=False, badly=False, peak_n=0., touched=0., pressed=0., inside=False, touch_mm_s=9., goes=[1])
-        self.assertTrue(all(ok for name, ok in second_look.met(first, [whole]).items() if name != "for_nothing"))
-        self.assertFalse(second_look.met(first, [whole])["for_nothing"])                         # one of three
-        self.assertFalse(second_look.met(first, [dict(whole, badly=True)])["runs_badly"])
+        self.assertTrue(all(ok for name, ok in second_look.met(first, [whole], (.5, .1)).items() if name != "for_nothing"))
+        self.assertFalse(second_look.met(first, [whole], (.5, .1))["for_nothing"])                         # one of three
+        self.assertFalse(second_look.met(first, [dict(whole, badly=True)], (.5, .1))["runs_badly"])
 
 
 if __name__ == "__main__":

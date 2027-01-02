@@ -65,6 +65,7 @@ from research.protocols import pick_a_way as pw
 from research.protocols import real_mug_chain as chain
 
 MUG_KG, MOST_KG = .3, {g.CUPS["small"]: .6, g.CUPS["steel"]: 1.03}        # the empty mug, known (for the steel one assumed too); filled to the rim
+LEAN_DEG = 5.                                                              # for each 300 g
 ERROR_NM = .1                                                             # the shoulder may feel this much wrong: twice the friction of a joint of the arm
 TOO_HEAVY = .93                                                          # of what the shoulder's motor can give: then the mug goes back to where it stood
 STRAIN = .9                                                               # quicker than usual only while the shoulder's motor has a tenth to spare
@@ -168,6 +169,11 @@ class Feel:
             return False
         self.decide()
         return self.near_limit > TOO_HEAVY
+
+    def lean(self):
+        """So far the steel mug may lean sideways by its weight alone, degrees. More than that and the finger is askew in the handle: of 17 mugs that leaned 9 degrees
+        or more all 5 that ended badly were beyond this, but 10 of the 12 that ended well too."""
+        return LEAN_DEG * self.kg / MUG_KG
 
     def light(self):
         """Up to this it may be an empty mug, kg."""

@@ -167,15 +167,18 @@ def layouts(seed, count, cup):
     return rows
 
 
+TRIES = 20000                                       # no layout used so far needed as many for one thing; without an end the fourth of seed 2027010205 was sought for half an hour
+
+
 def strew(rng, cup, pose, n):
-    """n different things, in m, with weight and friction."""
+    """n different things, in m, with weight and friction. When there is no room left for one, all are strewn anew."""
     c, tray = g.CUPS[cup], ("box", *g.TRAY, 0, .105, .076, 0, 0.)
     a = math.radians(pose[2])
     mug = [(pose[0] / 1000 + k * .012 * math.cos(a), pose[1] / 1000 + k * .012 * math.sin(a)) for k in range(8)]
     out = []
     for name in rng.sample(list(o.THINGS), n):
         kind, wide, deep, high, kg = o.THINGS[name]
-        while True:
+        for _ in range(TRIES):
             turn = 0. if kind == "can" else rng.uniform(-math.pi, math.pi)
             x, y = rng.uniform(.16, .5), rng.uniform(-.29, .25)
             t = (kind, x, y, high / 2000, wide / 2000, deep / 2000, high / 2000, turn, kg * rng.uniform(.6, 1.5), o.SLIDE * rng.uniform(.5, 1.5), name)
@@ -186,6 +189,8 @@ def strew(rng, cup, pose, n):
                 continue
             out.append(t)
             break
+        else:
+            return strew(rng, cup, pose, n)
     return out
 
 
@@ -231,7 +236,7 @@ def one(job, each=map, run=lambda f, *a: f(*a), blind=False, suits=None, looks=T
             continue
         row = run(play, move, way, suit, pose, true, things, (rub, full), wrong_nm, seen, None, eye(second) if looks else None)
         since += 1
-        goes.append(dict(row, move=move, way={k: x for k, x in way.items() if k not in ("route", "come", "go", "path", "way", "others")}, pushed=things[way["thing"]][10] if move == "shove" else None, seen=pose, stood=true))
+        goes.append(dict(row, move=move, suit=suit, way={k: x for k, x in way.items() if k not in ("route", "come", "go", "path", "way", "others")}, pushed=things[way["thing"]][10] if move == "shove" else None, seen=pose, stood=true))
         if move == "shove" and (not row["ok"] or sum(d["pushed"] == goes[-1]["pushed"] for d in goes) == PUSHES):
             kept.add(goes[-1]["pushed"])                          # once it did not go as thought, or twice as it did: not again
         things = [(*t[:1], *p[:3], *t[4:7], p[3], *t[8:]) for t, p in zip(things, row["things"])] if row.get("things") else things
@@ -278,7 +283,12 @@ def eye(rng):
 
 def every(jobs, blind=False, suits=None, looks=True, worse=1.):
     with ProcessPoolExecutor(18) as pool, ThreadPoolExecutor(12) as threads:
-        return list(threads.map(lambda job: one(job, pool.map, lambda f, *a: pool.submit(f, *a).result(), blind, suits, looks, worse), jobs))
+        rows = []
+        for row in threads.map(lambda job: one(job, pool.map, lambda f, *a: pool.submit(f, *a).result(), blind, suits, looks, worse), jobs):
+            rows.append(row)
+            if len(rows) % 20 == 0 and len(jobs) > 20:
+                print("%d of %d, %s" % (len(rows), len(jobs), time.strftime("%H:%M")), file=sys.stderr, flush=True)
+        return rows
 
 
 def summary(rows):

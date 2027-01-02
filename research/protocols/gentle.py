@@ -37,6 +37,7 @@ close, so it went unnoticed. Mended after the check (play), replayed on that mug
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from itertools import takewhile
+import copy
 import json
 import math
 from pathlib import Path
@@ -74,7 +75,13 @@ TABLE = "settle", "down", "meet", "close", "yield", "back down", "further down",
 EMPTY_RAD = .08                                # a jaw that comes this near to where it was told to close holds nothing (it stops .15 to .55 short when it holds the mug)
 THIN_RAD = .04                                 # the same for the top bar of the steel mug's handle: 8 mm, the jaw stops about .1 short of its own end
 PUT_BACK = "slipped", "heavy", "askew", "left behind"         # the mug has left the table a little, or been drawn a little, and goes back to where it stood
-ASKEW_DEG = 8.                                  # lifted a little, the arm stands still and the camera looks: a mug that leans more is put back. In 191 lifts of the steel mug the three that ended badly leaned 9, 11 and 17 degrees at this moment, those that ended well at most 8
+# Lifted a little, the arm stands still and the camera looks. A mug hangs askew sideways, about the finger it hangs on, for two reasons. It is heavy and presses the
+# jaw open, whose motor is at its limit: taken again it hangs so again (18 of 21), but the wrist, which has strength to spare, can level it. Or the finger went in
+# askew, as the handle was seen 10 degrees or more wrong: then it slips, or is caught when the hand leaves, level or not. The weight tells them apart: what leans more than
+# Feel.lean allows, or than LEVEL_DEG when it was not weighed, goes back. What leans the other way slips, and goes back as well. Of 515 lifts of the steel mug 4
+# ended badly and 25 were put back; 6 and 48 when all that leaned 8 degrees either way went back; 19 when none did. As the limit for the other way 6, 8 and
+# 12 degrees left 4, 4 and 6 to end badly
+ASKEW_DEG, LEVEL_DEG, LEVELLED = 8., 12., .6     # LEVELLED: the part of the way to the tray in which the wrist turns
 BESIDE_MM = 30.                                  # at most so far the hand goes beside its usual place, so that the mug and not the hand comes to the middle of the tray
 FLAT_MM = 4., 8., 12., 16., 20., 24., 28.       # as at the tray: what hangs askew touches down with one edge, and the hand goes on until it stands, as far as its lean says
 LOOK_MM, FOLLOWS = 25., .6                      # drawn so far, it looks as well: a mug that came along less than this share of the way is not held, and would be pulled over
@@ -136,7 +143,7 @@ class Meter:
         self.inside = self.held = self.stands = False
         self.tilt = self.peak = self.touch = self.push = self.hop = self.hung = 0.      # hung: its lean as the camera saw it when the arm stood still
         self.what = self.where = self.risen = ""
-        self.beside = None                                          # where its foot hung, when the hand sets it down by that
+        self.beside, self.levelled = None, 0.                            # where its foot hung, when the hand sets it down by that; degrees the wrist turned to level it
         self.stood, self.came = None, 0.                                # where it stood before it was drawn, and how far it had come along at the look, mm
         self.k, self.low, self.others = 0, None, others.Watch(model, data)
         self.room, self.most = FREE_MM, RISE_MM                      # mm the water has to the rim, and how far it may climb
@@ -328,8 +335,8 @@ def smooth(f):
 def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None, eye=None, anew=None):
     """moves: (name, joint poses or None, jaw or None, seconds). `arm`: model and data of the arm without the mug, which tell what the motors
     carry of their own. `feel` (suit.py) may change the pace and the squeeze on the way. `eye`: how wrong the camera sees the lean of the mug, degrees
-    to the front and to the left, and where its foot is, m; None: it does not look on the way, as in all previews. `anew`: given where the foot hangs, the joint
-    poses of the moves that follow, by name. Returns why it was broken off, or ""."""
+    to the front and to the left, and where its foot is, m; None: it does not look on the way, as in all previews. `anew`: given where the foot hangs and how
+    far the mug leans to the left about the finger, the joint poses of the moves that follow, by name. Returns why it was broken off, or ""."""
     now, dt, more, carried, other = data.ctrl[:6].copy(), model.opt.timestep, np.zeros(5), None, {}
 
     def load():
@@ -388,12 +395,15 @@ def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None, eye=N
             if meter.came < FOLLOWS * LOOK_MM:
                 return "left behind"
         if eye and name == "weigh":
-            meter.hung = math.hypot(*(math.degrees(math.atan2(a, meter.axis()[2])) + off for a, off in zip(meter.axis()[:2], eye)))
-            if meter.hung > ASKEW_DEG:
+            front, left = (math.degrees(math.atan2(a, meter.axis()[2])) + off for a, off in zip(meter.axis()[:2], eye))
+            meter.hung, h = math.hypot(front, left), -data.qpos[0]
+            side = left * math.cos(h) - front * math.sin(h) if hooked else 0.                 # about the finger it hangs on: the wrist can make that good
+            if math.sqrt(max(0., meter.hung ** 2 - side ** 2)) > ASKEW_DEG or abs(side) > (feel.lean() if feel else LEVEL_DEG):
                 return "askew"
             hangs = meter.foot() + np.array(eye[2:])
-            other = anew(hangs) if anew else {}
-            meter.beside = [round(1000 * float(v), 1) for v in hangs] if other else None
+            other = anew(hangs, side) if anew else {}
+            if other:
+                meter.beside, meter.levelled = [round(1000 * float(v), 1) for v in hangs], side
     return ""
 
 
@@ -524,13 +534,29 @@ def route(reach, way, seen, hangs=None):
     return poses, a, b, low, deep
 
 
-def beside_plan(reach, way, seen, hangs):
-    """The rest of the way, by name, for a mug whose foot hangs at `hangs`; nothing when the arm cannot get there or would meet one of the things
-    it saw (way["known"]): then it goes as planned. The hand leaves as planned in any case: then the mug stands where it was meant to."""
+def levelled(reach, hangs, side):
+    """The wrist turned by as much as the mug leans sideways, and where its foot is then: the finger stays where it is in the handle."""
+    turned = copy.copy(reach)
+    turned.q, turned.settings = reach.q.copy(), dict(reach.settings, wrist_roll_rad=reach.settings["wrist_roll_rad"] - math.radians(side))
+    h, yaw, angle = -reach.q[0], reach.yaw - reach.q[0] - reach.first, math.radians(side)
+    about, held = -np.array([math.cos(h), math.sin(h), 0.]), np.array([LINK * math.cos(yaw), LINK * math.sin(yaw), reach.way["z"] / 1000])
+    swing = held * (math.cos(angle) - 1) + np.cross(about, held) * math.sin(angle) + about * (about @ held) * (1 - math.cos(angle))
+    return turned, np.add(hangs, swing[:2])
+
+
+def beside_plan(reach, way, seen, hangs, side=0., planned=()):
+    """The rest of the way, by name, for a mug whose foot hangs at `hangs` and that leans `side` degrees to the left about the finger; nothing when the
+    arm cannot get there or would meet one of the things it saw (way["known"]): then it goes as `planned`. The wrist levels the mug on the first
+    part of the way. The hand leaves as planned in any case: then the mug stands where it was meant to."""
+    if side:
+        reach, hangs = levelled(reach, hangs, side)
     (_, _, over, lower, slow, _), a, b, *_ = route(reach, way, seen, hangs)
     held = [*over, *lower, *slow]
     if any(q is None for q in held):
         return {}
+    if side:
+        over = [q0 + min(1., (i + 1) / (LEVELLED * len(over))) * (q - q0) for i, (q0, q) in enumerate(zip(planned, over))]
+        held = [*over, *lower, *slow]
     if way.get("known"):
         up, off, yaw, first = way["up"] / 1000, np.subtract(hangs, a), math.radians(seen[2]), math.atan2(a[1], a[0] - BASE)
         places, high = [*line(a, b, 13, way.get("round", 0) / 1000)[1:], *[b] * (len(lower) + len(slow))], [up] * len(over) + list(np.linspace(up, .01, 4)[1:]) + [.004] * len(slow)
@@ -561,7 +587,7 @@ def take(way, seen, true, physics=None, watch=None, trial="", feel=None, eye=Non
     if feel:
         moves = feel.start(moves, meter, reach.model, a, b, up, physics)
     flat = [reach(a, low - h / 1000) for h in FLAT_MM] if eye and hook else []
-    why = run(model, data, moves, back, meter, reach, watch, trial, feel, eye, list(takewhile(lambda q: q is not None, flat)), lambda hangs: beside_plan(reach, way, seen, hangs))
+    why = run(model, data, moves, back, meter, reach, watch, trial, feel, eye, list(takewhile(lambda q: q is not None, flat)), lambda hangs, side: beside_plan(reach, way, seen, hangs, side, over))
     row = result(model, data, meter, why, b)
     got = mug.contacts(model, data, part)
     stands = bool(got["tray_support_force_n"] > 0 and got["fixed_jaw_force_n"] == got["moving_jaw_force_n"] == 0 and np.all(tray.margin_xy(model, data) >= 0))
@@ -607,7 +633,7 @@ def length(a, b):
 
 def result(model, data, m, why, aim):
     turn = data.xmat[m.body].reshape(3, 3)
-    return dict(inside=m.inside, rise_mm=round(m.water.rise, 1), risen=m.risen, tilt=round(m.tilt, 1), touch_mm_s=round(m.touch, 1), touched=m.where, hop_mm=round(m.hop, 2), hung=round(m.hung, 1), beside=m.beside, came=round(m.came, 1), push_n=round(m.push, 1), peak_n=round(m.peak, 1), what=m.what,
+    return dict(inside=m.inside, rise_mm=round(m.water.rise, 1), risen=m.risen, tilt=round(m.tilt, 1), touch_mm_s=round(m.touch, 1), touched=m.where, hop_mm=round(m.hop, 2), hung=round(m.hung, 1), beside=m.beside, levelled=round(m.levelled, 1), came=round(m.came, 1), push_n=round(m.push, 1), peak_n=round(m.peak, 1), what=m.what,
                 off_mm=round(1000 * math.dist(data.xpos[m.body][:2], aim), 1), end_tilt=round(m.lean(), 1),
                 **(m.others.result() if m.others.geoms else {}), pose=(1000 * float(data.xpos[m.body][0]), 1000 * float(data.xpos[m.body][1]), math.degrees(math.atan2(turn[1, 0], turn[0, 0])) % 360))
 

@@ -564,6 +564,9 @@ class Table:
         facts.update(reason=suit.words(told, verdict["suit"], got), took_s=got["took_s"])
         first = "、".join(f"{word}{facts[k]}次" for k, word in (("shoves", "推开挡路的东西"), ("pushes", "推着杯身转了"), ("hauls", "勾着把手拖近了")) if k in facts)
         once = f"{facts['again']} 次刚动一点就看出没拿好，放回去重来了。" if "again" in facts else ""
+        aside = math.dist(got["beside"], self.pose[:2]) if got.get("beside") else 0
+        level = abs(got.get("levelled", 0.))
+        once += f"提起来看了一眼，杯子往旁边歪了 {level:.0f}°，转手腕端平了再走。" if level >= 3 else f"提起来看了一眼，杯子挂偏了 {aside:.0f} 毫米，放的时候按杯子改了落点。" if aside >= 5 else ""
         done = once + ("先拉近，再搬。" if "pulled_mm" in facts else f"先{first}，杯子到了好提的位置才提。" if first else "") + "杯子已经放进托盘，托盘托住以后才松手，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
         end(got["good"] and not spilled, done if got["good"] and not spilled else "搬到了，可是水晃出来了。" if got["good"] else "没有做好：杯子没有稳稳地站在托盘里。")
 
