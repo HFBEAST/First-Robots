@@ -383,7 +383,7 @@ def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None, eye=N
             if name == "slowly down" and load() / carried < LEFT:        # the table carries the mug: only now may the jaws open
                 break
         now = np.r_[want, data.ctrl[5]]
-        if name == "close" and data.qpos[5] - max(end, model.jnt_range[5, 0]) < (EMPTY_RAD if meter.cup is CUPS["small"] else THIN_RAD):           # the jaw's own angle tells: there is nothing between the jaws
+        if name == "close" and empty(model, data, meter):
             return "missed"
         if feel and name == "weigh":
             if not feel.held():                                          # it cannot weigh this: caught by something else than the jaws' faces
@@ -497,12 +497,19 @@ def fails(m):
     return m.others.force > 0 or m.inside or m.peak > oc.HARD_N or m.water.rise > m.most or m.touch > TOUCH_MM_S or m.hop > HOP_MM
 
 
+def empty(model, data, meter):
+    """The jaw's own angle tells: there is nothing between the jaws."""
+    return data.qpos[5] - max(data.ctrl[5], model.jnt_range[5, 0]) < (EMPTY_RAD if meter.cup is CUPS["small"] else THIN_RAD)
+
+
 def run(model, data, moves, back, meter, reach, watch, trial, feel=None, eye=None, flat=(), anew=None):
     """`flat`: joint angles that lead the hand on below where it took the mug, until one that hung askew stands flat. `anew`: as in play. `trial`: a
     preview, ends as soon as it breaks a limit ("strict") or does what must never happen ("never")."""
     arm, stop = (reach.model, reach.data), {"strict": fails, "never": never}.get(trial)
     why = play(model, data, moves, meter, arm, watch, stop, feel, eye, anew)
-    if why in PUT_BACK:                                             # first back, the way it was lifted or drawn
+    if why == "slipped" and not meter.hooked and empty(model, data, meter):       # the mug slid out below and the jaws shut above its mouth: down again and they would be in it
+        back = [("away", back[1][1][-1:], None, 1.5), back[0], *back[2:]]
+    elif why in PUT_BACK:                                           # first back, the way it was lifted or drawn
         meet, lift = (next(m[1] for m in moves if m[0] in names) for names in (("meet",), ("lift", "draw")))
         flat = flat[:math.ceil(2000 * meter.cup.radius * math.sin(math.radians(min(meter.hung, 20))) / FLAT_MM[0])] if why == "askew" else []
         on = [("further down", flat, None, FLAT_MM[len(flat) - 1] / DOWN_MM_S)] if flat else []

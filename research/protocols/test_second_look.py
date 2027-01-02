@@ -1,4 +1,5 @@
 """After the first bit of a lift or a drag the arm stands still and looks: what is not held well goes back to where it stood."""
+import json
 import math
 import random
 import unittest
@@ -103,6 +104,20 @@ class SecondLook(unittest.TestCase):
     def test_things_that_find_no_room_are_strewn_anew(self):
         with patch.object(among, "TRIES", 3000):                                                 # with no end to the trying this layout held up a check for half an hour
             self.assertEqual(len(among.strew(random.Random(0.91311477147055), "steel", (418.1, 167.0, 257.2), 4)), 4)
+
+    def test_the_hand_does_not_follow_a_mug_that_slid_out(self):
+        """The jaws shut above the mouth of the small mug; down again, as it was, they were inside it."""
+        case = [c for c in json.loads(second_look.CASES.read_text(encoding="utf-8")) if c["cup"] == "small"][6]
+        row = second_look.one(("small6 2", case, "8"))
+        for eye in ("look", "blind"):
+            self.assertEqual((row[eye]["why"], row[eye]["inside"], row[eye]["peak_n"]), ("slipped", False, 0.))
+            self.assertLess(row[eye]["end_tilt"], 1)
+
+    def test_each_mug_and_motion_of_the_check_runs(self):
+        cases = json.loads(second_look.CASES.read_text(encoding="utf-8"))                         # the limit by weight was tried on the steel mug only, and broke the check on the small one
+        for cup, move in (("steel", "lift"), ("small", "lift"), ("small", "drag")):
+            row = second_look.one(("test", next(c for c in cases if (c["cup"], c["move"]) == (cup, move)), "test"))
+            self.assertEqual(row["look"]["levelled"] != 0, cup == "steel", (cup, move))                # only the steel mug hangs on a finger
 
     def test_the_conditions_compare_the_same_lifts(self):
         fine = dict(why="", hung=1., came=0., good=True, badly=False, end_tilt=0., spilled=False, peak_n=0., touch_mm_s=9., inside=False)

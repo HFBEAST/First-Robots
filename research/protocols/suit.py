@@ -173,6 +173,7 @@ class Feel:
     def lean(self):
         """So far the steel mug may lean sideways by its weight alone, degrees. More than that and the finger is askew in the handle: of 17 mugs that leaned 9 degrees
         or more all 5 that ended badly were beyond this, but 10 of the 12 that ended well too."""
+        self.decide()
         return LEAN_DEG * self.kg / MUG_KG
 
     def light(self):

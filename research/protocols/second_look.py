@@ -34,6 +34,8 @@ weight explains, and go back. Practice on the same 515 lifts: 4 badly and 25 put
 weight: 1 badly, a handle seen 13 degrees wrong, which led to the limit by weight. The same conditions, and two are sharper:
 - with the look at most a third as many lifts and drags end badly as without;
 - of the lifts that would have gone well without it, it puts back at most 5 %.
+Begun twice: the first time it broke off after two minutes at a small mug, whose weight had not been worked out when the limit by weight was asked for; no number of it
+was seen. The same seed again, with that mended, and one thing more that practice showed: the hand no longer goes down after a mug that slid right out of it.
 `python -m research.protocols.second_look DRAWS SEED [FILE]`; `... final`, `... final2`"""
 import json
 import random
@@ -120,9 +122,10 @@ if __name__ == "__main__":
             print(r["cup"], r["move"], r["case"], *({k: r[w][k] for k in ("why", "hung", "came", "tilt", "peak_n", "what", "touch_mm_s", "badly")} for w in ("look", "blind")), sep="  ")
     print("%.0f s" % (time.time() - begin), flush=True)
     if seed:
-        runs = among.every(jobs)
-        out = dict(seed=seed, met=met(summary(rows), runs, limits), summary=summary(rows), whole=among.summary(runs), rows=rows, runs=runs)
-        result.write_text(json.dumps(out, ensure_ascii=False, indent=None, default=float).replace('}, {"case"', '},\n{"case"').replace('}, {"cup"', '},\n{"cup"') + "\n", encoding="utf-8", newline="\n")
+        for runs in ([], None):                                       # the first part is kept before the second begins
+            runs = among.every(jobs) if runs is None else runs
+            out = dict(seed=seed, met=met(summary(rows), runs, limits), summary=summary(rows), whole=among.summary(runs), rows=rows, runs=runs)
+            result.write_text(json.dumps(out, ensure_ascii=False, indent=None, default=float).replace('}, {"case"', '},\n{"case"').replace('}, {"cup"', '},\n{"cup"') + "\n", encoding="utf-8", newline="\n")
         print(json.dumps(out["met"]))
         among.report(runs)
         print("%.0f s" % (time.time() - begin))
