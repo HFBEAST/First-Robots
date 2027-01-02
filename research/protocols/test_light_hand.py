@@ -122,6 +122,13 @@ class LightHand(unittest.TestCase):
         self.assertLess(row["end_tilt"], 1)
         self.assertLess(names.index("loosen"), names.index("away"))
 
+    def test_the_hand_leaves_a_handle_backwards_before_it_goes_up(self):
+        """Left leaning 20 degrees on the finger by the first check, and by the program before."""
+        job = "271 0", CASES[271], l.SEED, 1.
+        self.assertEqual([l.one(job)["now"][k] for k in ("good", "badly")], [True, False])
+        with patch.object(g, "OUT_MM", 0.):
+            self.assertTrue(l.one(job)["now"]["badly"])
+
     def test_a_hold_that_met_the_mug_twice_is_left_out(self):
         way = g.WAYS[1]
         self.assertEqual(among.worn([dict(why="blocked", way=way)]), set())

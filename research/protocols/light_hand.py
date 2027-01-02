@@ -43,9 +43,9 @@ Second: 60 whole runs of the small mug among other things on new layouts:
 
 The first check (3 January) found one new fault of this change: of 68 mugs let go or not touched 2 did not stand, both put back by the handle while being drawn.
 The jaws are nearly shut on a handle, the arm took that for an empty hand, went up first and lifted the mug by it. Now only a hand round the outside
-can be taken for empty on the way back (gentle.slid_out); both stand when played again.
-The second and last check, written before its run: the first part once more with seed 2027010301, 1300 goes, the same conditions. The whole runs are not repeated as long
-as none of them put back a mug held by its handle: then the change cannot have touched them. Otherwise they are, with seed 2027010302.
+can be taken for empty on the way back (gentle.slid_out); both stand when played again. The other 4 that ended badly, and before as well, were left leaning
+on a finger that went up below the handle: now the hand first goes back 30 mm (gentle.drag_route). Played again none of the 180 drags ends badly.
+The second and last check, written before its run: the first part once more with seed 2027010301, 1300 goes, and the 60 whole runs with seed 2027010302; the same conditions.
 `python -m research.protocols.light_hand DRAWS SEED [TIMES]`; `... whole COUNT SEED`; `... final`; `... again`"""
 import json
 import random
@@ -148,10 +148,15 @@ if __name__ == "__main__":
     elif sys.argv[1] == "again":
         if RESULT_2.exists():
             sys.exit("done already, two checks are the most")
+        jobs = among.layouts(AGAIN + 1, LAYOUTS, "small")
         rows = every(DRAWS, AGAIN)
-        show(rows)
-        save(RESULT_2, seed=AGAIN, met={k: v for k, v in met(rows, []).items() if k in PARTS}, summary=summary(rows), rows=rows)
+        show(rows), took()
         print(json.dumps({k: v for k, v in met(rows, []).items() if k in PARTS}))
+        for runs in ([], None):
+            runs = among.every(jobs) if runs is None else runs
+            save(RESULT_2, seed=AGAIN, met=met(rows, runs), summary=summary(rows), whole=among.summary(runs), rows=rows, runs=runs)
+        print(json.dumps(met(rows, runs)))
+        show_runs(runs)
     elif sys.argv[1] != "final":
         show(every(int(sys.argv[1]), sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 1.))
     elif RESULT.exists():

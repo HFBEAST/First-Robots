@@ -87,6 +87,7 @@ FLAT_MM = 4., 8., 12., 16., 20., 24., 28.       # as at the tray: what hangs ask
 LOOK_MM, FOLLOWS = 25., .6                      # drawn so far, it looks as well: a mug that came along less than this share of the way is not held, and would be pulled over
 # On the way to the mug with open jaws the arm pushes no harder than LIGHT_NM beyond its own weight, and a joint that stays BEHIND has met something
 REACHING, LIGHT_NM, BEHIND_DEG, BEHIND_S = ("down", "meet"), .6, 2., .25
+OUT_MM = 30.                                     # from a handle the hand goes back so far before it goes up, or a finger takes the handle along
 CAUGHT_DEG = 4.                                  # so far pushed away while the jaws close, a finger has caught below the handle and lifts the mug
 REACHING_LIGHT = True                            # False: as it was before, to compare (light_hand.py)
 SQUEEZE, JAW_RAD_S, LIFT_PER_S = .25, .15, 6.   # rad the jaw is told to close past the mug, its speed near the mug (about 15 mm/s), correction of sag
@@ -658,6 +659,11 @@ def drag_route(reach, way, seen, turn=0):
     goal = pc.target(seen, turn)
     a, b, low, up, gap = (seen[0] / 1000, seen[1] / 1000), (goal[0] / 1000, goal[1] / 1000), way["z"] / 1000, way["up"] / 1000, way["gap"] / 1000
     poses = [[reach(a, low + up + .02, gap), reach(a, low, gap), reach(a, low)], [reach(c, low - PRESS_MM / 1000) for c in line(a, b, 25)[1:]], [reach(b, h, gap) for h in np.linspace(low, low + up + .02, 4)]]
+    if way["kind"] == "bar" and poses[2][0] is not None:
+        out = [(BASE + (b[0] - BASE) * f, b[1] * f) for f in 1 - np.linspace(0, OUT_MM, 4)[1:] / 1000 / math.hypot(b[0] - BASE, b[1])]
+        reach.q[:5] = poses[2][0]
+        off = [reach(c, low, gap) for c in out] + [reach(out[-1], h, gap) for h in np.linspace(low, low + up + .02, 4)[1:]]
+        poses[2] = poses[2] if any(q is None for q in off) else [poses[2][0], *off]
     return poses, a, b
 
 
