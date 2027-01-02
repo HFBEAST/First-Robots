@@ -44,6 +44,7 @@ from research.protocols import suit as s
 FINAL, RESULT, LIKE_BARE = (60, 2027010203), Path("research/reports/20270102-among.json"), .6
 GOES, ASKS, PUSHES, FELL_DEG, KEPT_MM = 7, 2, 2, 15, 15                    # goes before it asks, and how often; how often it pushes the same thing; a thing that leans so far has fallen; one nobody meant to touch that moved so far was knocked away
 SEEN = dict(at=3.3, wider=5., size=3., high=5., turn=5.)      # how wrong a thing is seen (one sigma; mm, degrees): at as for the mug; wider: seen that much too wide, by five photos of the two mugs measured as things nobody knew
+EYE = 2., 3.3                                                     # how wrong the second look is (one sigma): degrees of lean and mm of its place, per axis. Three photos of the big mug standing upright said 1.4 degrees at most, 2.1 with half of it hidden
 CLEAR, TALL = ("glass",), .25                                   # the depth camera sees no height of these: they count as so tall (m), nothing goes over them and nobody pushes them
 
 
@@ -98,10 +99,10 @@ def onward(ways, pose, each):
     return g.best(steel.rolled, [ways[k] for _, k in ends][:4], pose, each, 1)
 
 
-def decide(cup, pose, things, told="", each=map, heavy=False, kept=(), suits=None):
+def decide(cup, pose, things, told="", each=map, heavy=False, kept=(), suits=None, tired=()):
     """(move, way, suit): "lift", "haul", "push", "drag" or "shove"; or ("ask", the things to take away by their numbers, None); or (None, "", None).
-    `kept`: numbers of things that must not be pushed."""
-    things, holds = o.parted(things, pose, g.CUPS[cup].radius), lifts(cup, pose, heavy)
+    `kept`: numbers of things that must not be pushed; `tired`: holds that do not work here (worn)."""
+    things, holds = o.parted(things, pose, g.CUPS[cup].radius), [w for w in lifts(cup, pose, heavy) if hold(w) not in tired]
     found = [x for rows in each(_round, [(w, pose, things) for w in holds]) for x in rows]
     if found:
         got = previewed(lambda ways: s.choose(pose, told, each, ways, suits), spread(found)[:6])
@@ -114,7 +115,7 @@ def decide(cup, pose, things, told="", each=map, heavy=False, kept=(), suits=Non
         if push:
             return "shove", push, None
         asks.append(who)
-    tried = [x for x in each(_moving, [(move, w, pose, things) for move, w in moves(cup, pose)]) if x]
+    tried = [x for x in each(_moving, [(move, w, pose, things) for move, w in moves(cup, pose) if hold(w) not in tired]) if x]
     free = [(move, w) for _, met, move, w in tried if not met]
     for kind, play, enough in (("haul", steel.hauled, 5), ("drag", g.drag, 4)):
         way = previewed(lambda ways: g.best(play, ways, pose, each, enough), [w for move, w in free if move == kind])
@@ -136,6 +137,15 @@ def decide(cup, pose, things, told="", each=map, heavy=False, kept=(), suits=Non
         asks.append(who)
     asks = [a for a in asks if a]
     return ("ask", sorted(min(asks, key=len)), None) if asks else (None, "", None)
+
+
+def hold(way):
+    return tuple(way.get(k) for k in ("kind", "pitch", "roll", "z", "past"))
+
+
+def worn(goes):
+    """Holds on which the mug hung askew, or from which it was left behind, twice since a person moved it: another one is tried then."""
+    return {h for h, n in Counter(hold(d["way"]) for d in goes if d["why"] in ("askew", "left behind")).items() if n > 1}
 
 
 def look(things, rng):
@@ -179,28 +189,31 @@ def strew(rng, cup, pose, n):
     return out
 
 
-def play(move, way, suit, pose, true, things, physics, wrong_nm, seen, watch=None):
-    """One go for real: the things are free to slide and to fall."""
+def play(move, way, suit, pose, true, things, physics, wrong_nm, seen, watch=None, eye=None):
+    """One go for real: the things are free to slide and to fall. `eye`: how wrong it sees the mug when it stops after the first bit (gentle.play)."""
     real = [t[:10] for t in things]
     if move == "shove":
         return v.shove(way, pose, true, real, "", watch, physics)
-    way = dict(way, others=real) if real else way
+    way = dict(way, others=real, known=way.get("others")) if real else way
     if move == "lift":
-        return s.go(way, suit, pose, true, physics, "", wrong_nm, watch)
-    return {"haul": steel.hauled, "push": steel.rolled, "drag": g.drag}[move](way, pose, true, physics, watch)
+        return s.go(way, suit, pose, true, physics, "", wrong_nm, watch, eye)
+    if move == "drag":
+        return g.drag(way, pose, true, physics, watch, eye=eye)
+    return {"haul": steel.hauled, "push": steel.rolled}[move](way, pose, true, physics, watch)
 
 
-def one(job, each=map, run=lambda f, *a: f(*a), blind=False, suits=None):
+def one(job, each=map, run=lambda f, *a: f(*a), blind=False, suits=None, looks=True, worse=1.):
     """One layout from the first look to the last. `blind`: the arm knows nothing of the things, as until now, to compare with.
-    `suits`: () for practice, which takes half the time: the softest squeeze and the best pace are not looked for."""
+    `suits`: () for practice, which takes half the time: the softest squeeze and the best pace are not looked for. `looks`: whether it stops and looks
+    after the first bit of a lift or a drag. `worse`: so many times as wrong as usual it sees where the mug stands."""
     seed, cup, true, things = job
     rng, begin, start, all_, goes, asked = random.Random(seed), time.time(), true, things, [], []
     rub, full, wrong_nm = rng.uniform(.5, 1.5), rng.uniform(1., steel.FULL if cup == "steel" else g.FULL), rng.uniform(-s.ERROR_NM, s.ERROR_NM)
-    since, heavy, why, kept = 0, False, "", set()
+    since, heavy, why, kept, second = 0, False, "", set(), random.Random(f"{seed} second look")
     while True:
-        pose, seen = chain.seen(true, rng), look(things, rng)
+        pose, seen = chain.seen(true, rng, tuple(worse * e for e in chain.ERROR)), look(things, rng)
         numbers = [i for i, t in enumerate(things) if t[10] in kept or t[10] in CLEAR]
-        move, way, suit = decide(cup, pose, [] if blind else seen, "", each, heavy, numbers, suits) if since < GOES else (None, "long", None)
+        move, way, suit = decide(cup, pose, [] if blind else seen, "", each, heavy, numbers, suits, worn(goes[len(goes) - since:])) if since < GOES else (None, "long", None)
         if move in (None, "ask"):
             why = way if move is None else "things"
             if len(asked) == ASKS or blind or move is None and heavy and goes[-1]["why"] == "heavy":
@@ -216,7 +229,7 @@ def one(job, each=map, run=lambda f, *a: f(*a), blind=False, suits=None):
                 true, things = chain.followed(true, pose, target, rng), [t for k, t in enumerate(things) if k not in take]
             since, why = 0, ""
             continue
-        row = run(play, move, way, suit, pose, true, things, (rub, full), wrong_nm, seen)
+        row = run(play, move, way, suit, pose, true, things, (rub, full), wrong_nm, seen, None, eye(second) if looks else None)
         since += 1
         goes.append(dict(row, move=move, way={k: x for k, x in way.items() if k not in ("route", "come", "go", "path", "way", "others")}, pushed=things[way["thing"]][10] if move == "shove" else None, seen=pose, stood=true))
         if move == "shove" and (not row["ok"] or sum(d["pushed"] == goes[-1]["pushed"] for d in goes) == PUSHES):
@@ -259,9 +272,13 @@ def free_place(cup, pose, things, each, suits=None):
     return min(found)[2:] if found else None
 
 
-def every(jobs, blind=False, suits=None):
+def eye(rng):
+    return rng.gauss(0, EYE[0]), rng.gauss(0, EYE[0]), rng.gauss(0, EYE[1]) / 1000, rng.gauss(0, EYE[1]) / 1000
+
+
+def every(jobs, blind=False, suits=None, looks=True, worse=1.):
     with ProcessPoolExecutor(18) as pool, ThreadPoolExecutor(12) as threads:
-        return list(threads.map(lambda job: one(job, pool.map, lambda f, *a: pool.submit(f, *a).result(), blind, suits), jobs))
+        return list(threads.map(lambda job: one(job, pool.map, lambda f, *a: pool.submit(f, *a).result(), blind, suits, looks, worse), jobs))
 
 
 def summary(rows):

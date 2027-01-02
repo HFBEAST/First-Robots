@@ -46,7 +46,7 @@ Practice before, seed 101, 24 layouts twice: none badly, no finger inside, two k
 within reach without a person, 37 of these in at most four goes. Of old layouts eight of ten, where it had been two or three.
 Result (20270102-four-goes.json): all of them met. Of 110 runs that began within REACH 95 went without a person, 94 of these in at most four goes, 83 in at most
 three. Of all 120: 98 to the tray, 20 back for their weight, 2 badly, 6 knocks. The bad ones, by replay: the mug was seen 10 mm and 10 degrees wrong, hung 9 and 11
-degrees askew on the finger and came down on the tray's wall. Not mended: a look at the hanging mug before the way to the tray might tell, untried.
+degrees askew on the finger and came down on the tray's wall. Not mended: a look at the hanging mug before the way to the tray might tell; since then it does (second_look.py).
 Changed afterwards: the hand goes back 45 mm after setting down, not 60, as the forearm met the shoulder once in 144 lifts; all 166 lifts and hauls played again with it, no
 other knock but in one of the two bad runs. No formal check since.
 Only reported: how many get to the tray or are put back for their weight; how often the arm gave up with the mug standing.

@@ -203,13 +203,13 @@ class Feel:
 
 WEIGHTS = {"": (1., g.FULL), "empty": (1., 1.), "full": (1.4, g.FULL), "hot": (1.4, g.FULL)}       # of an empty mug; what the previews try, by what was said
 TORQUES, QUICK, SPARE = (.9, 1.2, 1.5, 2.2, 2.94), (3, 2), .7          # Nm; paces without the mug; a softer squeeze must still hold with a jaw this much weaker
-LOOK_AGAIN = "missed", "slipped"                                          # nothing is lost: the mug stands on the table
+LOOK_AGAIN = "missed", "slipped", "askew", "left behind"                                   # nothing is lost: the mug stands on the table
 SUITS = sorted((dict(jaw_nm=nm, free=q, jaws=q) for nm in TORQUES for q in QUICK), key=lambda s: s["jaw_nm"] / 2.94 + 12 / s["free"] / 24)       # the softest and quickest first: a share of force counts as much as a share of time
 
 
-def go(way, suit, pose, true, physics, trial="", wrong_nm=0., watch=None):
+def go(way, suit, pose, true, physics, trial="", wrong_nm=0., watch=None, eye=None):
     nm = None if suit["jaw_nm"] > 2.9 else suit["jaw_nm"] * (SPARE if trial else 1)
-    return g.take(dict(way, jaw_nm=nm), pose, true, physics, watch, trial, Feel(dict(suit, jaw_nm=nm), wrong_nm))
+    return g.take(dict(way, jaw_nm=nm), pose, true, physics, watch, trial, Feel(dict(suit, jaw_nm=nm), wrong_nm), eye)
 
 
 def beside(way, suit, pose, told, k):

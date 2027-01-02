@@ -428,9 +428,9 @@ class Table:
         self.pose = chain.seen(self.true, self.rng)
         self.rows = among.look(self.real, self.rng)
 
-    def plan(self, left=None, heavy=False):
-        if self.rows:
-            return among_page.plan(self.pose, self.rows, self.each, self.told_of_mug(), self.cup, heavy, self.kept)
+    def plan(self, left=None, heavy=False, tired=()):
+        if self.rows or tired:
+            return among_page.plan(self.pose, self.rows, self.each, self.told_of_mug(), self.cup, heavy, self.kept, tired)
         return mug_plan.plan(self.pose, self.each, self.told_of_mug(), self.cup, left, heavy)
 
     def words(self, v):
@@ -514,12 +514,12 @@ class Table:
         room = suit.deep_mm() - suit.depth(suit.MUG_KG * physics[1]) if physics[1] > 1 else None      # mm from the water to the rim
         if room:
             facts["room_mm"] = round(room)
-        spilled, heavy, pushed, most = False, False, [], among.GOES if self.rows else steel.GOES if self.cup == "steel" else 4
+        spilled, heavy, pushed, gone, most = False, False, [], [], among.GOES if self.rows else steel.GOES if self.cup == "steel" else 4
         for go in range(most):                      # as in gentle.both and steel.one
             if go:
                 self.look()
-                send(dict(step="again", shoved=verdict["kind"] == "shove", missed=got["why"] == "missed", slipped=got["why"] == "slipped", heavy=got["why"] == "heavy", moved=verdict["kind"] == "push", hauled=verdict["kind"] == "haul", **self.place()))
-                verdict = self.plan(most - go, heavy)
+                send(dict(step="again", shoved=verdict["kind"] == "shove", missed=got["why"] == "missed", slipped=got["why"] == "slipped", heavy=got["why"] == "heavy", askew=got["why"] == "askew" and round(got["hung"]), behind=got["why"] == "left behind", moved=verdict["kind"] == "push", hauled=verdict["kind"] == "haul", **self.place()))
+                verdict = self.plan(most - go, heavy, among.worn(gone))
                 if not verdict["go"] and got["why"] == "heavy":                          # and no way to bring it nearer
                     break
                 if not verdict["go"]:                                                   # the mug stands on the table: a person may help and the arm goes on from there
@@ -529,7 +529,10 @@ class Table:
             pull = verdict["kind"] != "take"
             before = self.true
             move = {"take": "lift", "pull": "drag"}.get(verdict["kind"], verdict["kind"])
-            got = film(lambda watch: among.play(move, verdict["way"], verdict.get("suit"), self.pose, self.true, self.real, physics, wrong, self.rows, watch), verdict["kind"])
+            got = film(lambda watch: among.play(move, verdict["way"], verdict.get("suit"), self.pose, self.true, self.real, physics, wrong, self.rows, watch, among.eye(self.rng)), verdict["kind"])
+            gone.append(dict(way=verdict["way"], why=got["why"]))
+            if got["why"] in ("askew", "left behind"):
+                facts["again"] = facts.get("again", 0) + 1
             spilled |= bool(room) and got["rise_mm"] > room
             self.true = got["pose"]
             facts.update({k: max(facts.get(k, 0), got[k]) for k in felt}, goes=go + 1, missed=facts.get("missed", 0) + (got["why"] == "missed"))       # the worst of all goes
@@ -560,7 +563,8 @@ class Table:
         facts.update(off_mm=got["off_mm"], hard=facts["peak_n"] > oc.HARD_N)
         facts.update(reason=suit.words(told, verdict["suit"], got), took_s=got["took_s"])
         first = "、".join(f"{word}{facts[k]}次" for k, word in (("shoves", "推开挡路的东西"), ("pushes", "推着杯身转了"), ("hauls", "勾着把手拖近了")) if k in facts)
-        done = ("先拉近，再搬。" if "pulled_mm" in facts else f"先{first}，杯子到了好提的位置才提。" if first else "") + "杯子已经放进托盘，托盘托住以后才松手，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
+        once = f"{facts['again']} 次刚动一点就看出没拿好，放回去重来了。" if "again" in facts else ""
+        done = once + ("先拉近，再搬。" if "pulled_mm" in facts else f"先{first}，杯子到了好提的位置才提。" if first else "") + "杯子已经放进托盘，托盘托住以后才松手，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
         end(got["good"] and not spilled, done if got["good"] and not spilled else "搬到了，可是水晃出来了。" if got["good"] else "没有做好：杯子没有稳稳地站在托盘里。")
 
 

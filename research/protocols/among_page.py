@@ -68,12 +68,12 @@ def for_real(rows, names, rng):
     return out
 
 
-def plan(pose, rows, each, told, cup, heavy=False, kept=()):
+def plan(pose, rows, each, told, cup, heavy=False, kept=(), tired=()):
     """As mug_plan.plan, with other things on the table. `take`: numbers of the things that a person should take away."""
     under = [k for k, t in enumerate(rows) if o.apart(t, TRAY) < 0]
     if under:                                                      # the tray is only in the simulator: on the real table something may stand there
         return dict(go=False, kind="ask", way=None, suit=None, tried=0, why="tray", target=None, take=tuple(under))
-    move, way, how = among.decide(cup, pose, rows, told, each, heavy, kept)
+    move, way, how = among.decide(cup, pose, rows, told, each, heavy, kept, tired=tired)
     row = dict(go=False, kind="ask", way=None, suit=how, tried=0, why="", target=None, take=())
     if move == "ask":
         return dict(row, why="things", take=tuple(way))
