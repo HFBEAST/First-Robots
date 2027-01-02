@@ -406,7 +406,7 @@ def play(model, data, moves, meter, arm, watch=None, stop=None, feel=None, eye=N
                 return "tipped:" + name
             if stop and stop(meter):
                 return "stop:" + name
-            if REACHING_LIGHT and name in ("back down", "further down") and not hooked and k % 5 == 0 and empty(model, data, meter):
+            if REACHING_LIGHT and name in ("back down", "further down") and k % 5 == 0 and slid_out(model, data, meter):
                 data.ctrl[:5] = data.qpos[:5]
                 return "gone"
             if name == "slowly down" and load() / carried < LEFT:        # the table carries the mug: only now may the jaws open
@@ -540,13 +540,18 @@ def empty(model, data, meter):
     return data.qpos[5] - max(data.ctrl[5], model.jnt_range[5, 0]) < (EMPTY_RAD if meter.cup is CUPS["small"] else THIN_RAD)
 
 
+def slid_out(model, data, meter):
+    """Held round its outside the mug slid out below. Not so with a handle: the jaws are nearly shut on it, and a hand that goes up first would lift the mug by it."""
+    return meter.part == "body" and not meter.hooked and empty(model, data, meter)
+
+
 def run(model, data, moves, back, meter, reach, watch, trial, feel=None, eye=None, flat=(), anew=None):
     """`flat`: joint angles that lead the hand on below where it took the mug, until one that hung askew stands flat. `anew`: as in play. `trial`: a
     preview, ends as soon as it breaks a limit ("strict") or does what must never happen ("never")."""
     arm, stop = (reach.model, reach.data), {"strict": fails, "never": never}.get(trial)
     why = play(model, data, moves, meter, arm, watch, stop, feel, eye, anew)
     above = [("away", back[1][1][-1:], None, 1.5), back[0], *back[2:]] if back else []      # the mug slid out below and the jaws shut above its mouth: farther down they would be in it
-    if why == "slipped" and not meter.hooked and empty(model, data, meter):
+    if why == "slipped" and slid_out(model, data, meter):
         back = above
     elif why in PUT_BACK:                                           # first back, the way it was lifted or drawn
         meet, lift = (next(m[1] for m in moves if m[0] in names) for names in (("meet",), ("lift", "draw")))

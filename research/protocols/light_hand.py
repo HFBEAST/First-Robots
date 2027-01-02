@@ -40,7 +40,13 @@ First: each lift and drag of the small mug DRAWS times, as wrongly seen as usual
 Second: 60 whole runs of the small mug among other things on new layouts:
 - at most 5 % end badly; no finger inside; at most 10 % harder than 10 N, the open hand counted too; at most 10 % touch down faster than 50 mm/s; at most
   5 % touch a thing they did not mean to push; of the runs without a person at least 90 % take at most four goes.
-`python -m research.protocols.light_hand DRAWS SEED [TIMES]`; `... whole COUNT SEED`; `... final`"""
+
+The first check (3 January) found one new fault of this change: of 68 mugs let go or not touched 2 did not stand, both put back by the handle while being drawn.
+The jaws are nearly shut on a handle, the arm took that for an empty hand, went up first and lifted the mug by it. Now only a hand round the outside
+can be taken for empty on the way back (gentle.slid_out); both stand when played again.
+The second and last check, written before its run: the first part once more with seed 2027010301, 1300 goes, the same conditions. The whole runs are not repeated as long
+as none of them put back a mug held by its handle: then the change cannot have touched them. Otherwise they are, with seed 2027010302.
+`python -m research.protocols.light_hand DRAWS SEED [TIMES]`; `... whole COUNT SEED`; `... final`; `... again`"""
 import json
 import random
 import sys
@@ -57,6 +63,7 @@ from research.protocols import second_look
 from research.protocols import suit as s
 
 DRAWS, LAYOUTS, SEED, RESULT = 20, 60, 2027010208, Path("research/reports/20270102-light-hand.json")
+AGAIN, RESULT_2 = 2027010301, Path("research/reports/20270102-light-hand-2.json")
 BEFORE = dict(gap=8, room=12)                                    # of the opening beside the mug, mm: fixed finger, moving finger
 AFTER = {k: g.WAYS[0][k] for k in BEFORE}
 LET_GO = "missed", "blocked", *g.PUT_BACK
@@ -113,6 +120,13 @@ def met(rows, runs):
                 runs_touched=sum(r["touched"] > 0 for r in runs) <= .05 * m, four_goes=sum(len(r["goes"]) <= 4 for r in alone) >= .9 * len(alone))
 
 
+PARTS = "inside", "hard", "badly", "stands", "for_nothing"                  # the conditions of the first part
+
+
+def save(path, **out):
+    path.write_text(json.dumps(out, ensure_ascii=False, default=float).replace('}, {"case"', '},\n{"case"').replace('}, {"cup"', '},\n{"cup"') + "\n", encoding="utf-8", newline="\n")
+
+
 def show(rows):
     for move, x in summary(rows).items():
         print(move, x["runs"], "now", json.dumps(x["now"]), "before", json.dumps(x["before"]), flush=True)
@@ -131,6 +145,13 @@ if __name__ == "__main__":
     begin, took = time.time(), lambda: print("%.0f s" % (time.time() - begin), flush=True)
     if sys.argv[1] == "whole":
         show_runs(among.every(among.layouts(int(sys.argv[3]), int(sys.argv[2]), "small")))
+    elif sys.argv[1] == "again":
+        if RESULT_2.exists():
+            sys.exit("done already, two checks are the most")
+        rows = every(DRAWS, AGAIN)
+        show(rows)
+        save(RESULT_2, seed=AGAIN, met={k: v for k, v in met(rows, []).items() if k in PARTS}, summary=summary(rows), rows=rows)
+        print(json.dumps({k: v for k, v in met(rows, []).items() if k in PARTS}))
     elif sys.argv[1] != "final":
         show(every(int(sys.argv[1]), sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 1.))
     elif RESULT.exists():
@@ -143,8 +164,7 @@ if __name__ == "__main__":
         print("twice as wrong as usual"), show(twice), took()
         for runs in ([], None):                                       # the first part is kept before the second begins
             runs = among.every(jobs) if runs is None else runs
-            out = dict(seed=SEED, met=met(rows, runs), summary=summary(rows), twice=summary(twice), whole=among.summary(runs), rows=rows, runs=runs)
-            RESULT.write_text(json.dumps(out, ensure_ascii=False, default=float).replace('}, {"case"', '},\n{"case"').replace('}, {"cup"', '},\n{"cup"') + "\n", encoding="utf-8", newline="\n")
-        print(json.dumps(out["met"]))
+            save(RESULT, seed=SEED, met=met(rows, runs), summary=summary(rows), twice=summary(twice), whole=among.summary(runs), rows=rows, runs=runs)
+        print(json.dumps(met(rows, runs)))
         show_runs(runs)
     took()

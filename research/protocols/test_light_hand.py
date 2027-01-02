@@ -111,6 +111,17 @@ class LightHand(unittest.TestCase):
         self.assertLess(names.index("back down"), names.index("away"))
         self.assertLess(names.index("away"), names.index("loosen"))                                # first up, then open
 
+    def test_a_mug_put_back_by_its_handle_is_let_go_before_the_hand_goes_up(self):
+        """Found by the first check: the jaws are nearly shut on a handle, that was taken for an empty hand, and the mug was lifted by it, 37 degrees."""
+        names = []
+        job = "272 16", CASES[272], l.SEED, 1.
+        with patch.object(g, "drag", lambda *a, real=g.drag, **k: real(*a, **dict(k, watch=lambda model, data, name: names.append(name) if g.REACHING_LIGHT else None))):
+            row = l.one(job)["now"]
+        self.assertEqual(row["why"], "left behind")
+        self.assertLess(row["tilt"], 3)
+        self.assertLess(row["end_tilt"], 1)
+        self.assertLess(names.index("loosen"), names.index("away"))
+
     def test_a_hold_that_met_the_mug_twice_is_left_out(self):
         way = g.WAYS[1]
         self.assertEqual(among.worn([dict(why="blocked", way=way)]), set())
