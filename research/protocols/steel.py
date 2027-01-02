@@ -2,7 +2,7 @@
 
 Three kinds of move, and the arm looks again after each:
 - "push": closed finger tips against the side of the mug, 60 mm above the table, up to 160 mm across. A push beside the middle turns a round mug as it
-  slides; one long push brings the handle 65 to 85 degrees round, whatever the friction. Which push leads on is counted back in mug_moves.py.
+  slides; one long push brings a handle that points away 57 degrees round (slippery, empty) to 99 (rough, full). Which push leads on is counted back in mug_moves.py.
 - "haul": one finger through the handle as for a lift, but the mug stays on its foot and is drawn towards the arm to 335 mm. For far away, where the arm
   cannot carry a mug that may be full.
 - "lift": one closed finger through the handle, under its top bar (HOOKS), the other jaw above it: the weight rests on the finger, friction is not needed.
@@ -44,6 +44,11 @@ Of both cases together, which is the owner's question:
 - of the runs without a person at least 90 % take at most four goes, the lift and every miss counted in.
 Practice before, seed 101, 24 layouts twice: none badly, no finger inside, two knocks (one in a haul, since then only where five of six previews are good), 38 of 44
 within reach without a person, 37 of these in at most four goes. Of old layouts eight of ten, where it had been two or three.
+Result (20270102-four-goes.json): all of them met. Of 110 runs that began within REACH 95 went without a person, 94 of these in at most four goes, 83 in at most
+three. Of all 120: 98 to the tray, 20 back for their weight, 2 badly, 6 knocks. The bad ones, by replay: the mug was seen 10 mm and 10 degrees wrong, hung 9 and 11
+degrees askew on the finger and came down on the tray's wall. Not mended: a look at the hanging mug before the way to the tray might tell, untried.
+Changed afterwards: the hand goes back 45 mm after setting down, not 60, as the forearm met the shoulder once in 144 lifts; all 166 lifts and hauls played again with it, no
+other knock but in one of the two bad runs. No formal check since.
 Only reported: how many get to the tray or are put back for their weight; how often the arm gave up with the mug standing.
 `python -m research.protocols.steel pilot COUNT SEED CASE,CASE` or `... final`
 """
@@ -241,7 +246,7 @@ def hauled(way, seen, true, physics=None, watch=None, trial=""):
     b = g.BASE + FAR / 1000 * math.cos(math.radians(out)), FAR / 1000 * math.sin(math.radians(out))
     beside = lambda at, *heights, backs=g.BACKS: next((p for p in ([reach(at, h, gap, back) for h in heights] for back in backs) if all(q is not None for q in p)), [None])
     start = [*beside(a, low + over, low), reach(a, low, gap), reach(a, low)]
-    path, off = [reach(c, low + way["ease"] / 1000) for c in g.line(a, b, 13)[1:]], [reach(b, low, gap), *beside(b, low, low + over, backs=g.BACKS[1:])]
+    path, off = [reach(c, low + way["ease"] / 1000) for c in g.line(a, b, 13)[1:]], [reach(b, low, gap), *beside(b, low, low + over, backs=g.BACKS[2:])]
     if any(q is None for q in start + path + off):
         return dict(ok=False, good=False, why="far")
     model, data, first, back, last = ready(start)

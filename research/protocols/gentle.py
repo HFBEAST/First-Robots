@@ -65,7 +65,7 @@ ROOM = dict(small=(FREE_MM, RISE_MM), steel=(26., 13.))      # the steel mug is 
 CONTACT = dict(noslip_iterations=5)              # without it what is held slips slowly out of the jaws however hard they press (MuJoCo manual)
 CARRY_M_S, DRAW_M_S, PRESS_MM = .08, .06, .6    # while drawn along the table the mug is held down a little, so that its foot does not hop
 DOWN_MM_S, LEFT = 10., .1                      # speed of the last way down; share of the mug's weight still on the arm when it stops there
-LINK, BACKS = .067, (.08, .06, .045)          # of the steel mug: from its axis to the middle of the top bar of the handle; the hand comes from that far before it, if it can. It goes back less far: beside the tray the forearm once met the shoulder with .08
+LINK, BACKS = .067, (.08, .06, .045)          # of the steel mug: from its axis to the middle of the top bar of the handle; the hand comes from that far before it, if it can. It goes back .045: beside the tray the forearm met the shoulder with .08 and once with .06
 STEADY = "down", "lift", "carry", "lower"
 TABLE = "settle", "down", "meet", "close", "yield", "back down"             # the mug still stands where it stood
 EMPTY_RAD = .08                                # a jaw that comes this near to where it was told to close holds nothing (it stops .15 to .55 short when it holds the mug)
@@ -467,7 +467,7 @@ def take(way, seen, true, physics=None, watch=None, trial="", feel=None):
     into = beside(a, low + over, low) if hook else [reach(a, low + over, gap)]
     poses = [[*into, reach(a, low, gap), reach(a, low)], [reach(a, low + h) for h in np.linspace(0, up, 5)[1:]], [reach(c, low + up) for c in line(a, b, 13)[1:]],
              [reach(b, h) for h in np.linspace(low + up, low + tray.BED + .006, 4)[1:]], [reach(b, h) for h in np.linspace(low + tray.BED + .006, low + tray.BED - deep, 5)[1:]],
-             [reach(b, low + tray.BED, gap), *beside(b, low + tray.BED, low + tray.BED + over, backs=BACKS[1:])] if hook else [reach(b, h, gap) for h in np.linspace(low + tray.BED, low + tray.BED + over, 4)]]               # last: first aside, off the fixed jaw, then up
+             [reach(b, low + tray.BED, gap), *beside(b, low + tray.BED, low + tray.BED + over, backs=BACKS[2:])] if hook else [reach(b, h, gap) for h in np.linspace(low + tray.BED, low + tray.BED + over, 4)]]               # last: first aside, off the fixed jaw, then up
     if any(q is None for part in poses for q in part):
         return dict(ok=False, good=False, why="far")
     down, lift, over, lower, slow, off = poses
