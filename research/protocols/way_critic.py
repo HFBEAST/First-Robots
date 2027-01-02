@@ -59,7 +59,7 @@ from research.protocols import pick_a_way as pw
 from research.protocols import real_mug_chain as chain
 
 CUP = oc.SMALL
-PARTS = dict(approach="down meet pregrasp descend", grip="close yield", along="draw", lift="lift,weigh,back down", carry="carry transfer", lower="lower,slowly down,rest", release="loosen open release", leave="aside away look retreat final_settle")
+PARTS = dict(approach="down meet pregrasp descend", grip="close yield", along="draw,haul", lift="lift,weigh,back down", carry="carry transfer", lower="lower,slowly down,rest", release="loosen open release", leave="aside away look retreat final_settle")
 PARTS = {n: part for part, names in PARTS.items() for n in (names.split(",") if "," in names else names.split())}      # both programs' names for the same part of the way
 ORDER = "approach", "grip", "along", "lift", "carry", "lower", "release", "leave"
 

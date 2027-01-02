@@ -5,7 +5,9 @@ asked about, a cause claimed without ruling out others, and refining a number th
 evening: "the arm can only take a handle within 70 degrees" was true of the one way it had been taught, not of the arm. Its second half
 came with the first real photo after that: a pull was refused for touching anything at all, while the owner's limits are about the end and
 about pressing. The sixth, `manner`, came the same night: hundreds of runs had passed with a finger inside the mug, because only the end
-was judged and nobody had asked what a person minds on the way there. It can see that an answer is there and that notes and decisions exist. It cannot see whether an answer is true. Standard
+was judged and nobody had asked what a person minds on the way there. On 2 January 2027 `limit` got a second half. "Out of reach beyond 395 mm, the arm is
+that long" had passed this check: nothing farther had been tried, and 435 mm works. Nor had the lift from the right side been tried in the way that works, nor a push from
+less than 22 mm beside the tray. A limit now names the last value that worked and the first that failed, or says that the end was not tried. It can see that an answer is there and that notes and decisions exist. It cannot see whether an answer is true. Standard
 library only.
 """
 import json
@@ -22,6 +24,8 @@ QUESTIONS = {
 
 LIMIT = "说了做不到，或者要人配合，就写试过哪些别的办法，拒绝用的条件和合格线一不一致；没有写“无：原因”"
 LIMIT_SINCE = "2026-12-31T19:00"
+EDGE = "每条做不到、够不着，都写两头：试到多少还行，多少才失败；没有试出失败的，写“还没试到头”。左右两边都试"
+EDGE_SINCE = "2027-01-02T12:00"
 MANNER = "动了手，就写过程里人会嫌弃什么（碰了哪里、洒没洒、多快放下），量了哪些；没有动作写“无：原因”"
 MANNER_SINCE = "2026-12-31T22:00"
 
@@ -36,6 +40,9 @@ def check_entry(entry, decisions, root):
     for key, question in [*QUESTIONS.items(), *([("limit", LIMIT)] if entry["local_time"] >= LIMIT_SINCE else []), *([("manner", MANNER)] if entry["local_time"] >= MANNER_SINCE else [])]:
         if not entry.get(key):
             raise ValueError(f"收尾六问没答（{where}）：{key}　{question}")
+    limit = entry.get("limit", "")
+    if entry["local_time"] >= EDGE_SINCE and not none_with_reason(limit) and "还没试到头" not in limit and not ("试到" in limit and "失败" in limit):
+        raise ValueError(f"说了界限，但没写试到哪里才失败（{where}）：{EDGE}")
     bar = entry["bar"]
     if not none_with_reason(bar):
         known = {d["id"]: d.get("decision") for d in decisions}
@@ -78,4 +85,4 @@ def check_stages(state, root):
 
 
 def reminder():
-    return "收尾六问　" + "；".join(f"{k}：{v}" for k, v in [*QUESTIONS.items(), ("limit", LIMIT), ("manner", MANNER)])
+    return "收尾六问　" + "；".join(f"{k}：{v}" for k, v in [*QUESTIONS.items(), ("limit", LIMIT + "。" + EDGE), ("manner", MANNER)])

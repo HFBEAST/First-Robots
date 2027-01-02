@@ -8,7 +8,7 @@ is sent once; the answer is kept beside it. Without Astra the page works as befo
 The camera takes a picture only when the button on the page is pressed. There is no real arm.
 The simulated mug is put a little off the place that was seen, by the measured error, since otherwise every run would succeed.
 The arm chooses itself how to take the mug and pulls it closer first when it stands too far away (mug_plan.py); the big steel mug it lifts by
-the handle, which it turns to itself first (steel.py).
+the handle, which it brings round first where it must (steel.py).
 A person may say one sentence about the mug (said.py); the text goes to Astra, which only listens. It decides the first squeeze; the weight felt on
 lifting decides the rest (suit.py). What is really in the simulated mug is set on the page and never told to the arm.
 """
@@ -221,7 +221,7 @@ def box(x0, x1, y0, y1):
 
 def reach(cup="small"):
     """How far out the arm takes this mug at once, as a line on the table. The paper is where the mug may stand."""
-    (x0, x1, y0, y1), a, far = chain.PAPER, np.linspace(-math.pi / 2, math.pi / 2, 181), steel.FAR + 5 if cup == "steel" else pc.REACHED
+    (x0, x1, y0, y1), a, far = chain.PAPER, np.linspace(-math.pi / 2, math.pi / 2, 181), steel.REACH if cup == "steel" else pc.REACHED
     points = [(pc.BASE + far * math.cos(t), far * math.sin(t)) for t in a]
     return np.array([[*chain.to_table(x, y, 0)[:2], 0.] for x, y in points if x0 <= x <= x1 and y0 <= y <= y1])
 
@@ -467,12 +467,14 @@ class Table:
         room = suit.deep_mm() - suit.depth(suit.MUG_KG * physics[1]) if physics[1] > 1 else None      # mm from the water to the rim
         if room:
             facts["room_mm"] = round(room)
-        spilled, acts = False, dict(pull=gentle.drag, turn=steel.turned, roll=steel.rolled, push=steel.rolled)          # what is done before the mug is taken
-        for go in range(steel.GOES if self.cup == "steel" else 4):                      # as in gentle.both and steel.one
+        spilled, heavy, most, acts = False, False, steel.GOES if self.cup == "steel" else 4, dict(pull=gentle.drag, haul=steel.hauled, push=steel.rolled)          # what is done before the mug is taken
+        for go in range(most):                      # as in gentle.both and steel.one
             if go:
                 self.pose = chain.seen(self.true, self.rng)
-                send(dict(step="again", missed=got["why"] == "missed", slipped=got["why"] == "slipped", turned=verdict["kind"] in ("turn", "roll"), moved=verdict["kind"] == "push", **self.place()))
-                verdict = mug_plan.plan(self.pose, self.each, told, self.cup, steel.GOES - go)
+                send(dict(step="again", missed=got["why"] == "missed", slipped=got["why"] == "slipped", heavy=got["why"] == "heavy", moved=verdict["kind"] == "push", hauled=verdict["kind"] == "haul", **self.place()))
+                verdict = mug_plan.plan(self.pose, self.each, told, self.cup, most - go, heavy)
+                if not verdict["go"] and got["why"] == "heavy":                          # and no way to bring it nearer
+                    break
                 if not verdict["go"]:                                                   # the mug stands on the table: a person may help and the arm goes on from there
                     self.verdict, self.stood = verdict, (self.pose, self.true)
                     return send(dict(facts, step="done", status="change", token=self.token, simulation=simulated(self.true, self.view, self.cup), why=mug_plan.WHY[verdict["why"]], can_follow=bool(verdict["target"]),
@@ -484,22 +486,24 @@ class Table:
             spilled |= bool(room) and got["rise_mm"] > room
             self.true = got["pose"]
             facts.update({k: max(facts.get(k, 0), got[k]) for k in felt}, goes=go + 1, missed=facts.get("missed", 0) + (got["why"] == "missed"))       # the worst of all goes
-            if verdict["kind"] in ("turn", "roll", "push"):
-                many = dict(push="pushes").get(verdict["kind"], verdict["kind"] + "s")
+            if verdict["kind"] in ("haul", "push"):
+                many = dict(push="pushes", haul="hauls")[verdict["kind"]]
                 facts[many] = facts.get(many, 0) + 1
             if verdict["kind"] == "pull":
                 facts["pulled_mm"] = round(facts.get("pulled_mm", 0) + math.dist(got["pose"][:2], before[:2]))
             if got["end_tilt"] >= oc.TILT_DEG:
                 return end(False, "杯子歪倒了，停下了。")
             if not pull and got["why"] not in suit.LOOK_AGAIN:
-                break
+                if heavy or self.cup != "steel" or not steel.nearer_first(got, steel.polar(self.pose)[0]):
+                    break
+                heavy = True                                                            # too heavy for so far away: first nearer
         if pull or got["why"] in suit.LOOK_AGAIN:
-            return end(False, f"试了{'八' if self.cup == 'steel' else '四'}次还没有搬成，停下了。杯子好好地站在桌上。")
+            return end(False, f"试了{'五' if self.cup == 'steel' else '四'}次还没有搬成，停下了。杯子好好地站在桌上。")
         if got["why"] == "heavy":
             return send(dict(facts, step="done", status="put_back", token=self.token, message=f"提起来掂了一下，约 {1000 * got['kg']:.0f} 克。手臂伸到托盘那么远就举不动了，所以放回了桌上，没有硬搬。请倒掉一些，再让它搬。"))
         facts.update(off_mm=got["off_mm"], hard=facts["peak_n"] > oc.HARD_N)
         facts.update(reason=suit.words(told, verdict["suit"], got), took_s=got["took_s"])
-        first = "、".join(f"{word}{facts[k]}次" for k, word in (("pushes", "把杯子推开了"), ("rolls", "贴着杯身扫了"), ("turns", "捏着把手挪了")) if k in facts)
+        first = "、".join(f"{word}{facts[k]}次" for k, word in (("pushes", "推着杯身转了"), ("hauls", "勾着把手拖近了")) if k in facts)
         done = ("先拉近，再搬。" if "pulled_mm" in facts else f"先{first}，杯子到了好提的位置才提。" if first else "") + "杯子已经放进托盘，托盘托住以后才松手，站得稳。" + ("中途用力磕碰过一次。" if facts["hard"] else "")
         end(got["good"] and not spilled, done if got["good"] and not spilled else "搬到了，可是水晃出来了。" if got["good"] else "没有做好：杯子没有稳稳地站在托盘里。")
 

@@ -191,27 +191,32 @@ class ConsoleTests(unittest.TestCase):
             table, out = self.look(SMALL)
             left = [dict(r, pose=table.true) for r in rows]
             with mock.patch.object(suit, "go", lambda *a, **k: left.pop(0)), \
-                    mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None: dict(go=True, kind="take", way=gentle.WAYS[0], suit=SUIT, tried=1, why="", target=None)):
+                    mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None, heavy=False: dict(go=True, kind="take", way=gentle.WAYS[0], suit=SUIT, tried=1, why="", target=None)):
                 table.handle(dict(action="confirm", token=table.token, inside="full"), out.append)
             self.assertEqual((out[-1]["status"], out[-1]["goes"], left), (status, goes, []))
             self.assertEqual([e["missed"] for e in out if e.get("step") == "again"], [True] * (goes - 1))
 
-    def test_the_big_mug_is_turned_first_and_put_back_when_it_is_too_heavy(self):
+    def test_the_big_mug_is_brought_round_first_and_put_back_when_it_is_too_heavy(self):
         row = dict(peak_n=0., rise_mm=4., tilt=.5, touch_mm_s=0., inside=False, end_tilt=.1, off_mm=99., good=True, why="", kg=None)
         heavy = dict(row, good=False, why="heavy", kg=.844, wet=True, harder=0., pace=1., strain=1.08, took_s=5.)
-        first = lambda kind: dict(go=True, kind=kind, way=dict(next(p["way"] for p in mm.pushes() if (p["way"]["far"] > 0) == (kind == "push")), route=()), suit=None, tried=9, why="", target=None)
-        lift = dict(go=True, kind="take", way=steel.HOOKS[0], suit=SUIT, tried=9, why="", target=None)
-        for kind, after, status in (("roll", lift, "put_back"), ("push", lift, "put_back"), ("roll", dict(go=False, kind="ask", way=None, tried=9, why="long", target=(320., 90., 100.)), "change")):
-            plans = [first(kind), after]
-            self.assertIn(dict(roll="往回扫", push="推约")[kind], mug_plan.words((300., 90., 20.), plans[0]))
-            with mock.patch.object(mug_plan, "plan", lambda pose, each, told="", cup="small", left=None: plans.pop(0)), mock.patch.object(console, "simulated", lambda *a: "jpg"):
+        push = dict(go=True, kind="push", way=dict(mm.pushes()[0]["way"], route=()), suit=None, tried=9, why="", target=None)
+        haul = dict(push, kind="haul", way=dict(steel.HOOKS[0], ease=1.5))
+        lift, ask = dict(push, kind="take", way=steel.HOOKS[0], suit=SUIT), dict(go=False, kind="ask", way=None, tried=9, why="long", target=(320., 90., 100.))
+        self.assertIn("把手跟着转约", mug_plan.words((330., 90., 20.), push))
+        self.assertIn("拖近约", mug_plan.words((400., 90., 110.), haul))
+        for plans, kg, status, goes in (([push, lift], .844, "put_back", 2), ([haul, lift], .844, "put_back", 2), ([push, ask], .844, "change", 1),
+                                        ([lift, haul, lift], .5, "put_back", 3), ([lift, ask], .5, "put_back", 1)):       # .5 kg is too heavy only as long as it stands far away
+            told, plans = [], list(plans)
+            with mock.patch.object(mug_plan, "plan", lambda pose, each, told_="", cup="small", left=None, heavy=False: told.append(heavy) or plans.pop(0)), mock.patch.object(console, "simulated", lambda *a: "jpg"):
                 table, out = self.look(dict(SMALL, cup="steel"))
                 table.verdict = plans.pop(0)
-                with mock.patch.object(steel, "rolled", lambda way, seen, true, *a: dict(row, pose=true)), mock.patch.object(suit, "go", lambda *a, **k: dict(heavy, pose=table.true)):
+                done = lambda way, seen, true, *a: dict(row, pose=true)
+                with mock.patch.object(steel, "rolled", done), mock.patch.object(steel, "hauled", done), mock.patch.object(steel, "polar", lambda pose: (400., 20., 105.)), \
+                        mock.patch.object(suit, "go", lambda *a, **k: dict(heavy, kg=kg, pose=table.true)):
                     table.handle(dict(action="confirm", token=table.token, inside="full"), out.append)
-            self.assertEqual((out[-1]["status"], out[-1].get(dict(push="pushes", roll="rolls")[kind]), plans), (status, 1, []), out[-1])
-            self.assertTrue(next(e for e in out if e.get("step") == "again")[dict(roll="turned", push="moved")[kind]])
-        self.assertTrue(out[-1]["can_follow"])                                          # the arm stopped half way: a person may help, and it goes on from there
+            self.assertEqual((out[-1]["status"], out[-1].get("goes"), plans), (status, goes, []), out[-1])
+            self.assertEqual(told, [kg == .5] * len(told))
+        self.assertTrue(any(e.get("heavy") for e in out if e.get("step") == "again"))
 
     def test_one_sentence_changes_the_judgement_and_a_stop_is_a_stop(self):
         table, out = self.look(SMALL)

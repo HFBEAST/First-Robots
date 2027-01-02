@@ -48,6 +48,12 @@ class StageQuestionsTests(unittest.TestCase):
         sq.check_entry(entry(local_time=late, limit="试过十一种从上面夹的抓法，都碰到把手"), DECISIONS, self.root)
         sq.check_entry(entry(local_time=late, limit="无：没有说做不到"), DECISIONS, self.root)
 
+    def test_a_limit_must_name_the_first_value_that_failed(self):
+        late = dict(local_time="2027-01-02T13:00:00+09:00", manner="无：没有动作")
+        self.stops("试到哪里才失败", **late, limit="39.5 厘米以外够不着，是手臂长度")          # passed on 2 January 2027; nothing farther had been tried
+        for limit in ("试到 43.5 厘米还行，45.5 厘米失败", "只用过左边，右边还没试到头", "无：没有说做不到"):
+            sq.check_entry(entry(**late, limit=limit), DECISIONS, self.root)
+
     def test_the_way_there_must_be_looked_at_too(self):
         late = dict(local_time="2026-12-31T23:00:00+09:00", limit="无：没有说做不到")
         self.stops("manner", **late)
